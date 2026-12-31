@@ -90,6 +90,10 @@ The server runs on your machine. Screenshots and page data are downloaded and pr
 For claude.ai or ChatGPT, or where you cannot run Node.js, use the SmartUI tools of the hosted <BrandName /> MCP server instead: see [SmartUI MCP Tool](/support/docs/smartui-mcp-server/).
 :::
 
+:::tip
+Using Claude Code or Codex? The [SmartUI Agent Plugin](/support/docs/smartui-agent-plugin/) installs the SmartUI skill and the MCP server together.
+:::
+
 ## Prerequisites
 
 - Node.js 22 (22.23.4 or later), 24 (24.22.1 or later) or 26 (26.12.1 or later).
@@ -259,8 +263,9 @@ Agent skills give your agent step-by-step instructions for a task. These skills 
 | Skill | Use it to |
 |---|---|
 | [`smartui-skill`](/support/docs/smartui-agent-skills/) | Add SmartUI visual tests to an existing test suite. |
-| `percy-migration-skill` | Move a suite's Percy calls, config and CI to SmartUI. |
-| `applitools-migration-skill` | Move a suite's Applitools Eyes calls, config and CI to SmartUI. |
+| [`percy-migration-skill`](/support/docs/smartui-agent-skills/#migrate-from-percy) | Move a suite's Percy calls, config and CI to SmartUI. |
+| [`applitools-migration-skill`](/support/docs/smartui-agent-skills/#migrate-from-applitools-eyes) | Move a suite's Applitools Eyes calls, config and CI to SmartUI. |
+| [`lost-pixel-migration-skill`](/support/docs/smartui-agent-skills/#migrate-from-lost-pixel) | Move a suite's Lost Pixel config, story settings and CI to SmartUI. |
 
 To install the migration skills in Claude Code:
 
@@ -275,7 +280,7 @@ In other agents:
 npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill percy-migration-skill
 ```
 
-Use `--skill applitools-migration-skill` for the Applitools skill. All skills are in the [Agent Skills repository](https://github.com/LambdaTest/agent-skills).
+Use `--skill applitools-migration-skill` for the Applitools skill and `--skill lost-pixel-migration-skill` for the Lost Pixel skill. See [Migration Skills](/support/docs/smartui-agent-skills/#migration-skills) for what each one covers. All skills are in the [Agent Skills repository](https://github.com/LambdaTest/agent-skills).
 
 ## Settings
 
