@@ -95,7 +95,7 @@ One install gives your agent:
 | SmartUI MCP server | Lets the agent read projects, builds and changes, and make the account changes you approve |
 
 :::info Plugin, MCP server or skill?
-Use the plugin if you work in Claude Code or Codex. For other agents, add the [SmartUI MCP server](/support/docs/smartui-mcp-guide/) or the [SmartUI skill](/support/docs/smartui-agent-skills/) on its own.
+Use the plugin if you work in Claude Code or Codex. For other agents, add the [SmartUI MCP server](/support/docs/smartui-mcp-guide/) or the [SmartUI skill](/support/docs/smartui-agent-skills/) on its own. To move tests from Percy, Applitools Eyes or Lost Pixel, see [Migration Skills](/support/docs/smartui-agent-skills/#migration-skills).
 :::
 
 ## Prerequisites
@@ -103,7 +103,7 @@ Use the plugin if you work in Claude Code or Codex. For other agents, add the [S
 - Claude Code or Codex.
 - Node.js 22 (22.23.4 or later), 24 (24.22.1 or later) or 26 (26.12.1 or later), with npm.
 - A [<BrandName /> account](https://www.testmuai.com/register/) with SmartUI, and your **Username** and **Access Key** from your [profile](https://accounts.lambdatest.com/detail/profile).
-- Network access to `api.lambdatest.com`. The first run also downloads packages from the npm registry, and the first capture downloads Chromium, Firefox and WebKit.
+- Network access to `api.lambdatest.com` and `smartui.lambdatest.com`. The first run also downloads packages from the npm registry, and the first capture downloads Chromium, Firefox and WebKit.
 
 ## Step 1: Install the plugin
 
@@ -165,7 +165,7 @@ Pick the row that matches your project. In Codex, ask in words.
 | Has pages but no visual tests | `/smartui:capture baseline http://localhost:3000` | "Use the SmartUI capture skill to baseline http://localhost:3000" |
 | Already runs SmartUI builds | `/smartui:check` | "Review the latest SmartUI build" |
 
-You can name the framework, as in `/smartui:setup playwright`, or the build, as in `/smartui:check <build id>`.
+You can name the framework, as in `/smartui:setup playwright`, or the project or build, as in `/smartui:check <project name>` or `/smartui:check <build id>`.
 
 ## Check what your agent changed
 
@@ -174,7 +174,7 @@ This example uses a shop with a home page and a cart, running on `localhost`.
 1. **Take a baseline.** Ask: "Baseline http://localhost:3000 and http://localhost:3000/cart in SmartUI". The agent shows the pages, project, browsers, widths and number of screenshots, and runs only after you agree. The build is named `baseline <branch>`.
 2. **Approve the baseline if the agent asks.** SmartUI compares only against an approved build.
 3. **Make the change.** Ask: "Make the price bigger and the buy button red".
-4. **Compare.** Ask: "Compare after my change", or run `/smartui:capture compare`. The agent captures the same pages and compares them with the baseline of your branch.
+4. **Compare.** Ask: "Compare after my change", or run `/smartui:capture compare`. The agent captures the same pages and compares them with the baseline of your branch. In a new session, it finds the baseline by its name and asks you for the pages again.
 5. **Read the report.** The agent lists what changed, unexpected changes first. For example: price `font-size` 20px to 28px, button `background-color` blue to red.
 
 ### Capture defaults
@@ -233,6 +233,8 @@ Open your agent in the same folder and ask for a baseline of `http://localhost:3
 <Tabs className="docs__val" groupId="agent">
 <TabItem value="claude" label="Claude Code" default>
 
+Run these commands in your terminal:
+
 ```bash
 claude plugin marketplace update testmu-smartui
 claude plugin update smartui@testmu-smartui
@@ -242,6 +244,8 @@ Then restart Claude Code.
 
 </TabItem>
 <TabItem value="codex" label="Codex">
+
+Run this command in your terminal:
 
 ```bash
 codex plugin marketplace upgrade testmu-smartui
@@ -256,6 +260,7 @@ Then start a new Codex session.
 
 | Problem | What to do |
 |---|---|
+| The agent does not see the SmartUI skills or tools | Restart Claude Code, or start a new Codex session. |
 | The agent reports missing credentials | Run `npx @lambdatest/smartui-cli@latest login` in your terminal, then restart the agent. |
 | SmartUI refuses your credentials | Log in again with your current access key. If `LT_USERNAME` and `LT_ACCESS_KEY` are set, check them too, because they take priority. If `PROJECT_TOKEN` is set, unset it. |
 | The MCP server does not start | Check that `node -v` shows a version from the [Prerequisites](#prerequisites) and that npm is installed. The first start needs access to the npm registry. |
