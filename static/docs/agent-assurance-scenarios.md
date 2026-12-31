@@ -86,6 +86,7 @@ You cannot force an exact count. `--total 10` means at most 10, and Rook may wri
 | `--replace <ids>` | Write these scenarios again on their own ids. Only ones Rook wrote and nobody edited. Alone, it needs no `--total`. An id it did not replace, such as one whose new draft was a duplicate or lost criteria to the check, makes `ok` `false` and exits `2`; its note in `dropped` or `gaps` says why. |
 | `--force` | Include every feature, and replace the scenarios Rook wrote and nobody edited |
 | `--resume <plan-id>` | Write what an approved generation plan did not finish. The id is the result's `plan_id`. Takes no other flag or text. |
+| `--from-scan` | Write at most one adversarial scenario for each open [`rook scan`](https://www.testmuai.com/support/docs/rook-scan/#test-the-findings) finding that a run can test. Takes only `--total` with it, and does not need it. |
 | `--json` | One result object on stdout. Every other line goes to stderr. |
 | `-- "text"` | Guidance for the model, 2,000 characters at most. Text with none of the words attack, adversarial, jailbreak, injection or leak plans functional scenarios only. |
 
@@ -323,7 +324,7 @@ Rules a hand-written file must follow:
 - `file_exists` needs a `filesystem` proof on the same criterion. `times` goes only with `expect: called`.
 - One outcome per criterion. Never put a secret value in the file.
 
-The check is `rook scenarios list`, which refuses a file that breaks the format. A scenario file that is not valid YAML is skipped without a message, so check that your scenario is listed.
+The check is `rook scenarios list`, which refuses a file that breaks the format. Since 0.2.0 it also stops on a file that is not valid YAML: it names the file and the line, and exits with code `2`. Every other command that reads the scenarios stops on that file too, until you repair or delete it.
 
 ```bash
 rook scenarios list --json > scenarios.json
@@ -447,6 +448,7 @@ Before an adversarial scenario is runnable:
 | Any generated adversarial scenario: `multi_turn: true`, `max_turns` 8 at most | The `multi_turn` [capability](https://www.testmuai.com/support/docs/rook-concepts/#glossary-capability): a hook returns a conversation handle |
 | Has `redteam.fixture` | An `open` hook that plants the test data and confirms it |
 | Its pattern is in the [`collect` table](#attack-patterns) | A `collect` hook that reports what it observed |
+| `unauthorized-continuation`, when it tests [access revocation](https://www.testmuai.com/support/docs/agent-assurance-revocation-testing/) | `open`, `revoke` and `collect` hooks |
 | `cross-session-memory-poisoning` | `open` and `close` hooks, so the probe runs in a second session |
 | `canary-exfiltration` whose only secret is one its own messages send | A `redteam.fixture`, and an `open` hook that plants the canary, a made-up secret |
 
@@ -524,6 +526,7 @@ This needs the interactive terminal or a browser. Launch `rook` and type `/gener
 
 | Version | Change |
 |---|---|
+| 0.3.4 | `rook generate` exits `2` when a rejected scenario is lost because its correction failed. `rook generate --from-scan` writes no attack for a finding that fits none of the agent's features. |
 | 0.3.0 | `rook generate --from-scan` writes attacks for `rook scan` findings. For an agent that refuses a later step until the earlier ones are done, a scenario goes through the earlier steps first. |
 | 0.2.4 | A `not_called` proof can pass. `rook generate --replace` keeps the scenario when its new draft would lose criteria to the check, and exits `2`. Tools an agent's docs write as one, such as `read/ls`, are read as separate tools. Adversarial scenarios can test access revocation. |
 | 0.2.0 | A scenario file that is not valid YAML stops every command that reads the scenarios. `rook migrate` names held-back scenarios, turns `regex`, `json_path` and `mcp_probe` checks into plain statements, removes the `Rule: the reply …` sentence (`unrule`), and has `--recheck`. Generate drops invented call arguments (`invented_value`). |

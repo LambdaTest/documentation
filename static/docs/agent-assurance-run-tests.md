@@ -291,7 +291,7 @@ Ctrl+C once finishes the scenario in flight and writes the run with `"halted": t
 interrupting — finishing the scenario in flight, then writing the run. ^C again to stop now.
 ```
 
-Your agent may already have acted.
+Your agent may already have acted. A model call cancelled while the model is answering is charged for the work already done.
 
 ## If it goes wrong
 
@@ -349,6 +349,8 @@ Read [results and evidence](https://www.testmuai.com/support/docs/agent-assuranc
 
 | Version | Change |
 |---|---|
+| 0.3.4 | `rook run` exits `1` when the agent answered only with errors. An agent that answers 401, 403 or 429 no longer halts the run. |
+| 0.3.0 | Cancelling while the model is answering is charged for the work already done. `prepare` also runs before a check that the profile works. |
 | 0.2.0 | A run against a profile not approved on this machine exits `1` before anything runs: `rook profile approve`. `--resume` of a `--local` run stays local. A 5xx the agent answered, reported by the hook, is Unable to Verify and does not halt the run. |
 | 0.1.31 | A halted run exits `1`, `3` or `4`, not `0` or `2`; an interrupted run keeps its code. A new run with `--phases judge` and no `--run` is refused. A `--local` run stays local when continued with `--run`. |
 | 0.1.30 | Selection flags on a continued run (`--run`) choose from that run's own scenarios. |

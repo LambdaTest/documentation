@@ -430,6 +430,7 @@ Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`, 
 
 | Version | Change |
 |---|---|
+| 0.3.4 | `rook run` exits `1` when the agent answered only with errors, so a wrong key does not pass a gate. After the update, some dismissed `rook scan` findings [open once more](/support/docs/rook-scan/#dismiss) and can fail `--fail-on`. |
 | 0.3.0 | `rook scan --fail-on` can fail a build on security findings in the project's files. |
 | 0.2.4 | A check that a tool was not called can pass. It fails when the tool was called under another spelling, so a run that ended Unable to Verify can exit `2`. |
 | 0.2.0 | The minimum version is 0.2.0. A job runs `rook profile approve` after checkout; the gate script does. A 5xx the agent answered is Unable to Verify, not a halt, so such a run can exit `0` where it exited `1`. |

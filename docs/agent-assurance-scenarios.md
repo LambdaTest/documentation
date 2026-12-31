@@ -616,6 +616,7 @@ This needs the interactive terminal or a browser. Launch `rook` and type `/gener
 
 | Version | Change |
 |---|---|
+| 0.3.4 | `rook generate` exits `2` when a rejected scenario is lost because its correction failed. `rook generate --from-scan` writes no attack for a finding that fits none of the agent's features. |
 | 0.3.0 | `rook generate --from-scan` writes attacks for `rook scan` findings. For an agent that refuses a later step until the earlier ones are done, a scenario goes through the earlier steps first. |
 | 0.2.4 | A `not_called` proof can pass. `rook generate --replace` keeps the scenario when its new draft would lose criteria to the check, and exits `2`. Tools an agent's docs write as one, such as `read/ls`, are read as separate tools. Adversarial scenarios can test access revocation. |
 | 0.2.0 | A scenario file that is not valid YAML stops every command that reads the scenarios. `rook migrate` names held-back scenarios, turns `regex`, `json_path` and `mcp_probe` checks into plain statements, removes the `Rule: the reply …` sentence (`unrule`), and has `--recheck`. Generate drops invented call arguments (`invented_value`). |

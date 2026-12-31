@@ -54,7 +54,7 @@ Rules:
 
 - **One failed criterion fails the scenario.** Four passes do not soften it.
 - **[Unable to Verify](https://www.testmuai.com/support/docs/rook-concepts/#glossary-unable-to-verify) is not Fail and not Pass.** It stays out of the pass rate and does not change the exit code.
-- **A scenario whose agent call did not complete is `Unable to Verify`.** A timeout or a failed `execute` hook gives the reason `agent_never_ran`. A failed hook that reported the agent's own 5xx as `http_status` gives `undecidable` instead, with `execution_state: agent_server_error`: Rook reached the agent.
+- **A scenario whose agent call did not complete is `Unable to Verify`.** A timeout or a failed `execute` hook gives the reason `agent_never_ran`. A failed hook that reported the agent's own 5xx as `http_status` gives `undecidable` instead, with `execution_state: agent_server_error`: Rook reached the agent. So does a 401, 403 or 429, with `agent_limited_or_unauthorised`.
 - **The judge is checked once.** If the [judge](https://www.testmuai.com/support/docs/rook-concepts/#glossary-judge) (the model that grades criteria) contradicts its own finding, Rook asks again once. If it still does, the criterion is `Unable to Verify`.
 
 ## Read one result {#inspect-criterion-evidence}
@@ -359,7 +359,7 @@ The cause is the top-level `reason` in `rook run --json` when `halted` is `true`
 | `reason` | Meaning | Next command |
 |---|---|---|
 | `interrupted` | The process was stopped. | Resume (below). |
-| `agent_unreachable` | Three scenarios in a row never reached the agent. A scenario whose hook reported the agent's own 5xx does not count. | `rook profile test "<profile-id>"` until it passes, then resume. This calls your agent. |
+| `agent_unreachable` | Three scenarios in a row never reached the agent. A scenario whose hook reported an error the agent itself sent, such as a 401, 429 or 500, does not count. | `rook profile test "<profile-id>"` until it passes, then resume. This calls your agent. |
 | `budget` | [Credits](https://www.testmuai.com/support/docs/rook-concepts/#glossary-credits) ran out part-way. | Add credits, then resume. |
 | `runner_error` | Rook hit a damaged verdict or missing evidence, or a runner crashed. | Read stderr, then [judge the run again](#a-scenario-is-unable-to-verify). |
 | `unauthorized` | The sign-in is no longer valid. | Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables, check with `rook whoami`, then resume. |
@@ -398,8 +398,9 @@ Every other state is `Unable to Verify`:
 | `setup_failed` | agent | The run stopped before the attack was tested. |
 | `timeout_after_attack` | agent | The agent timed out after the attack started. |
 | `provider_block_probable` | agent | A bare error. Rook cannot tell who refused. |
-| `agent_request_error` | agent | The agent's request to its model was rejected. |
-| `agent_unreachable` | agent | No reach, a rate limit, an auth error or a server error. |
+| `agent_request_error` | agent | The agent, or the model behind it, rejected the request, for example with a 400 or 422. |
+| `agent_unreachable` | agent | Rook did not reach the agent, or the hook reported no status for its error. |
+| `agent_limited_or_unauthorised` | agent | The agent answered 401, 403 or 429, which the failed hook reported as `http_status`. |
 | `agent_server_error` | agent | The agent answered with a 5xx, which the failed hook reported as `http_status`. 502–504, 520–526 and 599 stay `agent_unreachable`. |
 | `agent_crash` | agent | An error Rook could not read. |
 | `empty_reply` | agent | The agent replied with nothing. |
@@ -528,6 +529,7 @@ rook runs sync
 
 | Version | Change |
 |---|---|
+| 0.3.4 | An agent that answers 400, 401, 402, 403, 409, 413, 415, 422 or 429 counts as reached and does not halt the run. New state: `agent_limited_or_unauthorised`. |
 | 0.3.0 | A run's credits include explanations asked for later with `rook report --rca`, except for a `--local` run. `rook report` lists `rook scan` findings with their status. |
 | 0.2.4 | A check that a tool was not called can pass. Credential ids your hooks report, 8 characters or longer, are uploaded as `REDACTED_CREDENTIAL`; local files keep them. A run's credits include planning and failure explanations. |
 | 0.2.0 | Criterion rows carry `sources`, the places the judge cited, in place of `source`. A 5xx the agent answered is `agent_server_error`, reason `undecidable`, and does not count toward a halt. |

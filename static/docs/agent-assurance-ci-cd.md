@@ -306,7 +306,7 @@ At a terminal: run `rook migrate`, answer `yes`, review the diff. With no termin
 rook scan . --project "$ROOK_PROJECT" --fail-on high --lookups
 ```
 
-**Expect:** exit code `0`: no fact of high severity or worse is open. `1`: one is. Treat `2` and `3` as not checked, not as a pass. All codes, and a complete job: [Security scan](https://www.testmuai.com/support/docs/rook-scan/#ci).
+**Expect:** exit code `0`: no fact of high severity or worse is open. `1`: one is. Treat `2` and `3` as not checked, not as a pass. All codes, and a complete job: [Rook Scan](https://www.testmuai.com/support/docs/rook-scan/#ci).
 
 ## Separate generation from the gate {#separate-generation-from-the-gate}
 
@@ -319,7 +319,7 @@ rook generate --total 10 --class functional,adversarial --yes --json -- "cover t
 
 **Expect:** exit code `0` from each. File: `generate.json` with `"ok": true` and the new IDs in `written`.
 
-With no terminal, `--total` is required: it caps what the command may write. Without it, `rook generate` exits `2` before it spends anything. Here exit `2` means refused or unfinished: read `code` and `reason`.
+With no terminal, `--total` is required, except with `--replace` alone, `--resume` or `--from-scan`. It caps what the command may write. Without it, `rook generate` exits `2` before it spends anything. Here exit `2` means refused or unfinished: read `code` and `reason`.
 
 ## Have a coding agent set this up {#prompt-led-setup}
 
@@ -346,7 +346,9 @@ Unpack `evidence.tar.gz` at the root of the checkout and run `rook ui --local`, 
 
 | Version | Change |
 |---|---|
+| 0.3.4 | `rook run` exits `1` when the agent answered only with errors, so a wrong key does not pass a gate. After the update, some dismissed `rook scan` findings [open once more](https://www.testmuai.com/support/docs/rook-scan/#dismiss) and can fail `--fail-on`. |
 | 0.3.0 | `rook scan --fail-on` can fail a build on security findings in the project's files. |
+| 0.2.4 | A check that a tool was not called can pass. It fails when the tool was called under another spelling, so a run that ended Unable to Verify can exit `2`. |
 | 0.2.0 | The minimum version is 0.2.0. A job runs `rook profile approve` after checkout; the gate script does. A 5xx the agent answered is Unable to Verify, not a halt, so such a run can exit `0` where it exited `1`. |
 | 0.1.31 | A halted `rook run` exits `1`, `3` or `4`, not `0` or `2`. An interrupt keeps its code. |
 | 0.1.30 | Reads only `rook.scenario.v1` files. Headless `rook generate` needs `--total`. |

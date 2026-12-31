@@ -184,7 +184,7 @@ Only `execute` is required. A phase with no hook is skipped.
 
 [Unable to Verify](/support/docs/rook-concepts/#glossary-unable-to-verify) means nothing failed, and at least one criterion could not be checked. See [why a run halted](/support/docs/agent-assurance-results-and-evidence/#why-a-run-halted).
 
-A hook fails when it exits with a code other than `0`, or passes its timeout (`hook timed out after <n>s`). It also fails when it prints anything but one JSON object, or its file is missing (`no hook script at <path>`). Rook shows the hook's stderr as the cause. It also reads one line from a failed hook's stdout: a last line `{"http_status": <code>}`, the status the agent answered with. On `execute`, a 5xx there means the agent was reached: the scenario is Unable to Verify with reason `undecidable` and `execution_state: agent_server_error`, and it does not count toward the halt. 502–504, 520–526 and 599 still count as not reached. Profiles Rook writes print it, and so does the [`execute` example](#execute-hook-example).
+A hook fails when it exits with a code other than `0`, or passes its timeout (`hook timed out after <n>s`). It also fails when it prints anything but one JSON object, or its file is missing (`no hook script at <path>`). Rook shows the hook's stderr as the cause. It also reads one line from a failed hook's stdout: a last line `{"http_status": <code>}`, the status the agent answered with. On `execute`, a 5xx there means the agent was reached: the scenario is Unable to Verify with reason `undecidable` and `execution_state: agent_server_error`, and it does not count toward the halt. 502–504, 520–526 and 599 still count as not reached. 400, 401, 402, 403, 409, 413, 415, 422 and 429 count as reached too, on `open` as well. Profiles Rook writes print it, and so does the [`execute` example](#execute-hook-example).
 
 ## What a hook receives {#hook-inputs}
 
@@ -594,6 +594,7 @@ Rook cannot check a hook's honesty.
 
 | Version | Change |
 |---|---|
+| 0.3.4 | A 400, 401, 402, 403, 409, 413, 415, 422 or 429 the hook reports counts as reached. Hooks Rook writes keep the key and the message when the agent redirects to the same address with a slash, or to https: run `rook profile add` again for an existing profile. |
 | 0.3.0 | `rook profile test`, and the first check in `rook run`, run `prepare` first. `rook profile show` reads values saved with `rook env set`. |
 | 0.2.4 | A `not_called` proof can pass on `collect`'s list of calls, and fails when the tool is recorded under another spelling. The `revoke` hook is new, for access revocation attacks; older versions refuse a profile that has one. |
 | 0.2.0 | Hook scripts run only after `rook profile approve` on each machine. A failed hook can report the agent's status as `http_status`. Hooks get `ROOK_ARTIFACTS_DIR`, and a file path is kept only from inside the scenario's folder. |

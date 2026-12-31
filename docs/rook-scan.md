@@ -147,8 +147,8 @@ Each finding also has a reason, the quoted lines, and how to fix it. Read them i
 | Hooks and commands | A hook that pipes a download into an interpreter or sends session events to another machine |
 | Skills and plugins | A remote shell, code that reads credential stores, hidden characters |
 | Instruction files, such as `AGENTS.md` and `CLAUDE.md` | Hidden text, a harmful command, an instruction to skip checks |
-| Agent code in Python, JavaScript, and TypeScript | A tool that changes data or money with no approval step, model output that reaches a shell |
-| Text files and `.env` files | Keys in a known format, such as GitHub, OpenAI, Anthropic, AWS, Slack, and Stripe keys, and private keys |
+| Agent code in Python, JavaScript, and TypeScript | A tool that changes data or money with no approval step, model output that reaches a shell, a query, or a page |
+| Text files and `.env` files | Keys in a known format, such as GitHub, OpenAI, Anthropic, OpenRouter, Groq, AWS, Slack, and Stripe keys, and private keys |
 
 List every rule, without scanning:
 
@@ -158,7 +158,7 @@ rook scan --list-rules
 
 To run some rules only, or to leave some out, pass their IDs: `--only MCP-901,COD-901` or `--skip COD-903`.
 
-Dependencies, build output, and folders that Git ignores are not read.
+Dependencies, build output, and folders that Git ignores are not read. One exception: a `SKILL.md` in the packages of a skill, such as `node_modules`, is read when Git holds those packages.
 
 ### Read the "Not Checked" Lines {#not-checked}
 
@@ -265,6 +265,10 @@ triage:
 
 Later scans keep the decision, and the finding no longer fails a build. A dismissal without a name in `by` does not count for the build.
 
+A dismissal of an MCP server finding covers the command that starts the server. When its image, program, port, or mounted folder changes, the scan reports a new finding.
+
+**After an update from the first release of `rook scan`,** dismissed findings of the rules MCP-909, MCP-910, and MCP-911 open once more, and so can AGT-914 and AGT-915 in the prompt of a Kiro, Amazon Q, or Gemini file. A build with `--fail-on` can then fail. Review these findings and dismiss them again.
+
 :::caution Review dismissals like code
 These records are files in your repository. Anyone who can change the code can write a dismissal. The scan names every dismissal that let a finding past `--fail-on`, so review changes to `scan/runs/` as you review code.
 :::
@@ -281,6 +285,8 @@ rook report
 ```
 
 `rook generate --from-scan` writes at most one adversarial scenario for each open finding that a run can test. It needs no `--total`; add one to write fewer. It cannot be combined with `--class`, `--category`, `--feature`, `--per-feature`, `--replace`, `--force`, `--resume`, or free text. The latest scan must have finished.
+
+A finding that fits none of your agent's features, such as one in a settings file, gets no attack. It stays **Suspected**, costs nothing, and is named in the output. If a feature is missing, run `rook explore --force`. When Rook could not write an attack for any finding it tried, the command exits `2`. It leaves such a finding out of later runs until something changes.
 
 `rook sync` copies your agents to the Rook service, with the new scenarios, the profiles, and the hook scripts as written. It also sends your saved scans, with keys masked ([details](#security-page)). Sync needs a plan that includes Rook cloud. On such a plan, `rook run` stops with `Sync required:` and exits `1` until you sync. On a plan without Rook cloud, [sync is refused](/support/docs/agent-assurance-troubleshooting/#plan-refusals): skip it and use `rook run --local`. A `--local` run does not change the status of a finding.
 
@@ -349,10 +355,11 @@ For the gate that runs your scenarios, see [Run Agent Assurance in CI/CD](/suppo
 ## Known Limits {#known-limits}
 
 - The scan finds known patterns. It can miss a problem, and a pattern finding can be wrong.
-- In an instruction file, a harmful command is found inside a code block, but not when it stands as plain text.
-- Tool code is checked less thoroughly in TypeScript and JavaScript than in Python.
+- In an instruction file, a harmful command that stands as plain text is listed, but it does not fail a build.
+- The scan follows a value within one file, and only in a few cases from one file to another.
+- With a `SKILL.md` in the main folder and more than 4,000 files around it, the scan cannot finish and exits `2`. The same goes for an instruction file over 2 MB.
 - After a scan of only one folder, a finding can show as resolved while the problem is still there. Scan the whole project before you rely on it.
-- A finding that fits none of your agent's features, such as one in a settings file, can get an attack written for a different feature. Its **Confirmed** or **Not reproduced** status is then about that attack, not the finding. Compare the scenario with the finding before you rely on the status.
+- An attack that the first release of `rook scan` wrote for a different feature can still be linked to a finding about a tool. Its **Confirmed** or **Not reproduced** status is then about that attack, not the finding. Compare the scenario with the finding. To replace it, remove the link in `scan/links.yaml` and run `rook generate --from-scan` again.
 - The packages behind an MCP server or a hook are not opened. With `--lookups`, their names and versions are checked.
 
 For every option, see [`rook scan` in the command reference](/support/docs/agent-assurance-command-reference/#scan).
@@ -361,6 +368,7 @@ For every option, see [`rook scan` in the command reference](/support/docs/agent
 
 | Version | Change |
 |---|---|
+| 0.3.4 | Fewer false alarms, and fewer scans that end early. Values are followed through JavaScript and TypeScript as in Python. Seven more key formats. A finding that fits no feature gets no attack. Some dismissed findings [open once more](#dismiss). |
 | 0.3.0 | `rook scan`, `rook generate --from-scan` and the **Security** page are new. |
 
 Full history: [CHANGELOG](https://github.com/LambdaTest/rook/blob/main/CHANGELOG.md).
