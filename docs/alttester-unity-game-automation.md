@@ -385,7 +385,7 @@ As the suite runs, each test logs its progress in the terminal while the tunnel 
 
 <img loading="lazy" src={require('../assets/images/alttester-unity-game-automation/execution-terminal.webp').default} alt="Terminal output showing AltTester Unity game tests running against a TestMu AI real device" className="doc_img" width="1600" height="514"/>
 
-Track the session live on the [TestMu AI automation dashboard](https://automation.lambdatest.com/build?pageType=build), where each step annotation pushed through `lambdatest_executor` appears against the test.
+Track the session live on the [TestMu AI automation dashboard](https://appautomation.lambdatest.com/build?pageType=build), where each step annotation pushed through `lambdatest_executor` appears against the test.
 
 <img loading="lazy" src={require('../assets/images/alttester-unity-game-automation/dashboard-build.webp').default} alt="TestMu AI automation dashboard listing the AltTester TrashCat build and its test sessions" className="doc_img" width="1600" height="889"/>
 
