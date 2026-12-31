@@ -314,11 +314,11 @@
     },
     {
       "source": "/docs/scim/okta",
-      "destination": "/docs/scim-okta"
+      "destination": "https://www.testmuai.com/support/docs/scim/okta/"
     },
     {
       "source": "/docs/scim/azure",
-      "destination": "/docs/scim-azure"
+      "destination": "https://www.testmuai.com/support/docs/scim/azure/"
     },
     {
       "source": "/docs/kane-cli-mobile-simulator",
