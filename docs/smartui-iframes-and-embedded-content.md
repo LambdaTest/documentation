@@ -78,9 +78,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Iframes and Embedded Content in SmartUI
 
-Pages often include **iframes**: embedded apps, chat widgets, consent managers, payment forms, or **video players** (YouTube, Vimeo). How SmartUI handles an iframe depends on two things:
+Pages often include **[iframes](https://www.testmuai.com/software-testing-questions/what-is-an-iframe/)**: embedded apps, chat widgets, consent managers, payment forms, or **video players** (YouTube, Vimeo). How [SmartUI](https://www.testmuai.com/visual-ai-testing/) handles an iframe depends on two things:
 
-- **How you capture.** SmartUI Hooks photograph the page in your own <BrandName /> browser session. The SmartUI CLI and SDKs (`smartuiSnapshot`, `smartui exec`) copy the page (its DOM) and render the copy again in SmartUI's cloud browsers.
+- **How you capture.** SmartUI Hooks photograph the page in your own <BrandName /> browser session. The [SmartUI CLI](/support/docs/smartui-cli/) and SDKs (`smartuiSnapshot`, `smartui exec`) copy the page (its DOM) and render the copy again in SmartUI's cloud browsers.
 - **Where the iframe comes from.** A **same-origin** iframe is served from the same site as the page. A **cross-origin** iframe comes from another site, and the browser does not let the page's scripts read its contents.
 
 ## What to expect (summary)
@@ -102,7 +102,7 @@ When you call `smartuiSnapshot` (or any SDK built on the SmartUI CLI), SmartUI c
 | Same-origin and fully loaded | Copies the frame's current content, including its scripts, into the snapshot | The frame as your test left it, including logged-in state and anything your test typed. The frame's own scripts run again in SmartUI's browser, even with `enableJavaScript: false`, so anything they change on load (for example a style set from local storage) can differ |
 | Same-origin but still loading when you took the snapshot | Keeps only the frame's URL. The CLI fetches it again on your machine while uploading the snapshot | The frame as a new visitor would see it, not the state your test was about to reach |
 | Cross-origin (another site) | Keeps only the frame's URL. SmartUI's cloud browser loads it again | Anything that needs your login, cookies or test data looks wrong, for example a signed-out view instead of an account page. Some public embeds render correctly; others, such as Google Maps, can render blank |
-| Built by JavaScript with no `src`, readable by the page | With `enableJavaScript: true`, the page's scripts run again in SmartUI's browser and rebuild it. Otherwise SmartUI copies it | With JavaScript enabled, the frame as your scripts build it on a fresh load (random or time-based content changes). Otherwise the frame as your test saw it |
+| Built by JavaScript with no `src`, readable by the page | With [`enableJavaScript: true`](/support/docs/smartui-sdk-config-options/), the page's scripts run again in SmartUI's browser and rebuild it. Otherwise SmartUI copies it | With JavaScript enabled, the frame as your scripts build it on a fresh load (random or time-based content changes). Otherwise the frame as your test saw it |
 | Built by JavaScript with no `src`, not readable by the page (for example a sandboxed frame) | Removed from the snapshot | Nothing, not even the frame's border or background |
 | Inside the page `<head>` | Removed | Nothing (these frames do not draw anything visible) |
 | A YouTube embed | Replaced with the video's thumbnail image | A still thumbnail instead of the player |
@@ -140,22 +140,22 @@ For **`<video>`** elements and **embedded players** (often in iframes), SmartUI'
 
 When you use **SmartUI Hooks** to capture a **specific element** (for example [`smartui-hooks-element-screenshot`](/support/docs/smartui-hooks-element-screenshot/)), locators are resolved in the **current WebDriver browsing context**.
 
-- To capture a node **inside** an iframe, **switch into that frame** first (for example Selenium `driver.switchTo().frame(...)`), then run the hook against the element in that document.
+- To capture a node **inside** an iframe, **switch into that frame** first (for example Selenium [`driver.switchTo().frame(...)`](https://www.testmuai.com/blog/protractor-tutorial-handling-iframes-frames-in-selenium/)), then run the hook against the element in that document.
 - If you stay on the **top** document, selectors that only exist inside the iframe will not resolve.
 
 ## Full-page and viewport captures
 
-**Full-page** and **viewport** screenshots reflect the **composed** page the browser draws. Same-origin iframes generally composite like any other content. Cross-origin embeds still draw a **rectangle**; what appears inside it depends on the embed loading, cookies, and network, so baselines can be **noisier** than static HTML.
+**Full-page** and **viewport** screenshots reflect the **composed** page the browser draws. Same-origin iframes generally composite like any other content. Cross-origin embeds still draw a **rectangle**; what appears inside it depends on the embed loading, cookies, and network, so [baselines](/support/docs/smartui-baseline-management/) can be **noisier** than static HTML. If content loads only on scroll, see [handling pages with lazy loading](/support/docs/smartui-handle-lazy-loading/).
 
-**Mitigations:** explicit waits, stable viewport size, **`ignoreDOM`** on the iframe **container** when the embed is out of scope for the test, or **`customCSS`** when it should not appear in the image at all.
+**Mitigations:** [explicit waits](https://www.testmuai.com/blog/selenium-waits/), stable viewport size, **`ignoreDOM`** on the iframe **container** when the embed is out of scope for the test, or **`customCSS`** when it should not appear in the image at all.
 
 ## Nested iframes
 
-Treat **nested** iframes like a stack of contexts: switch **in** level by level for inner elements, allow extra time for each document to load, and expect **more flakiness** when outer and inner origins differ. In CLI and SDK snapshots, the rules in the table above apply at every level: a same-origin frame inside a cross-origin frame is reloaded along with its parent.
+Treat **nested** iframes like a stack of contexts: switch **in** level by level for inner elements, allow extra time for each document to load, and expect **more [flakiness](https://www.testmuai.com/learning-hub/flaky-test/)** when outer and inner origins differ. In CLI and SDK snapshots, the rules in the table above apply at every level: a same-origin frame inside a cross-origin frame is reloaded along with its parent.
 
 ## Shadow DOM (not an iframe)
 
-**Shadow DOM** isolates markup inside a component but **same origin** as the host page. SmartUI's Shadow DOM support is separate from iframe behavior:
+**Shadow DOM** isolates markup inside a component but **same origin** as the host page. To locate elements inside one, read about [Shadow DOM in Selenium](https://www.testmuai.com/blog/shadow-dom-in-selenium/). SmartUI's Shadow DOM support is separate from iframe behavior:
 
 - [Shadow DOM](/support/docs/smartui-shadow-dom/)
 

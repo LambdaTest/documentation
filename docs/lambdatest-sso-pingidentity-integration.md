@@ -133,7 +133,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     }
   ]) }}
 />
-<BrandName /> provides seamless integration with Ping Identity through SAML (Security Assertion Markup Language) to enable Single Sign-On (SSO) for your organization. By integrating Ping Identity with your <BrandName /> organization, you can streamline user authentication and enhance security.
+<BrandName /> provides seamless integration with Ping Identity through SAML (Security Assertion Markup Language) to enable [Single Sign-On (SSO)](/support/docs/testmu-sso-self-serve/) for your organization. By integrating Ping Identity with your <BrandName /> organization, you can streamline user authentication and enhance security.
 
 ## Key Features of Ping Identity Integration:
 - **SP-Initiated SSO :** Single Sign-On initiated from the <BrandName /> platform.
@@ -142,8 +142,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 ## Prerequisites
 Before configuring the integration, ensure you meet the following requirements:
 
-- **<BrandName /> Enterprise Plan :** Your organization must have an active Enterprise plan.
-- **SSO Enablement Request :** The admin of your <BrandName /> organization must request SSO enablement.
+- **<BrandName /> Enterprise Plan :** Your organization must have an active [Enterprise plan](https://www.testmuai.com/enterprise/).
+- **SSO Enablement Request :** The [admin](/support/docs/role-based-access-control/) of your <BrandName /> organization must request SSO enablement.
 > Raise a request via email at support@testmuai.com or through <BrandName />’s 24/7 in-app chat support.
 - **Ping Identity Admin Access :** You need administrative access to your Ping Identity account.
 
@@ -196,5 +196,8 @@ Log in to your Ping Identity account using admin credentials.
 
 - Go back to <BrandName /> and paste the copied URL in the **Issuer URL** field and click on **Create Connection**:
   <img loading="lazy" src={require('../assets/images/sso/ping-identity/issuer-url.png').default} alt="sso-self serve" width="945" height="542" className="doc_img"/>
+- To edit or remove the connection later, see [managing an SSO connection](/support/docs/testmu-sso-manage-connection/).
 
-After completing these configurations, your <BrandName /> and Ping Identity integration for SSO will be ready to use. Both SP-initiated and IdP-initiated SSO flows will be enabled, and you can manage users and groups via Ping Identity.
+After completing these configurations, your <BrandName /> and Ping Identity integration for SSO will be ready to use. Both SP-initiated and IdP-initiated SSO flows will be enabled, and you can [manage users and groups via Ping Identity](/support/docs/scim/).
+
+If your organization uses a different identity provider, follow the setup for [Okta](/support/docs/testmu-sso-okta-integration/), [OneLogin](/support/docs/testmu-sso-onelogin-using-saml/), [Google](/support/docs/testmu-sso-google/), or [OpenID Connect](/support/docs/testmu-sso-oidc/). To invite, view or delete users directly in the dashboard, see [user management](/support/docs/user-management/).

@@ -142,7 +142,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # How to Run Pyppeteer Tests With pytest on TestMu AI
 ***
 
-If you write browser automation in Python with Pyppeteer, you can run those tests with pytest across real browsers and operating systems on TestMu AI instead of a single local machine. This gives you pytest's fixtures and parallel execution on a browser farm without maintaining local browser binaries. You clone the sample project, set your TestMu AI credentials as environment variables, then run the pytest suite in parallel with the `pytest -n` option.
+If you write browser automation in Python with [Pyppeteer](https://www.testmuai.com/blog/pyppeteer-tutorial/), you can run those tests with [pytest](https://www.testmuai.com/learning-hub/pytest-tutorial/) across [real browsers and operating systems](https://www.testmuai.com/list-of-browsers/) on TestMu AI instead of a single local machine. This gives you pytest's fixtures and [parallel execution](https://www.testmuai.com/blog/pytest-xdist/) on a browser farm without maintaining local browser binaries. You clone the sample project, set your TestMu AI [credentials as environment variables](/support/docs/using-environment-variables-for-authentication-credentials/), then run the pytest suite in parallel with the `pytest -n` option.
 
 ## Prerequisites
 ***
@@ -241,3 +241,8 @@ Continue with the guides below to configure and scale your Puppeteer runs on Tes
 * [Run your first Puppeteer test on TestMu AI](/support/docs/puppeteer-testing/)
 * [Explore the Puppeteer agent skills](/support/docs/puppeteer-agent-skills/)
 * [Set up Puppeteer test execution](/support/docs/puppeteer-test-execution-setup/)
+* [Learn Puppeteer browser automation](https://www.testmuai.com/blog/puppeteer-browser-automation/)
+* [Test locally hosted pages with Puppeteer](/support/docs/local-testing-with-puppeteer/)
+* [Run Puppeteer tests with Jest](/support/docs/puppeteer-testing-with-jest/)
+* [Run Puppeteer tests with Mocha](/support/docs/puppeteer-testing-with-mocha/)
+* [Compare screenshots with the SmartUI Puppeteer SDK](/support/docs/smartui-puppeteer-sdk/)

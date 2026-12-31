@@ -66,11 +66,11 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 
 # Sitemap Extraction & URL Import
 
-Use sitemap extraction and URL import to build the page list for scheduled Accessibility scans efficiently.
+Use sitemap extraction and URL import to build the page list for scheduled [Accessibility scans](https://www.testmuai.com/accessibility-testing/) efficiently.
 
 ## When to use this
 
-Use this page when you want to scan many URLs and do not want to add them one by one.
+Use this page when you want to scan many URLs and do not want to add them one by one. If you are new to the product, read [getting started with accessibility testing](/support/docs/accessibility-testing/).
 
 ## Common input methods
 
@@ -85,7 +85,7 @@ Use this page when you want to scan many URLs and do not want to add them one by
 3. For **sitemap**, supply the sitemap URL (often `https://example.com/sitemap.xml`). Wait for extraction to finish, then **review** the list: remove admin-only, duplicate, or non-HTML URLs.
 4. For **CSV**, align columns with the template your team uses (path, locale, or environment columns if applicable). Validate in a spreadsheet before upload.
 5. For **manual** entry, paste critical journeys first (login, checkout, settings), then broaden coverage.
-6. Save the URL set, then continue with authentication and schedule steps in the scheduling wizard.
+6. Save the URL set, then continue with [authentication](/support/docs/accessibility-test-scheduling-login-authentication/) and schedule steps in the scheduling wizard.
 
 ## Best practices
 
@@ -97,3 +97,10 @@ Use this page when you want to scan many URLs and do not want to add them one by
 
 - [Test Scheduling - Sitemap (Overview)](/support/docs/accessibility-test-scheduling/)
 - [Steps to Schedule an Accessibility Scan](/support/docs/accessibility-test-scheduling-scan/)
+- [Web Scanner Scheduling Options](/support/docs/web-scanner-scheduling-options/)
+- [Multi Page Scanner](/support/docs/accessibility-testing-multi-page-scanner/)
+- [Supported WCAG Versions and Browsers](/support/docs/accessibility-supported-wcag-browsers/)
+- [Web Scanner Overview](/support/docs/web-scanner-overview/)
+- [Edit and Clone Scans in Web Scanner](/support/docs/web-scanner-edit-clone-scans/)
+- [Full Page Scanner](/support/docs/accessibility-testing-full-page-scanner/)
+- [Accessibility FAQs](/support/docs/accessibility-faq/)

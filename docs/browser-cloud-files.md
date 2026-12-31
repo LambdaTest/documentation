@@ -110,7 +110,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Upload and Download Files
 
-Transfer files between your local machine and cloud browser sessions. Handle document uploads, file exports, and downloads without external storage services.
+Transfer files between your local machine and [cloud browser sessions](/support/docs/browser-cloud-sessions-overview/). Handle document uploads, file exports, and downloads without external storage services.
 
 
 ## Why You Need This
@@ -118,10 +118,10 @@ Transfer files between your local machine and cloud browser sessions. Handle doc
 Your agent is filling out a government form that requires a document upload. The
 form is running in a cloud browser, but the document is on your local machine.
 Or your agent triggers a CSV download inside the cloud browser - a report, an
-export, a receipt - and you need that file locally.
+export, a receipt - and you need that file locally. If the site itself runs on your machine, connect it with a [Browser Cloud tunnel](/support/docs/browser-cloud-tunnel/).
 
 The File Service bridges the gap. It transfers files between your local machine
-and a remote cloud browser on <BrandName /> Browser Cloud - without needing
+and a remote cloud browser on <BrandName /> [Browser Cloud](https://www.testmuai.com/browser-cloud/) - without needing
 external storage services like S3 or GCS. Files are sent directly through the
 browser's page context using Base64 encoding.
 
@@ -136,7 +136,7 @@ await client.files.uploadToSession(session.id, fileBuffer, 'document.pdf');
 ```
 
 **How it works:** The buffer is Base64-encoded, sent to the cloud browser via
-`page.evaluate()`, decoded in the browser, and set on the file input element.
+`page.evaluate()`, decoded in the browser, and set on the file input element. The code above assumes that the [Browser Cloud SDK is set up](/support/docs/browser-cloud-sdk-setup/).
 
 
 ## Download a File from the Cloud Browser
@@ -154,9 +154,9 @@ fs.writeFileSync('report.csv', result);
 ```
 
 **How it works:** The cloud browser fetches the URL, reads the response with
-`FileReader`, converts to Base64, and returns the data back to Node.js.
+`FileReader`, converts to Base64, and returns the data back to Node.js. To save the page itself instead of a file, use the [screenshot and PDF quick actions](/support/docs/browser-cloud-quick-actions/).
 
-For files triggered by button clicks (not direct URLs), the service uses CDP's
+For files triggered by button clicks (not direct URLs), the service uses [CDP](https://www.testmuai.com/blog/chrome-devtools-protocol/)'s
 `Fetch.enable` to intercept the download.
 
 
@@ -195,7 +195,9 @@ interface FileInfo {
 }
 ```
 
-Files are stored locally in a `.files/` directory organized by session ID.
+Files are stored locally in a `.files/` directory organized by session ID. The [session lifecycle](/support/docs/browser-cloud-session-lifecycle/) explains when a session starts and ends. To keep cookies and logins between sessions, use [browser profiles](/support/docs/browser-cloud-profiles/).
+
+If a transfer fails, inspect the run with the [Browser Cloud debugging tools](/support/docs/browser-cloud-debugging/). For the client methods, see the [API reference](/support/docs/browser-cloud-api-reference/).
 
 
 

@@ -178,7 +178,7 @@ HyperExecute now captures browser console logs on **Firefox** for both **Playwri
 
 ## Version 3.1.7
 ### Lighthouse Report Support with Playwright on HyperExecute
-HyperExecute now supports generating Lighthouse reports using Playwright, enabling teams to measure and track web performance, accessibility, SEO, and best practices directly within their Playwright test workflows.
+HyperExecute now supports generating Lighthouse reports using Playwright, enabling teams to measure and track web performance, accessibility, SEO, and best practices directly within their [Playwright test workflows](/support/docs/playwright-integration-with-hyperexecute/).
 
 <img loading="lazy" src={require('../assets/images/playwright-testing/lighthouse-report.png').default} alt="Image" className="doc_img"/>
 
@@ -205,10 +205,10 @@ Traditional Chrome auto-updates can introduce test instability due to unexpected
 
 ## Version 3.1.5
 ### Workflows for JMeter Projects
-HyperExecute now supports Workflows for JMeter projects, enabling teams to orchestrate, automate, and manage performance test execution more efficiently within CI/CD pipelines.
+HyperExecute now supports Workflows for [JMeter projects](/support/docs/hyperexecute-run-jmeter-tests/), enabling teams to orchestrate, automate, and manage performance test execution more efficiently within CI/CD pipelines.
 
 **Why This Matters**
-Performance testing often needs more than a single test run. Workflows allow you to:
+[Performance testing](/support/docs/hyperexecute-performance-testing/) often needs more than a single test run. Workflows allow you to:
 
 - Improve repeatability and reliability of load and performance testing
 - Align JMeter tests with real-world CI/CD practices
@@ -289,7 +289,7 @@ HyperExecute categorizes logs into Errors and Warnings using intelligent pattern
 
 ## Version 3.0.5
 ### Feature: syncStart
-HyperExecute now supports the `syncStart` directive in the job YAML. When enabled, all VMs in `autosplit` or `matrix` mode start their tasks simultaneously after allocation, ideal for benchmarking or comparative test runs.
+HyperExecute now supports the `syncStart` directive in the job YAML. When enabled, all VMs in [`autosplit`](/support/docs/hyperexecute-auto-split-strategy/) or [`matrix`](/support/docs/hyperexecute-matrix-multiplexing-strategy/) mode start their tasks simultaneously after allocation, ideal for benchmarking or comparative test runs.
 
 If some VMs are not ready within 15 minutes, the job starts with the available ones.
 
@@ -314,7 +314,7 @@ We've improved the way command logs are displayed in the HyperExecute dashboard.
 ### MITM Support in Emulators
 We've added Man-in-the-Middle (MITM) proxy support in HyperExecute Emulators.
 
-- You can now capture network logs directly from emulator sessions using MITM.
+- You can now capture network logs directly from [emulator sessions](/support/docs/hyperexecute-integration-with-virtual-devices/) using MITM.
 - This feature is available for all emulators when configured with a flag that you can add in your `hyperexecute.yaml` file:
 
 <VerifiedTag value="Verified" />
@@ -329,7 +329,7 @@ framework:
 This enhancement enables deeper debugging of API calls, request/response payloads, and overall network traffic during test execution.
 
 ### Enhancement: Retry Visibility in HyperExecute Reports
-We've enhanced the HyperExecute Report to give better visibility into retries at both the summary and test level.
+We've enhanced the [HyperExecute Report](/support/docs/hyperexecute-reports/) to give better visibility into retries at both the summary and test level.
 
 - **Total Counts Refined :** The "No. of Scenarios" and "No. of Tests" metrics will now display values excluding retries.
 - **Retry Indicators :** A retry icon and the number of retried tests/scenarios are displayed alongside the counts, similar to the Task Summary section.
@@ -340,7 +340,7 @@ This update ensures accurate reporting and makes it easier to differentiate betw
 <img loading="lazy" src={require('../assets/images/hyperexecute/release-notes/hyp-report.png').default} alt="Image"  className="doc_img"/> 
 
 ### Muted Test Count & Bulk Unmute Option
-We've enhanced the Test Muting functionality in HyperExecute with improved visibility and control:
+We've enhanced the [Test Muting](/support/docs/hyperexecute-test-muting/) functionality in HyperExecute with improved visibility and control:
 
 - **Total Muted Test :** The dashboard now shows the number of muted test cases in your suite.
 - **Unmute All :** You can now unmute all tests at once instead of manually unmuting them one by one.
@@ -439,7 +439,7 @@ These updates ensure that your test executions run in a more secure and reliable
 You can now define dynamic or variable folder structures for report generation using **wildcard (`**`)** based regex patterns in the `location` parameter under `partialReports`. This allows HyperExecute to automatically discover and upload test reports from non-static, dynamically generated directories, eliminating the need to manually move reports to a fixed path.
 
 ### Problem It Solves
-Previously, HyperExecute required a static path to locate and upload test reports for frameworks like **Cucumber**. Customers generating test data in nested or date-based folders (e.g. reports/2025-07-29/cucumber/) encountered "path not found" errors, breaking the report generation process.
+Previously, HyperExecute required a static path to locate and upload test reports for frameworks like **[Cucumber](/support/docs/cucumber-on-hyperexecute-grid/)**. Customers generating test data in nested or date-based folders (e.g. reports/2025-07-29/cucumber/) encountered "path not found" errors, breaking the report generation process.
 
 ### New Behavior
 HyperExecute now supports regex-style directory matching (using **) to recursively search for report files in nested folders. This flexibility ensures that test reports are picked up correctly even if the folder structure changes between runs.
@@ -484,7 +484,7 @@ reports/builds/test_42/cucumber/
 
 ## Version 2.9.5
 ### Playwright Real Device iOS Support on HyperExecute
-You can now run Playwright tests on real iOS devices using HyperExecute. This unlocks the power of native device testing with the speed and flexibility of Playwright on our real device cloud.
+You can now run [Playwright tests on real iOS devices](/support/docs/playwright-real-device-on-hyperexecute/) using HyperExecute. This unlocks the power of native device testing with the speed and flexibility of Playwright on our real device cloud.
 
 **To enable this mode:**
 - Set `runson: ios` in your YAML.
