@@ -200,3 +200,5 @@ The MCP server offers two read-only tools for runner jobs.
 - A guide topic and a prompt help move a workflow to our runners. The agent shows a diff first and changes nothing without a yes.
 - `credits_balance` also says how many credits were used today.
 - Not included: connecting GitHub, re-running or cancelling a job.
+
+In the dashboard, you can also [read jobs, logs and metrics on TestMu Embody runners](/support/docs/embody-runner-jobs/). Before you move a workflow, see how to [migrate CI jobs to TestMu Embody runners](/support/docs/embody-runner-migrate/).

@@ -171,6 +171,8 @@ KaneAI uses your `README.md` and `agent.md` to improve test quality. Keep your R
 
 **Result:** the Integrations page lists the repositories you chose.
 
+The same app also connects TestMu Embody, so you can [run GitHub Actions jobs on TestMu Embody runners](/support/docs/embody-runners/).
+
 :::tip Best Practice
 For pilot programs or first rollouts, install the app on a few repositories first. Once your team is comfortable with the workflow, expand access to the whole organization.
 :::
