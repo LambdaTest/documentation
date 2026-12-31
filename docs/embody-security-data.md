@@ -26,10 +26,6 @@ Each TestMu Embody lease is one account's machine for its lifetime. Release ends
 
 This page covers how your work is protected, the rules an agent follows, the acceptable use rules, and what is logged, kept or wiped after a lease. For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run a first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
-:::note
-Credit rates, prices and limits on this page are not final and are subject to change.
-:::
-
 ## Security and Fair Use
 
 ---
