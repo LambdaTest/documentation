@@ -1306,6 +1306,7 @@ module.exports = {
         collapsed: true,
         items: [
           { type: "doc", label: "Amazon Connect", id: "test-amazon-connect-bots" },
+          { type: "doc", label: "AssemblyAI", id: "assemblyai-integration" },
           { type: "doc", label: "Cartesia", id: "test-cartesia-agents" },
           { type: "doc", label: "Deepgram Voice Agent", id: "test-deepgram-voice-agents" },
           { type: "doc", label: "ElevenLabs", id: "test-elevenlabs-agents" },
