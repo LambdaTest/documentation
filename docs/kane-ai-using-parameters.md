@@ -93,14 +93,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Navigate to Test Project",
-          "text": "Open the Test Project dashboard and go to the Test Run section.",
+          "text": "In your project, select Test runs under Test Manager.",
           "url": "https://www.testmuai.com/support/docs/kane-ai-using-parameters/#step-1-navigate-to-test-project"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Create a New Test Run",
-          "text": "Click Create New Test Run and name it (e.g., parameters test run). Select the KaneAI-generated test cases. Optionally, add a description or relevant tags. Click Create Test Run.",
+          "text": "Click Create Test Run and name it (e.g., parameters test run). Under Type, select KaneAI Generated. Optionally, add a description or relevant tags. Click Create Test Run.",
           "url": "https://www.testmuai.com/support/docs/kane-ai-using-parameters/#step-2-create-a-new-test-run"
         },
         {
@@ -135,7 +135,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     }
   ]) }}
 />
-This guide provides a detailed walkthrough for utilizing parameters in KaneAI to streamline test case management and execute tests with various data inputs. By leveraging data parameters, testers and developers can manage configurations effortlessly. Follow the step-by-step instructions below for successful implementation.
+A parameter is a named input for a KaneAI test, such as a user name or a search term. You reference it in a step, and each test case or dataset can give it a different value.
 
 ## Key Features of Parameters in KaneAI
 - **Dynamic Data Input :** Use parameters to define and input test data dynamically during test execution.
@@ -144,7 +144,7 @@ This guide provides a detailed walkthrough for utilizing parameters in KaneAI to
 
 ### Seed Value and test case values
 
-The **Seed Value** is defined with a global parameter in **KaneAI** > **Variables** > **Parameters**. It prepopulates a new parameter column when that parameter is first used in a test case. The test case stores its own value in row 1 of its Default Dataset, so you can use the same parameter with different values in different test cases without changing the global Seed Value.
+The **Seed Value** is defined with a global parameter in **Library** > **Parameters**. It prepopulates a new parameter column when that parameter is first used in a test case. The test case stores its own value in row 1 of its Default Dataset, so you can use the same parameter with different values in different test cases without changing the global Seed Value.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/features/data-driven-testing/parameters-list.png').default} alt="KaneAI Parameters list with parameter names and Seed Value column" className="doc_img"/>
 
@@ -169,11 +169,11 @@ John Doe,john.doe@example.com,Bengaluru,Pro
 
 ### Import the parameters
 
-1. Go to **KaneAI** > **Variables** > **Parameters**.
+1. Go to **Library** > **Parameters**.
 2. Open the dropdown next to **Create new** and select **Import CSV**.
 3. Drag your file into the panel, or click **Browse CSV file**. To start from a template, click **Download Sample CSV**.
 
-    <img loading="lazy" src={require('../assets/images/kane-ai/features/data-driven-testing/import-parameters-upload.png').default} alt="Import Parameters from CSV panel showing the recommended CSV layout, the file upload area, and the sample file link" className="doc_img"/>
+    <img loading="lazy" src={require('../assets/images/kane-ai/test-factory/paramcsv.jpg').default} alt="Browse CSV file in the parameter import panel, limited to one file of 5 MB and 500 columns" className="doc_img"/>
 
 4. Review the preview, which lists every column in the file and what will happen to it. You can search by name and filter by outcome. Nothing is created until you confirm, so you can still cancel, or go back and upload a corrected file.
 
@@ -211,9 +211,9 @@ Each import is a one-time copy of the file, so later changes to the CSV don't up
 Parameters are visible to everyone in your organization, and the import doesn't flag columns that look sensitive. Remove passwords, tokens, and similar values from the CSV, and store them as [Secrets](/support/docs/kane-ai-secrets/) instead.
 
 ## Define Parameters in a Web or App Agent Test
-- Navigate to the specific web agent test URL and configure the test to accept input parameters.
+In a Web or App Agent session, type `/` in the step input to see the available actions.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/parameters/kaneai-web-agent-authoring-test-form.webp').default} alt="KaneAI Web Agent authoring session with a test form containing Name, Age, and Phone Number fields" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/parameter-menu.png').default} alt="Create Parameter in the slash menu below Add Module" className="doc_img"/>
 
 ## Create a parameter in a test
 
@@ -222,7 +222,7 @@ Parameters are visible to everyone in your organization, and the import doesn't 
 3. Enter the parameter's **Name** and **Seed value**.
 4. Click **Create Parameter** to save.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/parameters/kaneai-create-phonenumber-parameter.webp').default} alt="Create Parameter dialog with the name phonenumber and seed value 123456789" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/parameter.jpg').default} alt="Create Parameter dialog with Name, Seed value and Create more parameters" className="doc_img"/>
 
 ## Reference the parameter in test step
 Reference any parameter using **dollar-curly braces syntax** (e.g.,`${phonenumber}`). Enter the name in its designated input field.
@@ -274,17 +274,17 @@ Upon completing the test, review the Test Summary Page, where all utilized param
 ## Using parameters for test runs
 
 ### Step 1: Navigate to Test Project
-Open the Test Project dashboard and go to the **Test Run** section.
+In your project, select **Test runs** under **Test Manager**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/parameters/8.png').default} alt="Image" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/bank-runs.png').default} alt="Create Test Run in the All Test Runs toolbar" className="doc_img"/>
 
 ### Step 2: Create a New Test Run
-- Click **Create New Test Run** and name it (e.g., parameters test run).
-- Select the KaneAI-generated test cases.
+- Click **Create Test Run** and name it (e.g., parameters test run).
+- Under **Type**, select **KaneAI Generated**.
 - Optionally, add a description or relevant tags.
 - Click **Create Test Run**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/parameters/9.png').default} alt="Image" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/kaneai-run-panel.webp').default} alt="Create Test Run with KaneAI Generated selected under Type" className="doc_img"/>
 
 ### Step 3: Add Test Cases and Data Sets
 - Select and add the desired test cases to the run.

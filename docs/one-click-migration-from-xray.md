@@ -89,7 +89,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Open the Migration Tool",
-          "text": "Log in to your TestMu AI account. Navigate to Test Manager Projects from the left sidebar. Click the Import data option on the Project Listing page. Select X-Ray Cloud as the migration source from the Import from dropdown.",
+          "text": "Log in to your TestMu AI account. In AI Test Factory, select Projects. Open the arrow next to Create project and select Import data. Select X-ray Cloud as the migration source from the Import from dropdown.",
           "url": "https://www.testmuai.com/support/docs/one-click-migration-from-xray/#step-1-open-the-migration-tool"
         },
         {
@@ -117,7 +117,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Review the Results",
-          "text": "Once migration completes: The migrated X-Ray projects will appear on the Projects listing page in Test Manager. Navigate to the Test Cases section in any of your migrated projects. Verify that your test cases, folder structure, and attachments have been imported correctly. Check a few test cases to confirm that steps, custom fields, and linked requirements are intact.",
+          "text": "Once migration completes: The migrated X-Ray projects will appear on the Projects listing page in Test Manager. In a migrated project, select Test cases under Test Manager. Verify that your test cases, folder structure, and attachments have been imported correctly. Check a few test cases to confirm that steps, custom fields, and linked requirements are intact.",
           "url": "https://www.testmuai.com/support/docs/one-click-migration-from-xray/#step-5-review-the-results"
         }
       ]
@@ -186,11 +186,11 @@ To migrate linked Jira issues and requirements, you must have the corresponding 
 ### Step 1: Open the Migration Tool
 
 1. Log in to your **<BrandName />** account.
-2. Navigate to **Test Manager Projects** from the left sidebar.
-3. Click the **Import data** option on the Project Listing page.
-4. Select **X-Ray Cloud** as the migration source from the **Import from** dropdown.
+2. In the AI Test Factory sidebar, select **Projects**.
+3. Open the arrow next to **Create project** and select **Import data**.
+4. Under **Import from**, select **X-ray Cloud**.
 
-<img loading="lazy" src={require('../assets/images/xray-migration/import-data-project-listing.png').default} alt="import-data-project-listing" className="doc_img" width="1366" height="629"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/import.jpg').default} alt="Import data under the arrow next to Create project" className="doc_img"/>
 
 ### Step 2: Enter Your Credentials
 
@@ -233,7 +233,7 @@ Click **Continue**. The system validates both your Jira and X-Ray credentials in
 Once migration completes:
 
 1. The migrated X-Ray projects will appear on the **Projects** listing page in Test Manager.
-2. Navigate to the **Test Cases** section in any of your migrated projects.
+2. In a migrated project, select **Test cases** under **Test Manager**.
 3. Verify that your test cases, folder structure, and attachments have been imported correctly.
 4. Check a few test cases to confirm that steps, custom fields, and linked requirements are intact.
 
@@ -305,7 +305,7 @@ For BDD-type test cases in X-Ray, the full **Gherkin scenario** text (Given/When
 
 **Can I migrate multiple Jira projects?**
 
-Yes. Run the migration once per Jira project. Each migration imports test cases from one X-Ray project into one Test Manager project. Repeat the process for additional projects.
+Yes. You can select several projects in Step 3, or run the migration again later for more. Each project becomes its own Test Manager project.
 
 **Will migration affect my X-Ray data?**
 

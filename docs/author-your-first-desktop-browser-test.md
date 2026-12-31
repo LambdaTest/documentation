@@ -79,17 +79,19 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 />
 # Author Your First Desktop Browser Test
 
-In this guide, we'll walk you through how you can author your desktop browser tests using KaneAI
+Use **New experience** to open Selenium Playground, check its heading and record a click. You’ll need a project to save your test.
 
 ## Steps to Author Your Desktop Browser Test
 
-**Step 1:** From the KaneAI dashboard, click on **Author Browser Test**.
+**Step 1:** In the AI Test Factory sidebar, select **KaneAI Agent**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/author-desktop-one.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
+Check the project at the top of the page. Select **Quick author** below the prompt.
 
-**Step 2:** A modal would appear from the side. Select **Desktop** from the sidebar. 
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/quick-author.webp').default} alt="Quick author below the KaneAI Agent prompt, next to Generate tests" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/author-desktop-two.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
+**Step 2:** Select **New experience**. Under **Browser test**, select **Desktop**. Check the project and folder under **Save test to**.
+
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/desktop.webp').default} alt="Quick author with Desktop selected under Browser test" className="doc_img"/>
 
 
 
@@ -98,36 +100,37 @@ In this guide, we'll walk you through how you can author your desktop browser te
 - **Chrome Options:** Command-line switches that alter the default behavior of the Chrome browser. 
 - **Custom Headers:** Keep crucial information about the request or response, such as the method, URL, and body content.
 
-Once done, click **Author Test.**
+Select **Author Test** to start the session.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/author-desktop-select.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
 
-**Step 4:** Now tell KaneAI what you want to author using natural language without the need for coding or scripting knowledge required. KaneAI translates your instructions into executable test steps automatically. 
-
-Copy this starter and change the site and the expected text to your own:
+**Step 4:** Wait for **Authoring Steps**. Enter these instructions one at a time in the field below the step list. Press **Enter** after each line.
 
 ```text
 Go to https://www.testmuai.com/selenium-playground/
 Assert "Selenium Playground" is visible
 ```
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/kaneai-desktop-authoring-min.png').default} alt="Image" width="1347" height="616"  className="doc_img"/> 
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/instruction.jpg').default} alt="Desktop instruction field with the Selenium Playground assertion and submit arrow" className="doc_img"/>
 
-**Step 5:** You can also perform a step directly in the instance window instead of describing it. While your session is in the **Authoring Steps** state, KaneAI captures the action and creates an automation step for it — there is nothing to switch on. See [Manual Interaction](/support/docs/kaneai-manual-interaction/).
+Wait for both steps to pass. The assertion expands to show what KaneAI checked and the result.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/desktop-manual-interaction.webp').default} alt="Image" width="1347" height="616"  className="doc_img"/>
+**Step 5:** When you see **Recording steps**, click **Checkbox Demo** in the browser on the right.
 
-As you add each instruction, KaneAI queues them in real-time without waiting for completion. This allows you to build comprehensive test flows quickly and efficiently. Once you've outlined all your test steps, click **Save** in the top-right header to finalize your automated test case.
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/desktop.webp').default} alt="Two verified steps beside Selenium Playground with the Checkbox Demo link highlighted" className="doc_img"/>
 
-Your test is saved as **Ready** when every step has run and passed, which is also when automation code is generated. If some steps were never run, or a step errored, it saves as Unverified or Faulty instead and you can finish it later. See [Save states](/support/docs/kaneai-authoring-session/#save-states).
+KaneAI adds the click to the list with a **Manual Interaction** label. See [Manual Interaction](/support/docs/kaneai-manual-interaction/) to pause recording.
 
-**Step 6:** Now, select your **Project** and the folder where you want to save your test cases. The **Test Name** and **Description** will be generated automatically, but you can also edit them. Select your test's **Type** and **Status**, as well as the necessary tags that will allow you to search for it later.
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/recorded.webp').default} alt="Recorded click on Checkbox Demo with the Manual Interaction label" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/kaneai-desktop-save.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
+**Step 6:** Select **Save** in the upper right. KaneAI saves the test in the project and folder you selected under **Save test to**.
 
-**Step 7:** To execute your test, click on the **Execute test case** button and you will be redirected to the HyperExecute dashboard where your tests will be executed.
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/save.png').default} alt="Save button beside Exit in the desktop authoring toolbar" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/kane-ai/kaneai-author-browser-tests/test-summary-desktop.png').default}  alt="Image" width="1347" height="616"  className="doc_img"/>
+**Step 7:** In **Test Summary**, check the generated name, folder and step count. This example shows **Ready** with three passed steps. You can edit the test details here. See [Save states](/support/docs/kaneai-authoring-session/#save-states) for other outcomes.
+
+<img loading="lazy" src={require('../assets/images/kane-ai/new-experience/summary.jpg').default} alt="Test Summary showing Ready, the Untitled folder and three passed steps for the Checkbox Demo test" className="doc_img"/>
+
+To run the saved test on a configuration, see [Quick Run](/support/docs/kaneai-quick-run/).
 
 ## Instructions That Work Well in KaneAI
 

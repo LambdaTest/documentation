@@ -156,7 +156,7 @@ project:
 
 # highlight-start
 env:
-  LT_SECRET_KEY: ${{.secrets.token}}
+  LT_SECRET_KEY: ${{ .secrets.LT_SECRET_KEY }}
 # highlight-end
 ```
 

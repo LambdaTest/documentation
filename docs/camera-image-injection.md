@@ -129,7 +129,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Inject the image",
-          "text": "Refer to the code snippets given below to upload the image with the action ImageInjection. Please make sure that the image needs to be injected before the camera is triggered in your application. This is due to the fact that the camera only captures the image injected at the last. {driver.executescript(\"lambda-image-injection=mediaurl\") #Add media_url here} {driver.executescript(\"lambda-image-injection=mediaurl\") //Add media_url here} Use Case: This feature can be used when you want to test injecting more than one images in single test at different instances. The image injected through above process will replace the image which you put in previous steps.",
+          "text": "Refer to the code snippets given below to upload the image with the action ImageInjection. Please make sure that the image needs to be injected before the camera is triggered in your application. The camera always shows the last image you injected. {driver.execute_script(\"lambda-image-injection=media_url\") #Add media_url here} {((JavascriptExecutor) driver).executeScript(\"lambda-image-injection=media_url\"); // Add media_url here} Use Case: This feature can be used when you want to test injecting more than one images in single test at different instances. The image injected through above process will replace the image which you put in previous steps.",
           "url": "https://www.testmuai.com/support/docs/camera-image-injection/#step-3-inject-the-image"
         },
         {

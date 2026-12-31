@@ -156,7 +156,7 @@ The [`accessibility-skill`](https://github.com/LambdaTest/agent-skills/tree/main
 
 ## Prerequisites
 
-- A [<BrandName /> account](https://accounts.lambdatest.com/register)
+- A [<BrandName /> account](https://www.testmuai.com/register/?redirectTo=https://accessibility.lambdatest.com/automation)
 - Your <BrandName /> **Username** and **Access Key** from the [Automation Dashboard](https://accounts.lambdatest.com/detail/profile)
 - An existing Selenium, Playwright, or Cypress suite that runs on the <BrandName /> cloud
 - A compatible AI coding agent (Claude Code, GitHub Copilot, Cursor, Gemini CLI, or similar)

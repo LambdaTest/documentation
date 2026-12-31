@@ -95,10 +95,10 @@ Navigate to configurations using either method:
 
 | Access Method | Steps |
 |---------------|-------|
-| **Sidebar** | Click **Configurations** under Test Manager in the left menu |
-| **Test Runs** | Click **Manage Configurations** link within any test run |
+| **Sidebar** | In the AI Test Factory sidebar, select **Library**. Under **Setup**, select **Configurations**. |
+| **Test runs** | Click **Manage Configurations** link within any test run |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/configurations-left-navigation.webp').default} alt="Test Manager left navigation expanded with Configurations selected" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/config.png').default} alt="Configurations selected under Setup in Library" className="doc_img"/>
 
 ---
 
@@ -115,7 +115,7 @@ The central dashboard displays all your configurations with the following featur
 | **Usage Count** | See how many test runs use each configuration |
 | **Actions Menu** | Access Edit and Delete options via the ⋮ menu |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/configurations-dashboard.webp').default} alt="Configurations page with the search bar, the Create a Configuration button, the OS, Browsers and Resolution filters, and each configuration with its usage count" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/configlist.png').default} alt="Configurations in Library with search, filters and Create a Configuration" className="doc_img"/>
 
 ---
 
@@ -125,13 +125,13 @@ You can create configurations from the central Configurations page or directly w
 
 ### Steps to Create
 
-1. Click **Create a Configuration** button. The **Create configuration** panel opens on the right
-2. Toggle the **KaneAI** switch based on your test run type: set it to **ON** for KaneAI-generated test runs, or **OFF** for Non-KaneAI test runs.
-3. Select your platform (Desktop, Real Device, or Virtual Mobile)
-4. Fill in the required configuration fields
-5. Click **Create configuration**
+1. Select **Create a Configuration**. The **Create configuration** panel opens on the right.
+2. Select **Desktop**, **Real device**, or **Virtual mobile**.
+3. Enter a **Configuration name**.
+4. Turn on **KaneAI configuration** for KaneAI-generated test runs. Turn it off for other runs. This option is unavailable for **Virtual mobile**.
+5. Complete the required fields for your platform and select **Create configuration**.
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/create-configuration-desktop-panel.webp').default} alt="Configurations page with the Create configuration side panel open, showing the Desktop, Real device and Virtual mobile tabs, the Configuration name field and the KaneAI configuration toggle" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/create-configuration-desktop.webp').default} alt="Create configuration panel with Desktop selected, the configuration name, KaneAI toggle and browser settings" className="doc_img"/>
 
 ### KaneAI Toggle
 
@@ -272,7 +272,7 @@ Configure testing on emulators and simulators for both Native App and Mobile Bro
 | OS Version | Operating system version |
 | URL *(Optional)* | Default URL to open |
 
-<img loading="lazy" src={require('../assets/images/kane-ai/features/test-manager-configurations/create-configuration-virtual-mobile-browser.webp').default} alt="Create configuration panel on the Virtual mobile tab with Mobile browser selected, showing Operating system, Browser, Manufacturer, Device, OS version and an optional URL" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/create-configuration-virtual-browser.webp').default} alt="Virtual mobile configuration with Mobile browser selected and the KaneAI toggle disabled" className="doc_img"/>
 
 ---
 

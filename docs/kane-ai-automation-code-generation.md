@@ -91,8 +91,8 @@ KaneAI generates automation scripts in multiple frameworks and languages based o
 KaneAI offers two authoring experiences, Classic and New Experience. New Experience is being rolled out in phases. To enable New Experience for your organization, reach out to our support team. The frameworks and languages supported by each experience are listed below.
 :::
 
-<img loading="lazy" src={require('../assets/images/kane-ai/generate-code-button.png').default} alt="generated-code-listing" className="doc_img"/>
-Click the `Generate New Code` button to go to code generation page where you can select desired framework and language.
+<img loading="lazy" src={require('../assets/images/kane-ai/test-factory/code-page.png').default} alt="Generate new code on the Code tab of a saved KaneAI test case" className="doc_img"/>
+Open the **Code** tab of your test case and select **Generate new code** to choose a framework and language.
 
 <img loading="lazy" src={require('../assets/images/kane-ai/generate-code-page.png').default} alt="code-generation-dashboard" className="doc_img"/>
 

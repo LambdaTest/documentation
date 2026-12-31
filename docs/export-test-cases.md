@@ -85,7 +85,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Select Test Cases",
-          "text": "Navigate to the Test Case Listing page, bulk select the test cases you want to export, and click the Bulk Action button.",
+          "text": "In Test cases, select the cases to export and open More above the list.",
           "url": "https://www.testmuai.com/support/docs/export-test-cases/#step-1-select-test-cases"
         },
         {
@@ -128,15 +128,15 @@ Export your test cases in bulk as a CSV file for tracking, analysis, and sharing
 ## How to Export
 
 ### Step 1: Select Test Cases
-Navigate to the **Test Case Listing** page, bulk select the test cases you want to export, and click the **Bulk Action** button.
+In **Test cases**, select the checkbox next to each case you want to export. Open **More** above the list.
 
-<img loading="lazy" src={require('../assets/images/mobile-app-testing/bulk_export_testcases.jpeg').default} alt="export test cases"  className="doc_img" width="1366" height="629"/>
+<img loading="lazy" src={require('../assets/images/test-manager/ai-test-factory/export.png').default} alt="More menu with Export to CSV highlighted" className="doc_img"/>
 
 ### Step 2: Choose Export to CSV
 Click **Export to CSV** from the dropdown menu.
 
 ### Step 3: Select Fields for Export
-Choose which test case fields to include in the exported CSV file. You can select or deselect individual fields, or use the **Select All** checkbox to include everything.
+Choose which test case fields to include in the exported CSV file. You can select or deselect individual fields, or use the **Select all fields** checkbox to include everything.
 
 Available fields include: Test Case ID, Test Case Title, Project Name, Folder Name, Description, Priority, Type, Status, Tags, Preconditions, Manual Steps, Expected Outcomes, BDD Scenarios, KaneAI Steps, and more.
 

@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Link Jira Issues with Test Manager
 
-Test Manager enhances its functionality by seamlessly linking test cases with Jira issues. This integration ensures a reliable connection between your testing activities and Jira tasks, optimizing project management and collaboration across teams.
+Link a Jira issue to a test case, test run or step in Test Manager to see which work each test covers and which bugs it found.
 
 ### Initial Setup and Configuration
 
@@ -118,11 +118,11 @@ Once the integration is complete, follow these steps to link a requirement to yo
 1. Open the **Issues** tab of a test case and click **Link requirement**. On a test run, open its **Issues** tab and click **Link requirement to run**.
 > Note: To link a defect on a test instance or a step, see [Track Bugs and Issues in Test Runs](/support/docs/track-issues-in-test-runs/).
 
-<img loading="lazy" src={require('../assets/images/test-manager/requirements-defects/test-case-link-requirement.png').default} alt="Issues tab of a test case with the Link requirement action" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-issues.png').default} alt="Link requirement on the Issues tab beside the Requirements and Defects views" className="doc_img"/>
 
 2. Select **Jira**, enter the Jira issue key or URL, and click **Link requirement**.
 
-<img loading="lazy" src={require('../assets/images/test-manager/requirements-defects/link-requirement-jira.png').default} alt="Link requirement dialog with Jira selected and an issue key entered" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/test-manager/test-factory/tm-jira.png').default} alt="Link requirement with Jira selected and an empty issue link field" className="doc_img"/>
 
 3. The Jira issue from your integrated Jira Project is linked and listed under **Requirements**. You can view the Issue summary, ID, type, status, priority, and creator.
 

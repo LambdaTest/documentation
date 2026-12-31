@@ -25,7 +25,7 @@ To run a backend on Linux with TestMu Embody, ask your agent to lease the `ubunt
 This use case runs on a Linux desktop (`ubuntu`) with 2 vCPU and 4 GB, on the Free plan and up. For other scenarios, see the [TestMu Embody use cases](/support/docs/embody-use-cases/). To connect your agent first, see the [Quick Start](/support/docs/embody-quickstart/).
 
 :::note
-The example cost on this page is not final. Credit rates, prices and limits are subject to change. See [credits and plans](/support/docs/embody-credits-plans/).
+For current credit rates, prices and limits, see [credits and plans](/support/docs/embody-credits-plans/).
 :::
 
 ## Ask
