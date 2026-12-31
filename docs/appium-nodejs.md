@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 1",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"android\" label=\"Android\" default>\n\n```javascript title=\"Android.js\"\nconst wd = require(\"wd\");\n//highlight-next-line\nconst username = process.env.LT_USERNAME || \"username\"; //Add username here\n\nconst accessKey = process.env.LT_ACCESS_KEY || \"accessKey\"; //Add accessKey here\n\nconst desiredCapabilities = {\n  app: \"APP_URL\", // Enter the app (.apk) url\n  build: \"NodeJS - Android\",\n  name: \"Sample Test NodeJS\",\n  deviceName: \"Galaxy S20\",\n  isRealMobile: true,\n  platformName: \"android\",\n  platformVersion: \"11\",\n  video: true,\n  visual: true,\n};\n\nconst driver = wd.promiseRemote(\n  `https://${username}:${accessKey}@mobile-hub.lambdatest.com/wd/hub`\n);\n\nconst DEFAULT_TIMEOUT = 10000;\n\nasync function runAndroidTest() {\n  try {\n    driver\n      .init(desiredCapabilities)\n      .then(function () {\n        return driver.waitForElementById(\"color\", DEFAULT_TIMEOUT);\n      })\n      .then(function (colorButton) {\n        return colorButton.click();\n      })\n      .then(function () {\n        return driver.waitForElementById(\"Text\", DEFAULT_TIMEOUT);\n      })\n      .then(function (text) {\n        text.click();\n        return driver.waitForElementById(\"toast\", DEFAULT_TIMEOUT);\n      })\n      .then(function (toast) {\n        toast.click();\n        return driver.waitForElementById(\"notification\", DEFAULT_TIMEOUT);\n      })\n      .then(function (notification) {\n        notification.click();\n        return driver.waitForElementById(\"geoLocation\", DEFAULT_TIMEOUT);\n      })\n      .then(function (geoLocation) {\n        geoLocation.click();\n        return driver.waitForElementById(\"buttonPage\", DEFAULT_TIMEOUT);\n      })\n      .then(function (Home) {\n        Home.click();\n        return driver.waitForElementById(\"speedTest\", DEFAULT_TIMEOUT);\n      })\n      .then(function (speedTest) {\n        speedTest.click();\n        return driver.waitForElementById(\"webview\", DEFAULT_TIMEOUT);\n      })\n      .then(function (Browser) {\n        Browser.click();\n        return driver.waitForElementById(\"url\", DEFAULT_TIMEOUT);\n      })\n      .then(function (url) {\n        url.type(\"https://www.lambdatest.com\");\n        return driver.waitForElementById(\"find\", DEFAULT_TIMEOUT);\n      })\n      .then(function (find) {\n        find.click();\n        driver.quit();\n      });\n  } catch (e) {\n    driver.quit();\n  }\n}\n\nrunAndroidTest();"
+        "text": "const wd = require(\"wd\");\n//highlight-next-line\nconst username = process.env.LT_USERNAME || \"username\"; //Add username here\n\nconst accessKey = process.env.LT_ACCESS_KEY || \"accessKey\"; //Add accessKey here\n\nconst desiredCapabilities = {\n  app: \"APP_URL\", // Enter the app (.apk) url\n  build: \"NodeJS - Android\",\n  name: \"Sample Test NodeJS\",\n  deviceName: \"Galaxy S20\",\n  isRealMobile: true,\n  platformName: \"android\",\n  platformVersion: \"11\",\n  video: true,\n  visual: true,\n};\n\nconst driver = wd.promiseRemote(\n  `https://${username}:${accessKey}@mobile-hub.lambdatest.com/wd/hub`\n);\n\nconst DEFAULT_TIMEOUT = 10000;\n\nasync function runAndroidTest() {\n  try {\n    driver\n      .init(desiredCapabilities)\n      .then(function () {\n        return driver.waitForElementById(\"color\", DEFAULT_TIMEOUT);\n      })\n      .then(function (colorButton) {\n        return colorButton.click();\n      })\n      .then(function () {\n        return driver.waitForElementById(\"Text\", DEFAULT_TIMEOUT);\n      })\n      .then(function (text) {\n        text.click();\n        return driver.waitForElementById(\"toast\", DEFAULT_TIMEOUT);\n      })\n      .then(function (toast) {\n        toast.click();\n        return driver.waitForElementById(\"notification\", DEFAULT_TIMEOUT);\n      })\n      .then(function (notification) {\n        notification.click();\n        return driver.waitForElementById(\"geoLocation\", DEFAULT_TIMEOUT);\n      })\n      .then(function (geoLocation) {\n        geoLocation.click();\n        return driver.waitForElementById(\"buttonPage\", DEFAULT_TIMEOUT);\n      })\n      .then(function (Home) {\n        Home.click();\n        return driver.waitForElementById(\"speedTest\", DEFAULT_TIMEOUT);\n      })\n      .then(function (speedTest) {\n        speedTest.click();\n        return driver.waitForElementById(\"webview\", DEFAULT_TIMEOUT);\n      })\n      .then(function (Browser) {\n        Browser.click();\n        return driver.waitForElementById(\"url\", DEFAULT_TIMEOUT);\n      })\n      .then(function (url) {\n        url.type(\"https://www.lambdatest.com\");\n        return driver.waitForElementById(\"find\", DEFAULT_TIMEOUT);\n      })\n      .then(function (find) {\n        find.click();\n        driver.quit();\n      });\n  } catch (e) {\n    driver.quit();\n  }\n}\n\nrunAndroidTest();"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -134,7 +134,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The appium-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "appium-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "appium-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 cloud-integration.md\n    \u251c\u2500\u2500 hybrid-apps.md\n    \u251c\u2500\u2500 ios-specific.md\n    \u251c\u2500\u2500 javascript-patterns.md\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 python-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -175,7 +175,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} You must set isRealMobile capability to False in the config file to run on Virtual Devices You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium. If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step.",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} You must set isRealMobile capability to False in the config file to run on Virtual Devices You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium. If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step.",
           "url": "https://www.testmuai.com/support/docs/appium-nodejs/#step-3-upload-your-application"
         },
         {
@@ -210,8 +210,7 @@ In this documentation, you will learn how to configure and run your **NodeJS** a
 
 - Your <BrandName /> [Username and Access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
 - Install **npm** from the official [npm website](https://www.npmjs.com/).
-- Download and install **NodeJS** from official [NodeJS website](https://nodejs.org/en/). You should be having **NodeJS v6** or newer.
-- Make sure you are using the latest version of **JavaScript**.
+- Download and install **NodeJS** from official [NodeJS website](https://nodejs.org/en/). Use a current LTS version.
 
 ## Try our Sample Repository
 
@@ -244,8 +243,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -264,7 +263,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -275,7 +274,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -283,7 +282,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 </Tabs>
 
 :::tip
-  - You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+  - To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
   - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 :::
 - If you do not have any **.apk** or **.ipa** file, you can run your sample tests on <BrandName /> by using our sample apps, :link: [Android app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk) or :link: [iOS app](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa).
@@ -301,7 +300,7 @@ An automation script for the sample application available above has been provide
 
 <TabItem value="ios" label="iOS" default>
 
-```javascript title="iOS.js"
+```javascript title="IOS.js"
 var wd = require("wd");
 var assert = require("assert");
 var asserter = wd.asserters;
@@ -545,7 +544,7 @@ desired_capabilities = {
 
 :::info
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
+- Put the generated **APP_URL** in the `app` capability.
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::

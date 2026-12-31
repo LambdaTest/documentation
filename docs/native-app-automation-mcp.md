@@ -249,7 +249,7 @@ Through natural language, the agent can:
 
 Because the Appium MCP server drives devices through your local toolchain, you need a working mobile automation environment:
 
-- **Node.js** v22 or higher, and npm or yarn.
+- **Node.js** 22.23.4 or later on the 22.x line, 24.22.1 or later on the 24.x line, or 26.12.1 or later, and npm 10 or later.
 - **Java Development Kit (JDK)** 8 or higher.
 - **Android SDK** with `ANDROID_HOME` set (for Android testing).
 - **Xcode** and command line tools (for iOS testing, macOS only).

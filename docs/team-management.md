@@ -72,7 +72,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-The <BrandName /> Team Management empowers organizations to collaborate effectively on their Web and App Automation testing by creating isolated testing environments.
+Teams let you separate the builds and tests of different groups in one <BrandName /> organization. This page shows how to create a team and who can see what.
 
 This functionality addresses the need for:
 

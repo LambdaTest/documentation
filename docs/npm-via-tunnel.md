@@ -109,7 +109,7 @@ There are a few reasons why you might want to use `npm_via_tunnel`:
 
 ## How to use npm_via_tunnel
 
-To use `npm_via_tunnel`, simply add the following line to your run settings:
+To use `npm_via_tunnel`, add this line to `run_settings` in your `lambdatest-config.json` file:
 
 <VerifiedTag value="Verified" />
 
@@ -125,7 +125,7 @@ If you are using `npm_via_tunnel` for the first time, here are a few things you 
 
 - You will need to have a tunnel already configured and running. There are a number of different ways to create a tunnel, so you will need to choose the method that is best for your environment.
 
-- Once you have followed these steps, npm will automatically route all of its traffic through the tunnel and you will be able to install npm packages from the specified registry.
+- With the tunnel running and the flag on, npm will automatically route all of its traffic through the tunnel and you will be able to install npm packages from the specified registry.
 
 > To download private dependencies follow this [documentation](/support/docs/private-dependencies-cypress/).
 

@@ -83,42 +83,42 @@ import {YOUR_LAMBDATEST_USERNAME, YOUR_LAMBDATEST_ACCESS_KEY} from '@site/src/co
         "name": "Test the Uploaded File: Java",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "HashSet<String> ab = new HashSet<>();\nab.add(\"Sample-Spreadsheet-10-rows.csv\");\nDesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"build\",\"Upload\");\ncapabilities.setCapability(\"name\",\"Upload Files\");\ncapabilities.setCapability(\"browserName\", \"Chrome\");\ncapabilities.setCapability(\"browserVersion\",\"104\");\ncapabilities.setCapability(\"platformName\", \"Windows 10\");\ncapabilities.setCapability(\"lambda:userFiles\",ab);"
+        "text": "HashSet<String> ab = new HashSet<>();\nab.add(\"804402.png\");\nab.add(\"file_example_JPG_2500kB.jpg\");\nab.add(\"Sample_File_To_Upload.txt\");\nDesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"build\",\"Upload\");\ncapabilities.setCapability(\"name\",\"Upload Files\");\ncapabilities.setCapability(\"browserName\", \"Chrome\");\ncapabilities.setCapability(\"browserVersion\",\"104\");\ncapabilities.setCapability(\"platformName\", \"Windows 10\");\ncapabilities.setCapability(\"lambda:userFiles\",ab);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Test the Uploaded File: C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "//HashMap\nstring testName = callStack[0].ToString();\nInitCaps\nString[] ltFile = new string[] { \"file-name.csv\" };\n\n// Capabilities\ncapabilities.AddAdditionalOption(\"lambda:userFiles\", ltFile);"
+        "text": "String[] ltFile = new string[] { \"804402.png\", \"file_example_JPG_2500kB.jpg\", \"Sample_File_To_Upload.txt\" };\n\n// Capabilities\ncapabilities.AddAdditionalOption(\"lambda:userFiles\", ltFile);\n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Test the Uploaded File: PHP",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PHP",
-        "text": "$capabilities = array(\n    .\n    .\n\"lambda:userFiles\" => [\n\"804402.png\",\n\"file_example_JPG_2500kB.jpg\",\n\"Sample_File_To_Upload.txt\"\n])"
+        "text": "$capabilities = array(\n    // ... your other capabilities\n    \"lambda:userFiles\" => [\n        \"804402.png\",\n        \"file_example_JPG_2500kB.jpg\",\n        \"Sample_File_To_Upload.txt\"\n    ]\n);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Test the Uploaded File: Python",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "capabilities = {\n      .\n      .\n\"lambda:userFiles\" : [\n\"804402.png\",\n\"file_example_JPG_2500kB.jpg\",\n\"Sample_File_To_Upload.txt\"\n]\n}"
+        "text": "capabilities = {\n    # ... your other capabilities\n    \"lambda:userFiles\": [\n        \"804402.png\",\n        \"file_example_JPG_2500kB.jpg\",\n        \"Sample_File_To_Upload.txt\"\n    ]\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Test the Uploaded File: JavaScript",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "var capabilities = {\n    .\n    .\n\"lambda:userFiles\" : [\n\"804402.png\",\n\"file_example_JPG_2500kB.jpg\",\n\"Sample_File_To_Upload.txt\"\n]\n}"
+        "text": "var capabilities = {\n    // ... your other capabilities\n    \"lambda:userFiles\": [\n        \"804402.png\",\n        \"file_example_JPG_2500kB.jpg\",\n        \"Sample_File_To_Upload.txt\"\n    ]\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Upload a File on a Web Page via Test Script (Java)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "   // If the file is 804402.png, and testing environment is Windows OS\n   WebElement addFile = driver.findElement(By.xpath(\".//input[@type='file']\"));\n   addFile.sendKeys(\"C:\\\\Users\\\\ltuser\\\\Downloads\\\\804402.png\");\n\n   // If the file is 804402.png, and testing environment is macOS\n   WebElement addFile = driver.findElement(By.xpath(\".//input[@type='file']\"));\n   addFile.sendKeys(\"/Users/ltuser/Downloads/804402.png\");"
+        "text": "   // If the file is 804402.png, and testing environment is Windows OS\n   WebElement addFile = driver.findElement(By.xpath(\".//input[@type='file']\"));\n   addFile.sendKeys(\"C:\\\\Users\\\\ltuser\\\\Downloads\\\\804402.png\");\n\n   // If the testing environment is macOS, use this path instead\n   // addFile.sendKeys(\"/Users/ltuser/Downloads/804402.png\");"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -167,7 +167,9 @@ For example: If you uploaded 3 files named "804402.png", "file_example_JPG_2500k
 
 ```java
 HashSet<String> ab = new HashSet<>();
-ab.add("Sample-Spreadsheet-10-rows.csv");
+ab.add("804402.png");
+ab.add("file_example_JPG_2500kB.jpg");
+ab.add("Sample_File_To_Upload.txt");
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("build","Upload");
 capabilities.setCapability("name","Upload Files");
@@ -177,15 +179,14 @@ capabilities.setCapability("platformName", "Windows 10");
 capabilities.setCapability("lambda:userFiles",ab);
 ```
 
+With Selenium 4.9 or later, keep `lambda:userFiles` as it is and put `build` and `name` in an `LT:Options` map. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+
 **C#**
 
 <VerifiedTag value="Verified" />
 
 ```csharp
-//HashMap
-string testName = callStack[0].ToString();
-InitCaps
-String[] ltFile = new string[] { "file-name.csv" };
+String[] ltFile = new string[] { "804402.png", "file_example_JPG_2500kB.jpg", "Sample_File_To_Upload.txt" };
 
 // Capabilities
 capabilities.AddAdditionalOption("lambda:userFiles", ltFile);
@@ -195,15 +196,15 @@ capabilities.AddAdditionalOption("lambda:userFiles", ltFile);
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```php
 $capabilities = array(
-    .
-    .
-"lambda:userFiles" => [
-"804402.png",
-"file_example_JPG_2500kB.jpg",
-"Sample_File_To_Upload.txt"
-])
+    // ... your other capabilities
+    "lambda:userFiles" => [
+        "804402.png",
+        "file_example_JPG_2500kB.jpg",
+        "Sample_File_To_Upload.txt"
+    ]
+);
 ```
 
 **Python**
@@ -212,13 +213,12 @@ $capabilities = array(
 
 ```py
 capabilities = {
-      .
-      .
-"lambda:userFiles" : [
-"804402.png",
-"file_example_JPG_2500kB.jpg",
-"Sample_File_To_Upload.txt"
-]
+    # ... your other capabilities
+    "lambda:userFiles": [
+        "804402.png",
+        "file_example_JPG_2500kB.jpg",
+        "Sample_File_To_Upload.txt"
+    ]
 }
 ```
 
@@ -228,13 +228,12 @@ capabilities = {
 
 ```js
 var capabilities = {
-    .
-    .
-"lambda:userFiles" : [
-"804402.png",
-"file_example_JPG_2500kB.jpg",
-"Sample_File_To_Upload.txt"
-]
+    // ... your other capabilities
+    "lambda:userFiles": [
+        "804402.png",
+        "file_example_JPG_2500kB.jpg",
+        "Sample_File_To_Upload.txt"
+    ]
 }
 ```
 
@@ -259,9 +258,8 @@ For example, to upload a file on a web page via test script, use the following J
    WebElement addFile = driver.findElement(By.xpath(".//input[@type='file']"));
    addFile.sendKeys("C:\\Users\\ltuser\\Downloads\\804402.png");
 
-   // If the file is 804402.png, and testing environment is macOS
-   WebElement addFile = driver.findElement(By.xpath(".//input[@type='file']"));
-   addFile.sendKeys("/Users/ltuser/Downloads/804402.png");
+   // If the testing environment is macOS, use this path instead
+   // addFile.sendKeys("/Users/ltuser/Downloads/804402.png");
 ```
 
 * * *
@@ -269,40 +267,40 @@ For example, to upload a file on a web page via test script, use the following J
 ## Download Files from TestMu AI Storage During Test Execution
 ---
 
-Once your files are uploaded and in use, you may also need to test the download functionality of your web application or website. With TestMu AI Selenium Grid, you can test the download feature on 3000+ real browsers for mobile and desktop, downloading a file inside the test machine through your Selenium test automation script by Base64 encryption and decryption.
+Once your files are uploaded and in use, you may also need to test the download functionality of your web application or website. With TestMu AI Selenium Grid, you can test the download feature on 3000+ real browsers for mobile and desktop, downloading a file inside the test machine through your Selenium test automation script by Base64 encoding and decoding.
 
-TestMu AI Selenium Grid provides an encoded string of base64 that you can use to download any file inside the virtual machine triggered through your Selenium testing scripts. TestMu AI provides three main flags using JavascriptExecutor to:
+TestMu AI Selenium Grid provides an encoded string of base64 that you can use to download any file inside the virtual machine triggered through your Selenium testing scripts. TestMu AI provides these commands through JavascriptExecutor:
 
 - Check whether the downloaded file exists in the test machine.
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```java
 ((JavascriptExecutor) driver).executeScript("lambda-file-exists=file-name.file_format");
 ```
 - Retrieve file metadata such as md5 code, modified time, name, and size.
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```java
 ((JavascriptExecutor) driver).executeScript("lambda-file-stats=file-name.file_format");
 ```
 - Download file content using base64 encoding.
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```java
 ((JavascriptExecutor) driver).executeScript("lambda-file-content=file-name.file_format");
 ```
 - Lambda File List Custom Executor
 
 <VerifiedTag value="Verified" />
 
-```javascript
-print driver.execute_script("lambda-file-list={match string with filename}");
-ie:. 
-print driver.execute_script("lambda-file-list=sample");
-Response: List of files in downloads dir starting with sample
+```python
+print(driver.execute_script("lambda-file-list={match string with filename}"))
+# for example
+print(driver.execute_script("lambda-file-list=sample"))
+# Response: list of files in the downloads folder that start with "sample"
 ```
 >Note: Include the file format with the file name in the JavaScriptExecutor.
 
@@ -355,9 +353,9 @@ public class PullFileSelenium {
         ltOptions.put("name", "LT Test");
         ltOptions.put("network", true); // To enable network logs
         ltOptions.put("visual", true);
-        ltOptions.put("video", true); // To enable video recording`
+        ltOptions.put("video", true); // To enable video recording
         ltOptions.put("console", true); // To capture console logs
-        options.setCapability("lt:Options", ltOptions);
+        options.setCapability("LT:Options", ltOptions);
 
         try {
 
@@ -534,6 +532,8 @@ Use the lambda-file hooks in Python to verify and download files from the test V
 
 <VerifiedTag value="Verified" />
 
+This sample passes `desired_capabilities`, which needs Selenium 3: `pip install "selenium==3.141.0"`.
+
 ```python
 import unittest
 import time
@@ -568,7 +568,7 @@ class LTAutomate(unittest.TestCase):
             "console": True,
         }
 
-        # URL: https://{username}:{accessToken}@mobile-hub.lambdatest.com/wd/hub
+        # URL: https://{username}:{accessToken}@hub.lambdatest.com/wd/hub
         url = "https://"+username+":"+accessToken+"@"+gridUrl
 
         print("Initiating remote driver on platform: "+desired_cap["platform"]+" browser: "+desired_cap["browserName"]+" version: "+desired_cap["version"])
@@ -586,7 +586,7 @@ class LTAutomate(unittest.TestCase):
         time.sleep(5)
         driver.switch_to.frame('iframeResult')
 
-        elem = driver.find_element_by_xpath("//a[@href='/images/myw3schoolsimage.jpg']")
+        elem = driver.find_element('xpath', "//a[@href='/images/myw3schoolsimage.jpg']")
         elem.click()
 
         #file exists check
@@ -627,7 +627,7 @@ const webdriver = require('selenium-webdriver');
 
 const USERNAME = 'user_name';
 
-dashboard or profile section
+// dashboard or profile section
 const KEY = 'access_Key';
 
 // gridUrl: gridUrl can be found at automation dashboard
@@ -635,59 +635,55 @@ const GRID_HOST = 'hub.lambdatest.com/wd/hub';
 
 const fs = require('fs');
 
-function downloadFeature() {
+async function downloadFeature() {
 
-    // Setup Input capabilities
+
     const capabilities = {
-        platform: 'windows 10',
+
         browserName: 'chrome',
-        version: '79.0',
-        resolution: '1280x800',
-        network: true,
-        visual: true,
-        console: true,
-        video: true,
-        name: 'Test 1', // name of the test
-        build: 'NodeJS build' // name of the build
-    }
+        browserVersion: 'latest',
+        'LT:Options': {
+            platformName: 'Windows 10',
+            resolution: '1280x800',
+            network: true,
+            visual: true,
+            console: true,
+            video: true,
+            name: 'Test 1', // name of the test
+            build: 'NodeJS build' // name of the build
+        }
+    };
 
     const gridUrl = 'https://' + USERNAME + ':' + KEY + '@' + GRID_HOST;
 
-    const driver = new webdriver.Builder()
+    const driver = await new webdriver.Builder()
         .usingServer(gridUrl)
         .withCapabilities(capabilities)
         .build();
 
-    driver.get('https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_a_download').then(function() {
-      driver.switchTo().frame("iframeResult").then(function() {
-        driver.findElement(webdriver.By.xpath("//a[@href='/images/myw3schoolsimage.jpg']")).click().then(function() {
-            driver.getTitle().then(function(title) {
-                // check if file exists
-  driver.executeScript('lambda-file-exists=myw3schoolsimage.jpg').then(function(file_exists){
-    console.log(file_exists);
-  })// get file stats
-  driver.executeScript('lambda-file-stats=myw3schoolsimage.jpg').then(function(file_properties) {
-    console.log(file_properties);
-  })
-  // get file base64
-  driver.executeScript('lambda-file-content=myw3schoolsimage.jpg').then(function(get_file_content) {
-    fs.writeFile('myfile.jpg', get_file_content, {encoding: 'base64'}, function(err) {
-      console.log(get_file_content.toString('base64'));
+    try {
+        await driver.get('https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_a_download');
+        await driver.switchTo().frame('iframeResult');
+        await driver.findElement(webdriver.By.xpath("//a[@href='/images/myw3schoolsimage.jpg']")).click();
+        await driver.sleep(4000); // give the download time to finish
 
-    });
-  })
+        // check if the file exists
+        console.log(await driver.executeScript('lambda-file-exists=myw3schoolsimage.jpg'));
 
-  driver.quit();
+        // get file stats
+        console.log(await driver.executeScript('lambda-file-stats=myw3schoolsimage.jpg'));
 
-            });
-          });
-        });
-      })
-    .catch(function(err){
-        console.log("test failed with reason "+err)
-        driver.executeScript('lambda-status=failed');
-        driver.quit();
-    });
+        // get the file content as base64 and save it
+        const content = await driver.executeScript('lambda-file-content=myw3schoolsimage.jpg');
+        fs.writeFileSync('myfile.jpg', content, { encoding: 'base64' });
+
+        await driver.executeScript('lambda-status=passed');
+    } catch (err) {
+        console.log('test failed with reason ' + err);
+        await driver.executeScript('lambda-status=failed');
+    } finally {
+        await driver.quit();
+    }
 }
 downloadFeature();
 ```
@@ -707,7 +703,7 @@ using System.Threading;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.IO;
-​
+
 namespace NUnitSelenium
 {
     [TestFixture("chrome", "84.0", "Windows 10")]
@@ -720,20 +716,20 @@ namespace NUnitSelenium
         public static bool tunnel = Boolean.Parse(Environment.GetEnvironmentVariable("LT_TUNNEL")== null ? "false" : Environment.GetEnvironmentVariable("LT_TUNNEL"));       
         public static string build = Environment.GetEnvironmentVariable("LT_BUILD") == null ? "your build name" : Environment.GetEnvironmentVariable("LT_BUILD");
         public static string seleniumUri = "https://hub.lambdatest.com:443/wd/hub";
-​
-​
+
+
         ThreadLocal<IWebDriver> driver = new ThreadLocal<IWebDriver>();
         private String browser;
         private String version;
         private String os;
-​
+
         public NUnitSeleniumSample(String browser, String version, String os)
         {
             this.browser = browser;
             this.version = version;
             this.os = os;
         }
-​
+
         [SetUp]
         public void Init()
         {
@@ -746,7 +742,7 @@ namespace NUnitSelenium
             capabilities.SetCapability("network", true);
             capabilities.SetCapability("console", true);
 
-​
+
             if (tunnel)
             {
                 capabilities.SetCapability("tunnel", tunnel);
@@ -758,7 +754,7 @@ namespace NUnitSelenium
 
             capabilities.SetCapability("user", LT_USERNAME);
             capabilities.SetCapability("accessKey", LT_ACCESS_KEY);
-​
+
             capabilities.SetCapability("name",
             String.Format("{0}:{1}",
             TestContext.CurrentContext.Test.ClassName,
@@ -766,7 +762,7 @@ namespace NUnitSelenium
             driver.Value = new RemoteWebDriver(new Uri(seleniumUri), capabilities, TimeSpan.FromSeconds(600));
             Console.Out.WriteLine(driver);
         }
-​
+
         [Test]
        public void Todotest()
         {
@@ -777,10 +773,10 @@ namespace NUnitSelenium
                     driver.Value.Navigate().GoToUrl("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml5_a_download");
                     driver.Value.SwitchTo().Frame("iframeResult");
                     driver.Value.FindElement(By.XPath("//a[@href='/images/myw3schoolsimage.jpg']")).Click();
-​
+
 
                     Console.WriteLine(((IJavaScriptExecutor) driver.Value).ExecuteScript("lambda-file-stats=myw3schoolsimage.jpg"));
-​
+
                     String base64EncodedFile = ((IJavaScriptExecutor)driver.Value).ExecuteScript("lambda-file-content=myw3schoolsimage.jpg").ToString();
                     Console.WriteLine(base64EncodedFile);
                     byte[] data = System.Convert.FromBase64String(base64EncodedFile);
@@ -793,7 +789,7 @@ namespace NUnitSelenium
                 }
             }
         }
-​
+
         [TearDown]
         public void Cleanup()
         {
@@ -896,7 +892,14 @@ class LtTest < Test::Unit::TestCase
         puts(fileCon)
 
     end
+
+    def teardown
+        @driver.quit
+    end
+end
 ```
+
+This sample passes `:desired_capabilities`, which needs the version 3 gem: `gem install selenium-webdriver -v "~> 3.142"`.
 
 * * *
 

@@ -124,7 +124,7 @@ Access tokens are strings with authorization key required to access an API. They
 
 ---
 
-That’s it! Go to Integrations again and you will be able to notice a **green tick** indicating that GitLab is successfully **installed**. You can now experience bug logging in a fly from any of your running test session in TestMu AI to your repository directly by a single click.
+That’s it! Go to Integrations again and you will be able to notice a **green tick** indicating that GitLab is successfully **installed**. You can now experience bug logging on the fly from any of your running test session in TestMu AI to your repository directly by a single click.
 
 **Note:** Make sure you already have a project in your Gitlab account before you integrate to avoid any issues
 

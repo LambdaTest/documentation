@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Upload your certificate using the below command",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl --location --request POST '<https://api.lambdatest.com/automation/api/v1/user-files>'"
+        "text": "curl -u \"$LT_USERNAME:$LT_ACCESS_KEY\" \\\n  -X POST 'https://api.lambdatest.com/automation/api/v1/user-files' \\\n  -F \"files=@{PATH-TO-CERTIFICATE-FILE}\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -101,14 +101,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use the following cURL request to upload pre and post run files altogether",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl --request POST \\\n  --url <https://api.lambdatest.com/automation/api/v1/files> \\\n  --header 'Authorization: Basic {TOKEN}' \\\n  --header 'Content-Type: multipart/form-data' \\\n  --header 'cache-control: no-cache,no-cache,no-cache' \\\n  --header 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \\\n  --form pre_run_file=@{PATH-TO-CERTIFIFICATE-INSTALLATION-SCRIPT} \\\n  --form post_run_file=@{PATH-TO-CERTIFICATE-DELETION-SCRIPT} \\\n  --form 'name={NAME-OF-YOUR-PRERUN}' "
+        "text": "curl --request POST \\\n  --url 'https://api.lambdatest.com/automation/api/v1/files' \\\n  --header 'Authorization: Basic {TOKEN}' \\\n  --form pre_run_file=@{PATH-TO-CERTIFICATE-INSTALLATION-SCRIPT} \\\n  --form post_run_file=@{PATH-TO-CERTIFICATE-DELETION-SCRIPT} \\\n  --form 'name={NAME-OF-YOUR-PRERUN}' "
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Run the below capabilities to use the certificate, pre, and post run files in a test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "\"lambda:userFiles\": [\"certificate.p12\"],\n\"prerun\": {\n        \"accessKey\": \"****\",\n        \"background\": False,\n        \"filePath\": \"<organization-id>/uploads/install_certificate.ps1\",\n        \"postAction\": {\n            \"filePath\": \"xyz/post/delete_certificate.ps1\",\n            \"url\": \"<https://api.lambdatest.com/automation/api/v1/files/download>\"\n        },\n        \"url\": \"<https://api.lambdatest.com/automation/api/v1/files/download>\",\n        \"user\": \"****\"\n    },"
+        "text": "\"lambda:userFiles\": [\"certificate.p12\"],\n\"prerun\": {\n        \"accessKey\": \"****\",\n        \"background\": False,\n        \"filePath\": \"<organization-id>/uploads/install_certificate.ps1\",\n        \"postAction\": {\n            \"filePath\": \"xyz/post/delete_certificate.ps1\",\n            \"url\": \"https://api.lambdatest.com/automation/api/v1/files/download\"\n        },\n        \"url\": \"https://api.lambdatest.com/automation/api/v1/files/download\",\n        \"user\": \"****\"\n    },"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -129,7 +129,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Certificate Uninstallation File (macOS) - For Deleting",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "sudo security delete-certificate -c \"Local Certificate\""
+        "text": "sudo security delete-certificate -c \"{CERTIFICATE-NAME}\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,7 +143,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Certificate Uninstallation File (Windows) - For Deleting",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "Get-ChildItem Cert:\\CurrentUser\\Root\\{THUMBPRINT-OF-THE-CERTIFICATE} | Remove-Item"
+        "text": "Get-ChildItem Cert:\\LocalMachine\\Root\\{THUMBPRINT-OF-THE-CERTIFICATE} | Remove-Item"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -170,7 +170,9 @@ Upload your certificate file, installation, and uninstallation script using the 
 <VerifiedTag value="Verified" />
 
 ```bash
-curl --location --request POST '<https://api.lambdatest.com/automation/api/v1/user-files>'
+curl -u "$LT_USERNAME:$LT_ACCESS_KEY" \
+  -X POST 'https://api.lambdatest.com/automation/api/v1/user-files' \
+  -F "files=@{PATH-TO-CERTIFICATE-FILE}"
 ```
 2. Install the certificate on macOS using the following command.
 
@@ -193,12 +195,9 @@ Import-Certificate -FilePath "C:\Users\ltuser\Downloads\{NAME-OF-THE-CERTIFICATE
 
 ```bash
 curl --request POST \
-  --url <https://api.lambdatest.com/automation/api/v1/files> \
+  --url 'https://api.lambdatest.com/automation/api/v1/files' \
   --header 'Authorization: Basic {TOKEN}' \
-  --header 'Content-Type: multipart/form-data' \
-  --header 'cache-control: no-cache,no-cache,no-cache' \
-  --header 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' \
-  --form pre_run_file=@{PATH-TO-CERTIFIFICATE-INSTALLATION-SCRIPT} \
+  --form pre_run_file=@{PATH-TO-CERTIFICATE-INSTALLATION-SCRIPT} \
   --form post_run_file=@{PATH-TO-CERTIFICATE-DELETION-SCRIPT} \
   --form 'name={NAME-OF-YOUR-PRERUN}' 
   ```
@@ -215,9 +214,9 @@ curl --request POST \
         "filePath": "<organization-id>/uploads/install_certificate.ps1",
         "postAction": {
             "filePath": "xyz/post/delete_certificate.ps1",
-            "url": "<https://api.lambdatest.com/automation/api/v1/files/download>"
+            "url": "https://api.lambdatest.com/automation/api/v1/files/download"
         },
-        "url": "<https://api.lambdatest.com/automation/api/v1/files/download>",
+        "url": "https://api.lambdatest.com/automation/api/v1/files/download",
         "user": "****"
     },
 ```
@@ -236,7 +235,7 @@ curl --request POST \
     "url": "{NAME-OF-YOUR-PRERUN}/pre/{NAME-OF-YOUR-CERTIFICATE-INSTALLATION-SCRIPT}",
  },
 ```
-> **Note:** Replace `{NAME-OF-YOUR-PRERUN}` as provided in **Step 1** and `{NAME-OF-YOUR-CERTIFICATE-INSTALLATION-FILE-NAME}` with the name of the certificate installation script that you uploaded in **Step 1**.
+> **Note:** Replace `{NAME-OF-YOUR-PRERUN}` as provided in **step 4** and `{NAME-OF-YOUR-CERTIFICATE-INSTALLATION-SCRIPT}` with the name of the certificate installation script that you uploaded in **step 4**.
 
 ## Leverage the Use of APIs to Pre-run Tests
 ---
@@ -274,7 +273,7 @@ sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keyc
 <VerifiedTag value="Verified" />
 
 ```bash
-sudo security delete-certificate -c "Local Certificate"
+sudo security delete-certificate -c "{CERTIFICATE-NAME}"
 ```
 
 ## Sample Certificate Installation and Uninstallation File (Windows)
@@ -282,8 +281,8 @@ sudo security delete-certificate -c "Local Certificate"
 
 Replace the placeholder values in each script file before use.
 
-* In `install_certificate.ps1` replace `{CERTIFICATE-FILE-NAME}` with the certificate file name.
-* In `delete_certificate.ps1` replace `{CERTIFICATE-NAME}` with the certificate name.
+* In `install_certificate.ps1` replace `{NAME-OF-THE-CERTIFICATE}` with the certificate file name.
+* In `delete_certificate.ps1` replace `{THUMBPRINT-OF-THE-CERTIFICATE}` with the thumbprint of the certificate.
 
 Following are the contents of the sample file:
 
@@ -299,7 +298,7 @@ Import-Certificate -FilePath "C:\Users\ltuser\Downloads\{NAME-OF-THE-CERTIFICATE
 <VerifiedTag value="Verified" />
 
 ```bash
-Get-ChildItem Cert:\CurrentUser\Root\{THUMBPRINT-OF-THE-CERTIFICATE} | Remove-Item
+Get-ChildItem Cert:\LocalMachine\Root\{THUMBPRINT-OF-THE-CERTIFICATE} | Remove-Item
 ```
 
 >Got any questions?<br/>

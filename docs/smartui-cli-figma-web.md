@@ -121,7 +121,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token and Figma Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -135,21 +135,21 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Code sample 7",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "export FIGMA_TOKEN=\"figd_****************************************\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 8",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set FIGMA_TOKEN=figd_****************************************"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 9",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "$env:FIGMA_TOKEN=\"figd_****************************************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -163,7 +163,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 4: Configure your TestMu AI Credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_USERNAME\""
+        "text": "set LT_USERNAME=YOUR_USERNAME"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -185,7 +185,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "codeRepository": "https://github.com/LambdaTest/smartui-figma-web-cli-sample",
-        "text": "git clone https://github.com/LambdaTest/smartui-figma-web-cli-sample"
+        "text": "git clone https://github.com/LambdaTest/smartui-figma-web-cli-sample\ncd smartui-figma-web-cli-sample"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -206,7 +206,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Working example with actual web comparisons",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -220,21 +220,21 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Code sample 19",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "export FIGMA_TOKEN=\"figd_****************************************\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 20",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set FIGMA_TOKEN=figd_****************************************"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 21",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:FIGMA_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "$env:FIGMA_TOKEN=\"figd_****************************************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -386,7 +386,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Uploading the Figma files on SmartUI Cloud using CLI",
-          "text": "You can now execute tests for Visual Testing for Figma objects using the following options:.",
+          "text": "You can now execute tests for Visual Testing for Figma objects using the following options:",
           "url": "https://www.testmuai.com/support/docs/smartui-cli-figma-web/#step-5-uploading-the-figma-files-on-smartui-cloud-using-cli"
         }
       ]
@@ -394,7 +394,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-Welcome to the <BrandName /> SmartUI Figma Web CLI documentation!
+SmartUI Figma-Web CLI checks whether your live pages match their Figma designs.
 
 With SmartUI Figma-Web CLI, you can seamlessly perform visual regression testing of your Figma designs on SmartUI using your command line, identifying discrepancies between your designs and live websites. This guide will walk you through the process of running successful Figma-Web Visual tests using SmartUI CLI.
 
@@ -508,6 +508,8 @@ Once, the `designs` file will be created, you will be seeing the sample pre-fill
   }
 }
 ```
+
+The note after `//` explains `depth`. Delete it before you use the file, because the CLI reads plain JSON.
 >Note:  Unlike vanilla Figma CLI, designs.json includes browser parameters and auto-fetches viewports of Figma frames for efficient comparison.
 
 ### **Step 3:** Configure your Project Token and Figma Token
@@ -527,7 +529,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -548,21 +550,21 @@ $env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='MacOS/Linux-1' label='MacOS/Linux' default>
 
 ```bash
-export FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
+export FIGMA_TOKEN="figd_****************************************"
 ```
 
 </TabItem>
 <TabItem value="Windows-1" label='Windows - CMD'>
 
 ```bash
-set FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
+set FIGMA_TOKEN=figd_****************************************
 ```
 
 </TabItem>
 <TabItem value="PowerShell-1" label='PowerShell'>
 
 ```powershell
-$env:FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
+$env:FIGMA_TOKEN="figd_****************************************"
 ```
 
 </TabItem>
@@ -583,7 +585,7 @@ export LT_USERNAME="YOUR_USERNAME"
 <TabItem value="Windows-2" label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
+set LT_USERNAME=YOUR_USERNAME
 ```
 
 </TabItem>
@@ -613,7 +615,7 @@ Please read the following table for more information about the configuration fil
 
 ### **Step 5:** Uploading the Figma files on SmartUI Cloud using CLI
 
-You can now execute tests for `Visual Testing for Figma objects` using the following options:.
+You can now execute tests for `Visual Testing for Figma objects` using the following options:
 
 <VerifiedTag value="Verified" />
 
@@ -713,6 +715,7 @@ This example shows one changed, one approved and one new screenshot. All names, 
 
 ```bash
 git clone https://github.com/LambdaTest/smartui-figma-web-cli-sample
+cd smartui-figma-web-cli-sample
 ```
 2. Install the node modules using the command:
 
@@ -738,7 +741,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value="Windows-3" label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -759,21 +762,21 @@ $env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='MacOS/Linux-4' label='MacOS/Linux' default>
 
 ```bash
-export FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
+export FIGMA_TOKEN="figd_****************************************"
 ```
 
 </TabItem>
 <TabItem value="Windows-4" label='Windows - CMD'>
 
 ```bash
-set FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
+set FIGMA_TOKEN=figd_****************************************
 ```
 
 </TabItem>
 <TabItem value='PowerShell-4' label='PowerShell'>
 
 ```powershell
-$env:FIGMA_TOKEN="123456#1234abcd-****-****-****-************"
+$env:FIGMA_TOKEN="figd_****************************************"
 ```
 
 </TabItem>
@@ -889,9 +892,7 @@ For a Figma frame of 1512 x 5710 px:
    - Ensure `screenshot_names` in your config match the order of `figma_ids`
 
 </TabItem>
-<TabItem value='branch-names' label='Branch Names' >
-
-**Branch Names**
+<TabItem value='branch-names' label='Screenshot Names for SDK Comparisons' >
 
 **Screenshot Naming for SDK Comparisons**
 
@@ -959,7 +960,7 @@ cy.smartuiSnapshot("homepage.png");
       {
         "figma_file_token": "abc12345",
         "figma_ids": ["id-1", "id-2"],
-        "screenshot_names": ["homepage", "about"]  // Stored as homepage.png and about.png
+        "screenshot_names": ["homepage", "about"]
       }
     ]
   }
@@ -1036,14 +1037,14 @@ cy.smartuiSnapshot("homepage.png");
       {
         "figma_file_token": "abc12345",
         "figma_ids": ["id-1", "id-2"],
-        "screenshot_names": ["homepage", "about"]  // Stored as homepage.png and about.png
+        "screenshot_names": ["homepage", "about"]
       }
     ]
   }
 }
 ```
 
-This ensures that Figma screenshots (e.g., `homepage.png`) match SDK screenshots (e.g., `homepage.png`) in the same build.
+This ensures that Figma screenshots (e.g., `homepage.png`) match SDK screenshots (e.g., `homepage.png`) in the dashboard.
 
 </TabItem>
 </Tabs>
@@ -1144,7 +1145,7 @@ Verify Frame Sizes
 
 Check Build Names
 
-- Ensure both Figma and SDK uploads use the same `--buildName`
+- Give the Figma upload and the SDK run different `--buildName` values. The same name adds the screenshots to one build
    - Verify builds are in the same project
 
 </TabItem>

@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Linear App Integration
 ***
 
-Linear App is a bug tracking tool built for high -performance teams. With Linear App, you can perform bug tracking, streamline software projects, sprints, tasks and more. <BrandName /> and Linear App integration allows you to perform one-click bug logging from <BrandName /> to your Linear App projects. 
+Connect Linear to <BrandName /> to create a Linear issue from a bug you find in a test session. To link Linear issues to test cases instead, see [Linear in Test Manager](/support/docs/link-linear-issues-with-test-manager/).
 
 <div className="ytframe"> 
 <div className="youtube" data-embed="RS1cITz3W8w">
@@ -103,7 +103,7 @@ In this documentation, we look at how to integrate Linear App with <BrandName />
 
 >
 *   **What is an API Token?**<br/>
-An API token is needed to validate a user's identity from one server to another by retrieving client resources from the server where the connection is made. API tokens are essential when an end user interacts to an application via a two-step verification process to ensure its security and data integrity.
+It is a key you create in Linear. <BrandName /> uses it to create issues for you, so keep it private.
 
 <img loading="lazy" src={require('../assets/images/linear-app-integration/enter-api-token.png').default} alt="Image" width="1353" height="622"  className="doc_img"/>
 

@@ -75,10 +75,10 @@ Use TalkBack when validating Android accessibility behavior on mobile devices, e
 ## Onboarding: turn TalkBack on safely
 
 1. On the device, open **Settings → Accessibility → TalkBack** (path varies by OEM) and toggle **On**.
-2. Complete the **tutorial** gesture set (swipe right then up for default navigation) in a safe test build first.
+2. Complete the **tutorial** gesture set (swipe right for the next item, left for the previous one) in a safe test build first.
 3. Enable **Developer options → Show layout bounds** only if your policy allows, helps compare focus rectangles with visuals.
 4. Open your app under test; swipe **right** to move to the next focusable element, **double-tap** to activate.
-5. Use **local context menu** (swipe up then right) to jump by headings or controls when available.
+5. To jump by headings or controls, swipe up then down to change the reading control, then swipe down for the next one.
 
 ## What to validate
 

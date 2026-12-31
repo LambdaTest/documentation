@@ -86,7 +86,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "name",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "appium: true\nframework:\u00a0\n\u00a0\u00a0name: \"maven/testng\""
+        "text": "appium: true\nframework: \n  name: \"maven/testng\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -205,7 +205,7 @@ On-prem, use `runson: linux` or `runson: win` and set `discoveryMode: remote`. S
 ## Why to use HyperExecute YAML Version 0.2?
 
 - The new framework feature supports caching by default. You do not have to specify any directories to cache for faster performance. If you adds the [`cacheKey`](/support/docs/deep-dive-into-hyperexecute-yaml/#cachekey) and [`cacheDirectories`](/support/docs/deep-dive-into-hyperexecute-yaml/#cachedirectories) keys in your yaml, the default caching gets disabled and preference is given to user specified cache.
-- In Version 0.2, the support for [matrix mode](/support/docs/hyperexecute-matrix-multiplexing-strategy/) has been removed, and only [static discovery](/support/docs/deep-dive-into-hyperexecute-yaml/#mode) is available. This means that the discovery command will run on your system rather than in a matrix.
+- In Version 0.2, the support for [matrix mode](/support/docs/hyperexecute-matrix-multiplexing-strategy/) has been removed. Test discovery runs on your machine or on a remote machine, as set in [`discoveryMode`](#discoverymode).
 - Since the support for [`testRunnerCommand`](/support/docs/deep-dive-into-hyperexecute-yaml/#testrunnercommand) is removed, the test orchestration will be managed automatically.
 
 ## ```framework```
@@ -218,7 +218,7 @@ The ```framework``` field in HyperExecute YAML Version 0.2 allows you to configu
 | [flags](#flags) | Array | No | Command line flags to pass to the custom runner for both test discovery and execution.|
 | [discoveryFlags](#discoveryflags) | Array | No | Command line flags to pass to the custom runner for test discovery only.|
 | [runnerFlags](#runnerflags) | Array | No | Command line flags to pass to the custom runner for test execution only. |
-| [discoveryType](#discoverytype) | String | No | Specifies the type of test discovery to use. Supported values are "method" and "class". The default is "method".|
+| [discoveryType](#discoverytype) | String | No | Specifies the type of test discovery to use. Supported values are "method" and "class", plus "xmltest" for TestNG. The default is "method".|
 | [discoveryMode](#discoverymode) | String | No | Specifies where the test discovery runs. Supported values are "local" and "remote".|
 | [workingDirectory](#workingdirectory) | String | No | Specifies the working directory where all discovery and execution commands will be executed.|
 | [defaultReports](#defaultreports) | Boolean | No | Specifies whether to create default reports for the specified framework.|
@@ -244,8 +244,8 @@ To enable maven runner with Appium, you have to pass `appium: true` before the `
 
 ```yaml
 appium: true
-framework: 
-  name: "maven/testng"
+framework: 
+  name: "maven/testng"
 ```
 
 Both **Maven** and **Gradle** build tools are supported for the Java runners:

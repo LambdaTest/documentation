@@ -76,7 +76,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-Webhooks provide a way to receive real-time notifications about events in your <BrandName /> account. Instead of polling for updates, webhooks push data to your specified endpoints whenever a build completes, enabling seamless integration with your existing workflows and tools.
+A webhook sends a message from <BrandName /> to a URL of yours when something happens, such as a build finishing. Your own tools can then react without asking for updates.
 
 With the <BrandName /> Webhooks Integration, you can:
 - Receive instant build data notifications on your configured endpoints.

@@ -149,7 +149,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 - **Product-level access control**: restrict access to specific products (Web Automation, App Automation, HyperExecute, etc.)
 - **Entity-level permissions**: control access to projects, test cases, test runs, and configurations
 - **Organization-level role assignment**: manage roles centrally for all users
-- **Pre-built roles**: Admin, Manager, User, and Guest with sensible defaults
+- **Pre-built roles**: Admin, User, and Guest with sensible defaults
 
 **Documentation:**
 - [Roles and Permissions (RBAC)](/support/docs/rbac-roles-and-permissions/)
@@ -192,7 +192,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 |-----------|-------------|----------|
 | **SaaS Cloud** | Fully managed cloud platform, no infrastructure to maintain | Most organizations |
 | **Private Cloud** | Dedicated cloud infrastructure with isolated resources | Organizations requiring data isolation |
-| **On-Premise** | Self-hosted deployment within your own infrastructure | Highly regulated industries, air-gapped environments |
+| **On-Premise** | Self-hosted Test Manager, KaneAI and HyperExecute on AWS, Azure, GCP or Red Hat OpenShift | Highly regulated industries, air-gapped environments |
 
 **Key features across all deployments:**
 - Private real device cloud (dedicated devices for your org)
@@ -312,7 +312,7 @@ TestMu AI supports regional data residency and tenant isolation for regulated de
 | Onboarding | Self-serve + docs | White-glove onboarding |
 | Training | Documentation | Custom training sessions |
 | Audit log retention | 60 days | Extended (custom) |
-| Data retention | 60 days | Custom retention policies |
+| Data retention | 30 days by default | Custom retention policies |
 
 **Contact:**
 - Email: [support@testmuai.com](mailto:support@testmuai.com)
@@ -331,7 +331,7 @@ TestMu AI supports regional data residency and tenant isolation for regulated de
 - **No PII/PHI storage** by default: system does not collect or require identifiable personal data
 
 **Data Retention:**
-- Default 60-day retention across all products
+- 30-day default retention on the shared cloud. SmartUI screenshots, Test Manager and KaneAI data follow their own rules, listed in the Data Retention Policy below
 - Custom retention available for Enterprise customers
 - Immediate VM/device cleanup after each test session
 - Data export capabilities for compliance needs

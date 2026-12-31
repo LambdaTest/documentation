@@ -82,21 +82,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "A sample LtWinDriver.java file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "import java.io.File;\nimport java.io.IOException;\nimport java.awt.Desktop;\n\npublic class LtWinDriver {\n    public static void start() {\n        try {\n            Desktop d = Desktop.getDesktop();\n            d.open(new File(\"C:\\\\Program Files (x86)\\\\Windows Application Driver\\\\WinAppDriver.exe\"));\n            //d.open(new File(\"drivers/WinAppDriver.exe\"));\n        } catch (IOException e) {\n            e.printStackTrace();\n            throw new RuntimeException(e);\n        }\n    }\n\n    public static void stopExcel() {\n        try {\n            ProcessBuilder killexcel =new ProcessBuilder(\"taskkill \",\"/f\",\"/IM\",\"Excel.exe\");\n            killexcel.start();\n        } catch (IOException e) {\n            e.printStackTrace();\n            throw new RuntimeException(e);\n        }\n    }\n}"
+        "text": "import java.io.File;\nimport java.io.IOException;\nimport java.awt.Desktop;\n\npublic class LtWinDriver {\n    public static void start() {\n        try {\n            Desktop d = Desktop.getDesktop();\n            d.open(new File(\"C:\\\\Program Files (x86)\\\\Windows Application Driver\\\\WinAppDriver.exe\"));\n            //d.open(new File(\"drivers/WinAppDriver.exe\"));\n        } catch (IOException e) {\n            e.printStackTrace();\n            throw new RuntimeException(e);\n        }\n    }\n\n    public static void stopExcel() {\n        try {\n            ProcessBuilder killexcel =new ProcessBuilder(\"taskkill\",\"/f\",\"/IM\",\"Excel.exe\");\n            killexcel.start();\n        } catch (IOException e) {\n            e.printStackTrace();\n            throw new RuntimeException(e);\n        }\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Writing the Test Cases",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "import java.util.concurrent.TimeUnit;\nimport io.appium.java_client.windows.WindowsDriver;\nimport org.openqa.selenium.*;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.testng.annotations.*;\nimport java.net.*;\nimport java.util.*;\n\npublic class Test1 {\n\u00a0 \u00a0 public static WindowsDriver driver = null;\n\u00a0 \u00a0 \n\u00a0 \u00a0 @BeforeClass\n\u00a0 \u00a0 public void setUp() throws Exception {\n\u00a0 \u00a0 \u00a0 \u00a0 LtWinDriver.start();\n\u00a0 \u00a0 }\n\u00a0 \u00a0 \n\u00a0 \u00a0 @Test\n\u00a0 \u00a0 public static void test() throws Exception {\n\u00a0 \u00a0 \u00a0 \u00a0 String appPath = \"testing.xlsx\";\n\u00a0 \u00a0 \u00a0 \u00a0 DesiredCapabilities cap = new DesiredCapabilities();\n\u00a0 \u00a0 \u00a0 \u00a0 cap.setCapability(\"app\", appPath);\n\u00a0 \u00a0 \u00a0 \u00a0 cap.setCapability(\"ms:waitForAppLaunch\", 30);\n\u00a0 \u00a0 \u00a0 \u00a0 cap.setCapability(\"appArguments\", \"/e \");\n\u00a0 \u00a0 \u00a0 \u00a0 cap.setCapability(\"ms:experimental-webdriver\", true);\n\n\u00a0 \u00a0 \u00a0 \u00a0 try {\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 // Block of code to try\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 driver = new WindowsDriver(new URL(\"http://127.0.0.1:4723\"), cap);\n\u00a0 \u00a0 \u00a0 \u00a0 } catch (Exception e) {\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 // Block of code to handle errors\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 System.out.println(\"Something went wrong.\");\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 driver = new WindowsDriver(new URL(\"http://127.0.0.1:4723\"), cap);\n\u00a0 \u00a0 \u00a0 \u00a0 }\n\u00a0 \u00a0 \u00a0 \u00a0 \n\u00a0 \u00a0 \u00a0 \u00a0 driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);\n\u00a0 \u00a0 \u00a0 \u00a0 \n\u00a0 \u00a0 \u00a0 \u00a0 try {\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 driver.findElement(By.name(\"Not now\")).click();\n\u00a0 \u00a0 \u00a0 \u00a0 } catch (Exception e) {\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 System.out.println(e);\n\u00a0 \u00a0 \u00a0 \u00a0 }\n\n\u00a0 \u00a0 \u00a0 \u00a0 driver.findElement(By.name(\"B2\")).click();\n\u00a0 \u00a0 \u00a0 \u00a0 driver.findElement(By.name(\"Formula Bar\")).sendKeys(\"10\");\n\u00a0 \u00a0 \u00a0 \u00a0 driver.findElement(By.name(\"B3\")).click();\n\u00a0 \u00a0 \u00a0 \u00a0 driver.findElement(By.name(\"Formula Bar\")).sendKeys(\"20\");\n\u00a0 \u00a0 \u00a0 \u00a0 driver.findElement(By.name(\"B4\")).click();\n\u00a0 \u00a0 \u00a0 \u00a0 driver.findElement(By.name(\"Formula Bar\")).sendKeys(\"=SUM(B2,B3)\");\n\u00a0 \u00a0 \u00a0 \u00a0 driver.findElement(By.name(\"Formula Bar\")).sendKeys(Keys.ENTER);\n\u00a0 \u00a0 }\n\n\u00a0 \u00a0 @AfterClass\n\u00a0 \u00a0 public void tearDown() throws Exception {\n\u00a0 \u00a0 \u00a0 \u00a0if (driver != null) {\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 LtWinDriver.stopExcel();\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 driver.quit();\n\u00a0 \u00a0 \u00a0 \u00a0 }\n\u00a0 \u00a0 }\n}"
+        "text": "import java.util.concurrent.TimeUnit;\nimport io.appium.java_client.windows.WindowsDriver;\nimport org.openqa.selenium.*;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.testng.annotations.*;\nimport java.net.*;\nimport java.util.*;\n\npublic class Test1 {\n    public static WindowsDriver driver = null;\n    \n    @BeforeClass\n    public void setUp() throws Exception {\n        LtWinDriver.start();\n    }\n    \n    @Test\n    public static void test() throws Exception {\n        String appPath = \"testing.xlsx\";\n        DesiredCapabilities cap = new DesiredCapabilities();\n        cap.setCapability(\"app\", appPath);\n        cap.setCapability(\"ms:waitForAppLaunch\", 30);\n        cap.setCapability(\"appArguments\", \"/e \");\n        cap.setCapability(\"ms:experimental-webdriver\", true);\n\n        try {\n            // Block of code to try\n            driver = new WindowsDriver(new URL(\"http://127.0.0.1:4723\"), cap);\n        } catch (Exception e) {\n            // Block of code to handle errors\n            System.out.println(\"Something went wrong.\");\n            driver = new WindowsDriver(new URL(\"http://127.0.0.1:4723\"), cap);\n        }\n        \n        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);\n        \n        try {\n            driver.findElement(By.name(\"Not now\")).click();\n        } catch (Exception e) {\n            System.out.println(e);\n        }\n\n        driver.findElement(By.name(\"B2\")).click();\n        driver.findElement(By.name(\"Formula Bar\")).sendKeys(\"10\");\n        driver.findElement(By.name(\"B3\")).click();\n        driver.findElement(By.name(\"Formula Bar\")).sendKeys(\"20\");\n        driver.findElement(By.name(\"B4\")).click();\n        driver.findElement(By.name(\"Formula Bar\")).sendKeys(\"=SUM(B2,B3)\");\n        driver.findElement(By.name(\"Formula Bar\")).sendKeys(Keys.ENTER);\n    }\n\n    @AfterClass\n    public void tearDown() throws Exception {\n       if (driver != null) {\n            LtWinDriver.stopExcel();\n            driver.quit();\n        }\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "HyperExecute YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\ncaptureScreenRecordingForScenarios: true\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 2\n\nbetaFeature:\n  setPartiallyCompletedAsCompleted: true\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - .m2\n\npre:\n  - mvn -Dmaven.repo.local=$CACHE_DIR -Dmaven.test.skip=true clean install\n\nmergeArtifacts: true\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'public class' src/test/java/*.java | awk '{print$3}'\n\ntestRunnerCommand:  mvn `-Dplatname=win `-Dmaven.repo.local=m2_cache_dir `-Dtest=$test test"
+        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\ncaptureScreenRecordingForScenarios: true\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 2\n\nbetaFeature:\n  setPartiallyCompletedAsCompleted: true\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - $CACHE_DIR\n\npre:\n  - mvn -Dmaven.repo.local=$CACHE_DIR -Dmaven.test.skip=true clean install\n\nmergeArtifacts: true\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'public class' src/test/java/*.java | awk '{print$3}'\n\ntestRunnerCommand:  mvn `-Dplatname=win `-Dmaven.repo.local=m2_cache_dir `-Dtest=$test test"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -105,7 +105,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # WinAppDriver Integration with HyperExecute
 
-You can use HyperExecute run your tests that are based on Microsoft Office Suite. To do this, we use the TestNG framework. If you need some help with creating a TestNG project, you can go through [this page](https://www.testmuai.com/blog/create-testng-project-in-eclipse-run-selenium-test-script/). 
+You can use HyperExecute to run your tests that are based on Microsoft Office Suite. To do this, we use the TestNG framework. If you need some help with creating a TestNG project, you can go through [this page](https://www.testmuai.com/blog/create-testng-project-in-eclipse-run-selenium-test-script/). 
 
 You can go through the page below to understand how you can use HyperExecute to run your test cases. 
 
@@ -115,9 +115,9 @@ You can go through the page below to understand how you can use HyperExecute to 
 
 Setting up the WinAppDriver is an important step in the process to run Microsoft Excel via HyperExecute. 
 
-1. Create a function called `start` to initialise the WinAppDriver, and a function called `closeExcel` to terminate Microsoft Excel after the test cases are executed.
+1. Create a function called `start` to initialise the WinAppDriver, and a function called `stopExcel` to terminate Microsoft Excel after the test cases are executed.
 
-2. Place a Java test file `LtWinDriver.java` that contains the two functions in the `src/main` folder. 
+2. Place a Java test file `LtWinDriver.java` that contains the two functions in the `src/main/java` folder. 
 A sample `LtWinDriver.java` file: 
 
 <VerifiedTag value="Verified" />
@@ -141,7 +141,7 @@ public class LtWinDriver {
 
     public static void stopExcel() {
         try {
-            ProcessBuilder killexcel =new ProcessBuilder("taskkill ","/f","/IM","Excel.exe");
+            ProcessBuilder killexcel =new ProcessBuilder("taskkill","/f","/IM","Excel.exe");
             killexcel.start();
         } catch (IOException e) {
             e.printStackTrace();
@@ -164,7 +164,7 @@ You can use the sum formula to add these two numbers, but if you want to run it 
 3.  Terminate Excel in the `@AfterClass` tag by calling the `stopExcel` function that was created earlier.
     
 
-Here is a sample java test file `Test.java` that accomplishes the function mentioned above. All of your test files should be placed in the `src/test` folder.
+Here is a sample java test file `Test1.java` that accomplishes the function mentioned above. All of your test files should be placed in the `src/test/java` folder.
 
 <VerifiedTag value="Verified" />
 
@@ -178,55 +178,55 @@ import java.net.*;
 import java.util.*;
 
 public class Test1 {
-    public static WindowsDriver driver = null;
-    
-    @BeforeClass
-    public void setUp() throws Exception {
-        LtWinDriver.start();
-    }
-    
-    @Test
-    public static void test() throws Exception {
-        String appPath = "testing.xlsx";
-        DesiredCapabilities cap = new DesiredCapabilities();
-        cap.setCapability("app", appPath);
-        cap.setCapability("ms:waitForAppLaunch", 30);
-        cap.setCapability("appArguments", "/e ");
-        cap.setCapability("ms:experimental-webdriver", true);
+    public static WindowsDriver driver = null;
+    
+    @BeforeClass
+    public void setUp() throws Exception {
+        LtWinDriver.start();
+    }
+    
+    @Test
+    public static void test() throws Exception {
+        String appPath = "testing.xlsx";
+        DesiredCapabilities cap = new DesiredCapabilities();
+        cap.setCapability("app", appPath);
+        cap.setCapability("ms:waitForAppLaunch", 30);
+        cap.setCapability("appArguments", "/e ");
+        cap.setCapability("ms:experimental-webdriver", true);
 
-        try {
-            // Block of code to try
-            driver = new WindowsDriver(new URL("http://127.0.0.1:4723"), cap);
-        } catch (Exception e) {
-            // Block of code to handle errors
-            System.out.println("Something went wrong.");
-            driver = new WindowsDriver(new URL("http://127.0.0.1:4723"), cap);
-        }
-        
-        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
-        
-        try {
-            driver.findElement(By.name("Not now")).click();
-        } catch (Exception e) {
-            System.out.println(e);
-        }
+        try {
+            // Block of code to try
+            driver = new WindowsDriver(new URL("http://127.0.0.1:4723"), cap);
+        } catch (Exception e) {
+            // Block of code to handle errors
+            System.out.println("Something went wrong.");
+            driver = new WindowsDriver(new URL("http://127.0.0.1:4723"), cap);
+        }
+        
+        driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+        
+        try {
+            driver.findElement(By.name("Not now")).click();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
 
-        driver.findElement(By.name("B2")).click();
-        driver.findElement(By.name("Formula Bar")).sendKeys("10");
-        driver.findElement(By.name("B3")).click();
-        driver.findElement(By.name("Formula Bar")).sendKeys("20");
-        driver.findElement(By.name("B4")).click();
-        driver.findElement(By.name("Formula Bar")).sendKeys("=SUM(B2,B3)");
-        driver.findElement(By.name("Formula Bar")).sendKeys(Keys.ENTER);
-    }
+        driver.findElement(By.name("B2")).click();
+        driver.findElement(By.name("Formula Bar")).sendKeys("10");
+        driver.findElement(By.name("B3")).click();
+        driver.findElement(By.name("Formula Bar")).sendKeys("20");
+        driver.findElement(By.name("B4")).click();
+        driver.findElement(By.name("Formula Bar")).sendKeys("=SUM(B2,B3)");
+        driver.findElement(By.name("Formula Bar")).sendKeys(Keys.ENTER);
+    }
 
-    @AfterClass
-    public void tearDown() throws Exception {
-       if (driver != null) {
-            LtWinDriver.stopExcel();
-            driver.quit();
-        }
-    }
+    @AfterClass
+    public void tearDown() throws Exception {
+       if (driver != null) {
+            LtWinDriver.stopExcel();
+            driver.quit();
+        }
+    }
 }
 ```
 
@@ -268,7 +268,7 @@ env:
 
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-  - .m2
+  - $CACHE_DIR
 
 pre:
   - mvn -Dmaven.repo.local=$CACHE_DIR -Dmaven.test.skip=true clean install

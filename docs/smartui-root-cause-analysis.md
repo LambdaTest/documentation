@@ -123,7 +123,7 @@ Smart Root Cause Analysis (RCA) in SmartUI helps you instantly identify the unde
 ## Why use Smart RCA?
 - **Speed**: Instantly find why a pixel-level mismatch occurred.
 - **Precision**: Distinguish between actual bugs and intended changes.
-- **Actionable Insights**: Get direct info on CSS property changes or DOM structure modifications. visually failing tests with speed and confidence.
+- **Actionable Insights**: Get direct info on CSS property changes or DOM structure modifications.
 
 ## What Problems Does Smart RCA Solve?
 

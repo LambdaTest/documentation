@@ -148,7 +148,7 @@ Running Selenium tests on a cloud grid introduces network latency compared to lo
 ---
 Turn off visual, network, and console logging to reduce per-command overhead.
 
-TestMu AI runs complementary services that capture screenshots after every command, record video, and collect network and console logs. Each service adds processing time. If you do not need these logs, disable them through capabilities:
+TestMu AI can take a screenshot after every command, record video, and collect network and console logs. Each one adds processing time. Screenshots, network logs and console logs are off by default. Turn off the ones you do not need through capabilities:
 
 <VerifiedTag value="Verified" />
 

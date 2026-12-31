@@ -84,28 +84,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Enable Headless Browser Testing via Code (Java)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"browser\", \"Chrome\");\ncapabilities.setCapability(\"version\", \"86\");\ncapabilities.setCapability(\"platform\", \"MacOS Catalina\");\ncapabilities.setCapability(\"build\", \"your build name\");\ncapabilities.setCapability(\"name\", \"your test name\");\n\n// Capability setting to enable Headless browser testing\ncaps.setCapability(\"headless\",true);"
+        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"browserName\", \"Chrome\");\ncapabilities.setCapability(\"version\", \"86\");\ncapabilities.setCapability(\"platform\", \"MacOS Catalina\");\ncapabilities.setCapability(\"build\", \"your build name\");\ncapabilities.setCapability(\"name\", \"your test name\");\n\n// Capability setting to enable Headless browser testing\ncapabilities.setCapability(\"headless\",true);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Enable Headless Browser Testing via Code (C#)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.SetCapability(\"user\",\"username\")\ncapabilities.SetCapability(\"accessKey\",\"access_key\")\ncapabilities.SetCapability(\"build\", \"your build name\");\ncapabilities.SetCapability(\"name\", \"your test name\");\ncapabilities.SetCapability(\"platform\", \"MacOS Catalina\");\ncapabilities.SetCapability(\"browserName\", \"Chrome\");\ncapabilities.SetCapability(\"version\",\"86.0\");\n\n// Capability setting to enable Headless browser testing\ncapabilities.setCapability(\"headless\",true);"
+        "text": "var options = new ChromeOptions();\noptions.BrowserVersion = \"86.0\";\noptions.PlatformName = \"MacOS Catalina\";\n\nvar ltOptions = new Dictionary<string, object>\n{\n    { \"username\", \"YOUR_LT_USERNAME\" },\n    { \"accessKey\", \"YOUR_LT_ACCESS_KEY\" },\n    { \"build\", \"your build name\" },\n    { \"name\", \"your test name\" },\n    { \"headless\", true } // Capability setting to enable headless browser testing\n};\noptions.AddAdditionalOption(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Enable Headless Browser Testing via Code (PHP)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PHP",
-        "text": "$capabilities = array(\n\t\t\"build\" => \"your build name\",\n\t\t\"name\" => \"your test name\",\n\t\t\"platform\" => \"MacOS Catalina\",\n\t\t\"browserName\" => \"Chrome\",\n\t\t\"version\" => \"86.0\",\n\n\t\t\"headless\" => true\n\t\t)"
+        "text": "$capabilities = array(\n\t\t\"build\" => \"your build name\",\n\t\t\"name\" => \"your test name\",\n\t\t\"platform\" => \"MacOS Catalina\",\n\t\t\"browserName\" => \"Chrome\",\n\t\t\"version\" => \"86.0\",\n\n\t\t\"headless\" => true\n);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Enable Headless Browser Testing via Code (Ruby)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "capabilities = Selenium::WebDriver::Remote::Capabilities.new\ncapabilities[\"build\"] = \"your build name\"\ncapabilities[\"name\"] = \"your test name\"\ncapabilities[\"platform\"] = \"MacOS Catalina\"\ncapabilities[\"browserName\"] = \"Chrome\"\ncapabilities[\"version\"] = \"86.0\",\n\ncapabilities[\"headless\"] = true"
+        "text": "capabilities = Selenium::WebDriver::Remote::Capabilities.new\ncapabilities[\"build\"] = \"your build name\"\ncapabilities[\"name\"] = \"your test name\"\ncapabilities[\"platform\"] = \"MacOS Catalina\"\ncapabilities[\"browserName\"] = \"Chrome\"\ncapabilities[\"version\"] = \"86.0\"\n\ncapabilities[\"headless\"] = true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -126,7 +126,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Perform Headless Browser Testing on TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "package com.lambdatest;\n\nimport java.net.MalformedURLException;\nimport java.net.URL;\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.testng.Assert;\nimport org.testng.annotations.AfterSuite;\nimport org.testng.annotations.BeforeSuite;\nimport org.testng.annotations.Test;\n\npublic class HeadlessAutomation {\n\n\tprivate static RemoteWebDriver driver;\n\tprivate static String Status=\"failed\";\n\n\t@BeforeSuite\n\tpublic void setup() throws MalformedURLException {\n\n\t\ttry {\n\t\t\tString username = System.getenv(\"LT_USERNAME\");\n\t\t\tString authkey = System.getenv(\"LT_ACCESS_KEY\");\n\t\t\tString hub = \"@hub.lambdatest.com/wd/hub\";\n\n\t\t\tDesiredCapabilities caps = new DesiredCapabilities();\n\t\t\tcaps.setCapability(\"browser\", \"Chrome\");\n\t\t\tcaps.setCapability(\"version\", \"86\");\n\t\t\tcaps.setCapability(\"platform\", \"MacOS Catalina\");\n\t\t\tcaps.setCapability(\"build\", \"Headless Automation\");\n\t\t\tcaps.setCapability(\"name\", \"Headless Automation\");\n\t\t\tcaps.setCapability(\"network\", true);\n\t\t\tcaps.setCapability(\"visual\", true); \n\t\t\tcaps.setCapability(\"video\", true);\n\t\t\tcaps.setCapability(\"console\", true);\n\n\t\t\t// Capability setting to enable Headless browsing\n\t\t\tcaps.setCapability(\"headless\",true);\n\n\n\t\t\tSystem.out.println(\"Desired Caps: \" + caps);\n\t\t\tdriver = new RemoteWebDriver(new URL(\"https://\" + username + \":\" + authkey + hub), caps);\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n\n\n\t@Test\n\tpublic static void testAssertion() {\n\n\t\ttry {\n\t\t\tdriver.get(\"https://opensource-demo.orangehrmlive.com/\"); //define the url\n\n\t\t\tString pageTitle = driver.getTitle();\t\t//get the title of the webpage\n\t\t\tSystem.out.println(\"The title of this page is ===> \" +pageTitle);\n\t\t\tAssert.assertEquals(\"OrangeHRM\", pageTitle);\t//verify the title of the webpage\n\n\t\t\tdriver.findElement(By.id(\"txtUsername\")).clear();//clear the input field before entering any value\n\t\t\tdriver.findElement(By.id(\"txtUsername\")).sendKeys(\"Admin\");//enter the value of username\n\t\t\tdriver.findElement(By.id(\"txtPassword\")).clear();\n\t\t\tdriver.findElement(By.id(\"txtPassword\")).sendKeys(\"admin123\");//enter the value of password\n\t\t\tdriver.findElement(By.id(\"btnLogin\")).click();\t\t//click Login button\n\t\t\tSystem.out.println(\"Successfully logged in\");\n\t\t\tStatus = \"passed\";\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\tStatus = \"failed\";\n\t\t}\n\t}\n\n\t@AfterSuite\n\tpublic void tearDown() {\n\t\tdriver.executeScript(\"lambda-status=\" + Status);\n\t\tdriver.quit();\n\t}\n\n}"
+        "text": "package com.lambdatest;\n\nimport java.net.MalformedURLException;\nimport java.net.URL;\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.testng.Assert;\nimport org.testng.annotations.AfterSuite;\nimport org.testng.annotations.BeforeSuite;\nimport org.testng.annotations.Test;\n\npublic class HeadlessAutomation {\n\n\tprivate static RemoteWebDriver driver;\n\tprivate static String Status=\"failed\";\n\n\t@BeforeSuite\n\tpublic void setup() throws MalformedURLException {\n\n\t\ttry {\n\t\t\tString username = System.getenv(\"LT_USERNAME\");\n\t\t\tString authkey = System.getenv(\"LT_ACCESS_KEY\");\n\t\t\tString hub = \"@hub.lambdatest.com/wd/hub\";\n\n\t\t\tDesiredCapabilities caps = new DesiredCapabilities();\n\t\t\tcaps.setCapability(\"browserName\", \"Chrome\");\n\t\t\tcaps.setCapability(\"version\", \"86\");\n\t\t\tcaps.setCapability(\"platform\", \"MacOS Catalina\");\n\t\t\tcaps.setCapability(\"build\", \"Headless Automation\");\n\t\t\tcaps.setCapability(\"name\", \"Headless Automation\");\n\t\t\tcaps.setCapability(\"network\", true);\n\t\t\tcaps.setCapability(\"visual\", true); \n\t\t\tcaps.setCapability(\"video\", true);\n\t\t\tcaps.setCapability(\"console\", true);\n\n\t\t\t// Capability setting to enable Headless browsing\n\t\t\tcaps.setCapability(\"headless\",true);\n\n\n\t\t\tSystem.out.println(\"Desired Caps: \" + caps);\n\t\t\tdriver = new RemoteWebDriver(new URL(\"https://\" + username + \":\" + authkey + hub), caps);\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\tSystem.out.println(e);\n\t\t}\n\t}\n\n\n\t@Test\n\tpublic static void testAssertion() {\n\n\t\ttry {\n\t\t\tdriver.get(\"https://www.testmuai.com/selenium-playground/todo-app/\");\n\n\t\t\tString pageTitle = driver.getTitle();\n\t\t\tSystem.out.println(\"The title of this page is ===> \" + pageTitle);\n\t\t\tAssert.assertEquals(pageTitle, \"Selenium Grid Online | Run Selenium Test On Cloud\");\n\n\t\t\tdriver.findElement(By.name(\"li1\")).click(); // mark the first item as done\n\t\t\tdriver.findElement(By.id(\"sampletodotext\")).sendKeys(\"Headless test\"); // type a new item\n\t\t\tdriver.findElement(By.id(\"addbutton\")).click(); // add the item\n\t\t\tSystem.out.println(\"Added an item to the list\");\n\t\t\tStatus = \"passed\";\n\t\t}\n\t\tcatch(Exception e)\n\t\t{\n\t\t\tStatus = \"failed\";\n\t\t}\n\t}\n\n\t@AfterSuite\n\tpublic void tearDown() {\n\t\tdriver.executeScript(\"lambda-status=\" + Status);\n\t\tdriver.quit();\n\t}\n\n}"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -163,32 +163,36 @@ Below is the complete code for sample capabilities in various languages:
 
 ```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.setCapability("browser", "Chrome");
+capabilities.setCapability("browserName", "Chrome");
 capabilities.setCapability("version", "86");
 capabilities.setCapability("platform", "MacOS Catalina");
 capabilities.setCapability("build", "your build name");
 capabilities.setCapability("name", "your test name");
 
 // Capability setting to enable Headless browser testing
-caps.setCapability("headless",true);
+capabilities.setCapability("headless",true);
 ```
+
+With Selenium 4.9 or later, put non-W3C names, such as `build` and `headless`, in an `LT:Options` map. The Java client rejects them at the top level, and the JavaScript client drops them. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 **C#**
 
 <VerifiedTag value="Verified" />
 
 ```csharp
-DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.SetCapability("user","username")
-capabilities.SetCapability("accessKey","access_key")
-capabilities.SetCapability("build", "your build name");
-capabilities.SetCapability("name", "your test name");
-capabilities.SetCapability("platform", "MacOS Catalina");
-capabilities.SetCapability("browserName", "Chrome");
-capabilities.SetCapability("version","86.0");
+var options = new ChromeOptions();
+options.BrowserVersion = "86.0";
+options.PlatformName = "MacOS Catalina";
 
-// Capability setting to enable Headless browser testing
-capabilities.setCapability("headless",true);
+var ltOptions = new Dictionary<string, object>
+{
+    { "username", "YOUR_LT_USERNAME" },
+    { "accessKey", "YOUR_LT_ACCESS_KEY" },
+    { "build", "your build name" },
+    { "name", "your test name" },
+    { "headless", true } // Capability setting to enable headless browser testing
+};
+options.AddAdditionalOption("LT:Options", ltOptions);
 ```
 
 **PHP**
@@ -204,7 +208,7 @@ $capabilities = array(
 		"version" => "86.0",
 
 		"headless" => true
-		)
+);
 ```
 
 **Ruby**
@@ -217,7 +221,7 @@ capabilities["build"] = "your build name"
 capabilities["name"] = "your test name"
 capabilities["platform"] = "MacOS Catalina"
 capabilities["browserName"] = "Chrome"
-capabilities["version"] = "86.0",
+capabilities["version"] = "86.0"
 
 capabilities["headless"] = true
 ```
@@ -289,7 +293,7 @@ public class HeadlessAutomation {
 			String hub = "@hub.lambdatest.com/wd/hub";
 
 			DesiredCapabilities caps = new DesiredCapabilities();
-			caps.setCapability("browser", "Chrome");
+			caps.setCapability("browserName", "Chrome");
 			caps.setCapability("version", "86");
 			caps.setCapability("platform", "MacOS Catalina");
 			caps.setCapability("build", "Headless Automation");
@@ -317,18 +321,16 @@ public class HeadlessAutomation {
 	public static void testAssertion() {
 
 		try {
-			driver.get("https://opensource-demo.orangehrmlive.com/"); //define the url
+			driver.get("https://www.testmuai.com/selenium-playground/todo-app/");
 
-			String pageTitle = driver.getTitle();		//get the title of the webpage
-			System.out.println("The title of this page is ===> " +pageTitle);
-			Assert.assertEquals("OrangeHRM", pageTitle);	//verify the title of the webpage
+			String pageTitle = driver.getTitle();
+			System.out.println("The title of this page is ===> " + pageTitle);
+			Assert.assertEquals(pageTitle, "Selenium Grid Online | Run Selenium Test On Cloud");
 
-			driver.findElement(By.id("txtUsername")).clear();//clear the input field before entering any value
-			driver.findElement(By.id("txtUsername")).sendKeys("Admin");//enter the value of username
-			driver.findElement(By.id("txtPassword")).clear();
-			driver.findElement(By.id("txtPassword")).sendKeys("admin123");//enter the value of password
-			driver.findElement(By.id("btnLogin")).click();		//click Login button
-			System.out.println("Successfully logged in");
+			driver.findElement(By.name("li1")).click(); // mark the first item as done
+			driver.findElement(By.id("sampletodotext")).sendKeys("Headless test"); // type a new item
+			driver.findElement(By.id("addbutton")).click(); // add the item
+			System.out.println("Added an item to the list");
 			Status = "passed";
 		}
 		catch(Exception e)

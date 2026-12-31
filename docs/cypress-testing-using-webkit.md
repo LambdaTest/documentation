@@ -94,7 +94,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set credentials on Windows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -130,7 +130,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "lambdatest-config.json for WebKit",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"lambdatest_auth\": {\n     \"username\": \"<Your LambdaTest username>\",\n     \"access_key\": \"<Your LambdaTest access key>\"\n  },\n  \"browsers\": [\n     {\n        \"browser\": \"Webkit\",\n        \"platform\": \"Windows 11\",\n        \"versions\": [\n           \"latest\"\n        ]\n     },\n     {\n        \"browser\": \"Webkit\",\n        \"platform\": \"Windows 10\",\n        \"versions\": [\n           \"latest\"\n        ]\n     },\n     {\n        \"browser\": \"Webkit\",\n        \"platform\": \"MacOS Monterey\",\n        \"versions\": [\n           \"latest\"\n        ]\n     },\n     {\n        \"browser\": \"Webkit\",\n        \"platform\": \"MacOS Big sur\",\n        \"versions\": [\n           \"latest\"\n        ]\n     }\n  ],\n  \"run_settings\": {\n     \"cypress_config_file\": \"cypress.config.js\",\n     \"reporter_config_file\": \"base_reporter_config.json\",\n     \"build_name\": \"build-name\",\n     \"parallels\": 1,\n     \"specs\": \"./*.cy.js\",\n     \"ignore_files\": \"\",\n     \"network\": false,\n     \"headless\": false,\n     \"npm_dependencies\": {\n        \"cypress\": \"10.8.0\",\n        \"playwright-webkit\": \"^1.28.1\",\n        \"mochawesome\": \"7.0.1\"\n     }\n  },\n  \"tunnel_settings\": {\n     \"tunnel\": false,\n     \"tunnel_name\": null\n  }\n}"
+        "text": "{\n  \"lambdatest_auth\": {\n     \"username\": \"<Your LambdaTest username>\",\n     \"access_key\": \"<Your LambdaTest access key>\"\n  },\n  \"browsers\": [\n     {\n        \"browser\": \"Webkit\",\n        \"platform\": \"Windows 11\",\n        \"versions\": [\n           \"latest\"\n        ]\n     },\n     {\n        \"browser\": \"Webkit\",\n        \"platform\": \"Windows 10\",\n        \"versions\": [\n           \"latest\"\n        ]\n     },\n     {\n        \"browser\": \"Webkit\",\n        \"platform\": \"MacOS Monterey\",\n        \"versions\": [\n           \"latest\"\n        ]\n     },\n     {\n        \"browser\": \"Webkit\",\n        \"platform\": \"MacOS Big sur\",\n        \"versions\": [\n           \"latest\"\n        ]\n     }\n  ],\n  \"run_settings\": {\n     \"cypress_config_file\": \"cypress.config.js\",\n     \"reporter_config_file\": \"base_reporter_config.json\",\n     \"build_name\": \"build-name\",\n     \"parallels\": 1,\n     \"specs\": \"./cypress/e2e/**/*.cy.js\",\n     \"ignore_files\": \"\",\n     \"network\": false,\n     \"headless\": false,\n     \"npm_dependencies\": {\n        \"cypress\": \"10.8.0\",\n        \"playwright-webkit\": \"^1.28.1\",\n        \"mochawesome\": \"7.0.1\"\n     }\n  },\n  \"tunnel_settings\": {\n     \"tunnel\": false,\n     \"tunnel_name\": null\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -192,8 +192,8 @@ cd Cypress-Cloud
 <VerifiedTag value="Verified" />
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -205,12 +205,12 @@ export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
 export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
-3. Install Node.js version 12 or higher. You can download it from the [official Node.js website](https://nodejs.org/en/download/).
+3. Install Node.js 22.22.2 or later in the 22 line, 24.15 or later, or 26 or later. The current Cypress kitchen sink project needs it. You can download it from the [official Node.js website](https://nodejs.org/en/download/).
 
 ## Running Your First Test in WebKit
 ***
 
-Follow these steps to run your first Cypress test on WebKit on the TestMu AI platform. The steps cover both Cypress v10 and Cypress v9 projects, so pick the tab that matches your setup as you go.
+Follow these steps to run your first Cypress test on WebKit on the TestMu AI platform. WebKit works only with Cypress v10.8.0. If your project is on Cypress v9, use the v9 tabs to set up the CLI, then move the project to v10.8.0 before you add WebKit.
 
 1. Install the TestMu AI Cypress CLI using the below command.
 
@@ -219,6 +219,8 @@ Follow these steps to run your first Cypress test on WebKit on the TestMu AI pla
 ```bash
 npm install -g lambdatest-cypress-cli
 ```
+
+The kitchen sink project installs a newer Cypress version, so for WebKit run `npm install cypress@10.8.0 --save-dev` in the cloned folder.
 
 2. Clone the Cypress kitchen sink repo using the following command.
 
@@ -344,7 +346,7 @@ Once you run the above command, below is the project structure for the `lambdate
      "reporter_config_file": "base_reporter_config.json",
      "build_name": "build-name",
      "parallels": 1,
-     "specs": "./*.cy.js",
+     "specs": "./cypress/e2e/**/*.cy.js",
      "ignore_files": "",
      "network": false,
      "headless": false,

@@ -94,7 +94,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "3. How can I install private artifactory dependencies that can only be accessed on my organization\u2019s internal network on HyperExecute Machines?",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nrunson: linux\nconcurrency: 2\nautosplit: true\ntunnelOpts:\n  global: true\n\npreDirectives:\n  commands:\n  - mvn -Dmaven.repo.local=$CACHE_DIR -Dmaven.test.skip=true clean install -DproxyHost=${LT_PROXY_HOST} -DproxyPort=${LT_PROXY_PORT}"
+        "text": "---\nversion: 0.1\nrunson: linux\nconcurrency: 2\nautosplit: true\ntunnel: true\ntunnelOpts:\n  global: true\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\npreDirectives:\n  commands:\n  - mvn -Dmaven.repo.local=$CACHE_DIR -Dmaven.test.skip=true clean install -DproxyHost=${LT_PROXY_HOST} -DproxyPort=${LT_PROXY_PORT}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -108,21 +108,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use the following parameters in the testRunnerCommand of the HyperExecute YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "testRunnerCommand: $env:GLOBAL_AGENT_NO_PROXY=\"hub.lambdatest.com\";$env:GLOBAL_AGENT_HTTP_PROXY=$env:LT_PROXY"
+        "text": "testRunnerCommand: $env:GLOBAL_AGENT_NO_PROXY=\"hub.lambdatest.com\";$env:GLOBAL_AGENT_HTTP_PROXY=$env:LT_PROXY;<your_test_execution_command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "6. I want to use a specific version of gradle for my project. How can I set that up on HyperExecute machines?",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "runtime:\n  language: java\n  version: 17\n  addons:\n    - name: \"gradle\"\n\t  version: \"7.0\""
+        "text": "runtime:\n  language: java\n  version: 17\n  addons:\n    - name: \"gradle\"\n      version: \"7.0\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "You can accomplish this by running the following command in the preDirectives section of the YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "preDirectives:\n  commands:\n    - npm --prefix /path/to/project/my_package.json"
+        "text": "preDirectives:\n  commands:\n    - npm install --prefix /path/to/project"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -241,8 +241,12 @@ version: 0.1
 runson: linux
 concurrency: 2
 autosplit: true
+tunnel: true
 tunnelOpts:
   global: true
+
+env:
+  CACHE_DIR: m2_cache_dir
 
 preDirectives:
   commands:
@@ -259,7 +263,7 @@ You can do this by adding the following command in the preDirectives section of 
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 preDirectives:
   commands: 
     - npm config set registry <artifactory_URL>
@@ -276,7 +280,7 @@ Yes, you can. Use the following parameters in the testRunnerCommand of the Hyper
 <VerifiedTag value="Verified" />
 
 ```bash
-testRunnerCommand: $env:GLOBAL_AGENT_NO_PROXY="hub.lambdatest.com";$env:GLOBAL_AGENT_HTTP_PROXY=$env:LT_PROXY
+testRunnerCommand: $env:GLOBAL_AGENT_NO_PROXY="hub.lambdatest.com";$env:GLOBAL_AGENT_HTTP_PROXY=$env:LT_PROXY;<your_test_execution_command>
 ```
 ***
 
@@ -286,13 +290,13 @@ You can set up your Gradle project with HyperExecute by configuring the runtime 
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 runtime:
   language: java
   version: 17
   addons:
     - name: "gradle"
-	  version: "7.0"
+      version: "7.0"
 ```
 ***
 
@@ -302,12 +306,12 @@ You can accomplish this by running the following command in the preDirectives se
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 preDirectives:
   commands:
-    - npm --prefix /path/to/project/my_package.json
+    - npm install --prefix /path/to/project
 ```
-This command will install a package called **my_package.json** from the path that you have provided.
+This installs the dependencies listed in the `package.json` of the folder you give, not the one in the current directory.
 ***
 
 ## 8. How can I use the Jenkins job choice parameters in the YAML file?
@@ -326,7 +330,7 @@ In this example, **browser** and **version** are the two choice parameters from 
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 testDiscovery: 
     type: raw
     mode: remote
@@ -343,7 +347,7 @@ You can solve this problem by using HyperExecute's inheritance feature. This fea
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 base:
   yamls:
     - ./<baseConfiguration1.yaml>
@@ -361,7 +365,7 @@ You can use the `sourcePayload` parameter for the same. Your test scripts are di
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 sourcePayload:
   platform: git
   link: https://--------

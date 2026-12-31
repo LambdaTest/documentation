@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-TestComplete, from SmartBear, streamlines automated testing across desktop, web, and mobile applications. It goes beyond recording clicks build readable tests with keywords, identify UI elements for reliability, and leverage data-driven testing for comprehensive coverage.
+To record and run a TestComplete mobile test on a <BrandName /> real device, upload the app, record the test in TestComplete, and paste in your <BrandName /> capabilities.
 
 <BrandName /> integration with TestComplete lets you perform web and app automation testing across 50,000+ real devices and 10,000+ browser/device combinations.
 
@@ -162,7 +162,7 @@ Make sure to add the path of the **appFile** in the cURL request. Here is an exa
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk"`}
 </CodeBlock>
 </div>
 </TabItem>

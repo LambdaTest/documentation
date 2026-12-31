@@ -88,7 +88,7 @@ Datadog is a cloud application monitoring and analytics tool. You can use it to 
 
 <img loading="lazy" src={require('../assets/images/datadog-integration/select-datadog.webp').default} alt="Image" width="1353" height="622"  className="doc_img"/>
 
->**Note**: For logging bugs to Datadog, make sure you a Datadog account.
+>**Note**: For logging bugs to Datadog, make sure you have a Datadog account.
 
 3. It will redirect you to a Datadog OAuth authorization page. Click **Authorize**.
 
@@ -139,7 +139,7 @@ You'll be taken to the Datadog interface where you can find your marked issues r
 
 1. Login to your <BrandName /> account and visit Integrations from the left menu.
 
-2. Navigate to 'My Integrations'and click on **REMOVE** under the Datadog block.
+2. Navigate to 'My Integrations' and click on **REMOVE** under the Datadog block.
 
 <img loading="lazy" src={require('../assets/images/datadog-integration/remove-datadog.webp').default} alt="Image" width="1353" height="622"  className="doc_img"/>
 

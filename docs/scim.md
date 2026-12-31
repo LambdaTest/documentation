@@ -1355,7 +1355,7 @@ This section lists what <BrandName /> does when something changes in your IDP or
 |---|---|---|
 | `401 Unauthorized` | Invalid or expired Bearer Token | Regenerate in Organization Settings > Security |
 | `403 Forbidden` | Group Provisioning is disabled | Turn on **Enable SCIM Group Provisioning**. See [Enabling & Disabling](#enabling-disabling) |
-| `404 Not Found` | ID doesn't exist or belongs to a different org | Verify via a List call |
+| `404 Not Found` | ID doesn't exist | Verify via a List call |
 | `409 Conflict` | Group with same `displayName` already exists | Rename or delete the existing group |
 | `400 Bad Request` | User exists in a different organization | Invite them via team invite first |
 

@@ -79,7 +79,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "2. Enable Accessibility on the session",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"accessibility\", true);\ncapabilities.setCapability(\"accessibility.wcagVersion\", \"wcag21aa\"); // optional"
+        "text": "ltOptions.put(\"accessibility\", true);\nltOptions.put(\"accessibility.wcagVersion\", \"wcag21aa\"); // optional\nbrowserOptions.setCapability(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -93,7 +93,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "3. Trigger scans",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"accessibility.autoscan\", true);"
+        "text": "ltOptions.put(\"accessibility.autoscan\", true);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -130,11 +130,12 @@ Use `@BeforeEach` or `@BeforeAll` (with a static WebDriver if you share one per 
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("accessibility", true);
-capabilities.setCapability("accessibility.wcagVersion", "wcag21aa"); // optional
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.wcagVersion", "wcag21aa"); // optional
+browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
-See [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/) for all flags.
+These keys go in the `LT:Options` map of your browser options. See [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/) for all flags.
 
 ### 3. Trigger scans
 
@@ -151,7 +152,7 @@ driver.executeScript("lambda-accessibility-scan");
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("accessibility.autoscan", true);
+ltOptions.put("accessibility.autoscan", true);
 ```
 
 ### 4. Run and verify

@@ -114,7 +114,7 @@ This will result in improved availability and a decrease in preemptions. Further
 
 ## 6. **Which logs does HyperExecute provide for Selenium tests?**
 
-  Video recording, screenshots, command logs, network logs, selenium node logs, browser logs and a lot more are available for every single end-to-end test run over the platform.
+  Every test has a video, command logs and Selenium logs. Screenshots, network logs and browser console logs appear when you turn on `visual`, `network` and `console` in the capabilities.
 
 ***
 

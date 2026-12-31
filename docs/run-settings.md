@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Specify the Spec Files to Run",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"run_settings\": {\n    \"specs\": \"**/*.cy.js\",\n  }\n}"
+        "text": "{\n  \"run_settings\": {\n    \"specs\": \"**/*.cy.js\"\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -157,7 +157,7 @@ You can specify Cypress CLI flags to run on TestMu AI in two ways:
 
 :::tip
 If a glob pattern path is passed in the specs flag using the CLI, enclose it within double quotes as shown:
-`lambdatest-cypress-cli run --env=stage --verbose --specs "./cypress/integration/examples/*"`
+`lambdatest-cypress run --env=stage --verbose --specs "./cypress/integration/examples/*"`
 :::
 
 ## Set the Cypress Config File
@@ -170,7 +170,7 @@ Point TestMu AI at your Cypress configuration file so the run uses the settings 
 Use the `cypress_config_file` key in the `run_settings` option to specify the Cypress configuration file.
 
 :::note
-Cypress 10 and above automatically identify the `cypress.config.js` file in the project, so you do not need to specify the `cypress_config.js` capability.
+Cypress 10 and above automatically identify the `cypress.config.js` file in the project, so you do not need to specify the `cypress_config_file` capability.
 :::
 
 <VerifiedTag value="Verified" />
@@ -190,9 +190,10 @@ Cypress 10 and above automatically identify the `cypress.config.js` file in the 
 
   <TabItem value="ios" label="Cypress v10" default>
 
-  ```javascript title="lambdatest-config.json"
-  // In case of Cypress 10 and above, you can specify your custom config files by using the --cy flag.
-  lambdatest-cypress-cli run --env=stage,video=true --verbose --specs "./cypress/integration/examples/*"
+  With Cypress 10 and above, pass a custom config file with the `--cy` flag:
+
+  ```bash
+  lambdatest-cypress run --cy="--config-file <path_to_config_file>" --specs "./cypress/e2e/*"
   ```
   </TabItem>
 </Tabs>
@@ -222,7 +223,7 @@ Use the `specs` key in the `run_settings` option to specify the spec files.
   ```javascript title="lambdatest-config.json"
   {
     "run_settings": {
-      "specs": "**/*.cy.js",
+      "specs": "**/*.cy.js"
     }
   }
   ```
@@ -393,7 +394,7 @@ Full-screen mode together with viewports gives the best results for screen-resol
 
 Use the `before:browser:launch` event to change the browser options.
 
-For **Cypress v9 and below**, use the following script in the `plugin/index.js` file:
+For **Cypress v9 and below**, use the following script in the `plugins/index.js` file:
 
 <VerifiedTag value="Verified" />
 
@@ -496,7 +497,7 @@ The valid input for `max_duration` must be an integer within the range of 2 to 2
 
 **Using `lambdatest-config.json`**
 
-Use the `max_duration` key in the `run_settings` option to specify the session timeout.
+Use the `max_duration` key in the `run_settings` option to set the maximum time, in minutes, that a single test can run.
 
 <VerifiedTag value="Verified" />
 
@@ -530,7 +531,7 @@ Specify the timeout using the CLI flag below with the `run` command.
 
 | Flag           | Purpose                        | Type    |
 | -------------- | ------------------------------ | ------- |
-| --max_duration | idle timeout of a test session | Integer |
+| --max_duration | Maximum time in minutes a test can run | Integer |
 
 ## Organize Builds With Names and Tags
 ***
@@ -539,8 +540,8 @@ Name your test cases and categorize your Cypress builds by build name, project n
 
 | Key          |  Description                                  | Type   |
 | ------------ | --------------------------------------------  | ------ |
-| build-name   | Represent the name of the build for your test | String |
-| project-name | Represents the name of your project           | String |
+| build_name   | Represent the name of the build for your test | String |
+| project_name | Represents the name of your project           | String |
 | tags         | Group your tests                              | String |
 
 **Example**:
@@ -550,9 +551,9 @@ Name your test cases and categorize your Cypress builds by build name, project n
 ```javascript title="lambdatest-config.json"
 {
   "run_settings": {
-    "build-name": "Cypress 10 Demo",
-    "project-name": "DemoTest",
-    "tags": "Sprint1",
+    "build_name": "Cypress 10 Demo",
+    "project_name": "DemoTest",
+    "tags": "Sprint1"
   }
 }
 ```
@@ -573,7 +574,7 @@ Run your Cypress tests without a visible browser UI to speed up execution. Set t
 ```javascript title="lambdatest-config.json"
 {
   "run_settings": {
-    "headless": "true",
+    "headless": true
   }
 }
 ```
@@ -585,7 +586,7 @@ Record the network packets exchanged during a run so you can debug requests and 
 
 | Key |  Description | Type |
 | -------- | ------------ | -------- |
-| headless   | Record network packets while the test is running | Boolean |
+| network   | Record network packets while the test is running | Boolean |
 
 **Example**:
 
@@ -594,7 +595,7 @@ Record the network packets exchanged during a run so you can debug requests and 
 ```javascript title="lambdatest-config.json"
 {
   "run_settings": {
-    "network": "true",
+    "network": true
   }
 }
 ```
@@ -708,13 +709,14 @@ For Cypress 10, use a sample `cypress.config.js`:
 
 <VerifiedTag value="Verified" />
 
-```bash
+```javascript
 module.exports = defineConfig({
   env: {
     'CYPRESS_BASE_URL':'https://example.cypress.io/',
     'ACTIONS_URL' : 'commands/actions',
     'WINDOW_URL': 'commands/window'
-  },
+  }
+});
 ```
 
 Use them in your test spec:

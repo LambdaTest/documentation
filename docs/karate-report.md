@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-Karate framework supports generating detailed test execution reports that help visualize test results and insights. On HyperExecute, you can run your Karate tests and configure it to generate and download these reports seamlessly.
+To get the Karate report from a HyperExecute run, add the report settings to your YAML file. You can then download the report from the job page.
 
 > Ensure your project is configured with the **Karate framework** and all test scripts are in place.
 

@@ -86,7 +86,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 1: Add TestMu AI Gradle Plugin to the build.gradle file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### Step 2: Configure <BrandName /> Parameters in `build.gradle` file\n\n```java title=\"build.gradle\"\nrunLambdaTest {\n  username = 'YOUR_LAMBDATEST_USERNAME'\n  accessKey = 'YOUR_LAMBDATEST_ACCESS_KEY>'\n  appFilePath = 'PATH_TO_YOUR_APP_FILE'\n  testSuiteFilePath = 'PATH_TO_YOUR_TEST_SUITE'\n  device = 'YOUR_DESIRED_DEVICE_FOR_TESTING'\n  isFlutter = true //if you are running flutter dart tests\n  appId = \"lt://1234343\" //provide this only if you have already uploaded the app\n  testSuiteId = \"lt://1223444\" //provide this only if you have already uploaded the app\n}"
+        "text": "runLambdaTest {\n  username = 'YOUR_LAMBDATEST_USERNAME'\n  accessKey = 'YOUR_LAMBDATEST_ACCESS_KEY'\n  appFilePath = 'PATH_TO_YOUR_APP_FILE'\n  testSuiteFilePath = 'PATH_TO_YOUR_TEST_SUITE'\n  device = 'YOUR_DESIRED_DEVICE_FOR_TESTING'\n  isFlutter = true //if you are running flutter dart tests\n  appId = \"lt://1234343\" //provide this only if you have already uploaded the app\n  testSuiteId = \"lt://1223444\" //provide this only if you have already uploaded the test suite\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -180,13 +180,13 @@ repositories {
 ```java title="build.gradle"
 runLambdaTest {
   username = 'YOUR_LAMBDATEST_USERNAME'
-  accessKey = 'YOUR_LAMBDATEST_ACCESS_KEY>'
+  accessKey = 'YOUR_LAMBDATEST_ACCESS_KEY'
   appFilePath = 'PATH_TO_YOUR_APP_FILE'
   testSuiteFilePath = 'PATH_TO_YOUR_TEST_SUITE'
   device = 'YOUR_DESIRED_DEVICE_FOR_TESTING'
   isFlutter = true //if you are running flutter dart tests
   appId = "lt://1234343" //provide this only if you have already uploaded the app
-  testSuiteId = "lt://1223444" //provide this only if you have already uploaded the app
+  testSuiteId = "lt://1223444" //provide this only if you have already uploaded the test suite
 }
 ```
 
@@ -198,7 +198,7 @@ With the release of version **`1.0.7`** of the `lambdatest-gradle-plugin`, users
 ```java title="build.gradle"
 uploadApkToLambdaTest {
   username = 'YOUR_LAMBDATEST_USERNAME'
-  accessKey = 'YOUR_LAMBDATEST_ACCESS_KEY>'
+  accessKey = 'YOUR_LAMBDATEST_ACCESS_KEY'
   appFilePath = 'PATH_TO_YOUR_APP_FILE'
   testSuiteFilePath = 'PATH_TO_YOUR_TEST_SUITE'
 }
@@ -221,10 +221,10 @@ If you only want to upload your APK files to <BrandName />, use the following co
 ```
 
 ## Post Upload Configuration
-Once the upload process is completed, <BrandName /> will return unique IDs for the uploaded files. These IDs can be used in the run<BrandName /> configuration to execute your tests seamlessly.
+Once the upload process is completed, <BrandName /> will return unique IDs for the uploaded files. These IDs can be used in the `runLambdaTest` configuration to execute your tests seamlessly.
 
 ## Virtual Device Support
-The <BrandName /> Gradle plugin now supports virtual devices. To execute tests on a virtual device, set **`isVirtualDevice: true`** in both **`runLambdaTest`** and **`uploadApkToLambdaTest`** configurations. If this flag is not provided, tests will default to running on a real device.
+The <BrandName /> Gradle plugin now supports virtual devices. To execute tests on a virtual device, set **`isVirtualDevice = true`** in both **`runLambdaTest`** and **`uploadApkToLambdaTest`** configurations. If this flag is not provided, tests will default to running on a real device.
 
 ## Supported Capabilities
 
@@ -232,8 +232,8 @@ The <BrandName /> Gradle Plugin supports the following capabilities:
 
 | Capability | Description | Example |
 |------------|-------------|---------|
-| `appId` | Enter the app id generated while uploading the app. | `appId= lt://APP123456789123456789` |
-| `testSuiteID` | Enter the test suite id generated while uploading the test suite. | `testSuiteID= lt://APP123456789123456789` |
+| `appId` | Enter the app id generated while uploading the app. | `appId = "lt://APP123456789123456789"` |
+| `testSuiteId` | Enter the test suite id generated while uploading the test suite. | `testSuiteId = "lt://APP123456789123456789"` |
 | `device` | Enter the name and OS version of the device in "DeviceName-OSVersion" format. | `device= 'Pixel 3 XL-9'` or `device= 'Galaxy S21 Ultra 5G-11'` |
 | `video` | Generate a video for all the tests that have run. | `true` or `false` |
 | `queueTimeout`| Enter the time in seconds after which you want your build to timeout from queue. | `queueTimeout= 300` |
@@ -241,7 +241,7 @@ The <BrandName /> Gradle Plugin supports the following capabilities:
 | `deviceLog` | Boolean value to generate device logs. | `deviceLog= true` or `false` |
 | `build` | Set the name of the Espresso test build. | `My Espresso Build` |
 | `geoLocation` | Set the geolocation country code if you want to enable the same in your test. | `FR` |
-| `tunnel`, `tunnelName`| Set `tunnel` as `true` and provide the `tunnelName` as needed if you are running a tunnel.  | `tunnel= true` <br /> `tunnelName= NewTunnel`|
+| `tunnel`, `tunnelName`| Set `tunnel` as `true` and provide the `tunnelName` as needed if you are running a tunnel.  | `tunnel= true` <br /> `tunnelName= 'NewTunnel'`|
 | `disableAnimation` | Set `disableAnimation` to `true` if you want to disable animations for espresso tests. <br /> Default value is `false`. | `disableAnimation= false`|
 | `clearPackageData` | Set `clearPackageData` to `true` if you want to clear the app data after each test has completed running. <br /> Default value is `false`. | `clearPackageData= false` |
 | `singleRunnerInvocation` | Set `singleRunnerInvocation` to `true` if you want to execute test cases together with a single test runner invocation. <br /> This can help significantly speed up the test execution time. By default, each test case is invoked separately. <br /> Default value is `false`.| `singleRunnerInvocation= true` | 

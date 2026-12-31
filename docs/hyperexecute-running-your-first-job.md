@@ -79,7 +79,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-11-20T14:00:00+05:30"
   }) }}
 />
-This page outlines how you can run your first End-to-End (E2E) testing execution job on HyperExecute.
+You can run a first HyperExecute job in three ways: click **Quick Run** in the dashboard, use the CLI on your own machine, or let an AI coding assistant do it with the HyperExecute Agent Skill. Quick Run needs no setup, so start there if you only want to see a result.
 
 :::info On-premise deployments
 On-prem, use [2. Using Local System](#2-using-local-system). Use the access key from your organization's own dashboard, and add `--onprem-host` to the CLI command. See [Trigger a job from the CLI](/support/docs/hyperexecute-on-premise-user-guide/#step-5-trigger-a-job-from-the-cli).
@@ -160,7 +160,8 @@ We will be taking care of everything one by one, just follow the steps given bel
 </div>
 
 :::note
-The generic command required to initiate test execution is given below. You will need to insert the name of your YAML file in place of the `RELATIVE_PATH_OF_YOUR_YAML_FILE` before running this command. (Skip if you already used the command from Step 6. )
+The generic command required to initiate test execution is given below. You will need to insert the name of your YAML file in place of the `RELATIVE_PATH_OF_YOUR_YAML_FILE` before running this command. (Skip if you already used the command from Step 6.)
+:::
 
 <VerifiedTag value="Verified" />
 

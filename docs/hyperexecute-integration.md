@@ -78,7 +78,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Integrations
 
-Integrate HyperExecute with your favourite CI/CD tools, products and <BrandName /> tools to accelerate and optimize your testing ecosystem. 
+HyperExecute works with CI/CD tools, third-party testing products and other <BrandName /> products. Pick a group to see the setup guides. 
 
 <div className="download_btn mb-10">
 <a href="/support/docs/hyperexecute-integration-with-products/">Integration With Products</a>

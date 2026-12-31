@@ -84,7 +84,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Environment Variable For TestMu AI Jenkins Plugin",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "sample Output $LT_BROWSERS:\n[\n   {\n       \"operatingSystem\": \"win10\", //OS you wish to test your website with.\n       \"browserName\": \"Chrome\",    //Name of the browser on which you wish to test.\n       \"browserVersion\": \"71.0\",   //Particular browser version on which you wish to test.\n       \"resolution\": \"1024x768\"    //Specify the screen resolution.\n   },\n   {\n       \"operatingSystem\": \"win8\",   //OS you wish to test your website with.\n       \"browserName\": \"Firefox\",    //Name of the browser on which you wish to test.\n       \"browserVersion\": \"63.0\",    //Particular browser version on which you wish to test.\n       \"resolution\": \"1024x768\"     //Specify the screen resolution.\n   }"
+        "text": "sample Output $LT_BROWSERS:\n[\n   {\n       \"operatingSystem\": \"win10\", //OS you wish to test your website with.\n       \"browserName\": \"Chrome\",    //Name of the browser on which you wish to test.\n       \"browserVersion\": \"71.0\",   //Particular browser version on which you wish to test.\n       \"resolution\": \"1024x768\"    //Specify the screen resolution.\n   },\n   {\n       \"operatingSystem\": \"win8\",   //OS you wish to test your website with.\n       \"browserName\": \"Firefox\",    //Name of the browser on which you wish to test.\n       \"browserVersion\": \"63.0\",    //Particular browser version on which you wish to test.\n       \"resolution\": \"1024x768\"     //Specify the screen resolution.\n   }\n]"
       }
     ],
     "dateModified": "2026-05-14T14:47:09+05:30"
@@ -95,13 +95,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 * * *
 
-Jenkins is a widely popular Continuous Integration (CI) tool. It is free to use, open-source software written in Java. Jenkins helps to boost your release agility by providing Continuous Integration services. You can trigger these services by a web application server or merely using a command line to hasten the deployment pipeline & release migration activities. Jenkins's popularity offers thousands of plugins to fast track your productivity. One such plugin to help you pace up automated cross browser testing is the <BrandName /> Jenkins plugin. With <BrandName /> Jenkins plugin, you will easily automate your Selenium test scripts by connecting your Jenkins CI instance to <BrandName /> [Selenium grid](https://www.testmuai.com/blog/why-selenium-grid-is-ideal-for-automated-browser-testing/). <BrandName /> Selenium grid will offer you a comprehensive library of 3000+ browsers and browser versions so you could achieve a higher test coverage while performing automation testing using the Selenium test suite.
+The <BrandName /> plugin for Jenkins stores your credentials, lets you pick browsers for a job, and can start a tunnel for locally hosted sites. This page covers installing it and running a first Selenium job.
 
 > <BrandName /> Jenkins plugin will help you to:
 >
 >*   Configure your <BrandName /> credentials for your Jenkins jobs.
 >*   Set up and tear down the Lambda Tunnel binary file to perform automated cross browser testing even on your locally hosted web apps
->*   Embed all the test results such as video logs, network logs, and screenshots of every step performed through <BrandName /> with your Jenkins job results.
+>*   Embed all the test results such as video logs, network logs and screenshots of tests run through <BrandName /> with your Jenkins job results.
 
 ## Prerequisites
 
@@ -210,6 +210,7 @@ sample Output $LT_BROWSERS:
        "browserVersion": "63.0",    //Particular browser version on which you wish to test.
        "resolution": "1024x768"     //Specify the screen resolution.
    }
+]
 ```
 
 ## Running Your First Test

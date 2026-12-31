@@ -81,7 +81,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Traceback (most recent call last)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "In Python versions 3.3 to 3.9, MutableMapping was part of the collections module. From Python 3.10 onward, it was moved to collections.abc, causing import errors in older code.\n\n**Solution :** To ensure compatibility, match the Python runtime version with your local setup. Specify the version explicitly in your YAML configuration.\n\n**YAML Translation :**\n```yaml title=\"hyperexecute.yaml\"\nruntime:\n  - language: python\n    version: \"3.9\""
+        "text": "MutableMapping is in `collections.abc` since Python 3.3. The old import from `collections` kept working until Python 3.9 and was removed in Python 3.10, which breaks older code.\n\n**Solution :** To ensure compatibility, match the Python runtime version with your local setup. Specify the version explicitly in your YAML configuration.\n\n**YAML Translation :**\n```yaml title=\"hyperexecute.yaml\"\nruntime:\n  - language: python\n    version: \"3.9\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -130,7 +130,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "args",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n**Sample Connection Code :**\n\n```python title=\"test.py\nimport os\nimport mysql.connector\n\ndb_host = os.getenv(\"MYSQL1_PROXY_HOST\", \"localhost\")\ndb_port = os.getenv(\"MYSQL1_PROXY_PORT\", \"3309\")\n\nconnection = mysql.connector.connect(\n  host=db_host,\n  port=db_port,\n  user=\"your_user\",\n  password=\"your_password\",\n  database=\"your_database\"\n)"
+        "text": "\n**Sample Connection Code :**\n\n```python title=\"test.py\"\nimport os\nimport mysql.connector\n\ndb_host = os.getenv(\"MYSQL1_PROXY_HOST\", \"localhost\")\ndb_port = os.getenv(\"MYSQL1_PROXY_PORT\", \"3309\")\n\nconnection = mysql.connector.connect(\n  host=db_host,\n  port=db_port,\n  user=\"your_user\",\n  password=\"your_password\",\n  database=\"your_database\"\n)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -144,7 +144,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "or",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\nTo execute an entire feature file:\n\n```bash\nbehave -f feature_path/sample.feature"
+        "text": "\nTo execute an entire feature file:\n\n```bash\nbehave feature_path/sample.feature"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -179,7 +179,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Pass variable values through CLI during job execution",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "./hyperexecute -u <your_username> -k <your_access_key> -i <relative_path_of_config> --vars \"abcd=Folder\""
+        "text": "./hyperexecute --user <your_username> --key <your_access_key> --config <relative_path_of_config> --vars \"abcd=Folder\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -255,7 +255,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-This guide covers the most common real-world scenarios and troubleshooting cases when running **Python**, **Pytest**, and **Behave** test frameworks on **<BrandName /> HyperExecute**. Each section describes a use case, its root cause, and the precise YAML translation required to configure or fix the issue within your `hyperexecute.yaml`.
+Find your Python, Pytest or Behave problem below and copy the fix into `hyperexecute.yaml`: wrong Python or pip version, missing files, slow installs, private registries, database access, reports and more.
 
 ## 1. Handling Python Version Compatibility Issues
 Sometimes, test scripts fail due to Python version incompatibility. For example:
@@ -269,7 +269,7 @@ Traceback (most recent call last):
     from collections import MutableMapping
 ImportError: cannot import name 'MutableMapping' from 'collections'
 ```
-In Python versions 3.3 to 3.9, MutableMapping was part of the collections module. From Python 3.10 onward, it was moved to collections.abc, causing import errors in older code.
+MutableMapping is in `collections.abc` since Python 3.3. The old import from `collections` kept working until Python 3.9 and was removed in Python 3.10, which breaks older code.
 
 **Solution :** To ensure compatibility, match the Python runtime version with your local setup. Specify the version explicitly in your YAML configuration.
 
@@ -406,7 +406,7 @@ another-package==2.0.0
 ```
 
 **Error Troubleshooting :**
-- Verify `$LT_PROXY_HOST` and `$LT_PROXY_PORT `values.
+- Verify `$LT_PROXY_HOST` and `$LT_PROXY_PORT` values.
 - Confirm `$PRIVATE_REGISTRY_TOKEN` is valid.
 
 ## 7. Configuring Database Connections
@@ -421,16 +421,18 @@ When connecting to a database during test runs, you may encounter:
 <VerifiedTag value="Verified" />
 
 ```yaml title="hyperexecute.yaml"
-args:
-  - "--expose mysql1:localhost:3309"
-  - "--expose mysql2:localhost:3307"
+tunnel: true
+tunnelOpts:
+  args:
+    - "--expose mysql1:localhost:3309"
+    - "--expose mysql2:localhost:3307"
 ```
 
 **Sample Connection Code :**
 
 <VerifiedTag value="Verified" />
 
-```python title="test.py
+```python title="test.py"
 import os
 import mysql.connector
 
@@ -473,7 +475,7 @@ To execute an entire feature file:
 <VerifiedTag value="Verified" />
 
 ```bash
-behave -f feature_path/sample.feature
+behave feature_path/sample.feature
 ```
 
 **YAML Translation :**
@@ -481,7 +483,7 @@ behave -f feature_path/sample.feature
 <VerifiedTag value="Verified" />
 
 ```yaml title="hyperexecute.yaml"
-testRunnerCommand: behave -f feature_path/sample.feature
+testRunnerCommand: behave feature_path/sample.feature
 ```
 
 ## 9. Discovering Tests Dynamically
@@ -536,8 +538,7 @@ behave -f json.pretty -o reports/test_report.json
 <VerifiedTag value="Verified" />
 
 ```yaml title="hyperexecute.yaml"
-post:
-  - behave -f json.pretty -o reports/test_report.json
+testRunnerCommand: behave -f json.pretty -o reports/test_report.json $test
 ```
 
 ## 11. Dynamically Assigning Artifact Names
@@ -559,7 +560,7 @@ Pass variable values through CLI during job execution:
 <VerifiedTag value="Verified" />
 
 ```bash
-./hyperexecute -u <your_username> -k <your_access_key> -i <relative_path_of_config> --vars "abcd=Folder"
+./hyperexecute --user <your_username> --key <your_access_key> --config <relative_path_of_config> --vars "abcd=Folder"
 ```
 If abcd=Folder, the uploaded artifact will appear as Folder on the HyperExecute dashboard.
 
@@ -589,7 +590,9 @@ Use the `checkTunnelOnFailure` parameter in your YAML configuration. This ensure
 <VerifiedTag value="Verified" />
 
 ```yaml title="hyperexecute.yaml"
-checkTunnelOnFailure: true
+tunnel: true
+tunnelOpts:
+  checkTunnelOnFailure: true
 ```
 
 ## 14. Different Ways to Execute Tests in Pytest via CLI
@@ -634,7 +637,7 @@ pytest -k "login"
 
 <VerifiedTag value="Verified" />
 
-```python title="test.py
+```python title="test.py"
 import logging
 
 logging.basicConfig(level=logging.DEBUG)

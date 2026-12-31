@@ -94,7 +94,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Create your Virtual Environment",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "python3 -m virtualenv venv"
+        "text": "pip install virtualenv\npython3 -m virtualenv venv"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -116,7 +116,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<\/Tabs>\n\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts `Makefile` file. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\n```python title=\"Makefile\"\ntest_Web_ios:\n\trobot --variable version:15 --variable platformName:ios --variable deviceName:\"iPhone.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true Tests/AndroidIosWeb.robot\n\ntest_Web_Android:\n\trobot --variable version:11 --variable platformName:android --variable deviceName:\"Galaxy.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true  Tests/AndroidIosWeb.robot\t"
+        "text": "test_Web_ios:\n\trobot --variable version:15 --variable platformName:ios --variable deviceName:\"iPhone.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true Tests/AndroidIosWeb.robot\n\ntest_Web_Android:\n\trobot --variable version:11 --variable platformName:android --variable deviceName:\"Galaxy.*\" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true  Tests/AndroidIosWeb.robot\t"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -130,7 +130,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 6: Execute and Monitor your Tests (iOS)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "make test_iOS1"
+        "text": "make test_ios1"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -144,7 +144,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The robot-framework-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "robot-framework-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "robot-framework-skill/\n├── SKILL.md\n└── reference/\n    ├── advanced-patterns.md\n    ├── cloud-integration.md\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -185,7 +185,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
           "url": "https://www.testmuai.com/support/docs/appium-python-robot/#step-3-upload-your-application"
         },
         {
@@ -214,7 +214,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-In this documentation, you will learn how to trigger a automation script of **Robot** for application testing with **Appium** on <BrandName />, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of <BrandName />.
+Robot Framework passes the device to <BrandName /> as `--variable` options, such as `platformName`, `version` and `deviceName`. The sample wraps those commands in a Makefile, so `make test_ios1` starts an iOS run.
 
 ## Prerequisites
 
@@ -228,7 +228,8 @@ In this documentation, you will learn how to trigger a automation script of **Ro
 
 <VerifiedTag value="Verified" />
 
-```python
+```bash
+pip install virtualenv
 python3 -m virtualenv venv
 ```
 
@@ -243,11 +244,11 @@ These commands will create a new virtual environment name `venv` and activate it
 
 ## Setup Your Authentication
 
-Replace <BrandName /> `username` and `accesskey` in the `common.robot` file as mentioned below:
+`Resources/Common.robot` in the sample reads your username and access key from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables. You set them in [Step 2](#step-2-setup-the-environment-variables), so there is nothing to edit in this file:
 
 <VerifiedTag value="Verified" />
 
-```js title="common.robot"
+```robotframework title="Resources/Common.robot"
 *** Settings ***
 Library  AppiumLibrary
 
@@ -298,7 +299,7 @@ Close test app
 
 :::note
 
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `False`
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/). For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 :::
 
@@ -327,14 +328,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
   </CodeBlock>
 </div>
 </TabItem>
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -353,7 +354,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -364,7 +365,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -381,7 +382,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
 ### Step 4: Update your Automation Script
 
-An automation script file `*StepDef.py` for the sample application given above has been provided here.
+The sample has one test file for each platform: `Tests/IOS.robot` and `Tests/Android.robot`.
 
 <VerifiedTag value="Verified" />
 
@@ -389,7 +390,7 @@ An automation script file `*StepDef.py` for the sample application given above h
 
 <TabItem value="ios-script" label="iOS" default>
 
-```python title="IOS.robot"
+```robotframework title="Tests/IOS.robot"
 *** Settings ***
 
 Resource  ../Resources/Common.robot
@@ -415,7 +416,7 @@ Example of connecting to Lambdatest via Robot Framework
 
 <TabItem value="android-script" label="Android" default>
 
-```python title="Android.robot"
+```robotframework title="Tests/Android.robot"
 *** Settings ***
 
 Resource  ../Resources/Common.robot
@@ -458,7 +459,7 @@ You can update your custom capabilities in test scripts `Makefile` file. In this
 
 <VerifiedTag value="Verified" />
 
-```python title="Makefile"
+```makefile title="Makefile"
 test_Web_ios:
 	robot --variable version:15 --variable platformName:ios --variable deviceName:"iPhone.*" --variable isRealMobile:true --variable visual:true --variable network:true --variable console:true --variable devicelog:true Tests/AndroidIosWeb.robot
 
@@ -468,7 +469,7 @@ test_Web_Android:
 
 :::info
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
+- Export the generated **APP_URL** as the `LT_APP_ID` environment variable. The test scripts read the app from it.
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -492,7 +493,7 @@ pip install -r requirements.txt
 <TabItem value="ios" label="iOS" default>
 
 ```bash
-make test_iOS1
+make test_ios1
 ```
 
 </TabItem>
@@ -522,8 +523,9 @@ The robot-framework-skill package includes:
 robot-framework-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    ├── cloud-integration.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:
