@@ -25,7 +25,7 @@ Your agent writes the code. On a TestMu Embody Mac lease it can also compile it,
 For other use cases, see [TestMu Embody use cases](/support/docs/embody-use-cases/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
 :::note
-Plans, prices, credits and limits on this page are not final and are subject to change. See [How credits and plans work in TestMu Embody](/support/docs/embody-credits-plans/) for the current rates.
+See [How credits and plans work in TestMu Embody](/support/docs/embody-credits-plans/) for the current rates.
 :::
 
 | | |
