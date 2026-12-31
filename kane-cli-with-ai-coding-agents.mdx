@@ -109,10 +109,6 @@ Lovable builds the app and Kane CLI proves it works, without you opening the pag
 
 ## Cursor
 
-<video class="right-side" width="100%" controls id="vid">
-<source src="https://assets.testmuai.com/resources/videos/kane-cli/agents/cursor-x-kane-cli.mp4" type="video/mp4" />
-</video>
-
 The one-time passcode is usually where browser automation stops. In Cursor it is just another clause in the sentence.
 
 The project is a Next.js app with Supabase email-OTP sign-in, and the whole test is typed straight into Cursor's integrated terminal:
@@ -147,10 +143,6 @@ The failure is what made the bug visible. A test that only passed would have tol
 
 ## Kiro
 
-<video class="right-side" width="100%" controls id="vid">
-<source src="https://assets.testmuai.com/resources/videos/kane-cli/agents/kiro-x-kane-cli.mp4" type="video/mp4" />
-</video>
-
 Kane CLI ships as a first-class Kiro **Power**, so there is no skill file to place by hand.
 
 1. **Install the Power.** Find the **Kane CLI** Power by TestMu AI in Kiro's Powers panel and install it.
@@ -165,14 +157,10 @@ Form validation, the error path, the successful auth, the redirect, and the prot
 
 ## Antigravity
 
-<video class="right-side" width="100%" controls id="vid">
-<source src="https://assets.testmuai.com/resources/videos/kane-cli/agents/antigravity-x-kane-cli.mp4" type="video/mp4" />
-</video>
-
 The lightest possible install: hand the agent a URL and let it read the instructions for itself.
 
 1. **Build the app.** Antigravity builds a storefront clone with a hero slider, product details, a cart drawer, a location picker, search, and a checkout receipt, then serves it locally on `127.0.0.1:8080`.
-2. **Point it at the hosted instructions.** The prompt in the recording is *"Use Kane CLI to test the build end to end: testmuai.com/kane-cli/agents.md"*. For your own builds, use the agent instruction file at `https://www.testmuai.com/kane-cli-agent/AGENTS.md` instead. There is no local skill file and nothing to configure. Antigravity fetches the markdown and follows it.
+2. **Point it at the hosted instructions.** The prompt used here is *"Use Kane CLI to test the build end to end: testmuai.com/kane-cli/agents.md"*. For your own builds, use the agent instruction file at `https://www.testmuai.com/kane-cli-agent/AGENTS.md` instead. There is no local skill file and nothing to configure. Antigravity fetches the markdown and follows it.
 3. **Let it author a suite, not a one-off.** Antigravity writes an end-to-end test file, `amazon_clone_test.md`, covering the full purchase journey rather than a single assertion.
 4. **Run it headless in the background.** `kane-cli testmd run amazon_clone_test.md --agent --headless` runs as a background task while Antigravity monitors the NDJSON stream and reports each step as it completes.
 5. **Check the finished case.** The result lands in Test Manager as **Complete Purchase Flow with Location and Search**: open the cart widget, proceed to checkout, assert the success modal shows `Order Placed Successfully!` with the mock receipt, close it, then assert the cart count has reset to `0` and the cart icon shows an empty badge.
@@ -182,10 +170,6 @@ For any agent with no dedicated integration, point it at `https://www.testmuai.c
 ---
 
 ## GLM
-
-<video class="right-side" width="100%" controls id="vid">
-<source src="https://assets.testmuai.com/resources/videos/kane-cli/agents/glm-x-kane-cli.mp4" type="video/mp4" />
-</video>
 
 Not every verification is functional. This one is a performance budget on a page built to look expensive.
 
