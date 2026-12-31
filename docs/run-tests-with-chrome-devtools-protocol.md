@@ -114,24 +114,24 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Windows (CMD)",
+        "name": "cdp-test.ts",
         "codeSampleType": "code snippet",
         "programmingLanguage": "TypeScript",
-        "text": "// cdp-test.ts\nimport puppeteer from 'puppeteer-core';\n\nconst capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  'LT:Options': {\n    platformName: 'Windows 10',\n    build: 'CDP Web Automation',\n    name: 'Product Listing',\n    username: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n  },\n};\n\nconst endpoint =\n  `wss://${process.env.LT_USERNAME}:${process.env.LT_ACCESS_KEY}` +\n  `@cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`;\n\nconst BASE =\n  'https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25';\n\nasync function run() {\n  const browser = await puppeteer.connect({ browserWSEndpoint: endpoint });\n  const products: Array<Record<string, string | null>> = [];\n  const page = (await browser.pages())[0];\n  try {\n    for (let pageNo = 1; pageNo <= 5; pageNo++) {\n      await page.goto(`${BASE}&page=${pageNo}`, { waitUntil: 'domcontentloaded' });\n      await page.waitForSelector('.product-thumb');\n\n      const pageProducts = await page.evaluate(() =>\n        Array.from(document.querySelectorAll('.product-thumb')).map((card) => {\n          const link = card.querySelector<HTMLAnchorElement>('.caption .title a');\n          const priceEl =\n            card.querySelector<HTMLElement>('.price-new') ??\n            card.querySelector<HTMLElement>('.price');\n          return {\n            name: link?.textContent?.trim() ?? null,\n            price: priceEl?.textContent?.trim() ?? null,\n            url: link?.href ?? null,\n          };\n        })\n      );\n\n      console.log(`Page ${pageNo}: ${pageProducts.length} products`);\n      products.push(...pageProducts);\n    }\n\n    // Mark the test as passed on the TestMu AI dashboard\n    await page.evaluate(\n      (_) => {},\n      `lambdatest_action: ${JSON.stringify({\n        action: 'setTestStatus',\n        arguments: { status: 'passed', remark: `Collected ${products.length} products` },\n      })}`\n    );\n  } catch (e) {\n    // Mark the test as failed so the dashboard reflects the real outcome\n    await page.evaluate(\n      (_) => {},\n      `lambdatest_action: ${JSON.stringify({\n        action: 'setTestStatus',\n        arguments: { status: 'failed', remark: (e as Error).message },\n      })}`\n    );\n    throw e;\n  } finally {\n    await browser.close();\n  }\n\n  console.log(`Collected ${products.length} products total`);\n  console.table(products.slice(0, 5));\n}\n\nrun().catch((e) => {\n  console.error('Run failed:', e.message);\n  process.exit(1);\n});"
+        "text": "// cdp-test.ts\nimport puppeteer from 'puppeteer-core';\n\nconst capabilities = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  'LT:Options': {\n    platformName: 'Windows 10',\n    build: 'CDP Web Automation',\n    name: 'Simple Form Checks',\n    username: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n  },\n};\n\nconst endpoint =\n  `wss://${process.env.LT_USERNAME}:${process.env.LT_ACCESS_KEY}` +\n  `@cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`;\n\nconst FORM_URL = 'https://www.testmuai.com/selenium-playground/simple-form-demo/';\n\nasync function run() {\n  const browser = await puppeteer.connect({ browserWSEndpoint: endpoint });\n  const results: Array<{ check: string; expected: string; actual: string }> = [];\n  const page = (await browser.pages())[0];\n  try {\n    await page.goto(FORM_URL, { waitUntil: 'networkidle2' });\n\n    // Check 1: the single input field shows the message you enter\n    await page.type('input#user-message', 'Hello from CDP');\n    // Click from inside the page: under tsx, page.click() can throw \"__name is not defined\"\n    await page.$eval('#showInput', (button) => (button as HTMLElement).click());\n    results.push({\n      check: 'Show message',\n      expected: 'Hello from CDP',\n      actual: await page.$eval('#message', (el) => el.textContent?.trim() ?? ''),\n    });\n\n    // Check 2: the two input fields add up\n    await page.type('#sum1', '25');\n    await page.type('#sum2', '17');\n    await page.$eval('#gettotal button', (button) => (button as HTMLElement).click());\n    results.push({\n      check: 'Get sum',\n      expected: '42',\n      actual: await page.$eval('#addmessage', (el) => el.textContent?.trim() ?? ''),\n    });\n\n    console.table(results);\n    const failed = results.filter((r) => r.actual !== r.expected);\n    if (failed.length) {\n      throw new Error(`Failed checks: ${failed.map((r) => r.check).join(', ')}`);\n    }\n\n    // Mark the test as passed on the TestMu AI dashboard\n    await page.evaluate(\n      (_) => {},\n      `lambdatest_action: ${JSON.stringify({\n        action: 'setTestStatus',\n        arguments: { status: 'passed', remark: `${results.length} form checks passed` },\n      })}`\n    );\n    console.log(`${results.length} form checks passed`);\n  } catch (e) {\n    // Mark the test as failed so the dashboard reflects the real outcome\n    await page.evaluate(\n      (_) => {},\n      `lambdatest_action: ${JSON.stringify({\n        action: 'setTestStatus',\n        arguments: { status: 'failed', remark: (e as Error).message },\n      })}`\n    );\n    throw e;\n  } finally {\n    await browser.close();\n  }\n}\n\nrun().catch((e) => {\n  console.error('Run failed:', e.message);\n  process.exit(1);\n});"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Run it** with a TypeScript runner",
+        "name": "Run it with a TypeScript runner",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "npx tsx cdp-test.ts"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "The scan runs on the cloud browser and prints the products it collected",
+        "name": "The checks run on the cloud browser and print their results",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "Page 1: 15 products\nPage 2: 15 products\nPage 3: 15 products\nPage 4: 15 products\nPage 5: 15 products\nCollected 75 products total\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 (index) \u2502 name            \u2502 price     \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0       \u2502 'HTC Touch HD'  \u2502 '$146.00' \u2502\n\u2502 1       \u2502 'Palm Treo Pro' \u2502 '$337.99' \u2502\n\u2502 2       \u2502 'Canon EOS 5D'  \u2502 '$134.00' \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518"
+        "text": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 (index) \u2502 check          \u2502 expected         \u2502 actual           \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0       \u2502 'Show message' \u2502 'Hello from CDP' \u2502 'Hello from CDP' \u2502\n\u2502 1       \u2502 'Get sum'      \u2502 '42'             \u2502 '42'             \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n2 form checks passed"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -145,7 +145,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "cdp_test.py",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "# cdp_test.py\nimport json\nimport os\nfrom urllib.parse import quote\n\nfrom playwright.sync_api import sync_playwright\n\nusername = os.environ[\"LT_USERNAME\"]\naccess_key = os.environ[\"LT_ACCESS_KEY\"]\n\ncapabilities = {\n    \"browserName\": \"Chrome\",\n    \"browserVersion\": \"latest\",\n    \"LT:Options\": {\n        \"platformName\": \"Windows 10\",\n        \"build\": \"CDP Web Automation\",\n        \"name\": \"Product Listing (Python)\",\n        \"username\": username,\n        \"accessKey\": access_key,\n    },\n}\n\nendpoint = (\n    f\"wss://{quote(username, safe='')}:{quote(access_key, safe='')}\"\n    f\"@cdp.lambdatest.com/puppeteer?capabilities={quote(json.dumps(capabilities), safe='')}\"\n)\n\nBASE = \"https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25\"\n\n\ndef set_status(page, status, remark):\n    action = {\"action\": \"setTestStatus\", \"arguments\": {\"status\": status, \"remark\": remark}}\n    page.evaluate(\"_ => {}\", \"lambdatest_action: \" + json.dumps(action))\n\n\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(endpoint)\n    context = browser.contexts[0]\n    page = context.pages[0] if context.pages else context.new_page()\n    try:\n        page.goto(BASE, wait_until=\"domcontentloaded\")\n        page.wait_for_selector(\".product-thumb\")\n        names = page.locator(\".product-thumb .caption .title a\").all_inner_texts()\n        print(f\"Found {len(names)} products\")\n        for name in names[:3]:\n            print(name.strip())\n        # Mark the test as passed on the TestMu AI dashboard\n        set_status(page, \"passed\", f\"Found {len(names)} products\")\n    except Exception as e:\n        # Mark the test as failed so the dashboard reflects the real outcome\n        set_status(page, \"failed\", str(e))\n        raise\n    finally:\n        browser.close()"
+        "text": "# cdp_test.py\nimport json\nimport os\nfrom urllib.parse import quote\n\nfrom playwright.sync_api import sync_playwright\n\nusername = os.environ[\"LT_USERNAME\"]\naccess_key = os.environ[\"LT_ACCESS_KEY\"]\n\ncapabilities = {\n    \"browserName\": \"Chrome\",\n    \"browserVersion\": \"latest\",\n    \"LT:Options\": {\n        \"platformName\": \"Windows 10\",\n        \"build\": \"CDP Web Automation\",\n        \"name\": \"Simple Form Checks (Python)\",\n        \"username\": username,\n        \"accessKey\": access_key,\n    },\n}\n\nendpoint = (\n    f\"wss://{quote(username, safe='')}:{quote(access_key, safe='')}\"\n    f\"@cdp.lambdatest.com/puppeteer?capabilities={quote(json.dumps(capabilities), safe='')}\"\n)\n\nFORM_URL = \"https://www.testmuai.com/selenium-playground/simple-form-demo/\"\n\n\ndef set_status(page, status, remark):\n    action = {\"action\": \"setTestStatus\", \"arguments\": {\"status\": status, \"remark\": remark}}\n    page.evaluate(\"_ => {}\", \"lambdatest_action: \" + json.dumps(action))\n\n\nwith sync_playwright() as p:\n    browser = p.chromium.connect_over_cdp(endpoint)\n    context = browser.contexts[0]\n    page = context.pages[0] if context.pages else context.new_page()\n    try:\n        page.goto(FORM_URL, wait_until=\"networkidle\")\n        page.fill(\"input#user-message\", \"Hello from CDP\")\n        page.click(\"#showInput\")\n        message = page.inner_text(\"#message\").strip()\n        print(f\"Message shown: {message}\")\n        assert message == \"Hello from CDP\", \"the message was not shown\"\n\n        page.fill(\"#sum1\", \"25\")\n        page.fill(\"#sum2\", \"17\")\n        page.click(\"#gettotal button\")\n        total = page.inner_text(\"#addmessage\").strip()\n        print(f\"Sum shown: {total}\")\n        assert total == \"42\", \"the sum is wrong\"\n\n        # Mark the test as passed on the TestMu AI dashboard\n        set_status(page, \"passed\", \"Form checks passed\")\n        print(\"Form checks passed\")\n    except Exception as e:\n        # Mark the test as failed so the dashboard reflects the real outcome\n        set_status(page, \"failed\", str(e))\n        raise\n    finally:\n        browser.close()"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -166,35 +166,35 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Running Web Automation With CDP From an AI Agent",
         "codeSampleType": "code snippet",
         "programmingLanguage": "TypeScript",
-        "text": "// agent-scrape.ts\nimport { Browser } from '@testmuai/browser-cloud';\n\nconst BASE =\n  'https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25';\n\nconst client = new Browser();\n\nasync function run() {\n  let session;\n  const products: Array<Record<string, string | null>> = [];\n  try {\n    session = await client.sessions.create({\n      adapter: 'puppeteer',\n      stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },\n      lambdatestOptions: {\n        build: 'CDP Web Automation',\n        name: 'Agent Product Listing',\n        'LT:Options': {\n          username: process.env.LT_USERNAME,\n          accessKey: process.env.LT_ACCESS_KEY,\n        },\n      },\n    });\n\n    console.log('Session created:', session.id);\n    console.log('View live session at:', session.sessionViewerUrl);\n\n    const browser = await client.puppeteer.connect(session);\n    const page = (await browser.pages())[0];\n\n    for (let pageNo = 1; pageNo <= 5; pageNo++) {\n      await page.goto(`${BASE}&page=${pageNo}`, { waitUntil: 'domcontentloaded' });\n      await page.waitForSelector('.product-thumb');\n\n      const pageProducts = await page.evaluate(() =>\n        Array.from(document.querySelectorAll('.product-thumb')).map((card) => {\n          const link = card.querySelector<HTMLAnchorElement>('.caption .title a');\n          const priceEl =\n            card.querySelector<HTMLElement>('.price-new') ??\n            card.querySelector<HTMLElement>('.price');\n          return {\n            name: link?.textContent?.trim() ?? null,\n            price: priceEl?.textContent?.trim() ?? null,\n            url: link?.href ?? null,\n          };\n        })\n      );\n\n      console.log(`Page ${pageNo}: ${pageProducts.length} products`);\n      products.push(...pageProducts);\n    }\n\n    // Mark the test as passed on the TestMu AI dashboard\n    await page.evaluate(\n      (_) => {},\n      `lambdatest_action: ${JSON.stringify({\n        action: 'setTestStatus',\n        arguments: { status: 'passed', remark: `Collected ${products.length} products` },\n      })}`\n    );\n\n    await browser.close();\n  } finally {\n    if (session) await client.sessions.release(session.id);\n  }\n\n  console.log(`Collected ${products.length} products total`);\n}\n\nrun().catch((e) => {\n  console.error('Run failed:', e.message);\n  process.exit(1);\n});"
+        "text": "// agent-form-check.ts\nimport { Browser } from '@testmuai/browser-cloud';\n\nconst FORM_URL = 'https://www.testmuai.com/selenium-playground/simple-form-demo/';\n\nconst client = new Browser();\n\nasync function run() {\n  let session;\n  const results: Array<{ check: string; expected: string; actual: string }> = [];\n  try {\n    session = await client.sessions.create({\n      adapter: 'puppeteer',\n      stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },\n      lambdatestOptions: {\n        build: 'CDP Web Automation',\n        name: 'Agent Form Checks',\n        'LT:Options': {\n          username: process.env.LT_USERNAME,\n          accessKey: process.env.LT_ACCESS_KEY,\n        },\n      },\n    });\n\n    console.log('Session created:', session.id);\n\n    const browser = await client.puppeteer.connect(session);\n    const page = (await browser.pages())[0];\n\n    try {\n      await page.goto(FORM_URL, { waitUntil: 'networkidle2' });\n\n      // Check 1: the single input field shows the message you enter\n      await page.type('input#user-message', 'Hello from CDP');\n      // Click from inside the page: under tsx, page.click() can throw \"__name is not defined\"\n      await page.$eval('#showInput', (button) => (button as HTMLElement).click());\n      results.push({\n        check: 'Show message',\n        expected: 'Hello from CDP',\n        actual: await page.$eval('#message', (el) => el.textContent?.trim() ?? ''),\n      });\n\n      // Check 2: the two input fields add up\n      await page.type('#sum1', '25');\n      await page.type('#sum2', '17');\n      await page.$eval('#gettotal button', (button) => (button as HTMLElement).click());\n      results.push({\n        check: 'Get sum',\n        expected: '42',\n        actual: await page.$eval('#addmessage', (el) => el.textContent?.trim() ?? ''),\n      });\n\n      console.table(results);\n      const failed = results.filter((r) => r.actual !== r.expected);\n      if (failed.length) {\n        throw new Error(`Failed checks: ${failed.map((r) => r.check).join(', ')}`);\n      }\n\n      // Mark the test as passed on the TestMu AI dashboard\n      await page.evaluate(\n        (_) => {},\n        `lambdatest_action: ${JSON.stringify({\n          action: 'setTestStatus',\n          arguments: { status: 'passed', remark: `${results.length} form checks passed` },\n        })}`\n      );\n      console.log(`${results.length} form checks passed`);\n    } catch (e) {\n      // Mark the test as failed so the dashboard reflects the real outcome\n      await page.evaluate(\n        (_) => {},\n        `lambdatest_action: ${JSON.stringify({\n          action: 'setTestStatus',\n          arguments: { status: 'failed', remark: (e as Error).message },\n        })}`\n      );\n      throw e;\n    } finally {\n      await browser.close();\n    }\n  } finally {\n    if (session) await client.sessions.release(session.id);\n  }\n}\n\nrun().catch((e) => {\n  console.error('Run failed:', e.message);\n  process.exit(1);\n});"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 11",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npx tsx agent-scrape.ts"
+        "text": "npx tsx agent-form-check.ts"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "The SDK creates a stealth session, prints a live-session link, and runs the same scan through Browser Cloud",
+        "name": "The SDK creates a stealth session, prints a dashboard link, and runs the same checks through Browser Cloud",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "Session created: session_1786903262009_f0ruuv\nView live session at: https://automation.lambdatest.com/logs/\nAdapter: Set stealth user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) ...\nAdapter: Set stealth viewport: 1928x1065\nPage 1: 15 products\nPage 2: 15 products\nPage 3: 15 products\nPage 4: 15 products\nPage 5: 15 products\nCollected 75 products total"
+        "text": "SessionManager: Auto-selected stealth user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...\n[EventsService] Started recording for session session_1798714459746_4ixmzs\nSession created: session_1798714459746_4ixmzs\nAdapter: Connecting to session session_1798714459746_4ixmzs via Puppeteer...\nPuppeteer Adapter: LambdaTest Dashboard: https://automation.lambdatest.com/test?build=...&testID=...\nAdapter: Set stealth user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...\nAdapter: Set stealth viewport: 1927x1077\nAdapter: Humanized interactions enabled\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 (index) \u2502 check          \u2502 expected         \u2502 actual           \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 0       \u2502 'Show message' \u2502 'Hello from CDP' \u2502 'Hello from CDP' \u2502\n\u2502 1       \u2502 'Get sum'      \u2502 '42'             \u2502 '42'             \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n2 form checks passed\nClosing session session_1798714459746_4ixmzs\n[EventsService] Stopped recording for session session_1798714459746_4ixmzs, captured 1 events"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Scraping product images",
+        "name": "Capturing a screenshot of the result",
         "codeSampleType": "code snippet",
         "programmingLanguage": "TypeScript",
-        "text": "// agent-image-scrape.ts\nimport { Browser } from '@testmuai/browser-cloud';\nimport { mkdir, writeFile } from 'node:fs/promises';\n\nconst BASE =\n  'https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25';\n\nconst client = new Browser();\n\nasync function run() {\n  let session;\n  try {\n    session = await client.sessions.create({\n      adapter: 'puppeteer',\n      stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },\n      lambdatestOptions: {\n        build: 'CDP Web Automation',\n        name: 'Agent Image Scrape',\n        'LT:Options': {\n          username: process.env.LT_USERNAME,\n          accessKey: process.env.LT_ACCESS_KEY,\n        },\n      },\n    });\n\n    const browser = await client.puppeteer.connect(session);\n    const page = (await browser.pages())[0];\n\n    await page.goto(BASE, { waitUntil: 'domcontentloaded' });\n    await page.waitForSelector('.product-thumb');\n\n    // Collect the primary product image from each card on the listing\n    const images = await page.evaluate(() =>\n      Array.from(document.querySelectorAll('.product-thumb')).map((card) => {\n        const img = card.querySelector<HTMLImageElement>('.image img');\n        return { alt: img?.alt?.trim() ?? null, src: img?.src ?? null };\n      })\n    );\n\n    console.log(`Found ${images.length} product images`);\n\n    // Download the first five images to ./images\n    await mkdir('./images', { recursive: true });\n    const toDownload = images.filter((i) => i.src).slice(0, 5);\n    for (const [i, img] of toDownload.entries()) {\n      const res = await fetch(img.src as string);\n      const buf = Buffer.from(await res.arrayBuffer());\n      await writeFile(`./images/product-${i + 1}.jpg`, buf);\n      console.log(`Saved product-${i + 1}.jpg (${img.alt ?? 'no alt'})`);\n    }\n\n    // Mark the test as passed on the TestMu AI dashboard\n    await page.evaluate(\n      (_) => {},\n      `lambdatest_action: ${JSON.stringify({\n        action: 'setTestStatus',\n        arguments: { status: 'passed', remark: `Scraped ${toDownload.length} images` },\n      })}`\n    );\n\n    await browser.close();\n  } finally {\n    if (session) await client.sessions.release(session.id);\n  }\n}\n\nrun().catch((e) => {\n  console.error('Run failed:', e.message);\n  process.exit(1);\n});"
+        "text": "// agent-screenshot.ts\nimport { Browser } from '@testmuai/browser-cloud';\nimport { mkdir } from 'node:fs/promises';\n\nconst CHECKBOX_URL = 'https://www.testmuai.com/selenium-playground/checkbox-demo/';\n\nconst client = new Browser();\n\nasync function run() {\n  let session;\n  try {\n    session = await client.sessions.create({\n      adapter: 'puppeteer',\n      stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },\n      lambdatestOptions: {\n        build: 'CDP Web Automation',\n        name: 'Agent Checkbox Screenshot',\n        'LT:Options': {\n          username: process.env.LT_USERNAME,\n          accessKey: process.env.LT_ACCESS_KEY,\n        },\n      },\n    });\n\n    const browser = await client.puppeteer.connect(session);\n    const page = (await browser.pages())[0];\n\n    await page.goto(CHECKBOX_URL, { waitUntil: 'networkidle2' });\n    // Click from inside the page: under tsx, page.click() can throw \"__name is not defined\"\n    await page.$eval('button::-p-text(Check All)', (button) => (button as HTMLElement).click());\n\n    // Count the ticked boxes in the Multiple Checkbox Demo\n    const checked = await page.$$eval('input[name^=\"option\"]', (boxes) =>\n      boxes.filter((box) => (box as HTMLInputElement).checked).length\n    );\n    console.log(`Checked boxes: ${checked} of 4`);\n\n    // Save a screenshot of the result to ./screenshots\n    await mkdir('./screenshots', { recursive: true });\n    await page.$eval('input[name=\"option1\"]', (box) => box.scrollIntoView({ block: 'center' }));\n    await page.screenshot({ path: './screenshots/checkbox-demo.png' });\n    console.log('Saved screenshots/checkbox-demo.png');\n\n    // Mark the test on the TestMu AI dashboard\n    await page.evaluate(\n      (_) => {},\n      `lambdatest_action: ${JSON.stringify({\n        action: 'setTestStatus',\n        arguments: { status: checked === 4 ? 'passed' : 'failed', remark: `${checked} of 4 boxes checked` },\n      })}`\n    );\n\n    await browser.close();\n  } finally {\n    if (session) await client.sessions.release(session.id);\n  }\n}\n\nrun().catch((e) => {\n  console.error('Run failed:', e.message);\n  process.exit(1);\n});"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "It reads the images from the cloud browser and saves them locally",
+        "name": "It saves the screenshot from the cloud browser to your machine",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "Found 15 product images\nSaved product-1.jpg (HTC Touch HD)\nSaved product-2.jpg (Palm Treo Pro)\nSaved product-3.jpg (Canon EOS 5D)\nSaved product-4.jpg (Nikon D300)\nSaved product-5.jpg (iPod Touch)"
+        "text": "Checked boxes: 4 of 4\nSaved screenshots/checkbox-demo.png"
       }
     ],
     "dateModified": "2026-12-04T19:05:00+05:30"
@@ -214,16 +214,16 @@ On TestMu AI, you connect to a cloud Chrome browser over CDP and run your web au
 Before you start, make sure you have the following in place.
 
 1. A TestMu AI account. [Sign up on TestMu AI](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you do not have one.
-2. Node.js 18 or later installed.
+2. Node.js 22.12 or later installed.
 
 ## Running Web Automation Tests With CDP
 ***
 
-Puppeteer is a CDP client. It connects to a TestMu AI cloud browser over a CDP WebSocket, so no Browser SDK is required. The example opens a product listing on the [E-Commerce Playground](https://ecommerce-playground.lambdatest.io/) and reads it; swap the URL and selectors for your own target.
+Puppeteer is a CDP client. It connects to a TestMu AI cloud browser over a CDP WebSocket, so no Browser SDK is required. The example fills in the forms on the [Simple Form Demo](https://www.testmuai.com/selenium-playground/simple-form-demo/) page and checks what the page shows back; swap the URL and selectors for your own target.
 
 **Requirements**
 
-- **Node.js 18 or later** (check with `node -v`).
+- **Node.js 22.12 or later** (check with `node -v`).
 - The **`puppeteer-core`** package (installed in step 1).
 - Your TestMu AI **Username** and **Access Key** (set as environment variables in step 2).
 
@@ -281,7 +281,7 @@ set LT_ACCESS_KEY=your_access_key
   </TabItem>
 </Tabs>
 
-**3. Create `cdp-test.ts`.** It builds the CDP endpoint from your credentials, connects Puppeteer to the cloud browser, pages through the listing, marks the test **passed** or **failed** on the dashboard, and disconnects.
+**3. Create `cdp-test.ts`.** It builds the CDP endpoint from your credentials, connects Puppeteer to the cloud browser, runs two form checks (show a message and add two numbers), marks the test **passed** or **failed** on the dashboard, and disconnects.
 
 <VerifiedTag value="Verified" />
 
@@ -295,7 +295,7 @@ const capabilities = {
   'LT:Options': {
     platformName: 'Windows 10',
     build: 'CDP Web Automation',
-    name: 'Product Listing',
+    name: 'Simple Form Checks',
     username: process.env.LT_USERNAME,
     accessKey: process.env.LT_ACCESS_KEY,
   },
@@ -305,34 +305,39 @@ const endpoint =
   `wss://${process.env.LT_USERNAME}:${process.env.LT_ACCESS_KEY}` +
   `@cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`;
 
-const BASE =
-  'https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25';
+const FORM_URL = 'https://www.testmuai.com/selenium-playground/simple-form-demo/';
 
 async function run() {
   const browser = await puppeteer.connect({ browserWSEndpoint: endpoint });
-  const products: Array<Record<string, string | null>> = [];
+  const results: Array<{ check: string; expected: string; actual: string }> = [];
   const page = (await browser.pages())[0];
   try {
-    for (let pageNo = 1; pageNo <= 5; pageNo++) {
-      await page.goto(`${BASE}&page=${pageNo}`, { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('.product-thumb');
+    await page.goto(FORM_URL, { waitUntil: 'networkidle2' });
 
-      const pageProducts = await page.evaluate(() =>
-        Array.from(document.querySelectorAll('.product-thumb')).map((card) => {
-          const link = card.querySelector<HTMLAnchorElement>('.caption .title a');
-          const priceEl =
-            card.querySelector<HTMLElement>('.price-new') ??
-            card.querySelector<HTMLElement>('.price');
-          return {
-            name: link?.textContent?.trim() ?? null,
-            price: priceEl?.textContent?.trim() ?? null,
-            url: link?.href ?? null,
-          };
-        })
-      );
+    // Check 1: the single input field shows the message you enter
+    await page.type('input#user-message', 'Hello from CDP');
+    // Click from inside the page: under tsx, page.click() can throw "__name is not defined"
+    await page.$eval('#showInput', (button) => (button as HTMLElement).click());
+    results.push({
+      check: 'Show message',
+      expected: 'Hello from CDP',
+      actual: await page.$eval('#message', (el) => el.textContent?.trim() ?? ''),
+    });
 
-      console.log(`Page ${pageNo}: ${pageProducts.length} products`);
-      products.push(...pageProducts);
+    // Check 2: the two input fields add up
+    await page.type('#sum1', '25');
+    await page.type('#sum2', '17');
+    await page.$eval('#gettotal button', (button) => (button as HTMLElement).click());
+    results.push({
+      check: 'Get sum',
+      expected: '42',
+      actual: await page.$eval('#addmessage', (el) => el.textContent?.trim() ?? ''),
+    });
+
+    console.table(results);
+    const failed = results.filter((r) => r.actual !== r.expected);
+    if (failed.length) {
+      throw new Error(`Failed checks: ${failed.map((r) => r.check).join(', ')}`);
     }
 
     // Mark the test as passed on the TestMu AI dashboard
@@ -340,9 +345,10 @@ async function run() {
       (_) => {},
       `lambdatest_action: ${JSON.stringify({
         action: 'setTestStatus',
-        arguments: { status: 'passed', remark: `Collected ${products.length} products` },
+        arguments: { status: 'passed', remark: `${results.length} form checks passed` },
       })}`
     );
+    console.log(`${results.length} form checks passed`);
   } catch (e) {
     // Mark the test as failed so the dashboard reflects the real outcome
     await page.evaluate(
@@ -356,9 +362,6 @@ async function run() {
   } finally {
     await browser.close();
   }
-
-  console.log(`Collected ${products.length} products total`);
-  console.table(products.slice(0, 5));
 }
 
 run().catch((e) => {
@@ -375,34 +378,26 @@ run().catch((e) => {
 npx tsx cdp-test.ts
 ```
 
-The scan runs on the cloud browser and prints the products it collected:
+The checks run on the cloud browser and print their results:
 
 <VerifiedTag value="Verified" />
 
 ```text
-Page 1: 15 products
-Page 2: 15 products
-Page 3: 15 products
-Page 4: 15 products
-Page 5: 15 products
-Collected 75 products total
-┌─────────┬─────────────────┬───────────┐
-│ (index) │ name            │ price     │
-├─────────┼─────────────────┼───────────┤
-│ 0       │ 'HTC Touch HD'  │ '$146.00' │
-│ 1       │ 'Palm Treo Pro' │ '$337.99' │
-│ 2       │ 'Canon EOS 5D'  │ '$134.00' │
-└─────────┴─────────────────┴───────────┘
+┌─────────┬────────────────┬──────────────────┬──────────────────┐
+│ (index) │ check          │ expected         │ actual           │
+├─────────┼────────────────┼──────────────────┼──────────────────┤
+│ 0       │ 'Show message' │ 'Hello from CDP' │ 'Hello from CDP' │
+│ 1       │ 'Get sum'      │ '42'             │ '42'             │
+└─────────┴────────────────┴──────────────────┴──────────────────┘
+2 form checks passed
 ```
 
 To view your test results, navigate to the TestMu AI Web Automation dashboard.
 
-<img loading="lazy" src={require('../assets/images/cdp-tests-on-testmuai.webp').default} alt="CDP test execution on TestMu AI" width="1471" height="871" className="doc_img"/>
-
 
 ### Run the Same CDP Test in Python With Playwright
 
-Playwright for Python connects to the same endpoint with `connect_over_cdp`. This script builds the endpoint the same way as `cdp-test.ts`, reads your credentials from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set in step 2, reads the first page of the product listing, and marks the test **passed** or **failed** on the dashboard.
+Playwright for Python connects to the same endpoint with `connect_over_cdp`. This script builds the endpoint the same way as `cdp-test.ts`, reads your credentials from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set in step 2, runs the same two form checks, and marks the test **passed** or **failed** on the dashboard.
 
 **1. Install Playwright for Python.** It needs Python 3.10 or later.
 
@@ -429,7 +424,7 @@ capabilities = {
     "LT:Options": {
         "platformName": "Windows 10",
         "build": "CDP Web Automation",
-        "name": "Product Listing (Python)",
+        "name": "Simple Form Checks (Python)",
         "username": username,
         "accessKey": access_key,
     },
@@ -440,7 +435,7 @@ endpoint = (
     f"@cdp.lambdatest.com/puppeteer?capabilities={quote(json.dumps(capabilities), safe='')}"
 )
 
-BASE = "https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25"
+FORM_URL = "https://www.testmuai.com/selenium-playground/simple-form-demo/"
 
 
 def set_status(page, status, remark):
@@ -453,14 +448,23 @@ with sync_playwright() as p:
     context = browser.contexts[0]
     page = context.pages[0] if context.pages else context.new_page()
     try:
-        page.goto(BASE, wait_until="domcontentloaded")
-        page.wait_for_selector(".product-thumb")
-        names = page.locator(".product-thumb .caption .title a").all_inner_texts()
-        print(f"Found {len(names)} products")
-        for name in names[:3]:
-            print(name.strip())
+        page.goto(FORM_URL, wait_until="networkidle")
+        page.fill("input#user-message", "Hello from CDP")
+        page.click("#showInput")
+        message = page.inner_text("#message").strip()
+        print(f"Message shown: {message}")
+        assert message == "Hello from CDP", "the message was not shown"
+
+        page.fill("#sum1", "25")
+        page.fill("#sum2", "17")
+        page.click("#gettotal button")
+        total = page.inner_text("#addmessage").strip()
+        print(f"Sum shown: {total}")
+        assert total == "42", "the sum is wrong"
+
         # Mark the test as passed on the TestMu AI dashboard
-        set_status(page, "passed", f"Found {len(names)} products")
+        set_status(page, "passed", "Form checks passed")
+        print("Form checks passed")
     except Exception as e:
         # Mark the test as failed so the dashboard reflects the real outcome
         set_status(page, "failed", str(e))
@@ -496,29 +500,28 @@ The TestMu AI Browser SDK wraps the same CDP connection and adds these, so it is
 npm install @testmuai/browser-cloud
 ```
 
-**2. Create `agent-scrape.ts`.** This is the same product-listing scan from the section above, ported to the Browser SDK: it creates a stealth session, connects over CDP, runs the scan, marks the test **passed** or **failed**, and releases the session.
+**2. Create `agent-form-check.ts`.** These are the same form checks from the section above, ported to the Browser SDK: the script creates a stealth session, connects over CDP, runs the checks, marks the test **passed** or **failed**, and releases the session.
 
 <VerifiedTag value="Verified" />
 
 ```typescript
-// agent-scrape.ts
+// agent-form-check.ts
 import { Browser } from '@testmuai/browser-cloud';
 
-const BASE =
-  'https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25';
+const FORM_URL = 'https://www.testmuai.com/selenium-playground/simple-form-demo/';
 
 const client = new Browser();
 
 async function run() {
   let session;
-  const products: Array<Record<string, string | null>> = [];
+  const results: Array<{ check: string; expected: string; actual: string }> = [];
   try {
     session = await client.sessions.create({
       adapter: 'puppeteer',
       stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },
       lambdatestOptions: {
         build: 'CDP Web Automation',
-        name: 'Agent Product Listing',
+        name: 'Agent Form Checks',
         'LT:Options': {
           username: process.env.LT_USERNAME,
           accessKey: process.env.LT_ACCESS_KEY,
@@ -527,48 +530,64 @@ async function run() {
     });
 
     console.log('Session created:', session.id);
-    console.log('View live session at:', session.sessionViewerUrl);
 
     const browser = await client.puppeteer.connect(session);
     const page = (await browser.pages())[0];
 
-    for (let pageNo = 1; pageNo <= 5; pageNo++) {
-      await page.goto(`${BASE}&page=${pageNo}`, { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('.product-thumb');
+    try {
+      await page.goto(FORM_URL, { waitUntil: 'networkidle2' });
 
-      const pageProducts = await page.evaluate(() =>
-        Array.from(document.querySelectorAll('.product-thumb')).map((card) => {
-          const link = card.querySelector<HTMLAnchorElement>('.caption .title a');
-          const priceEl =
-            card.querySelector<HTMLElement>('.price-new') ??
-            card.querySelector<HTMLElement>('.price');
-          return {
-            name: link?.textContent?.trim() ?? null,
-            price: priceEl?.textContent?.trim() ?? null,
-            url: link?.href ?? null,
-          };
-        })
+      // Check 1: the single input field shows the message you enter
+      await page.type('input#user-message', 'Hello from CDP');
+      // Click from inside the page: under tsx, page.click() can throw "__name is not defined"
+      await page.$eval('#showInput', (button) => (button as HTMLElement).click());
+      results.push({
+        check: 'Show message',
+        expected: 'Hello from CDP',
+        actual: await page.$eval('#message', (el) => el.textContent?.trim() ?? ''),
+      });
+
+      // Check 2: the two input fields add up
+      await page.type('#sum1', '25');
+      await page.type('#sum2', '17');
+      await page.$eval('#gettotal button', (button) => (button as HTMLElement).click());
+      results.push({
+        check: 'Get sum',
+        expected: '42',
+        actual: await page.$eval('#addmessage', (el) => el.textContent?.trim() ?? ''),
+      });
+
+      console.table(results);
+      const failed = results.filter((r) => r.actual !== r.expected);
+      if (failed.length) {
+        throw new Error(`Failed checks: ${failed.map((r) => r.check).join(', ')}`);
+      }
+
+      // Mark the test as passed on the TestMu AI dashboard
+      await page.evaluate(
+        (_) => {},
+        `lambdatest_action: ${JSON.stringify({
+          action: 'setTestStatus',
+          arguments: { status: 'passed', remark: `${results.length} form checks passed` },
+        })}`
       );
-
-      console.log(`Page ${pageNo}: ${pageProducts.length} products`);
-      products.push(...pageProducts);
+      console.log(`${results.length} form checks passed`);
+    } catch (e) {
+      // Mark the test as failed so the dashboard reflects the real outcome
+      await page.evaluate(
+        (_) => {},
+        `lambdatest_action: ${JSON.stringify({
+          action: 'setTestStatus',
+          arguments: { status: 'failed', remark: (e as Error).message },
+        })}`
+      );
+      throw e;
+    } finally {
+      await browser.close();
     }
-
-    // Mark the test as passed on the TestMu AI dashboard
-    await page.evaluate(
-      (_) => {},
-      `lambdatest_action: ${JSON.stringify({
-        action: 'setTestStatus',
-        arguments: { status: 'passed', remark: `Collected ${products.length} products` },
-      })}`
-    );
-
-    await browser.close();
   } finally {
     if (session) await client.sessions.release(session.id);
   }
-
-  console.log(`Collected ${products.length} products total`);
 }
 
 run().catch((e) => {
@@ -582,43 +601,49 @@ run().catch((e) => {
 <VerifiedTag value="Verified" />
 
 ```bash
-npx tsx agent-scrape.ts
+npx tsx agent-form-check.ts
 ```
 
-The SDK creates a stealth session, prints a live-session link, and runs the same scan through Browser Cloud:
+The SDK creates a stealth session, prints a dashboard link, and runs the same checks through Browser Cloud:
 
 <VerifiedTag value="Verified" />
 
 ```text
-Session created: session_1786903262009_f0ruuv
-View live session at: https://automation.lambdatest.com/logs/
-Adapter: Set stealth user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) ...
-Adapter: Set stealth viewport: 1928x1065
-Page 1: 15 products
-Page 2: 15 products
-Page 3: 15 products
-Page 4: 15 products
-Page 5: 15 products
-Collected 75 products total
+SessionManager: Auto-selected stealth user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...
+[EventsService] Started recording for session session_1798714459746_4ixmzs
+Session created: session_1798714459746_4ixmzs
+Adapter: Connecting to session session_1798714459746_4ixmzs via Puppeteer...
+Puppeteer Adapter: LambdaTest Dashboard: https://automation.lambdatest.com/test?build=...&testID=...
+Adapter: Set stealth user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb...
+Adapter: Set stealth viewport: 1927x1077
+Adapter: Humanized interactions enabled
+┌─────────┬────────────────┬──────────────────┬──────────────────┐
+│ (index) │ check          │ expected         │ actual           │
+├─────────┼────────────────┼──────────────────┼──────────────────┤
+│ 0       │ 'Show message' │ 'Hello from CDP' │ 'Hello from CDP' │
+│ 1       │ 'Get sum'      │ '42'             │ '42'             │
+└─────────┴────────────────┴──────────────────┴──────────────────┘
+2 form checks passed
+Closing session session_1798714459746_4ixmzs
+[EventsService] Stopped recording for session session_1798714459746_4ixmzs, captured 1 events
 ```
 
 Open the TestMu AI Web Automation dashboard to watch the run and confirm it is marked **Passed**.
 
-### Scraping product images
+### Capturing a screenshot of the result
 
-Because the SDK hands you a full Puppeteer `page`, an agent can do more than read text. This example scrapes the primary product image from each card on the [E-Commerce Playground](https://ecommerce-playground.lambdatest.io/) listing and downloads the first five to disk.
+Because the SDK hands you a full Puppeteer `page`, an agent can do more than read text. This example ticks every box in the Multiple Checkbox Demo on the [Checkbox Demo](https://www.testmuai.com/selenium-playground/checkbox-demo/) page, counts them, and saves a screenshot to disk.
 
-**Create `agent-image-scrape.ts`:**
+**Create `agent-screenshot.ts`:**
 
 <VerifiedTag value="Verified" />
 
 ```typescript
-// agent-image-scrape.ts
+// agent-screenshot.ts
 import { Browser } from '@testmuai/browser-cloud';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 
-const BASE =
-  'https://ecommerce-playground.lambdatest.io/index.php?route=product/category&path=25';
+const CHECKBOX_URL = 'https://www.testmuai.com/selenium-playground/checkbox-demo/';
 
 const client = new Browser();
 
@@ -630,7 +655,7 @@ async function run() {
       stealthConfig: { humanizeInteractions: true, randomizeUserAgent: true },
       lambdatestOptions: {
         build: 'CDP Web Automation',
-        name: 'Agent Image Scrape',
+        name: 'Agent Checkbox Screenshot',
         'LT:Options': {
           username: process.env.LT_USERNAME,
           accessKey: process.env.LT_ACCESS_KEY,
@@ -641,35 +666,28 @@ async function run() {
     const browser = await client.puppeteer.connect(session);
     const page = (await browser.pages())[0];
 
-    await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('.product-thumb');
+    await page.goto(CHECKBOX_URL, { waitUntil: 'networkidle2' });
+    // Click from inside the page: under tsx, page.click() can throw "__name is not defined"
+    await page.$eval('button::-p-text(Check All)', (button) => (button as HTMLElement).click());
 
-    // Collect the primary product image from each card on the listing
-    const images = await page.evaluate(() =>
-      Array.from(document.querySelectorAll('.product-thumb')).map((card) => {
-        const img = card.querySelector<HTMLImageElement>('.image img');
-        return { alt: img?.alt?.trim() ?? null, src: img?.src ?? null };
-      })
+    // Count the ticked boxes in the Multiple Checkbox Demo
+    const checked = await page.$$eval('input[name^="option"]', (boxes) =>
+      boxes.filter((box) => (box as HTMLInputElement).checked).length
     );
+    console.log(`Checked boxes: ${checked} of 4`);
 
-    console.log(`Found ${images.length} product images`);
+    // Save a screenshot of the result to ./screenshots
+    await mkdir('./screenshots', { recursive: true });
+    await page.$eval('input[name="option1"]', (box) => box.scrollIntoView({ block: 'center' }));
+    await page.screenshot({ path: './screenshots/checkbox-demo.png' });
+    console.log('Saved screenshots/checkbox-demo.png');
 
-    // Download the first five images to ./images
-    await mkdir('./images', { recursive: true });
-    const toDownload = images.filter((i) => i.src).slice(0, 5);
-    for (const [i, img] of toDownload.entries()) {
-      const res = await fetch(img.src as string);
-      const buf = Buffer.from(await res.arrayBuffer());
-      await writeFile(`./images/product-${i + 1}.jpg`, buf);
-      console.log(`Saved product-${i + 1}.jpg (${img.alt ?? 'no alt'})`);
-    }
-
-    // Mark the test as passed on the TestMu AI dashboard
+    // Mark the test on the TestMu AI dashboard
     await page.evaluate(
       (_) => {},
       `lambdatest_action: ${JSON.stringify({
         action: 'setTestStatus',
-        arguments: { status: 'passed', remark: `Scraped ${toDownload.length} images` },
+        arguments: { status: checked === 4 ? 'passed' : 'failed', remark: `${checked} of 4 boxes checked` },
       })}`
     );
 
@@ -685,17 +703,13 @@ run().catch((e) => {
 });
 ```
 
-Run it with `npx tsx agent-image-scrape.ts`. It reads the images from the cloud browser and saves them locally:
+Run it with `npx tsx agent-screenshot.ts`. It saves the screenshot from the cloud browser to your machine and, along with the SDK's log lines, prints:
 
 <VerifiedTag value="Verified" />
 
 ```text
-Found 15 product images
-Saved product-1.jpg (HTC Touch HD)
-Saved product-2.jpg (Palm Treo Pro)
-Saved product-3.jpg (Canon EOS 5D)
-Saved product-4.jpg (Nikon D300)
-Saved product-5.jpg (iPod Touch)
+Checked boxes: 4 of 4
+Saved screenshots/checkbox-demo.png
 ```
 
 With stealth on, the SDK sets a randomized user-agent and viewport. See [stealth configuration](/support/docs/browser-cloud-stealth/) for the full list of options. To keep an agent logged in across runs, add a `profileId` to persist cookies and session state; see [browser profiles](/support/docs/browser-cloud-profiles/).
