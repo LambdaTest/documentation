@@ -30,7 +30,7 @@ TestMu Embody is paid in credits for every minute a machine is held, from ready 
 For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/). To run your first session, see [How to start your first TestMu Embody session](/support/docs/embody-quickstart/).
 
 :::note
-Plans, prices and limits on this page are not final and are subject to change. The pricing page is the source of truth. An agent can read the current figures with `guide {topic: "credits"}` and `guide {topic: "plans"}`.
+The pricing page is the source of truth. An agent can read the current figures with `guide {topic: "credits"}` and `guide {topic: "plans"}`.
 :::
 
 ## How Billing Works

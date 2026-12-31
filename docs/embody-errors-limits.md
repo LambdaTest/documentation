@@ -163,7 +163,7 @@ When a lease ends, `release_reason` on `lease_get` says why.
 A lease runs 30 minutes by default, can run up to 6 hours, and ends early after 10 idle minutes.
 
 :::note
-Limits on this page are not final and are subject to change. Where this page and the server disagree, the server is right: read `guide {topic: "limits"}`. For the limits that depend on your plan, see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/).
+Where this page and the server disagree, the server is right: read `guide {topic: "limits"}`. For the limits that depend on your plan, see [How do credits and plans work in TestMu Embody?](/support/docs/embody-credits-plans/).
 :::
 
 ### Lease time

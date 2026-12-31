@@ -18,10 +18,6 @@ canonical: https://www.testmuai.com/support/docs/embody-runners-overview/
 
 TestMu Embody runners are machines for GitHub Actions jobs. Each job gets a fresh machine that is deleted when the job ends. You pay for the minutes the job runs, from the same credits as sandboxes.
 
-:::note
-Runners are rolling out. Labels, images, credit rates and limits can change before launch.
-:::
-
 ## What Happens When a Job Starts
 
 ---
