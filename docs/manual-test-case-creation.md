@@ -75,7 +75,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-Test Manager streamlines the process of creating, managing, and editing test cases. It enables users to develop manual test cases, allowing efficient management of all testing activities from a single platform.
+To write a manual test case in Test Manager, open a project, create the case, add its steps and expected results, and file it in a folder. The filters described below help you find it again.
 
 ## Creating a Test Case
 

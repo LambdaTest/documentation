@@ -12,7 +12,7 @@ keywords:
 url: https://www.testmuai.com/support/docs/getting-started-with-flutter-dart-android-automation/
 site_name: TestMu AI
 slug: getting-started-with-flutter-dart-android-automation/
-canonical: https://www.testmuai.com/support/docs/getting-started-with-flutter-dart-android-automation//
+canonical: https://www.testmuai.com/support/docs/getting-started-with-flutter-dart-android-automation/
 ---
 
 import CodeBlock from '@theme/CodeBlock';
@@ -135,7 +135,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The flutter-testing-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "flutter-testing-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "flutter-testing-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -169,14 +169,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Upload Your Application",
-          "text": "Upload your android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\ --form 'appFile=@\"/Users/macuser/Downloads/sample-flutter-app.apk\"' \\ --form 'type=\"flutter-android\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"C:/Users/winuser/Downloads/proverbialandroid.apk\"\" --form \"type=\\\"flutter-android\\\"\"} Response of above cURL will be a JSON object containing the App URL of the format - `lt://APP123456789123456789123456789` and will be used in the last step.",
+          "text": "Upload your android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\ --form 'appFile=@\"/Users/macuser/Downloads/sample-flutter-app.apk\"' \\ --form 'type=\"flutter-android\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@C:/Users/winuser/Downloads/sample-flutter-app.apk\" --form \"type=\\\"flutter-android\\\"\"} Response of above cURL will be a JSON object containing the App URL of the format - `lt://APP123456789123456789123456789` and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/getting-started-with-flutter-dart-android-automation/#step-2-upload-your-application"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Uploading Test Suite",
-          "text": "Upload your test suite (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\ --form 'appFile=@\"/Users/macuser/Downloads/sample-flutter-testsuite.apk\"' \\ --form 'type=\"flutter-android\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"C:/Users/winuser/Downloads/proverbialandroid_expressotest.apk\"\" --form \"type=\\\"flutter-android\\\"\"} Response of above cURL will be a JSON object containing the App URL of the format - `lt://APP123456789123456789123456789` and will be used in the next step.",
+          "text": "Upload your test suite (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\ --form 'appFile=@\"/Users/macuser/Downloads/sample-flutter-testsuite.apk\"' \\ --form 'type=\"flutter-android\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@C:/Users/winuser/Downloads/sample-flutter-testsuite.apk\" --form \"type=\\\"flutter-android\\\"\"} Response of above cURL will be a JSON object containing the App URL of the format - `lt://APP123456789123456789123456789` and will be used in the next step.",
           "url": "https://www.testmuai.com/support/docs/getting-started-with-flutter-dart-android-automation/#step-3-uploading-test-suite"
         },
         {
@@ -198,9 +198,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 <RealDeviceTag value="Real Device" /> 
-Flutter, an open-source UI toolkit created by Google, is a popular choice among developers to build natively compiled applications for mobile, web, and desktop from a single codebase. With Dart as its programming language, Flutter enables fast development of beautiful apps with a highly productive, extensible and open-source set of features.
-
-In this guide, we will explore how to run Flutter Dart End-to-End (E2E) testing on an Android device using the <BrandName /> Real Device Cloud. By combining the capabilities of Flutter Dart and <BrandName />, you can ensure the proper functioning of your app across different devices and make your app more reliable and robust.
+To run a Flutter Dart test on a real Android device, build two APKs, one for the app and one for the tests, upload both to <BrandName />, and start the run with one API call. You need the Flutter SDK and your <BrandName /> credentials.
 
 ## Prerequisites for Getting Started
 
@@ -225,15 +223,15 @@ For testing, you need to build a Flutter app and test suite. You can create Flut
 
   ```java title="SampleTest.java"
   package com.example.lambdatestSampleApp;
-      import androidx.test.rule.SampleTestRule;
+      import androidx.test.rule.ActivityTestRule;
       import dev.flutter.plugins.integration_test.FlutterTestRunner;
       import org.junit.Rule;
       import org.junit.runner.RunWith;
-      import com.example.lambdatestSampleApp.Sample;
+      import com.example.lambdatestSampleApp.MainActivity;
       @RunWith(FlutterTestRunner.class)
       public class SampleTest {
         @Rule
-        public SampleTestRule<Sample> rule = new SampleTestRule<>(Sample.class, true, false);
+        public ActivityTestRule<MainActivity> rule = new ActivityTestRule<>(MainActivity.class, true, false);
       }
   ```
 
@@ -256,18 +254,18 @@ For testing, you need to build a Flutter app and test suite. You can create Flut
       }
    ```
 
-- Use the following `Gradle` commands to build an instrumentation `test.apk` file(test suite) using the `Sample.java` created in the `androidTest` directory as mentioned in step 1.
+- Use the following `Gradle` commands to build an instrumentation `test.apk` file(test suite) using the `SampleTest.java` file created in the `androidTest` directory as mentioned in step 1.
 
   <VerifiedTag value="Verified" />
 
-  ```java title="Terminal"
-  //Go to the android folder which contains the "gradlew" script used for building Android apps from the terminal
+  ```bash title="Terminal"
+  # Go to the android folder which contains the "gradlew" script used for building Android apps from the terminal
   pushd android
-  //Build an Android test APK (uses the Sample.java file created in step 1)
+  # Build an Android test APK (uses the SampleTest.java file created in step 1)
   ./gradlew app:assembleAndroidTest
-  //Build a debug APK by passing the integration test file
+  # Build a debug APK by passing the integration test file
   ./gradlew app:assembleDebug -Ptarget="INTEGRATION_TEST_FILE_PATH"
-  //Go back to the root of the project
+  # Go back to the root of the project
   popd
   ```
 
@@ -322,7 +320,7 @@ Upload your **android** application (.apk file) to the <BrandName /> servers usi
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"C:/Users/winuser/Downloads/proverbial_android.apk"" --form "type=\"flutter-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@C:/Users/winuser/Downloads/sample-flutter-app.apk" --form "type=\"flutter-android\""`}
   </CodeBlock>
 </div>
 
@@ -364,7 +362,7 @@ Upload your **test suite** (.apk file) to the <BrandName /> servers using our **
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"C:/Users/winuser/Downloads/proverbial_android_expressotest.apk"" --form "type=\"flutter-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@C:/Users/winuser/Downloads/sample-flutter-testsuite.apk" --form "type=\"flutter-android\""`}
   </CodeBlock>
 </div>
 
@@ -398,7 +396,7 @@ You will need base64 encoded authentication in order to execute your Espresso au
 Once you have uploaded your app and test suite, you need to you can execute your test by running the following command:
 
 :::info
-Make sure to enter your **basic authentication**, **app url** (generated in the first step) and **testSuite url** (generated in the second step) in the below command.
+Make sure to enter your **basic authentication**, **app url** (from the app upload step) and **testSuite url** (from the test suite upload step) in the below command.
 :::
 
 <VerifiedTag value="Verified" />
@@ -435,7 +433,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/f
     <CodeBlock className="lamguage-powershell">
 
 ```bash
-curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/flutter/android/build" --header "Content-Type: application/json" --header "Authorization: Basic <Enter the Auth here>" --data-raw "{\"app\" : \"lt://APP_ID\",\"testSuite\": \"lt://APP_ID\",\"device\" :  [\"Pixel 6-12\"], \"deviceLog\": true,\"network\": false,\"build\" : \"Sample-Flutter\"}"
+curl --location --request POST "https://mobile-api.lambdatest.com/framework/v1/flutter/android/build" --header "Content-Type: application/json" --header "Authorization: Basic <Enter the Auth here>" --data-raw "{\"app\" : \"lt://APP_ID\",\"testSuite\": \"lt://TestSuite_ID\",\"device\" :  [\"Pixel 6-12\"], \"deviceLog\": true,\"network\": false,\"build\" : \"Sample-Flutter\"}"
 ```
 
   </CodeBlock>
@@ -466,7 +464,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/f
     "queueTimeout": 10800,
     "testTimeout": 900,
     "deviceLog": true,
-    "build" : "Sample-Flutter",
+    "build" : "Sample-Flutter"
 }'
 ```
 :::note
@@ -490,7 +488,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/f
 --data-raw '{
     "app" : "app_id",
     "testSuite": "testsuite_id",
-    "device" :  ["Galaxy S22 5G-12"]
+    "device" :  ["Galaxy S22 5G-12"],
     "queueTimeout": 10800,
     "testTimeout": 900,
     "deviceLog": true,

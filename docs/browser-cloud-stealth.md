@@ -311,12 +311,8 @@ const session = await client.sessions.create({
 
 ## Testing Your Stealth Setup
 
-The TestMu AI Browser SDK includes a built-in test that visits the bot detection
-site `bot.sannysoft.com` with stealth ON and OFF, saving screenshots for visual
-comparison:
-
-Screenshots are saved to `test-output/`. Stealth ON shows green checks; stealth
-OFF shows red failures.
+To check your setup, open the bot detection site `bot.sannysoft.com` in two sessions, one with
+`stealthConfig` and one without, and save a screenshot of each. Compare the two screenshots.
 
 For what these checks look for and a CI-ready script, see [what browser fingerprinting checks](https://www.testmuai.com/blog/browser-fingerprinting/).
 
