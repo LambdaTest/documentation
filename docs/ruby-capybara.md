@@ -164,7 +164,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set Your Credentials",
-          "text": "Configure your credentials to connect to the TestMu AI Selenium Grid. Set TestMu AI Username and Access Key in environment variables. {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
+          "text": "Configure your credentials to connect to the TestMu AI Selenium Grid. Set TestMu AI Username and Access Key in environment variables. {`export LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/ruby-with-capybara-running-automation-scripts-on-testmu-selenium-grid/#step-2-set-your-credentials"
         },
         {
@@ -286,7 +286,7 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 ---
 Define browser, version, and OS settings for your test run.
 
-Open `config/single.config.yml` and set the browser, its version and the operating system. For parallel runs, edit `config/parallel.config.yml`, and name each browser with the `browserName` key. The sample file uses `browser`, which the code ignores, so it runs Chrome. The other grid options, such as `video` and `visual`, are in the `lt_options` hash in `features/support/lambdatest.rb`.
+Open `config/single.config.yml` and set the browser, its version and the operating system. For parallel runs, edit `config/parallel.config.yml`, and name each browser with the `browserName` key. The code starts `chrome`, `firefox` or `edge`, and runs Chrome for any other name. The sample file uses `browser`, which the code ignores, so it runs Chrome. The other grid options, such as `video` and `visual`, are in the `lt_options` hash in `features/support/lambdatest.rb`.
 
 <VerifiedTag value="Verified" />
 
