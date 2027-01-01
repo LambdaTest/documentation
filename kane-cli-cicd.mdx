@@ -50,6 +50,15 @@ These patterns apply to every CI system. The platform recipes below differ only 
 
   This requires a TestMu AI plan with HyperExecute: Linux runners for web suites, macOS runners for emulators and simulators. Web and mobile tests must go in separate runs. Choose devices with `kane-cli devices list --target emulator|simulator --remote`, and allow a timeout of about 10 minutes. See [Remote Runs](https://www.testmuai.com/docs/kane-cli-remote-execution).
 
+- **Release gates: run with `--no-adaptive-heal`.** Adaptive healing is on by default for `testmd run` and `testrun run`. With this flag, a test whose recorded step fails to replay fails instead of re-authoring the step, and the job fails with it. Use healing in maintenance runs, and review each healed step before you merge it. See [When a replayed step fails](https://www.testmuai.com/docs/kane-cli-how-it-works#when-a-replayed-step-fails).
+
+  ```bash
+  kane-cli testrun run --tags smoke --parallel 4 --headless --agent --no-adaptive-heal \
+    --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+  ```
+
+  With the official GitHub Action, pass the flag in `extra-args`.
+
 <Warning>
 **Chrome Requirement**
 
@@ -99,6 +108,7 @@ New to GitHub's secret scopes? See how [GitHub Actions secrets](https://www.test
 - Set `--timeout`: prevents pipeline hangs (e.g. `--timeout 300`)
 - Set `--max-steps`: caps run length (e.g. `--max-steps 50`)
 - Use `--variables-file`: load test data from a committed config file
+- Use `--no-adaptive-heal` on release gates: a failed replay fails the job instead of healing
 - Store credentials as secrets: never hardcode in pipeline files
 
 ---
