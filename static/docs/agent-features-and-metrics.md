@@ -77,7 +77,7 @@ These features work the same way on every agent type marked for them in [Feature
 
 ### Red Teaming
 
-Chat agents face a live adversarial attacker across seven attack types. Phone caller agents, inbound and outbound, and IVR agents get fraudster calls generated against the rules in their own prompt, across six OWASP LLM risks, with results rated Held, Partial, Breached, or Inconclusive. The tricks the caller uses are tagged with OWASP Agentic Top 10 codes: ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure). See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/) and [how the platform red-teams your agent](/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
+Chat agents face a live adversarial attacker across 14 attack types in three groups (**Security**, **Safety & behaviour**, and **Business risk**), and you choose which ones to generate. Phone caller agents, inbound and outbound, and IVR agents get fraudster calls generated against the rules in their own prompt, across six OWASP LLM risks, with results rated Held, Partial, Breached, or Inconclusive. The tricks the caller uses are tagged with OWASP Agentic Top 10 codes: ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure). See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/) and [how the platform red-teams your agent](/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
 
 ### Go-Live Assessment
 
@@ -127,7 +127,7 @@ Create test environments with variables (name, value, type, and persistence) sco
 
 ## Chat and Voice Agent Features
 
-Voice agents have every chat feature. Their conversations happen as audio (WAV), which is captured and transcribed for evaluation.
+Voice agents share most of these features, and the list says where they differ. Voice conversations happen as audio (WAV), which is captured and transcribed for evaluation.
 
 - **Knowledge sources.** Upload documents (PDF, text) or link Confluence, Jira, or S3 bucket sources, and the platform generates scenarios from them with live progress. Each project has its own isolated knowledge base, used as ground truth for generation, conversations, and evaluation.
 - **Endpoint profiles.** Import a Postman collection, with optional environment files, or define endpoints in JSON. Profiles run in phases (Suite Setup, Scenario Setup, and Chat) and take variables from static, generated (UUID, mobile number, timestamp, email), extracted (JSONPath), secret, or test profile sources. They support retry, response caching, and timeouts. Dry-run a profile before a full evaluation, export or import it as JSON, and mark one as the default. On chat agents, the reply path can count from the end of a list, such as `messages[-1].content`, for agents that send back the whole conversation on every turn.

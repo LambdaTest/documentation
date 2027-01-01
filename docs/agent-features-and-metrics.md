@@ -163,7 +163,7 @@ These features work the same way on every agent type marked for them in [Feature
 
 ### Red Teaming
 
-Chat agents face a live adversarial attacker across seven attack types. Phone caller agents, inbound and outbound, and IVR agents get fraudster calls generated against the rules in their own prompt, across six OWASP LLM risks, with results rated Held, Partial, Breached, or Inconclusive. The tricks the caller uses are tagged with OWASP Agentic Top 10 codes: ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure). See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/) and [how the platform red-teams your agent](/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
+Chat agents face a live adversarial attacker across 14 attack types in three groups (**Security**, **Safety & behaviour**, and **Business risk**), and you choose which ones to generate. Phone caller agents, inbound and outbound, and IVR agents get fraudster calls generated against the rules in their own prompt, across six OWASP LLM risks, with results rated Held, Partial, Breached, or Inconclusive. The tricks the caller uses are tagged with OWASP Agentic Top 10 codes: ASI03 (identity), ASI06 (made-up history), and ASI09 (fake approval or pressure). See [Red Teaming for Phone Caller and IVR Agents](/support/docs/phone-agent-red-teaming/) and [how the platform red-teams your agent](/support/docs/architecture-and-how-evaluation-works/#how-the-platform-red-teams-your-agent).
 
 ### Go-Live Assessment
 
