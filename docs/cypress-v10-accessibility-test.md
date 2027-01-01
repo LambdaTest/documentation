@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Execute and Monitor your Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "lambdatest-cypress-cli run"
+        "text": "npx lambdatest-cypress run"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -215,14 +215,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -304,7 +304,7 @@ Now execute your tests and visit the [Automation Dashboard](https://www.testmuai
 <VerifiedTag value="Verified" />
 
 ```bash
-lambdatest-cypress-cli run
+npx lambdatest-cypress run
 ```
 
 <img loading="lazy" src={require('../assets/images/accessibility-testing/cypress/cypressv10.png').default} alt="automation-dashboard" className="doc_img"/>

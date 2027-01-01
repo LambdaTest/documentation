@@ -193,7 +193,7 @@ className="doc_img"
 
 ## Allure Test Duration
 
-The `API Test Duration` widget provides insights into the average test duration for the test cases executed using the Allure report. This widget helps you to get an overview of the test duration and identify the test cases that require attention.
+The `Allure Test Duration` widget provides insights into the average test duration for the test cases executed using the Allure report. This widget helps you to get an overview of the test duration and identify the test cases that require attention.
 
 <img
 loading="lazy"

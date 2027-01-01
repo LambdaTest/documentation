@@ -90,7 +90,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "name": "A capabilities hash passing your browser and OS choices to the grid",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "caps = {\n  :browserName => \"chrome\",\n  :version     => \"latest\",\n  :platform    => \"Windows 10\",\n  :name        => \"Ruby Selenium Test\",\n  :build       => \"Ruby Selenium Build\",\n  :video       => true\n}"
+        "text": "lt_options = {\n  \"build\" => \"Ruby Selenium Build\",\n  \"name\" => \"Ruby Selenium Test\",\n  \"platformName\" => \"Windows 10\",\n  \"video\" => true\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -105,7 +105,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "name": "Set your browser and OS in the Capybara capabilities hash",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "@caps = {\n  \"browserName\" => \"chrome\",\n  \"browserVersion\" => \"latest\",\n  \"platformName\" => \"Windows 10\",\n  \"build\" => \"capybara-lambdatest\",\n  \"name\" => \"single-Test\"\n}"
+        "text": "common_caps:\n  \"build\": \"capybara-lambdatest\"\n  \"name\": \"single-Test\"\n\nbrowser_caps:\n  -\n    \"browserName\": \"chrome\"\n    \"version\": \"latest\"\n    \"platform\": \"Windows 11\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -185,19 +185,21 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 ## How the Sample Test Works
 ---
 
-Every framework below connects to the grid and passes your browser and OS choices through a capabilities hash:
+With Selenium 4, you connect to the grid and pass your browser and OS choices through an `LT:Options` hash:
 
 <VerifiedTag value="Verified" />
 
 ```ruby
-caps = {
-  :browserName => "chrome",
-  :version     => "latest",
-  :platform    => "Windows 10",
-  :name        => "Ruby Selenium Test",
-  :build       => "Ruby Selenium Build",
-  :video       => true
+lt_options = {
+  "build" => "Ruby Selenium Build",
+  "name" => "Ruby Selenium Test",
+  "platformName" => "Windows 10",
+  "video" => true
 }
+
+options = Selenium::WebDriver::Options.chrome
+options.browser_version = "latest"
+options.add_option('LT:Options', lt_options)
 ```
 
 What changes between frameworks is only how the test is structured and launched. That is what each tab covers.
@@ -228,18 +230,20 @@ git clone https://github.com/LambdaTest/Capybara-Cucumber-Ruby
 cd Capybara-Cucumber-Ruby
 ```
 
-2. Set your browser and OS in the capabilities hash:
+2. Set your browser and OS in `config/single.config.yml`:
 
 <VerifiedTag value="Verified" />
 
-```ruby
-@caps = {
-  "browserName" => "chrome",
-  "browserVersion" => "latest",
-  "platformName" => "Windows 10",
-  "build" => "capybara-lambdatest",
-  "name" => "single-Test"
-}
+```yaml title="config/single.config.yml"
+common_caps:
+  "build": "capybara-lambdatest"
+  "name": "single-Test"
+
+browser_caps:
+  -
+    "browserName": "chrome"
+    "version": "latest"
+    "platform": "Windows 11"
 ```
 
 3. Install the project dependencies:
@@ -276,7 +280,7 @@ git clone https://github.com/LambdaTest/RSpec-Selenium-Sample
 cd RSpec-Selenium-Sample
 ```
 
-2. Set your browser and OS in the config YAML.
+2. Set your browser and OS in `config/single.config.yml`, or in `config/parallel.config.yml` for parallel runs.
 3. Install the project dependencies:
 
 <VerifiedTag value="Verified" />
@@ -300,7 +304,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 <TabItem value="testunit" label="Test::Unit">
 
-Test::Unit runs a Ruby test file directly, with capabilities inline, and no Bundler task runner.
+Test::Unit runs a Ruby test file directly, with the browser and OS set in `config.conf`, and no Bundler task runner.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/Ruby-UnitTest-Selenium):
 
@@ -311,19 +315,17 @@ git clone https://github.com/LambdaTest/Ruby-UnitTest-Selenium
 cd Ruby-UnitTest-Selenium
 ```
 
-2. Set your browser and OS in the capabilities hash:
+2. Set your browser and OS in `config.conf`:
 
 <VerifiedTag value="Verified" />
 
-```ruby
-caps = {
-  :browserName => "chrome",
-  :browser_version => "latest",
-  :platform_name => "Windows 10",
-  :name => "UnitTest Sample Test",
-  :build => "UnitTest Selenium Build"
-}
+```text title="config.conf"
+LT_OPERATING_SYSTEM = Windows 10
+LT_BROWSER=chrome
+LT_BROWSER_VERSION=latest
 ```
+
+Environment variables with the same names win over this file.
 
 3. Install the project dependencies:
 
@@ -350,7 +352,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 ## View Your Results
 ---
 
-Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
+Your test results, including video and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). Set the `network` capability to `true` to add network logs.
 
 **Next steps:** If this is your first run, walk through [running your first Selenium test](/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](/support/docs/debugging-options/), and organize and [filter your Selenium tests](/support/docs/filter-your-selenium-tests/) as your suite grows.
 

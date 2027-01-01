@@ -95,7 +95,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "We have used the appId and testSuiteAppID here. (Manual Sharding)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: \"0.2\"\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nconcurrency: 2\n\nrunson: android\n\nautosplit: false\n\nreport: true #to generate reports\n\nframework:\n  name: android/espresso\n  args:\n    buildName: Espresso\n    video: true\n    deviceLog: true\n    artifacts: true #to generate artifacts\n\n    # highlight-next-line\n    appPath: proverbial_android.apk\n    # highlight-next-line\n    testSuitePath: proverbial_android_expressotest.apk # We have used the appPath and testSuitePath here. \n    # highlight-next-line\n    appId: lt://APP123456789\n    # highlight-next-line\n    testSuiteAppId: lt://APP123456789 # We have used the appId and testSuiteAppID here.\n    deviceSelectionStrategy: all\n    devices:\n      - Galaxy.*\n      - Pixel.*\n    shards:\n      mappings:\n        - name: shard1\n          strategy: class\n          values:\n            - com.lambdatest.proverbial.BrowserTest\n    # The strategy for this shard is based on \"class\".\n    # This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.\n        - name: shard2\n          strategy: package\n          values:\n            - com.lambdatest.proverbial\n    # The strategy for this shard is based on \"package\". \n    # This shard will run all tests that belong to the package com.lambdatest.proverbial.l.\n        - name: shard3\n          strategy: skipClass\n          values:\n            - com.lambdatest.proverbial.BrowserTest\n    # The strategy for this shard is to skip a specific class. \n    # This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.\n\njobLabel: ['HYP', 'Espresso', 'Manual Sharding']"
+        "text": "---\nversion: \"0.2\"\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nconcurrency: 2\n\nrunson: android\n\nautosplit: false\n\nreport: true #to generate reports\n\nframework:\n  name: android/espresso\n  args:\n    buildName: Espresso\n    video: true\n    deviceLog: true\n    artifacts: true #to generate artifacts\n\n    # highlight-next-line\n    appPath: proverbial_android.apk\n    # highlight-next-line\n    testSuitePath: proverbial_android_expressotest.apk # We have used the appPath and testSuitePath here. \n    # highlight-next-line\n    appId: lt://APP123456789\n    # highlight-next-line\n    testSuiteAppId: lt://APP123456789 # We have used the appId and testSuiteAppID here.\n    deviceSelectionStrategy: all\n    devices:\n      - Galaxy.*\n      - Pixel.*\n    shards:\n      mappings:\n        - name: shard1\n          strategy: class\n          values:\n            - com.lambdatest.proverbial.BrowserTest\n    # The strategy for this shard is based on \"class\".\n    # This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.\n        - name: shard2\n          strategy: package\n          values:\n            - com.lambdatest.proverbial\n    # The strategy for this shard is based on \"package\". \n    # This shard will run all tests that belong to the package com.lambdatest.proverbial.\n        - name: shard3\n          strategy: skipClass\n          values:\n            - com.lambdatest.proverbial.BrowserTest\n    # The strategy for this shard is to skip a specific class. \n    # This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.\n\njobLabel: ['HYP', 'Espresso', 'Manual Sharding']"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To generate artifacts for your Espresso tests, add the artifacts: true, and report: true flag in your YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "report: true\n\nframework:\n  name: \"android/espresso\"\n  args:\n    artifacts: true\n    ...//"
+        "text": "report: true\n\nframework:\n  name: \"android/espresso\"\n  args:\n    artifacts: true\n    # ... rest of your framework args"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -123,7 +123,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The espresso-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "espresso-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "espresso-skill/\n├── SKILL.md\n└── reference/\n    ├── advanced-patterns.md\n    ├── cloud-integration.md\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -164,7 +164,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Enter your local path of your android app instead of `` in the below cURL command. {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"\"\" -F \"name=\"sampleApp\"\" `} Response of above cURL will be a JSON object containing the App ID of the format - `` and will be used in the next step.",
+          "text": "Upload your android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Enter your local path of your android app instead of `` in the below cURL command. {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\" -F \"name=sampleApp\" `} Response of above cURL will be a JSON object containing the App ID of the format - `` and will be used in the next step.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-espresso-testing/#step-3-upload-your-application"
         },
         {
@@ -200,7 +200,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This page outlines how to execute your Espresso tests on HyperExecute with [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/)
+To run Espresso tests on HyperExecute, upload your Android app and test suite, put their IDs in a YAML 0.2 file with the devices you want, and start the job with the CLI.
 
 ## Prerequisites
 
@@ -261,14 +261,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -287,7 +287,7 @@ Enter your local path of your android app instead of `<YOUR_LOCAL_APP_PATH>` in 
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"<YOUR_LOCAL_APP_PATH>"" -F "name="sampleApp""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@<YOUR_LOCAL_APP_PATH>" -F "name=sampleApp"
 `}
 </CodeBlock>
 </div>
@@ -304,6 +304,12 @@ Here is an example cURL request to upload your app using our REST API:
 Enter your local path of your test suite app instead of `<YOUR_LOCAL_APP_PATH>` in the below cURL command.
 :::
 
+<div className="lambdatest__codeblock">
+<CodeBlock className="language-bash">
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@<YOUR_LOCAL_APP_PATH>" -F "type=espresso-android"
+`}
+</CodeBlock>
+</div>
 
 ## Step 5: Configure YAML in your Test Suite
 
@@ -424,7 +430,7 @@ jobLabel: ['HYP', 'Espresso', 'Manual Sharding']
 
 :::info info
 - The **uploadArtefact** flag is currently not available for Espresso framework tests.
-- To run **adb commands** in the **pre** and **post-steps**, include the following two flags in your YAML file: To execute it, you must have purchased an equivalent number of parallels for both HyperExecute and Real Device.
+- To run **adb commands** in the **pre** and **post-steps**, include the following two flags in your YAML file. To run it, you must have purchased an equivalent number of parallels for both HyperExecute and Real Device.
 
 <VerifiedTag value="Verified" />
 
@@ -499,12 +505,12 @@ The system intelligently determines the distribution of tests across devices, em
 - **When Shards are added :**
    - If you are using the `deviceSelectionStrategy: all`,then in that case all the specified shards will be executed on every device available.<br/>
 
-   - If you are using the `deviceSelectionStrategy: any`, then in that case all the specified shards will be executed on just one device from the provided list.<br/>
+   - If you are using the `deviceSelectionStrategy: any`, then each shard runs on one device from the list, not on every device.<br/>
 
 - **When Shards are not added :**
    - If you are using the `deviceSelectionStrategy: all`, then in that case the tests will be executed on all mentioned devices in `.yaml` based on the concurrency.  <br/>
 
-   - If you are using the `deviceSelectionStrategy: any`, then in that case all the specified tests will be executed on each device from the provided list, considering the concurrency setting. <br/>
+   - If you are using the `deviceSelectionStrategy: any`, then the tests are split into as many shards as your concurrency, and each shard runs on one device from the list. <br/>
 :::
 
 ## Conclusion
@@ -526,8 +532,9 @@ The espresso-skill package includes:
 espresso-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    ├── cloud-integration.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:

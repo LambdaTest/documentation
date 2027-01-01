@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "capabilities.SetCapability(\"visual\", true);\ncapabilities.SetCapability(\"smartUI.project\", \"Your_Project_Name\");\ncapabilities.SetCapability(\"smartUI.smartIgnore\", true);"
+        "text": "ltOptions.Add(\"visual\", true);\nltOptions.Add(\"smartUI.project\", \"Your_Project_Name\");\nltOptions.Add(\"smartUI.smartIgnore\", true);\nbrowserOptions.AddAdditionalOption(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -242,9 +242,10 @@ options.set_capability("LT:Options", lt_options)
 <TabItem value="csharp" label="C#">
 
 ```csharp
-capabilities.SetCapability("visual", true);
-capabilities.SetCapability("smartUI.project", "Your_Project_Name");
-capabilities.SetCapability("smartUI.smartIgnore", true);
+ltOptions.Add("visual", true);
+ltOptions.Add("smartUI.project", "Your_Project_Name");
+ltOptions.Add("smartUI.smartIgnore", true);
+browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 ```
 
 </TabItem>

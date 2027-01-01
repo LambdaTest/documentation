@@ -148,7 +148,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 * * *
 Vividus is a codeless test automation tool, developed with the aim to help testers perform automation testing for any application, test, or scenario, using a single tool and common language.
 
-<BrandName /> now integrates with the Vividus tool to help you execute automation tests on its cloud-based Selenium Grid. This <BrandName />-Vividus integration will help you perform cross-browser testing of your website, web app, or your mobile website, over 50,000+ real devices and 10,000+ browser/device combinations on <BrandName /> platform. This document is a comprehensive guide to help you understand how to integrate Vividus with your <BrandName /> account.
+<BrandName /> now integrates with the Vividus tool to help you execute automation tests on its cloud-based Selenium Grid. This <BrandName />-Vividus integration will help you perform cross-browser testing of your website, web app, or your mobile website, over 50,000 real devices and 10,000+ browser/device combinations on <BrandName /> platform. This document is a comprehensive guide to help you understand how to integrate Vividus with your <BrandName /> account.
 
 ## How To Setup Your <BrandName /> Account With Vividus?
 
@@ -160,7 +160,7 @@ Once you have your project set up using the Vividus tool, here's a step by step 
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```groovy
 implementation(group: 'org.vividus', name: 'vividus-plugin-lambdatest', version: vividusVersion)
 ```
 
@@ -168,11 +168,11 @@ implementation(group: 'org.vividus', name: 'vividus-plugin-lambdatest', version:
 
 <VerifiedTag value="Verified" />
 
-```javascript
-Next you need to add the TestMu AI cloud as the executing platform. To do so, open the configuration.properties file and add the below profile in it:
+```properties
+configuration.profiles=lambdatest/web,web/desktop/chrome
 ```
 
-3. Now you need to specify you <BrandName /> username and access key in the same configuration.properties file, using below syntax:
+3. Now you need to specify your <BrandName /> username and access key in the same configuration.properties file, using below syntax:
 
 <VerifiedTag value="Verified" />
 
@@ -199,12 +199,10 @@ For demo purpose, we have recorded a test scenario, which includes:
 
 <VerifiedTag value="Verified" />
 
-```javascript
-- Opening <a href="https://lambdatest.github.io/sample-todo-app/" rel="noopener" target="_blank">LambdaTest ToDo App</a>
+- Opening the [LambdaTest ToDo App](https://lambdatest.github.io/sample-todo-app/)
 - Check the first item in the list
 - Check the second item in the list
 - Add a new item in the list, with text "Yey, Let's add it to list".
-```
 
 * Use the below syntax to pass the desired capabilities:
 
@@ -212,19 +210,23 @@ For demo purpose, we have recorded a test scenario, which includes:
 
 ```javascript
 selenium.grid.capabilities.<capability>=<value>
+selenium.grid.capabilities.LT\:Options.<capability>=<value>
 ```
+
+Use the first form for standard names, such as `browserVersion`. Use the second form for <BrandName /> settings, such as `build`, `visual`, and `network`.
 
 For example, we have used the below desired capabilities for demo purpose:
 
 <VerifiedTag value="Verified" />
 
 ```javascript
-selenium.grid.capabilities.build=VividusDemo
-selenium.grid.capabilities.visual=true
-selenium.grid.capabilities.console=true
-selenium.grid.capabilities.network=true
-selenium.grid.capabilities.version=13.0
-selenium.grid.capabilities.platform=MacOS Big Sur
+selenium.grid.platform-name=macOS
+selenium.grid.platform-version=Big Sur
+selenium.grid.capabilities.browserVersion=latest
+selenium.grid.capabilities.LT\:Options.build=VividusDemo
+selenium.grid.capabilities.LT\:Options.visual=true
+selenium.grid.capabilities.LT\:Options.console=true
+selenium.grid.capabilities.LT\:Options.network=true
 ```
 
 > Note: If no browser version or OS capability is passed, it will take the latest version of the browser available on <BrandName /> platform, along with latest Windows OS version.
@@ -253,21 +255,21 @@ configuration.profiles=lambdatest/web,web/desktop/safari
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```bash
 ./gradlew runStories
 ```
 
-<img loading="lazy" src={require('../assets/images/vividus-integration/vividus.webp').default} alt="Run Tests Using <BrandName /> Vividus Integration" width="1242" height="473" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/vividus-integration/vividus.webp').default} alt="" width="1242" height="473" className="doc_img"/>
 
 * The test execution will then start, and you can see the same on the automation dashboard of your <BrandName /> account.
 
-<img loading="lazy" src={require('../assets/images/vividus-integration/vividus-1.webp').default} alt="<BrandName /> automation dashboard" width="1281" height="721" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/vividus-integration/vividus-1.webp').default} alt="" width="1281" height="721" className="doc_img"/>
 
 * Once the test is complete, you can view the test result on the automation dashboard by clicking on the test case. You can see and verify if the test has been passed or failed in the Automation Logs.
 
 <img loading="lazy" src={require('../assets/images/vividus-integration/vividus-2.webp').default} alt="Test Automation Logs" width="1281" height="721" className="doc_img"/>
 
-For each test executed overthe <BrandName /> platform, you can view logs, [mark bugs](/support/docs/filter-your-selenium-tests/#mark-as-bug), and do much more.
+For each test executed on the <BrandName /> platform, you can view logs, [mark bugs](/support/docs/filter-your-selenium-tests/#mark-as-bug), and do much more.
 
 ## Running Tests From Vividus In Parallel On <BrandName /> Platform
 
@@ -277,5 +279,5 @@ Parallel execution is available out of the box and limited only with machine res
 
 <img loading="lazy" src={require('../assets/images/vividus-integration/vividus-parallel.webp').default} alt="Test Suite Properties" width="1676" height="781" className="doc_img"/>
 
-> Congrats! You have successfully integrated the Vividus tool with your <BrandName /> account. Now run your test cases over the <BrandName />'s cloud-based Seleniunm Grid. If you come across any doubts or questions, reach out to us via our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24/7 chat support**</span> or mail us at support@testmuai.com. Happy testing! 🙂
+> Congrats! You have successfully integrated the Vividus tool with your <BrandName /> account. Now run your test cases over the <BrandName />'s cloud-based Selenium Grid. If you come across any doubts or questions, reach out to us via our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24/7 chat support**</span> or mail us at support@testmuai.com. Happy testing! 🙂
 

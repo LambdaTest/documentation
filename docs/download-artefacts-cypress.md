@@ -9,7 +9,7 @@ keywords:
   - download cypress artefacts testmu ai
   - cypress test artefacts
   - download cypress screenshots and videos
-  - lambdatest-artifacts folder
+  - lambdatest-artefacts folder
   - cypress downloads capability
 image: /assets/images/og-images/automation-testing-og.png
 url: https://www.testmuai.com/support/docs/download-artefacts-cypress/

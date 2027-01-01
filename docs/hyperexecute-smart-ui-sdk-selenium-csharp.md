@@ -165,7 +165,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This documentation will guide you step-by-step to execute the SmartUI SDK tests on the HyperExecute platform using **Selenium - C Sharp**
+Use these steps to run Selenium C# tests on HyperExecute with SmartUI SDK snapshots: get the sample project, add your SmartUI project token, configure the YAML file, and run the job.
 
 ## Prerequisites
 
@@ -197,7 +197,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 <!-- :::tip Sample repo
 
-Download or Clone the code sample for the Selenium - JavaScript framework from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or Clone the code sample for the Selenium C# project from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
 
 <a href="https://github.com/LambdaTest/hyperexecute-smartui-sdk-selenium-csharp" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -209,14 +209,14 @@ Download or Clone the code sample for the Selenium - JavaScript framework from t
 
 <VerifiedTag value="Verified" />
 
-```cs
+```xml
 <ItemGroup>
     <PackageReference Include="LambdaTest.Selenium.Driver" Version="1.0.1" />
 </ItemGroup>
 ```
 
 :::note
-You can check the latest version of [<BrandName />.Selenium.Driver]( https://www.nuget.org/packages/LambdaTest.Selenium.Driver) and update the latest version accordingly.
+You can check the latest version of [LambdaTest.Selenium.Driver](https://www.nuget.org/packages/LambdaTest.Selenium.Driver) and update the latest version accordingly.
 :::
 
 ### Configuring your Project
@@ -224,7 +224,7 @@ You can configure your project meta information from here, like build name, proj
 
 <VerifiedTag value="Verified" />
 
-```javascript title="LTCloudTest.cs"
+```csharp title="LTCloudTest.cs"
 var capabilities = new JObject {
     ["browserName"] = "Chrome",
     ["browserVersion"] = "latest",
@@ -243,11 +243,11 @@ var capabilities = new JObject {
 
 ### Adding SmartUI function to take screenshot
 
-You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below: 
+You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `SmartUISnapshot.CaptureSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below: 
   
 <VerifiedTag value="Verified" />
 
-```java title="LTCloudTest.cs"
+```csharp title="LTCloudTest.cs"
 using System;
 using System.Threading.Tasks;
 using OpenQA.Selenium;
@@ -311,14 +311,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 

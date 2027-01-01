@@ -88,7 +88,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Puppeteer Testing Of Locally Hosted Websites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "'use strict';\nconst { strict } = require('once');\nconst puppeteer = require('puppeteer');\nconst expect = require('chai').expect;\n\n(async () => {    \n    const capabilities = {\n        'browserName': 'Chrome',\n        'browserVersion': 'latest',\n        'LT:Options': {\n            'platform': 'Windows 10',\n            'build': 'puppeteer-build-1',\n            'name': 'My first Puppeteer test',\n            'resolution':'1366x768',\n            'user': process.env.LT_USERNAME || \"Your Username\",\n            'accessKey': process.env.LT_ACCESS_KEY || \"Your Access Key\",\n            'tunnel': false, // Add tunnel configuration if testing locally hosted webpage\n            'tunnelName': '' // Optional\n        }\n   };"
+        "text": "'use strict';\nconst puppeteer = require('puppeteer');\n\n(async () => {    \n    const capabilities = {\n        'browserName': 'Chrome',\n        'browserVersion': 'latest',\n        'LT:Options': {\n            'platform': 'Windows 10',\n            'build': 'puppeteer-build-1',\n            'name': 'My first Puppeteer test',\n            'resolution':'1366x768',\n            'user': process.env.LT_USERNAME || \"Your Username\",\n            'accessKey': process.env.LT_ACCESS_KEY || \"Your Access Key\",\n            'tunnel': true, // Routes the test through your tunnel\n            'tunnelName': 'your-tunnel-name' // The name you passed with --tunnelName\n        }\n    };\n\n    const browser = await puppeteer.connect({\n        browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`\n    });\n    const page = await browser.newPage();\n    await page.goto('http://localhost:3000'); // Your local URL\n    await browser.close();\n})();\n"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -128,7 +128,7 @@ Learn how to perform local testing using Puppeteer across real browsers and oper
 
 You can run Puppeteer testing of locally hosted websites and web apps via <BrandName /> tunnel binary.
 
-1. Clone the <BrandName />-Puppeteer repository on your system.
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer, then clone the [<BrandName />-Puppeteer repository](https://github.com/LambdaTest/puppeteer-sample) on your system and open the `puppeteer-sample` folder in a terminal.
 
 2. Install the npm dependencies.
 
@@ -145,8 +145,8 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -178,15 +178,15 @@ export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 
 8. In desired capability, add the capability `tunnel: true`.
 
-If multiple tunnels are running, you can add `tunnel` and `tunnel ID` capabilities.
+If multiple tunnels are running, you can add `tunnel` and `tunnelName` capabilities.
 
 <VerifiedTag value="Verified" />
 
 ```js
 'use strict';
-const { strict } = require('once');
+
 const puppeteer = require('puppeteer');
-const expect = require('chai').expect;
+
 
 (async () => {    
     const capabilities = {
@@ -199,11 +199,25 @@ const expect = require('chai').expect;
             'resolution':'1366x768',
             'user': process.env.LT_USERNAME || "Your Username",
             'accessKey': process.env.LT_ACCESS_KEY || "Your Access Key",
-            'tunnel': false, // Add tunnel configuration if testing locally hosted webpage
-            'tunnelName': '' // Optional
+            'tunnel': true, // Routes the test through your tunnel
+            'tunnelName': 'your-tunnel-name' // The name you passed with --tunnelName
         }
-   };
+    };
+
+    const browser = await puppeteer.connect({
+        browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`
+    });
+    const page = await browser.newPage();
+    await page.goto('http://localhost:3000'); // Your local URL
+    await browser.close();
+})();
    ```
+
+Save the code as `local-test.js` in the `puppeteer-sample` folder. With the tunnel and your local site running, start the test:
+
+```bash
+node local-test.js
+```
 
 You can view test reports for your local tests on the <BrandName /> automation dashboard.
 

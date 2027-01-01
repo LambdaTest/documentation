@@ -315,7 +315,7 @@ await smartuiSnapshot(driver, "Live Dashboard", {
 
 ```java title="Pass thresholds as a Map to smartuiSnapshot"
 // Screenshot using build/project-level thresholds (no override)
-SmartUISnapshot.smartuiSnapshot(driver, "Homepage");
+await SmartUISnapshot.CaptureSnapshot(driver, "Homepage");
 
 // Screenshot with a custom threshold for a dynamic page
 // highlight-start
@@ -347,9 +347,9 @@ driver.execute_script("smartui.takeScreenshot", options)
 </TabItem>
 <TabItem value="csharp" label="C#">
 
-```csharp title="Pass thresholds in a Dictionary to smartuiSnapshot"
+```csharp title="Pass thresholds in a Dictionary to CaptureSnapshot"
 // Screenshot using build/project-level thresholds (no override)
-SmartUISnapshot.smartuiSnapshot(driver, "Homepage");
+await SmartUISnapshot.CaptureSnapshot(driver, "Homepage");
 
 // Screenshot with a custom threshold for a dynamic page
 // highlight-start
@@ -367,7 +367,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "Live Dashboard", options);
 
 ```ruby title="Pass thresholds as a hash to smartui_snapshot"
 # Screenshot using build/project-level thresholds (no override)
-smartui_snapshot(driver, "Homepage")
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Homepage")
 
 # Screenshot with a custom threshold for a dynamic page
 # highlight-start

@@ -94,7 +94,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "Parallelism: 4 \nwinParallelism: 2 \nmacParallelism: 3"
+        "text": "parallelism: 4 \nwinParallelism: 2 \nmacParallelism: 3"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -108,28 +108,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testDiscovery:\n  type: raw\n  mode: remote\n  command: snooper --featureFilePaths=src/main//Features/ --frameWork=java "
+        "text": "testDiscovery:\n  type: raw\n  mode: remote\n  command: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testDiscovery:\n  type: raw\n  mode: remote\n  command: snooper --featureFilePaths=src/main//Features/ --frameWork=java \n    winCommand: snooper --featureFilePaths=src/main//Features/ --frameWork=java \n    macCommand: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java"
+        "text": "testDiscovery:\n  type: raw\n  mode: remote\n  command: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java\n  winCommand: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java\n  macCommand: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 7",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"win 10\"\n  winTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"win 10\"\n  macTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"Mac\"\n  linuxTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"linux\""
+        "text": "testRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"win 10\"\nwinTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"win 10\"\n  macTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"Mac\"\n  linuxTestRunnerCommand: mvn test -Dcucumber.options=\"$test\" -Dscenario=\"$test\" -DOs=\"linux\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "A sample YAML file used to run a job on Hybrid Strategy for your reference below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nrunson: ${matrix.os}\n\nautosplit: true\nconcurrency: 3\n\nmatrix:\n  os: [mac, win, linux]\nparallelism: 2\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\npre:\n  - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  macCommand: |\n    grep 'test name' xml/testng_mac.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\\x3e//g'\n  winCommand: | \n    grep 'test name' xml/testng_win.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\\x3e//g'\n  linuxCommand: |\n    grep 'test name' xml/testng_linux.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\\x3e//g' ${param}\n\nlinuxTestRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=./.m2 dependency:resolve -DselectedTests=$tests\nwinTestRunnerCommand: mvn test `-Dplatname=win `-Dmaven.repo.local=.m2 dependency:resolve `-DselectedTests=$tests\nmacTestRunnerCommand: mvn test -Dplatname=mac -Dmaven.repo.local=./.m2 dependency:resolve -DselectedTests=$tests\n\nretryOnFailure: false\nmaxRetries: 1\n\npost:\n  - cat yaml/${matrix.os}/testng_hyperexecute_matrix_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n  - name: XmlReports\n    path:\n      - target/surefire-reports/html/**\n\njobLabel: ['hybrid-mode']"
+        "text": "---\nversion: 0.1\nrunson: ${matrix.os}\n\nautosplit: true\nconcurrency: 3\n\nmatrix:\n  os: [mac, win, linux]\nparallelism: 2\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\npre:\n  - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  macCommand: |\n    grep 'test name' xml/testng_mac.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\\x3e//g'\n  winCommand: | \n    grep 'test name' xml/testng_win.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\\x3e//g'\n  linuxCommand: |\n    grep 'test name' xml/testng_linux.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\\x3e//g' ${param}\n\nlinuxTestRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir dependency:resolve -DselectedTests=$test\nwinTestRunnerCommand: mvn test `-Dplatname=win `-Dmaven.repo.local=.m2 dependency:resolve `-DselectedTests=$tests\nmacTestRunnerCommand: mvn test -Dplatname=mac -Dmaven.repo.local=./.m2 dependency:resolve -DselectedTests=$tests\n\nretryOnFailure: false\nmaxRetries: 1\n\npost:\n  - cat yaml/${matrix.os}/testng_hyperexecute_matrix_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n  - name: XmlReports\n    path:\n      - target/surefire-reports/html/**\n\njobLabel: ['hybrid-mode']"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -145,15 +145,15 @@ For Matrix jobs involving numerous combinations, execution time might be longer.
 - **Time-Saving Potential of Hybrid Approach :**
 The Hybrid Strategy is a time-saving solution for matrix-intensive jobs. By harnessing parallelism, you can expedite testing without compromising coverage.
 
-<img loading="lazy" src={require('../assets/images/hyperexecute/features/hybrid/hyp_hybrid.png').default} alt="Image"  className="doc_img" width="1232" height="534" style={{ width:'700px', height:'auto'}}/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/features/hybrid/hyp_hybrid.png').default} alt=""  className="doc_img" width="1232" height="534" style={{ width:'700px', height:'auto'}}/>
 
-Based on the above instructions passed as parameters in your [YAML](#sample-yaml-file) file, HyperExecute will now generate Virtual Machines.
+For example, with a matrix of two operating systems (Windows and Linux) and two browsers (Chrome and Firefox), HyperExecute generates these Virtual Machines.
 - 1 VM for Win + Chrome
 - 1 VM for Win + Firefox
 - 1 VM for Linux + Chrome
 - 1 VM for Linux + Firefox
 
-Now the given `parallelism` is 2, hence it will create the same set of the above combination, and since Hybrid Mode is the combination of Autosplit and Matrix method, HyperExecute will intelligently distribute tests over these Virtual Machines.
+If `parallelism` is 2, it creates that set twice, and since Hybrid Mode is the combination of Autosplit and Matrix method, HyperExecute will intelligently distribute tests over these Virtual Machines.
 
 ## Using Hybrid Strategy with HyperExecute
 
@@ -187,7 +187,7 @@ parallelism: 5
 <VerifiedTag value="Verified" />
 
 ```yaml
-Parallelism: 4 
+parallelism: 4 
 winParallelism: 2 
 macParallelism: 3
 ```
@@ -216,7 +216,7 @@ runson: ${matrix.os}
 testDiscovery:
   type: raw
   mode: remote
-  command: snooper --featureFilePaths=src/main//Features/ --frameWork=java 
+  command: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java
 ```
     
 - It can also be defined selectively for every platform. If you have not defined the `testDiscovery` command for a specific OS, then it takes the global value of the command.  
@@ -227,12 +227,12 @@ testDiscovery:
 testDiscovery:
   type: raw
   mode: remote
-  command: snooper --featureFilePaths=src/main//Features/ --frameWork=java 
-    winCommand: snooper --featureFilePaths=src/main//Features/ --frameWork=java 
-    macCommand: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java
+  command: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java
+  winCommand: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java
+  macCommand: snooper --featureFilePaths=src/main/**/Features/ --frameWork=java
 ```
         
-- In the example given above, the `testDiscovery` command for Linux will be: `snooper --featureFilePaths=src/main//Features/ --frameWork=java`  
+- In the example given above, the `testDiscovery` command for Linux will be: `snooper --featureFilePaths=src/main/**/Features/ --frameWork=java`  
               
 - **testRunnerCommand**: The `testRunnerCommand` tells the system how to run a single test entity in isolation. This entity could be a file, module, feature or scenario. It will run over each of the values extracted from the `testDiscovery` command.  
       
@@ -240,12 +240,14 @@ testDiscovery:
 
 ```yaml
 testRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="win 10"
-  winTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="win 10"
-  macTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="Mac"
-  linuxTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="linux"
+winTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="win 10"
+macTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="Mac"
+linuxTestRunnerCommand: mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="linux"
 ```
     
 -   If the `testRunnerCommand` is not defined for a particular OS, then it takes the global value of the parameter that is defined. In the example given above, if the `testRunnerCommand` was not defined for macOS, then it would have taken the value: `mvn test -Dcucumber.options="$test" -Dscenario="$test" -DOs="win 10"`
+
+> `cucumber.options` works up to Cucumber 5. On newer versions, use `cucumber.features`. See [HyperExecute Snooper](/support/docs/hyperexecute-snooper/).
 
 ### Sample YAML file
 
@@ -283,11 +285,11 @@ testDiscovery:
   winCommand: | 
     grep 'test name' xml/testng_win.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\x3e//g'
   linuxCommand: |
-    grep 'test name' xml/testng_linux.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\x3e//g' ${param}
+    grep 'test name' xml/testng_linux.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\x3e//g'
 
-linuxTestRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=./.m2 dependency:resolve -DselectedTests=$tests
-winTestRunnerCommand: mvn test `-Dplatname=win `-Dmaven.repo.local=.m2 dependency:resolve `-DselectedTests=$tests
-macTestRunnerCommand: mvn test -Dplatname=mac -Dmaven.repo.local=./.m2 dependency:resolve -DselectedTests=$tests
+linuxTestRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir dependency:resolve -DselectedTests=$test
+winTestRunnerCommand: mvn test `-Dplatname=win `-Dmaven.repo.local=m2_cache_dir dependency:resolve `-DselectedTests=$test
+macTestRunnerCommand: mvn test -Dplatname=mac -Dmaven.repo.local=m2_cache_dir dependency:resolve -DselectedTests=$test
 
 retryOnFailure: false
 maxRetries: 1

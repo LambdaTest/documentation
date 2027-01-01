@@ -164,9 +164,11 @@ const chrome = require("selenium-webdriver/chrome");
     project: "Timezone Test",
   };
 
+  options.set("LT:Options", ltOptions);
+
   const driver = await new Builder()
     .usingServer("https://hub.lambdatest.com/wd/hub")
-    .withCapabilities({ ...options.toJSON(), "LT:Options": ltOptions })
+    .withCapabilities(options)
     .build();
 
   await driver.get("https://example.com");
@@ -289,7 +291,7 @@ driver.quit
 
 ## Common Timezone Values
 ---
-Use these UTC offset strings with the `timezone` capability.
+Use these UTC offset strings with the `timezone` capability. The table gives standard time. A UTC offset does not follow daylight saving time, so where a region is on summer time, add one hour (New York in July is `UTC-04:00`).
 
 | Value | Region |
 |---|---|
@@ -299,7 +301,7 @@ Use these UTC offset strings with the `timezone` capability.
 | `UTC+01:00` | Berlin, Paris, Amsterdam |
 | `UTC+05:30` | Mumbai, Delhi, Bangalore |
 | `UTC+09:00` | Tokyo, Osaka |
-| `UTC+11:00` | Sydney, Melbourne |
+| `UTC+10:00` | Sydney, Melbourne |
 | `UTC+08:00` | Singapore, Hong Kong, Perth |
 | `UTC-03:00` | Sao Paulo, Buenos Aires |
 | `UTC+03:00` | Moscow, Istanbul |

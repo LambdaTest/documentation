@@ -116,7 +116,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure Your Test Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "@caps = {                       \n            \"browserName\"=>lt_browser, \n            \"browserVersion\"=>lt_browser_version, \n            \"platformName\"=>lt_os, \n            \"resolution\"=>lt_res, \n            \"build\"=>\"capybara-lambdatest\", \n            \"name\"=>\"single-Test-Jenkins\",\n            \"video\"=>true, \n            \"network\"=>true, \n            \"console\"=>true, \n            \"visual\"=>true \n        }  "
+        "text": "common_caps:\n  \"build\": \"capybara-lambdatest\"\n  \"name\": \"single-Test\"\n\nbrowser_caps:\n  -\n    \"browserName\": \"chrome\"\n    \"version\": \"latest\"\n    \"platform\": \"Windows 11\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -268,14 +268,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -286,23 +286,20 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 ---
 Define browser, version, and OS settings for your test run.
 
-In the test script, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object.
+Open `config/single.config.yml` and set the browser, its version and the operating system. For parallel runs, edit `config/parallel.config.yml`. The other grid options, such as `video` and `visual`, are in the `lt_options` hash in `features/support/lambdatest.rb`.
 
 <VerifiedTag value="Verified" />
 
-```ruby
-@caps = {                       
-            "browserName"=>lt_browser, 
-            "browserVersion"=>lt_browser_version, 
-            "platformName"=>lt_os, 
-            "resolution"=>lt_res, 
-            "build"=>"capybara-lambdatest", 
-            "name"=>"single-Test-Jenkins",
-            "video"=>true, 
-            "network"=>true, 
-            "console"=>true, 
-            "visual"=>true 
-        }  
+```yaml title="config/single.config.yml"
+common_caps:
+  "build": "capybara-lambdatest"
+  "name": "single-Test"
+
+browser_caps:
+  -
+    "browserName": "chrome"
+    "version": "latest"
+    "platform": "Windows 11"
 ```
 
 :::tip Capabilities Generator
@@ -334,7 +331,7 @@ Check the test output on the console and the TestMu AI dashboard.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to view your test results. The dashboard provides:
 
 - Text logs for each test step
-- Screenshots captured during execution
+- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
 - Video recordings of the full test session
 
 ## Run Capybara Tests Using Agent Skills

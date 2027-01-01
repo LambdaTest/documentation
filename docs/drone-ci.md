@@ -57,7 +57,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "drone testmu ai"
     ],
     "proficiencyLevel": "Beginner",
-    "dependencies": "A Git or GitHub repository on which you want to activate the CI pipeline; You need to download and install node.js and node package manager or npm. Use the below command to install node.js with homebrew.; If already installed, update it to the latest version, using the below command..",
+    "dependencies": "A Git or GitHub repository on which you want to activate the CI pipeline; You need to download and install node.js and node package manager or npm. Use the below command to install node.js with homebrew.; If already installed, update npm to the latest version, using the below command. ```bash npm install npm@latest -g ```.",
     "author": {
       "@type": "Organization",
       "@id": "https://www.testmuai.com/#organization",
@@ -97,14 +97,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For this, make a YAML configuration file as see shown below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "kind: pipeline\nname: Build\n\ntrigger:\n  event:\n  - push\n\nsteps: \n- name: Tunnel\n  image: lambdatest/tunnel\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - ls\n  - apt-get update && \\\n  - apt-get upgrade -y && \\\n  - apt-get install -y wget unzip\n  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip && \\ \n  - unzip LT_Linux.zip && \\\n  - rm LT_Linux.zip && \\\n  - chmod +x /LT\n  - ls\n  - /LT -user $USERNAME -key $PASSWORD &\n  \n- name: Test\n  image: node\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - export LT_USERNAME=$USERNAME\n  - export LT_ACCESS_KEY=$PASSWORD\n  - npm install"
+        "text": "kind: pipeline\nname: Build\n\ntrigger:\n  event:\n  - push\n\nsteps: \n- name: Tunnel\n  image: lambdatest/tunnel\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - ls\n  - apt-get update\\n  - apt-get upgrade -y && \\\n  - apt-get install -y wget unzip\n  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip && \\ \n  - unzip LT_Linux.zip && \\\n  - rm LT_Linux.zip && \\\n  - chmod +x /LT\n  - ls\n  - /LT -user $USERNAME -key $PASSWORD &\n  \n- name: Test\n  image: node\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - export LT_USERNAME=$USERNAME\n  - export LT_ACCESS_KEY=$PASSWORD\n  - npm install"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "kind: pipeline\nname: Build"
+        "text": "kind: pipeline\ntype: docker\nname: Build\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,7 +118,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "- name: Tunnel\n  image: lambdatest/tunnel\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - ls\n  - apt-get update && \\\n  - apt-get upgrade -y && \\\n  - apt-get install -y wget unzip\n  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip && \\ \n  - unzip LT_Linux.zip && \\\n  - rm LT_Linux.zip && \\\n  - chmod +x /LT\n  - ls\n  - /LT -user $USERNAME -key $PASSWORD &"
+        "text": "- name: Tunnel\n  image: lambdatest/tunnel\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - ls\n  - apt-get update\\n  - apt-get upgrade -y && \\\n  - apt-get install -y wget unzip\n  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip && \\ \n  - unzip LT_Linux.zip && \\\n  - rm LT_Linux.zip && \\\n  - chmod +x /LT\n  - ls\n  - /LT -user $USERNAME -key $PASSWORD &"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -155,7 +155,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Drone CI Integration with <BrandName />
 
-Drone CI is one of the most popular modern open-source CI/CD tools. It not only provides a continuous integration with your projects but also provides a distributed CI/CD pipeline, which is not possible with some other tools like Jenkins. So Drone is the first choice for many teams as it is a purely distributed, cloud-native, DevOps friendly, team-oriented, and highly scalable open-source CI/CD tool.
+Drone CI is one of the most popular modern open-source CI/CD tools. It runs each step of a pipeline in its own Docker container, and you describe the steps in a `.drone.yml` file in your repository.
 
 <BrandName /> now integrates with Drone CI to boost your go-to-market delivery. You can perform automated cross-browser testing with <BrandName /> to ensure seamless code render through an online Selenium grid. <BrandName /> provides 3000+ real browsers running through machines, on the cloud. You can perform automation testing in parallel with <BrandName />’s Selenium grid which in turn can help you to drastically trim down your test cycles.
 
@@ -173,11 +173,15 @@ In order to perform your tests with <BrandName />, you would need the below thin
 
     <VerifiedTag value="Verified" />
 
-    ```
+    ```bash
     $ brew install node
     ```
 
-    * If already installed, update it to the latest version, using the below command.
+    * If already installed, update npm to the latest version, using the below command.
+
+    ```bash
+    npm install npm@latest -g
+    ```
 
 For this article, we have cloned and used this [Github repository](https://github.com/LambdaTest/webdriverio-selenium-sample/blob/master/.drone.yml).
 
@@ -191,32 +195,32 @@ To activate and integrate your Github repository with Drone CI on <BrandName />,
 
 **Step 1:** Enter URL `https://drone.lambdatest.io/` on any browser.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/URL.webp').default} alt="Drone CI Integration" width="645" height="75" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/URL.webp').default} alt="" width="645" height="75" className="doc_img"/>
 
 **Step 2:** Authorize your GitHub account to access drone.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/Github.webp').default} alt="Drone CI Integration" width="526" height="805" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/Github.webp').default} alt="" width="526" height="805" className="doc_img"/>
 
 **Step 3:** Click on the Sync button to sync all the repositories.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/sync.webp').default} alt="Drone CI Integration" width="1024" height="104" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/sync.webp').default} alt="" width="1024" height="104" className="doc_img"/>
 
 **Step 4:** You will see the repository which you want to use after the sync is completed.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/synced.webp').default} alt="Drone CI Integration" width="1012" height="205" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/synced.webp').default} alt="" width="1012" height="205" className="doc_img"/>
 
 **Step 5:** You need to activate the repository for which you want to integrate Drone CI, by clicking on the Activate button.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/activate.webp').default} alt="Drone CI Integration" width="1012" height="205" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/activate.webp').default} alt="" width="1012" height="205" className="doc_img"/>
 
 You may not be able to activate it for CI/CD. (This is because the drone admin user is robot-lt and this user should be the admin of the repository to activate it for CI/CD). You can try by clicking on the repository and then clicking on the "Activate Repository" button.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/activate-repo.webp').default} alt="Drone CI Integration" width="1012" height="420" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/activate-repo.webp').default} alt="" width="1012" height="420" className="doc_img"/>
 
 ---
 After clicking on "Activate Repository," it might happen that the repository is not activated and states that "There was a problem"
 
-<img loading="lazy" src={require('../assets/images/drone-ci/repositery.webp').default} alt="Drone CI Integration" width="1023" height="351" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/repositery.webp').default} alt="" width="1023" height="351" className="doc_img"/>
 
 To resolve this error, kindly add the robot-lt user as admin of the repository and authorize it to make it activated or ask the owner of the repository to make it active.
 
@@ -224,11 +228,11 @@ To resolve this error, kindly add the robot-lt user as admin of the repository a
 
 **Step 6:** After enabling your repository, the Settings tab will appear. Check the Trusted checkbox in the Project Settings row (this might not occur if the OAuth is already trusted) and select the Private radio button in the Project visibility row and enter the name of your YAML configuration file (in which pipelines will be defined) in the text box in Configuration row. Here we have entered the ".drone.yml" file name, as we are integrating Drone CI.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/setting.webp').default} alt="Drone CI Integration" width="1012" height="484" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/setting.webp').default} alt="" width="1012" height="484" className="doc_img"/>
 
 **Step 7:** Add the Secrets that are required to execute the Drone CI. These secrets are sensitive information for the repository, such as passwords, tokens, keys, etc. You can add your own secrets in the repository secrets on the Drone server by using the drone-cli. Also, you can add these secrets from drone UI in the Settings as shown below.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/secret.webp').default} alt="Drone CI Integration" width="959" height="450" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/secret.webp').default} alt="" width="959" height="450" className="doc_img"/>
 
 (Note: Do not forget to check this allow pull request checkbox if you have any build step to be executed on the pull request.)
 
@@ -237,12 +241,13 @@ Congratulations!! Now you have successfully activated your repository for CI/CD.
 ## Running Tests Using Drone CI with <BrandName />
 
 
-Now we will see an example in which we will be creating a <BrandName /> Tunnel and install node in it. For this, make a YAML configuration file as see shown below:
+Now we will see an example in which we will be starting a <BrandName /> Tunnel in one step and installing the project's packages in the next. Create a YAML configuration file as shown below:
 
 <VerifiedTag value="Verified" />
 
-```
+```yaml
 kind: pipeline
+type: docker
 name: Build
 
 trigger:
@@ -252,6 +257,7 @@ trigger:
 steps: 
 - name: Tunnel
   image: lambdatest/tunnel
+  detach: true
   environment:
     PASSWORD:
       from_secret: LT_ACCESS_KEY
@@ -259,17 +265,17 @@ steps:
       from_secret: LT_USERNAME
   commands:
   - ls
-  - apt-get update && \
-  - apt-get upgrade -y && \
+  - apt-get update
+  - apt-get upgrade -y
   - apt-get install -y wget unzip
-  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip && \ 
-  - unzip LT_Linux.zip && \
-  - rm LT_Linux.zip && \
+  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip
+  - unzip LT_Linux.zip -d /
+  - rm LT_Linux.zip
   - chmod +x /LT
   - ls
-  - /LT -user $USERNAME -key $PASSWORD &
+  - /LT --user $USERNAME --key $PASSWORD
   
-- name: Test
+- name: SampleTest
   image: node
   environment:
     PASSWORD:
@@ -288,8 +294,9 @@ Let’s try to understand what’s written in this YAML file by deconstructing i
 
 <VerifiedTag value="Verified" />
 
-```
+```yaml
 kind: pipeline
+type: docker
 name: Build
 ```
 
@@ -299,13 +306,13 @@ We are making a docker pipeline so here the type defined will be docker. (Note: 
 
 <VerifiedTag value="Verified" />
 
-```
+```yaml
 trigger:
   event:
   - push
 ```
 
-Here the pipeline will be triggered when the event will be a push event received through the webhook. This can be changed to pull events, commit events, etc as well. (Note: To see the full list of ways and events to restrict over pipeline execution kindly refer to official documentation)
+Here the pipeline will be triggered when the event will be a push event received through the webhook. You can use other events, such as `pull_request` or `tag`. See [Triggers](https://docs.drone.io/pipeline/triggers/) in the Drone documentation for the full list.
 
 * Now we will be defining the pipeline steps by using the steps key in the YAML file. steps: Under this, our steps will be listed
 
@@ -313,9 +320,10 @@ Here the pipeline will be triggered when the event will be a push event received
 
 <VerifiedTag value="Verified" />
 
-```
+```text
 - name: Tunnel
   image: lambdatest/tunnel
+  detach: true
   environment:
     PASSWORD:
       from_secret: LT_ACCESS_KEY
@@ -323,24 +331,24 @@ Here the pipeline will be triggered when the event will be a push event received
       from_secret: LT_USERNAME
   commands:
   - ls
-  - apt-get update && \
-  - apt-get upgrade -y && \
+  - apt-get update
+  - apt-get upgrade -y
   - apt-get install -y wget unzip
-  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip && \ 
-  - unzip LT_Linux.zip && \
-  - rm LT_Linux.zip && \
+  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip
+  - unzip LT_Linux.zip -d /
+  - rm LT_Linux.zip
   - chmod +x /LT
   - ls
-  - /LT -user $USERNAME -key $PASSWORD &
+  - /LT --user $USERNAME --key $PASSWORD
 ```
 
-Here we are giving a name to our step, i.e. "Tunnel". Image is used for builder containers and commands are the steps to be executed to connect to the <BrandName /> Tunnel, build our source code, and make it executable. Here the LT_ACCESS_KEY and LT_USERNAME are fetched from Secrets.
+Here we are giving a name to our step, i.e. "Tunnel". Image is used for builder containers and commands are the steps to be executed to download and start the <BrandName /> Tunnel. `detach: true` keeps this step running in the background while the next steps run. Here the LT_ACCESS_KEY and LT_USERNAME are fetched from Secrets.
 
 **Step II:**
 
 <VerifiedTag value="Verified" />
 
-```
+```yaml
 - name: SampleTest
   image: node
   environment:
@@ -354,14 +362,14 @@ Here we are giving a name to our step, i.e. "Tunnel". Image is used for builder 
   - npm install
 ```
 
-In this step, we are just installing node on our <BrandName /> Tunnel.
+In this step, npm installs the packages that the project needs. To run the tests as well, add a test command, as shown in [Parallel Testing](#parallel-testing).
 
 ---
-Similarly, we can also write a Test to deploy our executable formed in the build step to s3 using the s3 plugin. (To see the full list of supported plugins and their documentation refer to this [link](https://docs.aws.amazon.com/s3/index.html).)
+Similarly, we can also write a Test to deploy our executable formed in the build step to s3 using the s3 plugin. (See the [Amazon S3 documentation](https://docs.aws.amazon.com/s3/index.html).)
 
 <VerifiedTag value="Verified" />
 
-```
+```yaml
 - name: upload
   image: plugins/s3
   settings:
@@ -388,17 +396,17 @@ Below is the step-by-step execution of the Drone CI pipeline.
 
 1. Edit the ".drone.yml" and add the code as discussed above.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/edit-drone-yml.webp').default} alt="Drone CI Integration" width="627" height="231" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/edit-drone-yml.webp').default} alt="" width="627" height="231" className="doc_img"/>
 
 2. Once the edit is complete, click on "Commit Changes" to save and commit the changes made. Drone CI is activated as soon as this step is done since we have used "push event" for triggering the Drone CI.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/commit.webp').default} alt="Drone CI Integration" width="1137" height="308" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/commit.webp').default} alt="" width="1137" height="308" className="doc_img"/>
 
-<img loading="lazy" src={require('../assets/images/drone-ci/select-repo.webp').default} alt="Drone CI Integration" width="1055" height="225" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/select-repo.webp').default} alt="" width="1055" height="225" className="doc_img"/>
 
 3. As soon as the Drone CI is triggered (through push event in this case), a new activity can be seen in the "ACTIVITY FEED" tab. The current status of this activity will be "running" or "executing".
 
-<img loading="lazy" src={require('../assets/images/drone-ci/pipeline-started.webp').default} alt="Drone CI Integration" width="627" height="181" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/pipeline-started.webp').default} alt="" width="627" height="181" className="doc_img"/>
 
 4. The series of execution of steps includes cloning, followed by the provided tests in the .drone.yml file. For example, we have provided two tests by name "Tunnel" and "SampleTest". Hence the series of steps to be executed will be:
 
@@ -406,7 +414,7 @@ Below is the step-by-step execution of the Drone CI pipeline.
     * Tunnel
     * SampleTest
 
-<img loading="lazy" src={require('../assets/images/drone-ci/steps.webp').default} alt="Drone CI Integration" width="963" height="347" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/steps.webp').default} alt="" width="963" height="347" className="doc_img"/>
 
 ---
 Drone provides functionality of default clone in its workspace, and we are using the same.
@@ -414,7 +422,7 @@ If you want to restrict the default clone in the pipeline and want to use your c
 
 <VerifiedTag value="Verified" />
 
-```
+```yaml
 clone:
     disable:  true
 ```
@@ -423,27 +431,27 @@ clone:
 
 5. Now based on the tests in the .drone.yml file, this activity can pass or fail. If passed, a green tick will appear on the left of the activity name. Else if failed, a red cross will appear instead, as shown below.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/activity-tab.webp').default} alt="Drone CI Integration" width="627" height="141" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/activity-tab.webp').default} alt="" width="627" height="141" className="doc_img"/>
 
 6. You can view the status and details about each activity by clicking on it. After opening an activity, you can click on any of the passed or failed test cases to view the log. For example, in the below image, we have clicked on the failed test "SampleTest" and its log has appeared on its right.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/failed-test.webp').default} alt="Drone CI Integration" width="1025" height="467" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/failed-test.webp').default} alt="" width="1025" height="467" className="doc_img"/>
 
 7. A successful activity will have a green tick on its left in the ACTIVITY FEED as well on the left of each step and tests.
 
-<img loading="lazy" src={require('../assets/images/drone-ci/passed-tests.webp').default} alt="Drone CI Integration" width="627" height="291" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/passed-tests.webp').default} alt="" width="627" height="291" className="doc_img"/>
 
 ## Parallel Testing
 
-Parallel Testing is one of the most demanding features of <BrandName /> Selenium Grid. By parallel testing, you can run more than one test case, simultaneously. This means that Parallel testing would allow you to execute numerous automation test cases altogether. So you execute a single test scenario across different browsers or could run different test scenarios across the same browser but with different browser versions. This would significantly trim down the time taken on your cross-browser testing activities. For running test in parallel, add the below command when you update the pipeline’s yaml file, i.e. `.drone.yml file`.
+Parallel Testing is one of the most demanding features of <BrandName /> Selenium Grid. By parallel testing, you can run more than one test case, simultaneously. This means that Parallel testing would allow you to execute numerous automation test cases altogether. So you execute a single test scenario across different browsers or could run different test scenarios across the same browser but with different browser versions. This would significantly trim down the time taken on your cross-browser testing activities. To run the sample project's parallel test, add this command to the `SampleTest` step in your `.drone.yml` file. To run its single, parallel and multiple tests one after another, use `npm test` instead.
 
 <VerifiedTag value="Verified" />
 
-```
-npm test
+```bash
+npm run parallel
 ```
 
-<img loading="lazy" src={require('../assets/images/drone-ci/Parallel-Drone-CI.webp').default} alt="Drone CI Integration" width="627" height="241" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/drone-ci/Parallel-Drone-CI.webp').default} alt="" width="627" height="241" className="doc_img"/>
 
 Deploy your code in a reliable manner at scale using Drone CI integration with <BrandName />, and ensure it looks robust across every browser to provide a seamless user experience to all your visitors. Happy Testing!
 

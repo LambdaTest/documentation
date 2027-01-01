@@ -90,6 +90,8 @@ These use cases cover API testing end to end: verifying that a service is alive,
 
 Each one runs as a single `kane-cli run "..."` command. Kane CLI opens a real browser session, performs the described navigation and API calls, evaluates your assertions, and prints a live step-by-step log together with a plain-language pass or fail summary. Every successful run can be saved as a structured, rerunnable test case inside KaneAI Test Manager.
 
+The instruction sits inside double quotes, so a double quote in a JSON body is written as `\"`. This works in bash, zsh and Windows Command Prompt.
+
 ## Smoke Test an Endpoint
 
 <img loading="lazy" src="/support/assets/images/kane-cli/sketchnotes/smoke-test-an-endpoint.svg" alt="Smoke testing an endpoint: a single plain-English kane-cli run command calls GET /health and asserts both the 200 status and the 'ok' field in the response body" className="doc_img img_center" width="1000" height="563" />
@@ -119,7 +121,7 @@ Many APIs require you to log in first and then use the returned token to call a 
 <source src="https://assets.testmuai.com/resources/videos/kane-cli/use-cases/auth-token-chaining.mp4" type="video/mp4" />
 </video>
 
-1. Run `kane-cli run "Open [your site], then send a POST request to /api/health/login with JSON body {"email":"...","password":"..."}"`.
+1. Run `kane-cli run "Open [your site], then send a POST request to /api/health/login with JSON body {\"email\":\"...\",\"password\":\"...\"}"`.
 2. Assert the login worked and capture the token, for example `confirm the response status is 200 and the token is non-empty`.
 3. Chain the next request using that captured token, for example `then send a GET request to /api/health/doctors with an Authorization header of 'Bearer ' plus that token`.
 4. Add a final assertion on the protected response, for example `confirm it returns 200`.
@@ -154,7 +156,7 @@ Some endpoints apply computed business rules rather than just storing data, for 
 <source src="https://assets.testmuai.com/resources/videos/kane-cli/use-cases/server-side-business-logic.mp4" type="video/mp4" />
 </video>
 
-1. Run `kane-cli run "Open [your site], then send a POST request to /api/health/consult with header Content-Type: application/json and this raw JSON body: {"symptom":"itchy skin rash and acne","phone":"9876543210"}"`.
+1. Run `kane-cli run "Open [your site], then send a POST request to /api/health/consult with header Content-Type: application/json and this raw JSON body: {\"symptom\":\"itchy skin rash and acne\",\"phone\":\"9876543210\"}"`.
 2. Assert the request was accepted, for example `confirm the response status is 201`.
 3. Assert the resulting record status, for example `the status field is 'booked'`.
 4. Assert the computed business outcome, for example `the specialty field is 'Dermatologist'`.
@@ -172,7 +174,7 @@ Good API coverage also proves that invalid requests are correctly rejected rathe
 <source src="https://assets.testmuai.com/resources/videos/kane-cli/use-cases/negative-path-testing-401.mp4" type="video/mp4" />
 </video>
 
-1. Run `kane-cli run "Open [your site], then send a POST request to /api/insurance/login with header Content-Type: application/json and this raw JSON body: {"email":"notauser@example.com","password":"x"}"`.
+1. Run `kane-cli run "Open [your site], then send a POST request to /api/insurance/login with header Content-Type: application/json and this raw JSON body: {\"email\":\"notauser@example.com\",\"password\":\"x\"}"`.
 2. Add the negative assertion, for example `confirm the request is rejected with response status 401 and the error field is 'invalid credentials'`.
 3. Run the command. Kane CLI sends the deliberately invalid payload and checks that the API rejects it instead of returning a success response.
 4. Review the summary, which confirms the rejection happened with the expected status code and error message.
@@ -215,6 +217,8 @@ If you already have a working curl command from Postman, documentation, or a tea
      -d '{"mobile":"9876543210","amount":299,"type":"prepaid"}'
    ```
 
+   Inside `kane-cli run "..."`, write each double quote of the curl command as `\"`, for example `-d '{\"mobile\":\"9876543210\"}'`.
+
 3. Append your assertions in plain English right after the curl command, for example `confirm the response status is 201, the status field is 'success', and the amount is 299`.
 4. Run the command. Kane CLI parses the curl syntax, executes the identical request, and layers structured assertions on top of it.
 5. Review the pass or fail summary and the generated test case, which is now stored in KaneAI Test Manager as a maintainable, rerunnable test instead of a one-off curl snippet.
@@ -229,9 +233,9 @@ Boundary testing checks both sides of a validation rule in one flow: an invalid 
 <source src="https://assets.testmuai.com/resources/videos/kane-cli/use-cases/input-validation-boundaries.mp4" type="video/mp4" />
 </video>
 
-1. Run `kane-cli run "Open [your site], then send a POST request to /api/gov/report with header Content-Type: application/json and this raw JSON body: {"category":"identity-theft","details":"too short"}"`.
+1. Run `kane-cli run "Open [your site], then send a POST request to /api/gov/report with header Content-Type: application/json and this raw JSON body: {\"category\":\"identity-theft\",\"details\":\"too short\"}"`.
 2. Assert the rejection, for example `confirm it is rejected with response status 400 and an error mentioning min 10 chars`.
-3. Chain a second request in the same command with a corrected payload, for example `then send a POST request to the same endpoint with header Content-Type: application/json and this raw JSON body: {"category":"identity-theft","details":"a longer, valid description of the issue"}`.
+3. Chain a second request in the same command with a corrected payload, for example `then send a POST request to the same endpoint with header Content-Type: application/json and this raw JSON body: {\"category\":\"identity-theft\",\"details\":\"a longer, valid description of the issue\"}`.
 4. Assert the success, for example `confirm the response status is 201 and the status field is 'received'`.
 5. Run the command. Kane CLI sends the invalid request first, confirms it is rejected, then immediately sends the corrected request and confirms it succeeds.
 6. Check the summary to confirm the API enforces the validation boundary correctly in both directions, catching cases where validation is too strict or missing entirely.
@@ -265,7 +269,7 @@ A very common real-world flow is searching or filtering a catalog and then perfo
 
 1. Run `kane-cli run "Open [your site], then send a GET request to /api/stream/titles?genre=Comedy"`.
 2. Assert on the filtered results, for example `confirm the response status is 200, the count is 8, and the titles include the id 'Friends'`.
-3. Chain an action on the specific result, for example `then send a POST request to /api/stream/play with a JSON body of {"titleId":"Friends"}`.
+3. Chain an action on the specific result, for example `then send a POST request to /api/stream/play with a JSON body of {\"titleId\":\"Friends\"}`.
 4. Assert the outcome of the action, for example `confirm the response status is 201, the status field is 'playing', the title is 'FRIENDS', and the sessionId starts with 'PLAY-'`.
 5. Run the command. Kane CLI filters the catalog first, confirms the target item is present in the results, then performs and validates the follow-up action.
 6. Review the generated test case, which is a useful pattern for validating any search-then-select flow such as streaming, e-commerce, or bookings.

@@ -81,7 +81,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Before integrating Google Cloud CI with TestMu AI, make sure you have the following things",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "    set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n    set LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\n    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -95,14 +95,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Running Parallel Test Via Google Cloud CI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "steps:\n- name: gcr.io/cloud-builders/docker\n  args: ['run' , '-d', '--name=lt', '--network=cloudbuild', 'lambdatest/tunnel', '--user', '${_LT_USERNAME}', '--key', '${_LT_ACCESS_KEY}', '--tunnelName', 'GCloud', '--infoAPIPort', '15000','--load-balanced']\n- name: curlimages/curl\n  args: ['-s', '--retry-connrefused', '--connect-timeout', '5', '--max-time', '5', '--retry', '30', '--retry-delay', '2', '--retry-max-time', '60', 'http://lt:15000/api/v1.0/info']\n- name: 'ubuntu'\n  args: ['sleep', '20']\n- name: 'bash'\n  args: ['ls']\n- name: 'maven'\n  entrypoint: 'mvn'\n  args: ['test', '-P', 'parallel']\n  env:\n  - 'LT_USERNAME=${_LT_USERNAME}'\n  - 'LT_ACCESS_KEY=${_LT_ACCESS_KEY}'"
+        "text": "steps:\n- name: gcr.io/cloud-builders/docker\n  args: ['run' , '-d', '--name=lt', '--network=cloudbuild', 'lambdatest/tunnel', '--user', '${_LT_USERNAME}', '--key', '${_LT_ACCESS_KEY}', '--tunnelName', 'GCloud', '--infoAPIPort', '15000','--load-balanced']\n- name: curlimages/curl\n  args: ['-s', '--retry-connrefused', '--connect-timeout', '5', '--max-time', '5', '--retry', '30', '--retry-delay', '2', '--retry-max-time', '60', 'http://lt:15000/api/v1.0/info']\n- name: 'ubuntu'\n  args: ['sleep', '20']\n- name: 'bash'\n  args: ['ls']\n- name: 'maven'\n  entrypoint: 'mvn'\n  args: ['test', '-Dsuite=parallel.xml']\n  env:\n  - 'LT_USERNAME=${_LT_USERNAME}'\n  - 'LT_ACCESS_KEY=${_LT_ACCESS_KEY}'"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Running Local Test Via Google Cloud CI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "steps:\n- name: gcr.io/cloud-builders/docker\n  args: ['run' , '-d', '--name=lt', '--network=cloudbuild', 'lambdatest/tunnel', '--user', '${_LT_USERNAME}', '--key', '${_LT_ACCESS_KEY}', '--tunnelName', 'GCloud', '--infoAPIPort', '15000','--load-balanced']\n- name: curlimages/curl\n  args: ['-s', '--retry-connrefused', '--connect-timeout', '5', '--max-time', '5', '--retry', '30', '--retry-delay', '2', '--retry-max-time', '60', 'http://lt:15000/api/v1.0/info']\n- name: 'ubuntu'\n  args: ['sleep', '20']\n- name: 'bash'\n  args: ['ls']\n- name: 'maven'\n  entrypoint: 'mvn'\n  args: ['test', '-P', 'local']\n  env:\n  - 'LT_USERNAME=${_LT_USERNAME}'\n  - 'LT_ACCESS_KEY=${_LT_ACCESS_KEY}'"
+        "text": "steps:\n- name: gcr.io/cloud-builders/docker\n  args: ['run' , '-d', '--name=lt', '--network=cloudbuild', 'lambdatest/tunnel', '--user', '${_LT_USERNAME}', '--key', '${_LT_ACCESS_KEY}', '--tunnelName', 'GCloud', '--infoAPIPort', '15000','--load-balanced']\n- name: curlimages/curl\n  args: ['-s', '--retry-connrefused', '--connect-timeout', '5', '--max-time', '5', '--retry', '30', '--retry-delay', '2', '--retry-max-time', '60', 'http://lt:15000/api/v1.0/info']\n- name: 'ubuntu'\n  args: ['sleep', '20']\n- name: 'bash'\n  args: ['ls']\n- name: 'maven'\n  entrypoint: 'mvn'\n  args: ['test', '-Dsuite=single.xml']\n  env:\n  - 'LT_USERNAME=${_LT_USERNAME}'\n  - 'LT_ACCESS_KEY=${_LT_ACCESS_KEY}'"
       }
     ],
     "dateModified": "2026-08-14T19:24:28+05:30"
@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 Google Cloud Platform is one of the market’s leading public cloud providers and offers a variety of management services. Google Cloud Build and Google Cloud Run are two Google Cloud services that use pipelines to automate builds and deployments.
 
-Integrate your Selenium test suites with Google Cloud CI and perform automated cross-browser testing on [online Selenium Grid](https://www.testmuai.com/selenium-automation/) over 10,000+ browser/device combinations. With this integration, you can also perform local testing of locally or privately hosted projects and Parallel testing to cut short test execution cycles and achieve faster go-to-market delivery.
+Integrate your Selenium test suites with Google Cloud CI and perform automated cross-browser testing on [online Selenium Grid](https://www.testmuai.com/selenium-automation/) over 10,000 browser/device combinations. With this integration, you can also perform local testing of locally or privately hosted projects and Parallel testing to cut short test execution cycles and achieve faster go-to-market delivery.
 
 ## Prerequisites
 ***
@@ -130,8 +130,8 @@ Before integrating Google Cloud CI with <BrandName />, make sure you have the fo
     <VerifiedTag value="Verified" />
 
     ```
-    set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-    set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
     ```
 
 *   **For Mac/Linux:**
@@ -206,7 +206,7 @@ You can also view the detailed insights of your test execution on [<BrandName />
 
 * * *
 
-To run parallel tests on <BrandName /> cloud, you will need to make minor tweaks in `cloudbuild.yml` file.
+To run parallel tests on <BrandName /> cloud, you will need to make minor tweaks in `cloudbuild.yaml` file.
 
 <VerifiedTag value="Verified" />
 
@@ -222,7 +222,7 @@ steps:
   args: ['ls']
 - name: 'maven'
   entrypoint: 'mvn'
-  args: ['test', '-P', 'parallel']
+  args: ['test', '-Dsuite=parallel.xml']
   env:
   - 'LT_USERNAME=${_LT_USERNAME}'
   - 'LT_ACCESS_KEY=${_LT_ACCESS_KEY}'
@@ -230,7 +230,7 @@ steps:
 
 In the above YAML code, you need to add the following command to **args**.
 
-`mvn test -P parallel`
+`mvn test -Dsuite=parallel.xml`
 
 Below is the screenshot of the above-executed parallel tests. 
 
@@ -256,7 +256,7 @@ steps:
   args: ['ls']
 - name: 'maven'
   entrypoint: 'mvn'
-  args: ['test', '-P', 'local']
+  args: ['test', '-Dsuite=single.xml']
   env:
   - 'LT_USERNAME=${_LT_USERNAME}'
   - 'LT_ACCESS_KEY=${_LT_ACCESS_KEY}'
@@ -264,7 +264,7 @@ steps:
 
 Add the below command to **args**.
 
-`mvn test -P local`
+`mvn test -Dsuite=single.xml`
 
 Below is the screenshot of the above-executed local tests. 
 
