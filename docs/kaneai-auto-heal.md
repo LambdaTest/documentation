@@ -127,9 +127,11 @@ The core logic of Auto-Heal integrates several sophisticated systems working in 
    - Any command that requires the use of an element locator, such as **Click**, **Type**, or **Hover**, falls under the purview of auto-heal.
 
 
-## Human-in-the-loop review & approval
+## Does an Auto-Heal Change Need Approval?
 
-Self-heal and agent-driven test modifications are surfaced for human review before they become permanent. When KaneAI adapts a locator or refactors a step, the change is captured with a before/after diff and an attributed audit-log entry. A reviewer can accept, reject, or edit the adaptation from the test summary; changes are never silently committed. Confidence-scored element matching automatically blocks low-confidence actions, and every accepted or rejected modification is recorded in Audit Logs for compliance.
+No. Auto-Heal finds or rebuilds a locator for the same element while the test runs. It changes nothing in your saved test and creates no version, so there is nothing to review or approve.
+
+Review applies to **Adaptive Heal** and **Dynamic Test**, which re-author objectives and save the result as a new version of the test case. By default, that version waits as a draft in **Version History** until you approve or decline it. If you turn on [Auto-approve changes](/support/docs/kaneai-healing-and-dynamic-test/#auto-approve-changes), it becomes the current version immediately. See [Reviewing a change](/support/docs/kaneai-healing-and-dynamic-test/#reviewing-a-change).
 
 
 ## Benefits of Auto-Heal
@@ -170,7 +172,7 @@ The video walkthrough explains:
 
 ## Related Docs
 
-- [Selenium Auto Healing](/support/docs/auto-healing/):Auto-heal for Selenium web automation tests
-- [Playwright Auto Healing](/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
-- [Smart Heal for Appium](/support/docs/smart-heal-appium/):AI-powered self-healing for mobile app automation on real devices
-- [Auto Healing in HyperExecute](/support/docs/hyperexecute-auto-healing/):Auto-heal for tests executed via HyperExecute
+- [Selenium Auto Healing](/support/docs/auto-healing/): Auto-heal for Selenium web automation tests
+- [Playwright Auto Healing](/support/docs/playwright-auto-healing/): Auto-heal for Playwright web automation tests
+- [Smart Heal for Appium](/support/docs/smart-heal-appium/): AI-powered self-healing for mobile app automation on real devices
+- [Auto Healing in HyperExecute](/support/docs/hyperexecute-auto-healing/): Auto-heal for tests executed via HyperExecute

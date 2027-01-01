@@ -7,7 +7,7 @@
 KaneAI, the GenAI Native testing assistant from TestMu AI, generates automation test scripts across multiple languages and frameworks using natural language instructions. When these scripts are executed via **HyperExecute**, TestMu AI’s high-performance test orchestration platform, they come with an added layer of reliability: the **Auto-Heal** feature.
 
 **Auto-Heal is not Adaptive Heal**
-Auto-Heal repairs a broken **element locator** at runtime and creates no version. [Adaptive Heal](/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal) re-authors the whole **objective** that contains the failing step, and every objective after it. It runs only when an objective fails to replay, and records the change as a version you can approve or decline. The two are separate features.
+Auto-Heal repairs a broken **element locator** at runtime and creates no version. [Adaptive Heal](https://www.testmuai.com/support/docs/kaneai-healing-and-dynamic-test/#adaptive-heal) re-authors the whole **objective** that contains the failing step, and every objective after it. It runs only when an objective fails to replay, and records the change as a version you can approve or decline. The two are separate features.
 
 Instead of failing the test the moment a locator breaks, KaneAI finds a new locator at runtime by re-using the original natural language instruction that generated the step. KaneAI generates these scripts across multiple languages and frameworks from natural language instructions, and Auto-Heal adds a runtime reliability layer on top.
 
@@ -41,9 +41,11 @@ The core logic of Auto-Heal integrates several sophisticated systems working in 
 4. **Scope of Auto-Heal:**
    - Any command that requires the use of an element locator, such as **Click**, **Type**, or **Hover**, falls under the purview of auto-heal.
 
-## Human-in-the-loop review & approval
+## Does an Auto-Heal Change Need Approval?
 
-Self-heal and agent-driven test modifications are surfaced for human review before they become permanent. When KaneAI adapts a locator or refactors a step, the change is captured with a before/after diff and an attributed audit-log entry. A reviewer can accept, reject, or edit the adaptation from the test summary; changes are never silently committed. Confidence-scored element matching automatically blocks low-confidence actions, and every accepted or rejected modification is recorded in Audit Logs for compliance.
+No. Auto-Heal finds or rebuilds a locator for the same element while the test runs. It changes nothing in your saved test and creates no version, so there is nothing to review or approve.
+
+Review applies to **Adaptive Heal** and **Dynamic Test**, which re-author objectives and save the result as a new version of the test case. By default, that version waits as a draft in **Version History** until you approve or decline it. If you turn on [Auto-approve changes](https://www.testmuai.com/support/docs/kaneai-healing-and-dynamic-test/#auto-approve-changes), it becomes the current version immediately. See [Reviewing a change](https://www.testmuai.com/support/docs/kaneai-healing-and-dynamic-test/#reviewing-a-change).
 
 ## Benefits of Auto-Heal
 
@@ -81,7 +83,7 @@ The video walkthrough explains:
 
 ## Related Docs
 
-- [Selenium Auto Healing](/support/docs/auto-healing/):Auto-heal for Selenium web automation tests
-- [Playwright Auto Healing](/support/docs/playwright-auto-healing/):Auto-heal for Playwright web automation tests
-- [Smart Heal for Appium](/support/docs/smart-heal-appium/):AI-powered self-healing for mobile app automation on real devices
-- [Auto Healing in HyperExecute](/support/docs/hyperexecute-auto-healing/):Auto-heal for tests executed via HyperExecute
+- [Selenium Auto Healing](https://www.testmuai.com/support/docs/auto-healing/): Auto-heal for Selenium web automation tests
+- [Playwright Auto Healing](https://www.testmuai.com/support/docs/playwright-auto-healing/): Auto-heal for Playwright web automation tests
+- [Smart Heal for Appium](https://www.testmuai.com/support/docs/smart-heal-appium/): AI-powered self-healing for mobile app automation on real devices
+- [Auto Healing in HyperExecute](https://www.testmuai.com/support/docs/hyperexecute-auto-healing/): Auto-heal for tests executed via HyperExecute
