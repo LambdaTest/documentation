@@ -79,7 +79,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "testSuites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\nIn the YAML file shown above, **files**  is a user-generated key. **Files**  and its associated value(s) are opaque to HyperExecute. You can also name it as **Files1**, **FileNames**, etc., as long as the Key is unique in that YAML file.\n\n## When to opt for Matrix Strategy\n\nMatrix multiplexing strategy is ideally used when you have to run specific test scenarios across different input (or value) combinations. For example, this approach would be useful if you have to run \"scenario1\"  on \"N\" version(s) of Chrome and Firefox browsers (that are installed on the Windows 10 platform).\n\nHere, \u2018N\u2019 could be browser version  number(s) that are common between the two web browsers e.g. 68.0, 69.0, 89.0, etc. You can also leverage matrix multiplexing strategy to run scenarios based on different tags, files, features, and more. You can specify required key:value pairs in the HyperExecute YAML file or you can specify the same in the source code.\n\nIn matrix multiplexing strategy, *`key`:`value`* pairs mentioned in the source code override the same `key`:`value`  pairs mentioned in the HyperExecute YAML file.\n\nLet\u2019s modify the above YAML file to run the scenarios on \"latest\" version of the Firefox browser:\n\n``` yaml\n#runson defines the OS of your test execution node.\nrunson: ${matrix.os}\n\nmatrix:\n  os: [\"win\", \"linux\"]\n  version: [\"latest\", \"beta\", \"dev\"]\n  browser: [\"Chrome\", \"Firefox\"]\n  files: [\"@File1\",\"@File2\"]\n"
+        "text": "\nIn the YAML file shown above, **files**  is a user-generated key. **Files**  and its associated value(s) are opaque to HyperExecute. You can also name it as **Files1**, **FileNames**, etc., as long as the Key is unique in that YAML file.\n\n## When to opt for Matrix Strategy\n\nMatrix multiplexing strategy is ideally used when you have to run specific test scenarios across different input (or value) combinations. For example, this approach would be useful if you have to run \"scenario1\"  on \"N\" version(s) of Chrome and Firefox browsers (that are installed on the Windows 10 platform).\n\nHere, \u2018N\u2019 could be browser version  number(s) that are common between the two web browsers e.g. 68.0, 69.0, 89.0, etc. You can also leverage matrix multiplexing strategy to run scenarios based on different tags, files, features, and more. You can specify required key:value pairs in the HyperExecute YAML file or you can specify the same in the source code.\n\nIn matrix multiplexing strategy, *`key`:`value`* pairs mentioned in the source code override the same `key`:`value`  pairs mentioned in the HyperExecute YAML file.\n\nLet\u2019s modify the above YAML file to run the scenarios on Windows and Linux, on three browser versions, and on Chrome and Firefox:\n\n``` yaml\n#runson defines the OS of your test execution node.\nrunson: ${matrix.os}\n\nmatrix:\n  os: [\"win\", \"linux\"]\n  version: [\"latest\", \"beta\", \"dev\"]\n  browser: [\"Chrome\", \"Firefox\"]\n  files: [\"@File1\",\"@File2\"]\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -131,7 +131,7 @@ Here, ‘N’ could be browser version  number(s) that are common between the tw
 
 In matrix multiplexing strategy, *`key`:`value`* pairs mentioned in the source code override the same `key`:`value`  pairs mentioned in the HyperExecute YAML file.
 
-Let’s modify the above YAML file to run the scenarios on "latest" version of the Firefox browser:
+Let’s modify the above YAML file to run the scenarios on Windows and Linux, on three browser versions, and on Chrome and Firefox:
 
 <VerifiedTag value="Verified" />
 
@@ -151,14 +151,14 @@ A combination of test scenarios is generated using the following formula:
 
 > **Total Test Scenarios** = *[Entries in os  List] x [Entries in browser version  List] x [Entries in browser  List] x [Entries in Files List]*
 
-Let’s take a case where the test scenarios are implemented in Java. Files File1.java and File2. java contains one test method each. In such a scenario, the total number of test combinations would be  (1 x 1 x 2 x 2)  →  4. Here is the list of the  total test scenarios that would be run on HyperExecute (based on the YAML file shown earlier):
+Let’s take a case where the test scenarios are implemented in Java. Files File1.java and File2.java contain one test method each. In such a scenario, the number of test combinations is 2 x 3 x 2 x 2 = 24, because the YAML above has 2 operating systems, 3 versions, 2 browsers and 2 files. These are 4 of the 24, for Windows and the latest version:
 
 | Test Number | FileName | OS | Browser | Browser Version |
 |---|---|---|---|---|
-| 1 | @File1 (Test Method_1) | Win (Windows 11) | Chrome | latest |
-| 2 | @File1 (Test Method_1) | Win (Windows 11) | Firefox | latest |
-| 3 | @File2 (Test Method_2) | Win (Windows 11) | Chrome | latest |
-| 4 | @File2 (Test Method_2) | Win (Windows 11) | Firefox | latest |
+| 1 | @File1 (Test Method_1) | Win (Windows 10) | Chrome | latest |
+| 2 | @File1 (Test Method_1) | Win (Windows 10) | Firefox | latest |
+| 3 | @File2 (Test Method_2) | Win (Windows 10) | Chrome | latest |
+| 4 | @File2 (Test Method_2) | Win (Windows 10) | Firefox | latest |
 
 ## Exclusion in Matrix Strategy
 Assuming that you created a matrix but there is one specific combination that you don't want the system to consider. This can happen for instance if you have a combination of Safari and Windows which won't be a valid combination, in such cases you can exclude such a combination using the `exclusionMatrix` parameter as shown below.

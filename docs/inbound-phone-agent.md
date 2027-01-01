@@ -214,7 +214,7 @@ For what each metric measures, how it is produced, and its default targets and r
 - See the [phone agent testing overview](/support/docs/phone-agent/) for both testing modes.
 - See the [full list of phone agent metrics](/support/docs/phone-agent/#metrics) with their default targets and ratings.
 - See how to [test an outbound phone agent](/support/docs/outbound-phone-agent/).
-- See how to [run these tests from the terminal](/support/docs/agent-testing-cli/) with the A2A CLI.
+- See how to [run these tests from the terminal](/support/docs/agent-testing-cli/) with the Agent Testing CLI.
 - See how to [grade your own business rules with custom metrics](/support/docs/agent-features-and-metrics/#custom-metrics).
 - See how to connect [ElevenLabs](/support/docs/test-elevenlabs-agents/), [Retell](/support/docs/test-retell-agents/), [Vapi](/support/docs/test-vapi-agents/), or [Salesforce Agentforce](/support/docs/test-agentforce-agents/#agentforce-integration) agents for tool call validation.
 - See how to [load test a phone agent](/support/docs/phone-agent/#performance-testing) with concurrent calls.

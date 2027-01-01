@@ -164,7 +164,7 @@ partialReports:
 - Set `report: true` to enable report generation.
 - Specify the `type` as `json` in the `partialReports` section.
 - Define the `location` where the JSON reports will be stored.
-- Provide a meaningful `frameworkName` for the Extent Native Reports.
+- Keep `frameworkName` as `extent-native`. This value turns on the Extent Native Report.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/knowledge-base/reports/extent-native.png').default} alt="Image"  className="doc_img"/>
 

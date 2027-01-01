@@ -188,7 +188,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 1: Configure Server Address",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set SMARTUI_SERVER_ADDRESS='http://localhost:49152'"
+        "text": "set SMARTUI_SERVER_ADDRESS=http://localhost:49152"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -269,7 +269,7 @@ npx smartui exec [options] -- <command>
 | Option | Description |
 |--------|-------------|
 | `-P, --port <number>` | Specify a custom port number for the server (default: 49152) |
-| `--fetch-results [filename]` | Fetch test results and save to a JSON file (default: results.json) |
+| `--fetch-results [filename]` | Fetch test results and save to a JSON file (default: `<build-id>.json`) |
 | `--buildName <string>` | Specify a custom build name for the test run |
 | `--scheduled <string>` | Specify the schedule ID for scheduled test runs |
 | `--show-render-errors` | Show render errors from SmartUI build |
@@ -354,7 +354,7 @@ To start the SmartUI snapshot server:
 npx smartui exec:start
 ```
 
-This will start a local server that handles snapshot requests. By default, the server runs on port 49152.
+This will start a local server that handles snapshot requests. By default, the server runs on port 49152. The command keeps running, so run your tests from a second terminal.
 
 ## Stopping the Server
 
@@ -409,7 +409,7 @@ export SMARTUI_SERVER_ADDRESS='http://localhost:49152'
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set SMARTUI_SERVER_ADDRESS='http://localhost:49152'
+set SMARTUI_SERVER_ADDRESS=http://localhost:49152
 ```
 
 </TabItem>

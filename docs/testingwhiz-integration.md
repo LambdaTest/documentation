@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 [TestingWhiz](https://www.testing-whiz.com/) is a codeless automation testing tool that can be used for Software testing, Web testing, Mobile testing, Database testing, Cloud testing, Web Services testing, and API testing.
 
-<BrandName /> now integrates with TestingWhiz to help perform cross-browser testing of your website or web app, over 50,000+ real devices and 10,000+ browser/device combinations. This document will help you learn how to integrate your TestingWhiz account with your <BrandName /> account.
+<BrandName /> now integrates with TestingWhiz to help perform cross-browser testing of your website or web app, over 50,000 real devices and 10,000+ browser/device combinations. This document will help you learn how to integrate your TestingWhiz account with your <BrandName /> account.
 
 ## How To Integrate <BrandName /> With TestingWhiz?
 
@@ -120,12 +120,10 @@ Consider a test scenario which includes:
 
 <VerifiedTag value="Verified" />
 
-```javascript
 - Opening [LambdaTest ToDo App](https://lambdatest.github.io/sample-todo-app/)
 - Check first item in the list
 - Check second item in the list
 - Add a new item in the list
-```
 
 In TestingWhiz, record your test scenario. Once done, click on the Execute button. <img loading="lazy" src={require('../assets/images/uploads/testingwhiz.webp').default} alt="recording test scenario in testingwhiz app" width="1281" height="684" className="doc_img"/>
 

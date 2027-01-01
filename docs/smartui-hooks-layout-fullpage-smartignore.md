@@ -101,7 +101,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "capabilities.SetCapability(\"visual\", true);\ncapabilities.SetCapability(\"smartUI.project\", \"Your_Project_Name\");\ncapabilities.SetCapability(\"smartUI.smartIgnore\", true);"
+        "text": "var browserOptions = new ChromeOptions();\nvar ltOptions = new Dictionary<string, object>();\nltOptions.Add(\"visual\", true);\nltOptions.Add(\"smartUI.project\", \"Your_Project_Name\");\nltOptions.Add(\"smartUI.smartIgnore\", true);\nbrowserOptions.AddAdditionalOption(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -230,9 +230,12 @@ browserOptions.setCapability("LT:Options", ltOptions);
 <VerifiedTag value="Verified" />
 
 ```csharp
-capabilities.SetCapability("visual", true);
-capabilities.SetCapability("smartUI.project", "Your_Project_Name");
-capabilities.SetCapability("smartUI.smartIgnore", true);
+var browserOptions = new ChromeOptions();
+var ltOptions = new Dictionary<string, object>();
+ltOptions.Add("visual", true);
+ltOptions.Add("smartUI.project", "Your_Project_Name");
+ltOptions.Add("smartUI.smartIgnore", true);
+browserOptions.AddAdditionalOption("LT:Options", ltOptions);
 ```
 
 :::warning Do not use these for Smart Ignore (Hooks + Java)

@@ -92,14 +92,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"browserName\", \"chrome\");\ncapabilities.setCapability(\"version\", \"70.0\");\ncapabilities.setCapability(\"platform\", \"win10\"); # If this cap isn't specified, it will just get the any available one\ncapabilities.setCapability(\"build\", \"LambdaTestSampleApp\");\ncapabilities.setCapability(\"name\", \"LambdaTestJavaSample\");\ncapabilities.setCapability(\"network\", true); # To enable network logs\ncapabilities.setCapability(\"visual\", true); # To enable step by step screenshot\ncapabilities.setCapability(\"video\", true); # To enable video recording\ncapabilities.setCapability(\"console\", true); # To capture console logs"
+        "text": "ChromeOptions browserOptions = new ChromeOptions();\nbrowserOptions.setBrowserVersion(\"latest\");\nbrowserOptions.setPlatformName(\"Windows 10\");\n\nHashMap<String, Object> ltOptions = new HashMap<>();\nltOptions.put(\"build\", \"LambdaTestSampleApp\");\nltOptions.put(\"name\", \"LambdaTestJavaSample\");\nltOptions.put(\"network\", true); // To enable network logs\nltOptions.put(\"visual\", true); // To enable step by step screenshot\nltOptions.put(\"video\", true); // To enable video recording\nltOptions.put(\"console\", true); // To capture console logs\nbrowserOptions.setCapability(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 3\n\nenv:\n  # PAT: ${{ .secrets.testKey }}\n  CACHE_DIR: m2_cache_dir\n  TARGET_OS: linux\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\nshell: bash\n\npre:\n  # Download and install packages in the CACHE_DIR.\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install\n\npost:\n  - cat yaml/linux/junit_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Final-Report\n   path:\n    - target/site/**\n - name: Surefire-Report\n   path:\n    - target/surefire-reports/**\n\nreport: true\npartialReports:\n  location: target/surefire-reports/html\n  type: html\n  frameworkName: extent\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'public class' src/test/java/hyperexecute/*.java | awk '{print$3}'\n\ntestRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dtest=$test test site surefire-report:report\n\njobLabel: [selenium-junit, linux, autosplit]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: linux\n\nruntime:\n  language: java\n  version: 17\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 3\n\nenv:\n  # PAT: ${{ .secrets.testKey }}\n  CACHE_DIR: m2_cache_dir\n  TARGET_OS: linux\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\nshell: bash\n\npre:\n  # Download and install packages in the CACHE_DIR.\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install\n\npost:\n  - cat yaml/linux/junit_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Final-Report\n   path:\n    - target/site/**\n - name: Surefire-Report\n   path:\n    - target/surefire-reports/**\n\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'public class' src/test/java/hyperexecute/*.java | awk '{print$3}'\n\ntestRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dtest=$test test site surefire-report:report\n\njobLabel: [selenium-junit, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -113,7 +113,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The junit-5-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "junit-5-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "junit-5-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -154,7 +154,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands and other necessary YAML Parameters",
           "url": "https://www.testmuai.com/support/docs/junit-on-hyperexecute-grid/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -175,7 +175,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 6,
           "name": "Step 6: Download Artifacts and Reports",
-          "text": "HyperExecute also facilitates the provision to download the Artifacts and Reports on your local machine. Click on the corresponding button to download your generated artifacts and reports.",
+          "text": "HyperExecute also facilitates the provision to download the Artifacts on your local machine. Click on the corresponding button to download your generated artifacts.",
           "url": "https://www.testmuai.com/support/docs/junit-on-hyperexecute-grid/#step-6-download-artifacts-and-reports"
         }
       ]
@@ -227,17 +227,19 @@ Configure the desired capabilities based on your test requirements. For example:
 
 <VerifiedTag value="Verified" />
 
-```bash
-DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.setCapability("browserName", "chrome");
-capabilities.setCapability("version", "70.0");
-capabilities.setCapability("platform", "win10"); # If this cap isn't specified, it will just get the any available one
-capabilities.setCapability("build", "LambdaTestSampleApp");
-capabilities.setCapability("name", "LambdaTestJavaSample");
-capabilities.setCapability("network", true); # To enable network logs
-capabilities.setCapability("visual", true); # To enable step by step screenshot
-capabilities.setCapability("video", true); # To enable video recording
-capabilities.setCapability("console", true); # To capture console logs
+```java
+ChromeOptions browserOptions = new ChromeOptions();
+browserOptions.setBrowserVersion("latest");
+browserOptions.setPlatformName("Windows 10");
+
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("build", "LambdaTestSampleApp");
+ltOptions.put("name", "LambdaTestJavaSample");
+ltOptions.put("network", true); // To enable network logs
+ltOptions.put("visual", true); // To enable step by step screenshot
+ltOptions.put("video", true); // To enable video recording
+ltOptions.put("console", true); // To capture console logs
+browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
 > You can also use **dev** and **beta** browser versions. To generate capabilities for your test requirements, you can use our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
@@ -282,14 +284,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -306,7 +308,6 @@ In this sample YAML file, we have mentioned:
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
-- **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
 
 <VerifiedTag value="Verified" />
@@ -319,6 +320,10 @@ testSuiteTimeout: 150
 testSuiteStep: 150
 
 runson: linux
+
+runtime:
+  language: java
+  version: 17
 
 autosplit: true
 retryOnFailure: true
@@ -355,11 +360,6 @@ uploadArtefacts:
    path:
     - target/surefire-reports/**
 
-report: true
-partialReports:
-  location: target/surefire-reports/html
-  type: html
-  frameworkName: extent
 
 testDiscovery:
   type: raw
@@ -405,11 +405,13 @@ Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=ht
 
 ### Step 6: Download Artifacts and Reports
 
-HyperExecute also facilitates the provision to download the [Artifacts](/support/docs/hyperexecute-artifacts/) and [Reports](/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
+HyperExecute also lets you download the [Artifacts](/support/docs/hyperexecute-artifacts/) on your local machine.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/junit/artefact_report.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 

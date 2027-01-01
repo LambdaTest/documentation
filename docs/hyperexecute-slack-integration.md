@@ -123,7 +123,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-This document details the seamless integration between HyperExecute and Slack, enabling you to streamline your workflow and stay informed about your automated tasks. Through this integration, you can receive real-time notifications and crucial job details directly within your Slack workspace.
+Connect HyperExecute to Slack to get a message in a channel of your choice when a job finishes, with its number, status, who ran it and how long it took. You can also report a bug for a failed test and have it posted to the channel.
 
 ## Prerequisite
 

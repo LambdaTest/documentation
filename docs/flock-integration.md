@@ -84,9 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Flock Integration
 ***
 
-Flock is a communication and collaboration platform for cross-functional teams. Using Flock, you can streamline all communication and decision-making processes. Flock provides top-notch features such as easy file sharing and management, simple onboarding, 24x7 support, and data security & privacy. 
-
-Integrating Flock with <BrandName />, you can post bugs or issues to Flock's team channels directly from the <BrandName /> platform and collaborate faster on websites and web apps issues. 
+Connect Flock to <BrandName /> to post a bug, with its screenshot, to a Flock channel from a test session.
 
 ## Integrating Flock With Your <BrandName /> Account
 ***

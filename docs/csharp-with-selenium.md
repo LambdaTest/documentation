@@ -131,7 +131,7 @@ Complete these before running any framework below.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install the [.NET Core SDK](https://dotnet.microsoft.com/download) 2.1 or later (MSTest needs 3.0.0).
+3. Install the [.NET SDK](https://dotnet.microsoft.com/download) for the framework you use: the NUnit sample needs version 8 or newer, the xUnit and Reqnroll samples target .NET 8, and the MSTest sample targets .NET Core 3.0.
 4. Install the [Selenium WebDriver C# bindings](https://www.selenium.dev/downloads/).
 
 ## Set Your Credentials
@@ -170,7 +170,7 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 ## How the Sample Test Works
 ---
 
-Every framework below connects to the grid and passes your browser and OS choices through an `LT:Options` object:
+With Selenium 4, you connect to the grid and pass your browser and OS choices through an `LT:Options` object. The MSTest and SpecFlow samples still use Selenium 3 and set the same choices another way, shown in their tabs.
 
 <VerifiedTag value="Verified" />
 
@@ -217,7 +217,7 @@ git clone https://github.com/LambdaTest/CSharp-NUnit-Selenium
 cd CSharp-NUnit-Selenium
 ```
 
-2. Set your browser and OS in the `LT:Options` object:
+2. Set your browsers and operating systems in the `[TestFixture("chrome", "latest", "Windows 11")]` lines at the top of `NUnitSelenium/NUnitSeleniumTests.cs`. Put other settings, such as the build name, in the `LT:Options` object:
 
 <VerifiedTag value="Verified" />
 
@@ -249,7 +249,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 <TabItem value="mstest" label="MSTest">
 
-MSTest requires .NET Core SDK 3.0.0 and runs via `dotnet test` or the Test Explorer.
+MSTest requires .NET Core SDK 3.0.0 and runs via `dotnet test` or the Test Explorer. Before you run it, change `||` to `??` in the sample's `src/test/LocalMSTest.cs`, because C# does not allow `||` between strings.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/MSTest-Selenium-Sample):
 
@@ -260,22 +260,19 @@ git clone https://github.com/LambdaTest/MSTest-Selenium-Sample
 cd MSTest-Selenium-Sample
 ```
 
-2. Set your browser and OS in the `LT:Options` object:
+2. Set your browser and OS in `src/test/LocalMSTest.cs`. Each `DataRow` is one browser, version and operating system:
 
 <VerifiedTag value="Verified" />
 
 ```csharp
-var browserOptions = new ChromeOptions();
-browserOptions.PlatformName = "Windows 10";
-browserOptions.BrowserVersion = "latest";
+[DataRow("chrome", "72.0", "Windows 10")]
+[DataRow("MicrosoftEdge", "18.0", "Windows 10")]
 
-var ltOptions = new Dictionary<string, object>
-{
-    { "build", "MSTest Build" },
-    { "name", "MSTest Test" },
-    { "w3c", true }
-};
-browserOptions.AddAdditionalOption("LT:Options", ltOptions);
+capabilities.SetCapability("browserName", browser);
+capabilities.SetCapability("version", version);
+capabilities.SetCapability("platform", os);
+capabilities.SetCapability("build", "MSTest Build");
+capabilities.SetCapability("name", "MSTest Test");
 ```
 
 3. Run the test:
@@ -307,22 +304,25 @@ git clone https://github.com/LambdaTest/SpecFlow-Selenium-Sample
 cd SpecFlow-Selenium-Sample
 ```
 
-2. Set your browser and OS in the `LT:Options` object:
+2. Set your browsers and operating systems in `App.config`. The `environments` section holds one block for each browser:
 
 <VerifiedTag value="Verified" />
 
-```csharp
-var browserOptions = new ChromeOptions();
-browserOptions.PlatformName = "Windows 10";
-browserOptions.BrowserVersion = "latest";
+```xml title="App.config"
+<capabilities>
+  <single>
+    <add key="build" value="specflow-LambdaTest-Parallel-2" />
+    <add key="name" value="single_test" />
+  </single>
+</capabilities>
 
-var ltOptions = new Dictionary<string, object>
-{
-    { "build", "SpecFlow Build" },
-    { "name", "SpecFlow Test" },
-    { "w3c", true }
-};
-browserOptions.AddAdditionalOption("LT:Options", ltOptions);
+<environments>
+  <chrome>
+    <add key="browserName" value="Chrome" />
+    <add key="browserVersion" value="78.0" />
+    <add key="platformName" value="Win10" />
+  </chrome>
+</environments>
 ```
 
 3. Build the solution, then run in the Test Explorer (use **Run All** for parallel tests).
@@ -344,7 +344,7 @@ git clone https://github.com/LambdaTest/CSharp-xUnit-Selenium
 cd CSharp-xUnit-Selenium
 ```
 
-2. Set your browsers in `config.json`. Replace the `user` and `key` values with your actual credentials, or have them read from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set earlier:
+2. Set your browsers in `XUnit-LambdaTest/config.json`. Replace the `user` and `key` values with your actual credentials, or have them read from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set earlier:
 
 <VerifiedTag value="Verified" />
 
@@ -358,15 +358,15 @@ cd CSharp-xUnit-Selenium
       "buildName": "xunit build",
       "sessionName": "lambdatest xunit sample test",
       "visual": "true",
-      "plugin": "xunit:sample"
+      "plugin": "xunit:sample",
+      "tunnel": "false"
     }
   },
   "environments": [
     { "browserName": "chrome" },
     { "browserName": "firefox" },
     { "browserName": "safari" }
-  ],
-  "TunnelOptions": { "tunnel": false }
+  ]
 }
 ```
 
@@ -386,7 +386,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 <TabItem value="reqnroll" label="Reqnroll">
 
-Reqnroll is the actively-maintained, open-source successor to SpecFlow. It is a BDD framework for .NET: you write Gherkin feature files, and step definitions drive WebDriver. Requires Reqnroll and a .NET Core SDK 2.1 or greater installed.
+Reqnroll is the actively-maintained, open-source successor to SpecFlow. It is a BDD framework for .NET: you write Gherkin feature files, and step definitions drive WebDriver. It needs the .NET SDK 8. Reqnroll itself comes with the sample as a NuGet package. Set the `EXEC_PLATFORM` environment variable to `cloud`, so the sample reports pass or fail to the dashboard.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/reqnroll-automation-sample):
 
@@ -394,10 +394,10 @@ Reqnroll is the actively-maintained, open-source successor to SpecFlow. It is a 
 
 ```bash
 git clone https://github.com/LambdaTest/reqnroll-automation-sample
-cd reqnroll-automation-sample
+cd reqnroll-automation-sample/selenium_4
 ```
 
-2. Set your browser and OS, and your credentials, in the Makefile, or export them as the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set earlier.
+2. Set your browser and OS in `Support/DriverFactory.cs`. Your credentials come from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set earlier.
 3. Build and run the tests using the project Makefile:
 
 <VerifiedTag value="Verified" />
@@ -419,7 +419,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 Your test results appear on the TestMu AI Automation Dashboard.
 
-Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
+Your test results, including video and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). Set the `network` capability to `true` to add network logs.
 
 **Next steps:** If this is your first run, walk through [running your first Selenium test](/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](/support/docs/debugging-options/), and organize and [filter your Selenium tests](/support/docs/filter-your-selenium-tests/) as your suite grows.
 

@@ -86,7 +86,7 @@ With various templates available for different test analytics purposes, testers 
 
 ## Prerequisites
 
-You should have an account subscribed to [TestMu AI Account](https://www.testmuai.com/login/) and have relevant test data available in the system.
+You need a [TestMu AI account](https://www.testmuai.com/login/) with test data in it.
 
 <img loading="lazy" src={require('../assets/images/analytics/Dashboard-Template.webp').default} alt="cmd" width="768" height="373" className="doc_img"/>
 
@@ -205,7 +205,7 @@ The following are the use cases for the template:
 
 The OS & Browser Report is designed to provide comprehensive insights into the testing coverage across various browsers, operating systems, and devices. This report is particularly valuable for QA teams looking to ensure their applications are compatible and function seamlessly across multiple platforms, thus providing a consistent user experience.
 
-With a collection of carefully selected widgets that display key metrics pertaining to test case health, browser and operating system distribution, and device coverage. By presenting these insights in a cohesive and easy-to-understand manner, the template allows QA teams to quickly identify areas of focus, prioritize testing efforts, and optimize resource allocation.
+The template has widgets that show key metrics pertaining to test case health, browser and operating system distribution, and device coverage. By presenting these insights in a cohesive and easy-to-understand manner, the template allows QA teams to quickly identify areas of focus, prioritize testing efforts, and optimize resource allocation.
 
 The following are the widgets added to this dashboard:
 

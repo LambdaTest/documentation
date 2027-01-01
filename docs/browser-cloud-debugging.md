@@ -122,7 +122,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 7",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "Playwright requires Node.js 18 or higher."
+        "text": "Playwright requires Node.js 20 or higher."
       }
     ],
     "dateModified": "2026-03-26T15:05:31+05:30"
@@ -245,15 +245,15 @@ minutes.
 Fix: Increase with `timeout: 600000` (10 minutes) in your session config.
 
 
-**Playwright Requires Node 18+**
+**Playwright Requires a Newer Node.js**
 
 <VerifiedTag value="Verified" />
 
 ```
-Playwright requires Node.js 18 or higher.
+Playwright requires Node.js 20 or higher.
 ```
 
-Fix: Upgrade Node.js with `nvm install 18 && nvm use 18`.
+Fix: Upgrade Node.js with `nvm install 22 && nvm use 22`.
 
 
 **Profile Not Loading**

@@ -87,7 +87,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Clone your Private Repositories via Tunnel",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "tunnelOpts:\n  useInCodeSetUp: true\n### this flag is mandatory to pass to enable cloning via tunnel"
+        "text": "tunnelOpts:\n  useInCodeSetUp: true\n# This flag is needed to clone through the tunnel"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -136,7 +136,7 @@ After specifying the details of your repository, you need to set the useInCodeSe
 ```bash
 tunnelOpts:
   useInCodeSetUp: true
-### this flag is mandatory to pass to enable cloning via tunnel
+# This flag is needed to clone through the tunnel
 ```
 
 > Refer to the detailed documentation on [how to clone your private repositories via tunnel](/support/docs/hyperexecute-how-to-configure-tunnel/#clone-a-repository-via-tunnel)

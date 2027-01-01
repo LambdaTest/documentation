@@ -151,7 +151,7 @@ You can also use this feature to cycle through the files in your _Artifacts_.
 
 - For example, if you want to view the _Artifacts_ for a task with _Task ID_ `df8604cf-7af2-48b6-903d-786028078640` for the same job that was used above, then your URL will be:  
 
-`https://hyperexecute.lambdatest.com/artifact/view/2d835a95-e7ea-4ea7-83e8-608c2f71d95c?artifactName=ExecutionSnapshots&`**taskId=2731df9f-bc9f-4fbc-85c4-fe675aeffeb7**
+`https://hyperexecute.lambdatest.com/artifact/view/2d835a95-e7ea-4ea7-83e8-608c2f71d95c?artifactName=ExecutionSnapshots&`**taskId=df8604cf-7af2-48b6-903d-786028078640**
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/features/artifacts-reports/6.png').default} alt="Image"  className="doc_img"/>
 

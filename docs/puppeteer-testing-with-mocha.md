@@ -167,7 +167,7 @@ export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ## Run Puppeteer Mocha Tests on TestMu AI
 ***
 
-The sample test script searches for TestMu AI on DuckDuckGo and verifies the page title. Configure the capabilities, then run the suite with a single command.
+The sample below searches DuckDuckGo for 'Google' and checks the page title. Configure the capabilities, then run the suite with a single command.
 
 1. To run the Puppeteer Mocha tests on TestMu AI, make the required changes to the `google.spec.js` file.
 

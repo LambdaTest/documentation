@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 Zoho BugTracker is a robust cloud-based bug reporting platform that allows you to keep track of bugs and fix them rapidly. With its multitude of customizations and automation features, issue tracking is simple and effective. Additionally, Zoho BugTracker includes SLA management, time tracking, collaboration, analytics, document management, and automation.
 
-The <BrandName /> integration with Zoho BugTracker allows you to log bugs while performing [cross browser testing](https://www.testmuai.com/) of your websites and web apps across over 3000+ browsers and OS combinations on the cloud. From the <BrandName /> platform, you can easily log bugs to Zoho BugTracker dashboard.
+The <BrandName /> integration with Zoho BugTracker allows you to log bugs while performing [cross browser testing](https://www.testmuai.com/) of your websites and web apps across over 3000 browsers and OS combinations on the cloud. From the <BrandName /> platform, you can easily log bugs to Zoho BugTracker dashboard.
 
 ## Integrating Zoho BugTracker With <BrandName />
 ***
@@ -125,9 +125,9 @@ It will redirect you to the cloud-based VM (virtual machine).
 
 Your bugs will now be marked to the Zoho BugTracker dashboard.
 
-7. Now visit <BrandName /> dashboard. From the left menu, select **Issue Tracker**. 
+6. Now visit <BrandName /> dashboard. From the left menu, select **Issue Tracker**. 
 
-8. On opening Issue Tracker, you'll notice the logged bugs along with the test environment details on the right. To view logged bugs in Zoho BugTracker, click **upper right arrow in square** button.
+7. On opening Issue Tracker, you'll notice the logged bugs along with the test environment details on the right. To view logged bugs in Zoho BugTracker, click **upper right arrow in square** button.
 
 <img loading="lazy" src={require('../assets/images/Zohobugtracker-integration/right.webp').default} alt="Image" width="1347" height="616"  className="doc_img"/>
 

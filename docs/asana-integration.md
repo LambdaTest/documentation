@@ -161,7 +161,7 @@ At the bottom of the form you will find a button **"Create Issue"**.
 
 <img loading="lazy" src={require('../assets/images/asana-integration/asana-integration-10.webp').default} alt="asana-integration" width="347" height="75" className="doc_img"/>
 
-Login to your Asana workspace and you will be able to notice the logged issue right away! All the data you provided through TestMu AI would already be presented in it. <BrandName /> automatically includes test environment details and related screenshots in the screenshot as attachments.
+Login to your Asana workspace and you will be able to notice the logged issue right away! All the data you provided through TestMu AI would already be presented in it. <BrandName /> automatically includes test environment details and related screenshots as attachments.
 
 <img loading="lazy" src={require('../assets/images/asana-integration/asana-integration-11.webp').default} alt="asana-integration" width="1357" height="620" className="doc_img"/>
 
@@ -177,7 +177,7 @@ You can set a due date to the task in Asana to help you organize your tasks easi
 
 **Step 2:** Select 'Settings' from the left navigation menu bar & click on 'Integrations'. This will guide you to a screen where you will find 3rd party applications, available to integrate with your <BrandName /> account.
 
-**Step 3:** Click on **'Remove'**. You can find the Revoke button right under the **'Asana'** block which would be highlighted with a green tick.
+**Step 3:** Click on **'Remove'**. You can find the Remove button right under the **'Asana'** block which would be highlighted with a green tick.
 
 <img loading="lazy" src={require('../assets/images/asana-integration/asana-7.webp').default} alt="asana-integration" width="1343" height="615" className="doc_img"/>
 
