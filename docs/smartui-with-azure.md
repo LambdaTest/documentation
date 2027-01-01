@@ -190,7 +190,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Add Environment Variables",
-          "text": "Go to Pipeline Settings > Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+          "text": "Go to Pipeline Settings > Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LT_ACCESS_KEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-azure/#step-3-add-environment-variables"
         },
         {

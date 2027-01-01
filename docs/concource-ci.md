@@ -111,7 +111,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
         "codeRepository": "https://github.com/sushobhit-lt/nodejs-selenium-sample",
-        "text": "resources:\n  - name: nodejs-selenium-sample\n    type: git\n    icon: github\n    source:\n      url: https://github.com/sushobhit-lt/nodejs-selenium-sample.git\n\njobs:\n  - name: 'Run over Lambdatest Hub'\n    public: true\n    plan:\n      - get: nodejs-selenium-sample\n        trigger: true\n      - task: 'Install dependencies and execute'\n        config:\n          platform: linux\n          image_resource:\n            type: registry-image\n            source: { repository: node, tag: \"12\" }\n          inputs:\n            - name: nodejs-selenium-sample\n          run:\n            path: /bin/sh\n            args:\n              - -c\n              - |\n                cd nodejs-selenium-sample\n                npm install\n                export LT_USERNAME=Your_LambdaTest_Username\n                export LT_ACCESS_KEY=Your_LambdaTest_Access_Key\n                node index.js"
+        "text": "resources:\n  - name: nodejs-selenium-sample\n    type: git\n    icon: github\n    source:\n      uri: https://github.com/LambdaTest/concourse-nodejs-selenium-sample.git\n\njobs:\n  - name: 'Run over Lambdatest Hub'\n    public: true\n    plan:\n      - get: nodejs-selenium-sample\n        trigger: true\n      - task: 'Install dependencies and execute'\n        config:\n          platform: linux\n          image_resource:\n            type: registry-image\n            source: { repository: node, tag: \"12\" }\n          inputs:\n            - name: nodejs-selenium-sample\n          run:\n            path: /bin/sh\n            args:\n              - -c\n              - |\n                cd nodejs-selenium-sample\n                npm install\n                export LT_USERNAME=Your_LambdaTest_Username\n                export LT_ACCESS_KEY=Your_LambdaTest_Access_Key\n                node index.js"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -204,7 +204,7 @@ jobs:
           platform: linux
           image_resource:
             type: registry-image
-            source: { repository: node, tag: "24" }
+            source: { repository: node, tag: "12" }
           inputs:
             - name: nodejs-selenium-sample
           run:

@@ -106,7 +106,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "To Delete the List of Uploaded Profiles",
+        "name": "To Delete an Uploaded Profile",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "curl --location --request DELETE 'https://api.lambdatest.com/automation/api/v1/files/profile/chrome' \\\n--header 'Authorization: Basic your_auth_key' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\"key\": \"zip.zip\"}'"

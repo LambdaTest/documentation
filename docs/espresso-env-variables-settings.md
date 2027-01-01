@@ -89,7 +89,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 1: Create Variables in Your Test Suite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n``` bash title=\"Examples\"\nString stage = InstrumentationRegistry.getArguments().getString(\u201cSTAGE\u201d);\nString prod = InstrumentationRegistry.getArguments().getString(\u201cPROD\u201d);"
+        "text": "String stage = InstrumentationRegistry.getArguments().getString(\"STAGE\");\nString prod = InstrumentationRegistry.getArguments().getString(\"PROD\");"
       },
       {
         "@type": "SoftwareSourceCode",

@@ -95,7 +95,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: linux\n\nruntime:\n  language: java\n  version: 21\n\nautosplit: true\nretryOnFailure: false\n\nmaxRetries: 1\nconcurrency: 2\n\nenv:\n  # PAT: ${{ .secrets.testKey }}\n\n  TARGET_OS: linux\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - .m2\n\nshell: bash\n\npre:\n  # install playwright version to be used.\n  - npm install playwright@1.57.0 --save-exact\n  # Download and install packages in the CACHE_DIR.\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install\n\npost:\n  - cat yaml/linux/junit_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Surefire-Report\n   path:\n    - target/surefire-reports/**\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -rl '@ParameterizedTest' src/test/java | awk -F'/' '{print substr($NF, 1, length($NF)-5)}'\n\ntestRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=./.m2 -Dtest=$test test surefire-report:report\n\njobLabel: [playwright-Junit, linux, autosplit]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: linux\n\nruntime:\n  language: java\n  version: 21\n\nautosplit: true\nretryOnFailure: false\n\nmaxRetries: 1\nconcurrency: 2\n\nenv:\n  # PAT: ${{ .secrets.testKey }}\n\n  TARGET_OS: linux\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - .m2\n\nshell: bash\n\npre:\n  # install playwright version to be used.\n  - npm install playwright@1.57.0 --save-exact\n  # Download and install packages in the .m2 folder.\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install\n\npost:\n  - cat yaml/linux/junit_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Surefire-Report\n   path:\n    - target/surefire-reports/**\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -rl '@ParameterizedTest' src/test/java | awk -F'/' '{print substr($NF, 1, length($NF)-5)}'\n\ntestRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=./.m2 -Dtest=$test test surefire-report:report\n\njobLabel: [playwright-Junit, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -264,12 +264,12 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
+    <CodeBlock className="language-batch">
   {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
@@ -326,7 +326,7 @@ shell: bash
 pre:
   # install playwright version to be used.
   - npm install playwright@1.57.0 --save-exact
-  # Download and install packages in the CACHE_DIR.
+  # Download and install packages in the .m2 folder.
   # Skip execution of the tests in the pre step
   - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
 

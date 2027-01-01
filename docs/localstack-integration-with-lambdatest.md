@@ -88,49 +88,42 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For macOS/Linux:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export LOCALSTACK_API_KEY=<YOUR_API_KEY>\nlocalstack start -d"
+        "text": "export LOCALSTACK_AUTH_TOKEN=\"<YOUR_AUTH_TOKEN>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For Windows:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "$env:LOCALSTACK_API_KEY=<YOUR_API_KEY> localstack start -d"
+        "text": "$env:LOCALSTACK_AUTH_TOKEN=\"<YOUR_AUTH_TOKEN>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Running LocalStack Test Cases on Your Local Machine",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "git clone \ngit@github.com:localstack-samples/sample-serverless-image-resizer-s3-lambda.git\ncd sample-serverless-image-resizer-s3-lambda\npython -m venv .venv\nsource .venv/bin/activate\npip install -r requirements-dev.txt"
+        "text": "git clone https://github.com/localstack-samples/sample-lambda-s3-image-resizer-hot-reload.git\ncd sample-lambda-s3-image-resizer-hot-reload\nmake install"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Running LocalStack Test Cases on Your Local Machine",
+        "name": "Start LocalStack",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pip install awscli-local"
+        "text": "make start"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Step 2: After the installation of awslocal, you can create the AWS infrastructure on LocalStack by running the following command",
+        "name": "Deploy the sample to LocalStack",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "bin/deploy.sh"
+        "text": "make deploy"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Step 3: You can fetch the function URL by running the following commands",
+        "name": "Run the integration tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "awslocal lambda list-function-url-configs --function-name presign \nawslocal lambda list-function-url-configs --function-name list"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Run the following command to execute the tests for your application",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "pytest tests/"
+        "text": "make test"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -138,14 +131,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "codeRepository": "https://github.com/macnev2013/sample-serverless-image-resizer-s3-lambda",
-        "text": "version: \"0.1\"\nrunson: linux\nautosplit: true\nparallelism: 2\nconcurrency: 2\nscenarioCommandStatusOnly: true\nruntime:\n  language: python\n  version: 3.9.16\npre:\n  - pip install -r requirements-dev.txt\n  - LOCALSTACK_API_KEY=${{ .secrets.LOCALSTACK_API_KEY }} localstack start -d\n  - localstack wait -t 60\n  - bin/deploy.sh\ntestDiscovery:\n  type: raw\nmode: remote\ncommand: pytest --co -q tests | sed '$d'\ntestRunnerCommand: pytest $test\nsourcePayload:\n  platform: git\n  link: https://github.com/macnev2013/sample-serverless-image-resizer-s3-lambda\n  ref: main\n  accessToken: ${{ .secrets.PAT }}"
+        "text": "version: \"0.1\"\nrunson: linux\nautosplit: true\nparallelism: 2\nconcurrency: 2\nscenarioCommandStatusOnly: true\nruntime:\n  language: python\n  version: 3.9.16\npre:\n  - pip install -r requirements-dev.txt\n  - LOCALSTACK_AUTH_TOKEN=${{ .secrets.LOCALSTACK_AUTH_TOKEN }} localstack start -d\n  - localstack wait -t 60\n  - bin/deploy.sh\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: pytest --co -q tests | sed '$d'\ntestRunnerCommand: pytest $test\nsourcePayload:\n  platform: git\n  link: https://github.com/macnev2013/sample-serverless-image-resizer-s3-lambda\n  ref: main\n  accessToken: ${{ .secrets.PAT }}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Add the following YAML configuration to the workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "name: HyperExecute\non:\n  push:\n    branches:\n      - main\njobs:\n  HE:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n      - run: |\n\nwget https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute\n          chmod +x hyperexecute\n          ./hyperexecute --user ${{ secrets.LT_USERNAME }} --key ${{ secrets.HE }} \n--config he.yaml        "
+        "text": "name: HyperExecute\non:\n  push:\n    branches:\n      - main\njobs:\n  HE:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: |\n          wget https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute\n          chmod +x hyperexecute\n          ./hyperexecute --user ${{ secrets.LT_USERNAME }} --key ${{ secrets.HE }} --config he.yml"
       }
     ],
     "dateModified": "2026-05-29T18:18:43+05:30"
@@ -193,6 +186,8 @@ LocalStack replaced its older API keys and CI keys with [auth tokens](https://bl
 ***
 LocalStack reads the token from the `LOCALSTACK_AUTH_TOKEN` environment variable. Set it in the terminal you will use to start LocalStack.
 
+For HyperExecute or any CI pipeline, use a CI Auth Token (created by a workspace admin), not your personal developer token.
+
 ### **For macOS/Linux:**
 
 <VerifiedTag value="Verified" />
@@ -211,15 +206,15 @@ $env:LOCALSTACK_AUTH_TOKEN="<YOUR_AUTH_TOKEN>"
 ## Running LocalStack Test Cases on Your Local Machine
 ***
 
-This walkthrough uses LocalStack's [image resizer sample](https://github.com/localstack-samples/sample-serverless-image-resizer-s3-lambda). A small web page asks a Lambda function for an S3 pre-signed URL, you upload an image, and an S3 notification starts a Python Lambda that resizes it.
+This walkthrough uses LocalStack's [image resizer sample](https://github.com/localstack-samples/sample-lambda-s3-image-resizer-hot-reload). A small web page asks a Lambda function for an S3 pre-signed URL, you upload an image, and an S3 notification starts a Python Lambda that resizes it.
 
-Besides Docker and `lstk`, the sample needs the AWS CLI, Python 3.11, `make` and `jq`.
+Besides Docker and `lstk`, the sample needs the AWS CLI, Python 3.11, `make`, `jq` and `zip`. On Windows, run these steps in WSL.
 
 **Step 1:** Clone the sample and install its Python packages.
 
 ```bash
-git clone https://github.com/localstack-samples/sample-serverless-image-resizer-s3-lambda.git
-cd sample-serverless-image-resizer-s3-lambda
+git clone https://github.com/localstack-samples/sample-lambda-s3-image-resizer-hot-reload.git
+cd sample-lambda-s3-image-resizer-hot-reload
 make install
 ```
 
@@ -294,9 +289,9 @@ sourcePayload:
 
 <img loading="lazy" src={require('../assets/images/localstack-integration/localstack-three.webp').default} alt="" width="1347" height="644" className="doc_img"/>
 
-**Step 2:** Commit the he.yml file on your repository. Ensure that the `LOCALSTACK_AUTH_TOKEN` secret has been configured in your GitHub repository as a secret. 
+**Step 2:** Commit the he.yml file on your repository. Ensure that the `LOCALSTACK_AUTH_TOKEN` secret, holding a CI Auth Token, is configured in the HyperExecute portal.
 
-**Step 3:** Navigate to the **Settings** page of the repository, and from the sidebar, click **Secrets and Variables**. Click **Actions** and click the **New Repository Secret** button to add three secrets: `HE` with your access key, `LT_USERNAME` with your username, and `LOCALSTACK_AUTH_TOKEN`. The `LOCALSTACK_AUTH_TOKEN` secret is also added in the HyperExecute portal.
+**Step 3:** Navigate to the **Settings** page of the repository, and from the sidebar, click **Secrets and Variables**. Click **Actions** and click the **New Repository Secret** button to add two secrets: `HE` with your access key and `LT_USERNAME` with your username.
 
 <img loading="lazy" src={require('../assets/images/localstack-integration/localstack-four.webp').default} alt="" width="1347" height="644" className="doc_img"/>
 

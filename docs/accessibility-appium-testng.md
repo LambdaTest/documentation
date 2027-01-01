@@ -69,7 +69,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Illustrative Java pattern (adapt platform names, device, and app paths to your suite)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "UiAutomator2Options options = new UiAutomator2Options();\noptions.setDeviceName(\"Pixel.*\");\noptions.setApp(\"lt://APP_ID\"); // or storage URL per your setup\noptions.setCapability(\"accessibility\", true);\nAppiumDriver driver = new AndroidDriver(new URL(\"https://mobile-hub.lambdatest.com/wd/hub\"), options);"
+        "text": "UiAutomator2Options options = new UiAutomator2Options();\noptions.setDeviceName(\"Pixel.*\");\noptions.setApp(\"lt://APP_ID\"); // or storage URL per your setup\noptions.setCapability(\"LT:Options\", new HashMap<>(Map.of(\"accessibility\", true)));\nAppiumDriver driver = new AndroidDriver(new URL(\"https://mobile-hub.lambdatest.com/wd/hub\"), options);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -112,7 +112,7 @@ Illustrative Java pattern (adapt platform names, device, and app paths to your s
 UiAutomator2Options options = new UiAutomator2Options();
 options.setDeviceName("Pixel.*");
 options.setApp("lt://APP_ID"); // or storage URL per your setup
-options.setCapability("accessibility", true);
+options.setCapability("LT:Options", new HashMap<>(Map.of("accessibility", true)));
 AppiumDriver driver = new AndroidDriver(new URL("https://mobile-hub.lambdatest.com/wd/hub"), options);
 ```
 

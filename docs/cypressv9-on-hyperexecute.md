@@ -94,73 +94,38 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "hasPart": [
       {
         "@type": "SoftwareSourceCode",
-        "name": "Auto-split YAML file (yaml/.hyperexecute_autosplit.yaml) in the repo contains the following configuration",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "globalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90"
-      },
-      {
-        "@type": "SoftwareSourceCode",
         "name": "Core",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "runson: win"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Core",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": " autosplit: true"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Core",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "retryOnFailure: true\nmaxRetries: 1\nconcurrency: 2"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Code sample 5",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "cypress: true"
+        "text": "runson: win\nautosplit: true\nconcurrency: 2"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "cypressOps:\n Build: \"Hyperexecute Cypress Sample Build\"\n Tags: [\"Hyperexecute\",\"Cypress\", \"Windows\", \"Autosplit\", \"V9\"]\n BuildTags: [\"Hyperexecute-Cypress\"]"
+        "text": "cypress: true\ncypressOps:\n  Build: \"Hyperexecute Cypress Sample Build\"\n  Tags: [\"HYP-Cypress\", \"Windows\", \"Autosplit\", \"Accessibility\"]\n  BuildTags: [\"HYP-Cypress-v9\"]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Pre Steps",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "pre:\n  - npm install"
+        "text": "pre:\n  - npm install\n  - npm install cypress@9.6.1 --save-dev\n  - npm i lambdatest-cypress-cli"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Post Steps",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "post:\n  - cat yaml/.hyperexecute_autosplit.yaml"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Post Steps",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "testDiscovery:\n  type: raw\n  mode: static\n  command: ls cypress/integration | sed -n 1,'10p'"
+        "text": "testDiscovery:\n  mode: static\n  type: raw\n  command: ls cypress/integration | sed -n 1,'10p'\n\ntestRunnerCommand: npx cypress run  --spec ./cypress/integration/$test --browser=chrome-latest --headed --config video=true"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Running the above command on the terminal will give a list of scenarios present in the feature files",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testRunnerCommand: npx cypress run  --spec ./cypress/integration/$test --browser=chrome-95.0 --headed --config video=false"
+        "text": "testSuites:\n  - npx cypress run  --spec ./cypress/integration/$files --browser=$browser --headed --config video=true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -188,49 +153,35 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample YAML File for Auto-Split",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\nretryOnFailure: true\nrunson: win\ncypress: true\nmaxRetries: 1\nconcurrency: 2\nautosplit: true\n# cacheKey: '{{ checksum \"package.json\" }}'\n# cacheDirectories:\n#   - node_modules\n#   - cypressCache\nenv:\n  CYPRESS_CACHE_FOLDER: cypressCache\ntestDiscovery:\n  mode: static\n  type: raw\n  command: ls cypress/integration\ntestRunnerCommand: npx cypress run  --spec ./cypress/integration/$test --browser=chrome-95.0 --headed --config video=false\ncypressOps:\n Build: \"Hyperexecute Cypress Sample Build\"\n Tags: [\"Hyperexecute\",\"Cypress\", \"Windows\", \"Autosplit\", \"V9\"]\n BuildTags: [\"Hyperexecute-Cypress\"]\npost:\n  - cat ./yaml/win/.hyperexecute_matrix.yaml\npre:\n  - npm install\n\njobLabel: [cypress-v9, win, autosplit]"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "In the current example, matrix YAML file in the repo contains the following configuration",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "globalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90"
+        "text": "---\nversion: 0.1\nrunson: win\n\nautosplit: true\nconcurrency: 2\n\ncypress: true\ncypressOps:\n  Build: \"Hyperexecute Cypress Sample Build\"\n  Tags: [\"HYP-Cypress\", \"Windows\", \"Autosplit\", \"Accessibility\"]\n  BuildTags: [\"HYP-Cypress-v9\"]\n\npre:\n  - npm install\n  - npm install cypress@9.6.1 --save-dev\n  - npm i lambdatest-cypress-cli\n\ntestDiscovery:\n  mode: static\n  type: raw\n  command: ls cypress/integration | sed -n 1,'10p'\n\ntestRunnerCommand: npx cypress run  --spec ./cypress/integration/$test --browser=chrome-latest --headed --config video=true\n\njobLabel: [cypress-v9, win, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Core",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "runson: win"
+        "text": "runson: ${matrix.os}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Core",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "matrix:\n   os: [win]\n   browser: [\"chrome-95.0\",\"chrome-96.0\",\"chrome-97.0\",\"chrome-98.0\",\"chrome-99.0\",\"chrome-100.0\",\"chrome-101.0\",\"chrome-102.0\",\"chrome-103.0\",\"chrome-104.0\",\"chrome-105.0\"]\n   files: [\"actions.spec.js\", \"aliasing.spec.js\", \"assertions.spec.js\", \"connectors.spec.js\", \"cookies.spec.js\", \"local_storage.spec.js\", \"navigation.spec.js\", \"querying.spec.js\"]"
+        "text": "matrix:\n   os: [win]\n   browser: [\"chrome\"]\n   files: [\"actions.spec.js\", \"aliasing.spec.js\", \"assertions.spec.js\", \"connectors.spec.js\", \"cookies.spec.js\"]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Core",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testSuites:\n  - npx cypress run  --spec ./cypress/integration/$files --browser=$browser --headed --config video=false"
+        "text": "testSuites:\n  - npx cypress run  --spec ./cypress/integration/$files --browser=$browser --headed --config video=true"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Pre Steps",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "pre:\n  - npm install"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Post Steps",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "post:\n  - cat yaml/.hyperexecute_matrix.yaml"
+        "text": "pre:\n  - npm install\n  - npm install cypress@9.6.1 --save-dev\n  - npm i lambdatest-cypress-cli"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -258,7 +209,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample YAML File for Matrix",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\nretryOnFailure: false\nrunson: ${matrix.os}\ncypress: true\nmaxRetries: 2\nparallelism: 1\nconcurrency: 2\ncacheKey: '{{ checksum \"package.json\" }}'\ncacheDirectories:\n  - node_modules\npre:\n  - npm install\nmatrix:\n   os: [win]\n   browser: [\"chrome-104.0\",\"chrome-105.0\"]\n   files: [\"actions.spec.js\", \"aliasing.spec.js\"]\ntestSuites: \n  - npx cypress run  --spec ./cypress/integration/$files --browser=$browser --headed --config video=false\ncypressOps:\n Build: \"Hyperexecute Cypress Sample Build\"\n Tags: [\"Hyperexecute\",\"Cypress\", \"Windows\", \"Matrix\", \"V9\"]\n BuildTags: [\"Hyperexecute-Cypress\"]\npost:\n  - cat ./yaml/win/.hyperexecute_autosplit.yaml\n\n\njobLabel: [cypress-v9, win, matrix]"
+        "text": "---\nversion: 0.1\n\nrunson: ${matrix.os}\nconcurrency: 2\n\ncypress: true\ncypressOps:\n  Build: \"Hyperexecute Cypress Sample Build\"\n  Tags: [\"HYP-Cypress\", \"Windows\", \"Matrix\", \"Accessibility\"]\n  BuildTags: [\"HYP-Cypress-v9\"]\n\npre:\n  - npm install\n  - npm install cypress@9.6.1 --save-dev\n  - npm i lambdatest-cypress-cli\n\nmatrix:\n   os: [win]\n   browser: [\"chrome\"]\n   files: [\"actions.spec.js\", \"aliasing.spec.js\", \"assertions.spec.js\", \"connectors.spec.js\", \"cookies.spec.js\"]\n\ntestSuites: \n  - npx cypress run  --spec ./cypress/integration/$files --browser=$browser --headed --config video=true\n\nparallelism: 1\n\njobLabel: [cypress-v9, win, matrix]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -286,7 +237,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The cypress-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "cypress-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "cypress-skill/\n├── SKILL.md\n├── reference/\n│   ├── cloud-integration.md\n│   ├── component-testing.md\n│   ├── custom-commands.md\n│   ├── debugging-flaky.md\n│   └── playbook.md\n├── scripts/\n│   └── scaffold-project.sh\n└── templates/\n    └── cypress.config.js"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -369,12 +320,12 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
+    <CodeBlock className="language-batch">
   {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>

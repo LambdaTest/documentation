@@ -84,21 +84,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Debugging Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"network\", \"true\")"
+        "text": "capabilities.setCapability(\"network\", \"true\");"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"visual\", \"true\")"
+        "text": "capabilities.setCapability(\"visual\", \"true\");"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"video\", \"true\")"
+        "text": "capabilities.setCapability(\"video\", \"true\");"
       }
     ],
     "dateModified": "2026-08-25T02:41:52+05:30"
@@ -128,7 +128,7 @@ capabilities.setCapability("devicelog", "true");
 
 2. **Network Logs**
 
-Network logs let you capture the network requests during testing and to monitor the performance of network requests and responses.
+Network logs let you capture the network requests during testing and monitor the performance of network requests and responses.
 
 Use the `network` capability to enable the Network logs.
 

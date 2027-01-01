@@ -142,11 +142,11 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Setup with Continuous Integration (CI)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "steps:\n  - name: Running SmartUI CLI Tests\n    - run: |\n      npm install @lambdatest/smartui-cli\n       npx playwright install-deps\n       npx smartui upload <Directory Name> --removeExtensions"
+        "text": "steps:\n  - name: Running SmartUI CLI Tests\n    run: |\n      npm install @lambdatest/smartui-cli\n      npx playwright install-deps\n      npx smartui upload <Directory Name> --removeExtensions"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "If no filename is specified, results will be stored in results.json",
+        "name": "If no filename is specified, results will be stored in a JSON file named after the build ID",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "npx smartui upload <directoryName> --fetch-results"
@@ -332,8 +332,8 @@ steps:
   - name: Running SmartUI CLI Tests
     run: |
       npm install @lambdatest/smartui-cli
-       npx playwright install-deps
-       npx smartui upload <Directory Name> --removeExtensions
+      npx playwright install-deps
+      npx smartui upload <Directory Name> --removeExtensions
 ```
 
 ## SmartUI CLI Options and Keys

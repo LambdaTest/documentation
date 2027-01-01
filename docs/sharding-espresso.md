@@ -94,14 +94,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/CodeBlock>\n<\/div>\n<\/TabItem>\n\n<TabItem value=\"virtual-device\" label=\"Virtual Device\">\n<div className=\"lambdatest__codeblock\">\n<CodeBlock className=\"language-yaml\">\n\n```yaml title=\"SampleYamlFile.yaml\"\nversion: \"0.2\"\nconcurrency: 2\nrunson: android\n\n# Set autosplit to true to enable auto sharding.\n# The system will automatically split and distribute tests across the selected devices.\n#highlight-next-line\nautosplit: false\n\nglobalTimeout: 180 #MAXQUEUETIMEOUT\n\nframework:\n  name: \"android/espresso\"\n  args:\n    buildName: \"Espresso\"\n    video: true\n    deviceLog: true\n\n    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.\n    # Both examples are given below.\n\n    appPath: Proverbial.apk\n    testSuitePath: ProverbialExpressoTest.apk\n    # We have used the appPath and testSuitePath here.\n\n    appId: lt://APP1016025651781520733656681\n    testSuiteAppId: lt://APP10160332171784881008900412\n    # We have used the appId and testSuiteAppID here.\n\n    deviceSelectionStrategy: all\n    devices: [\"Galaxy.*\", \"Pixel.*\"]\n\n    #highlight-next-line\n    isVirtualDevice: true\n\n    shards:\n      mappings:\n        - name: shard1\n          strategy: \"class\"\n          values:\n            - \"com.lambdatest.proverbial.BrowserTest\"\n        # The strategy for this shard is based on \"class\".\n        # This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.\n\n        - name: shard2\n          strategy: \"package\"\n          values:\n            - \"com.lambdatest.proverbial\"\n        # The strategy for this shard is based on \"package\".\n        # This shard will run all tests that belong to the package com.lambdatest.proverbial.\n\n        - name: shard3\n          strategy: \"skipClass\"\n          values:\n            - \"com.lambdatest.proverbial.BrowserTest\"\n        # The strategy for this shard is to skip a specific class.\n        # This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest."
+        "text": "\n<\/CodeBlock>\n<\/div>\n<\/TabItem>\n\n<TabItem value=\"virtual-device\" label=\"Virtual Device\">\n<div className=\"lambdatest__codeblock\">\n<CodeBlock className=\"language-yaml\">\n\n```yaml title=\"SampleYamlFile.yaml\"\nversion: \"0.2\"\nconcurrency: 2\nrunson: android\n\n# Set autosplit to true to enable auto sharding.\n# The system will automatically split and distribute tests across the selected devices.\n#highlight-next-line\nautosplit: false\n\nglobalTimeout: 180 #MAXQUEUETIMEOUT\n\nframework:\n  name: \"android/espresso\"\n  args:\n    buildName: \"Espresso\"\n    video: true\n    deviceLog: true\n\n    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.\n    # Both examples are given below.\n\n    appPath: Proverbial.apk\n    testSuitePath: ProverbialEspressoTest.apk\n    # We have used the appPath and testSuitePath here.\n\n    appId: lt://APP1016025651781520733656681\n    testSuiteAppId: lt://APP10160332171784881008900412\n    # We have used the appId and testSuiteAppID here.\n\n    deviceSelectionStrategy: all\n    devices: [\"Galaxy.*\", \"Pixel.*\"]\n\n    #highlight-next-line\n    isVirtualDevice: true\n\n    shards:\n      mappings:\n        - name: shard1\n          strategy: \"class\"\n          values:\n            - \"com.lambdatest.proverbial.BrowserTest\"\n        # The strategy for this shard is based on \"class\".\n        # This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.\n\n        - name: shard2\n          strategy: \"package\"\n          values:\n            - \"com.lambdatest.proverbial\"\n        # The strategy for this shard is based on \"package\".\n        # This shard will run all tests that belong to the package com.lambdatest.proverbial.\n\n        - name: shard3\n          strategy: \"skipClass\"\n          values:\n            - \"com.lambdatest.proverbial.BrowserTest\"\n        # The strategy for this shard is to skip a specific class.\n        # This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest."
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "We have used the appId and testSuiteAppID here.",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/CodeBlock>\n<\/div>\n<\/TabItem>\n\n<TabItem value=\"virtual-device\" label=\"Virtual Device\">\n<div className=\"lambdatest__codeblock\">\n<CodeBlock className=\"language-yaml\">\n\n```yaml title=\"SampleYamlFile.yaml\"\nversion: \"0.2\"\nconcurrency: 2\nrunson: android\n\n# Set autosplit to true to enable auto sharding.\n# The system will automatically split and distribute tests across the selected devices.\n#highlight-next-line\nautosplit: true\n\nglobalTimeout: 180 #MAXQUEUETIMEOUT\n\nframework:\n  name: \"android/espresso\"\n  args:\n    buildName: \"Espresso\"\n    video: true\n    deviceLog: true\n\n    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.\n    # Both examples are given below.\n\n    appPath: Proverbial.apk\n    testSuitePath: ProverbialExpressoTest.apk\n    # We have used the appPath and testSuitePath here.\n\n    appId: lt://APP1016025651781520733656681\n    testSuiteAppId: lt://APP10160332171784881008900412\n    # We have used the appId and testSuiteAppID here.\n\n    #highlight-next-line\n    isVirtualDevice: true\n\n    deviceSelectionStrategy: all\n    devices: [\"Galaxy.*\", \"Pixel.*\"]"
+        "text": "\n<\/CodeBlock>\n<\/div>\n<\/TabItem>\n\n<TabItem value=\"virtual-device\" label=\"Virtual Device\">\n<div className=\"lambdatest__codeblock\">\n<CodeBlock className=\"language-yaml\">\n\n```yaml title=\"SampleYamlFile.yaml\"\nversion: \"0.2\"\nconcurrency: 2\nrunson: android\n\n# Set autosplit to true to enable auto sharding.\n# The system will automatically split and distribute tests across the selected devices.\n#highlight-next-line\nautosplit: true\n\nglobalTimeout: 180 #MAXQUEUETIMEOUT\n\nframework:\n  name: \"android/espresso\"\n  args:\n    buildName: \"Espresso\"\n    video: true\n    deviceLog: true\n\n    # You can use either the appId (lt://APP1234567) or provide the path of the application using appPath.\n    # Both examples are given below.\n\n    appPath: Proverbial.apk\n    testSuitePath: ProverbialEspressoTest.apk\n    # We have used the appPath and testSuitePath here.\n\n    appId: lt://APP1016025651781520733656681\n    testSuiteAppId: lt://APP10160332171784881008900412\n    # We have used the appId and testSuiteAppID here.\n\n    #highlight-next-line\n    isVirtualDevice: true\n\n    deviceSelectionStrategy: all\n    devices: [\"Galaxy.*\", \"Pixel.*\"]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -121,8 +121,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "@type": "SoftwareSourceCode",
         "name": "Filters in Sharding",
         "codeSampleType": "code snippet",
-        "programmingLanguage": "Java",
-        "text": "<img loading=\"lazy\" src={require('../assets/images/app-automation/example-folder.webp').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n\n\n5. After the test is started you can follow the test on the below links.\n- [<BrandName /> Automation](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build)\n<img loading=\"lazy\" src={require('../assets/images/app-automation/espresso_sharding.png').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n- [<BrandName /> HyperExecute](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute)\n<img loading=\"lazy\" src={require('../assets/images/app-automation/espresso_cli.png').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n\n:::note\n**globalTimeout** ​ The globalTimeout value determines the maximum duration (in minutes) of a Job . It can be set between 5 and 180 minutes, and has a default value of 10 minutes. \n:::\n\n## Filters in Sharding\n\nYou can filter the Classes / Tests that you'd like to execute using filters. Here's an example of the same.\n\n<VerifiedTag value=\"Verified\" />\n\n```java\nfilters:\n      attributes:\n      - type: class\n        values: [\"com.lambdatest.proverbial.BrowserTest\",\"com.lambdatest.proverbial.MainActivityTest\"]\n      - type: package\n        values: [\"com.lambdatest.proverbial\"]"
+        "programmingLanguage": "YAML",
+        "text": "filters:\n      attributes:\n      - type: class\n        values: [\"com.lambdatest.proverbial.BrowserTest\",\"com.lambdatest.proverbial.MainActivityTest\"]\n      - type: package\n        values: [\"com.lambdatest.proverbial\"]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -281,7 +281,7 @@ Upload your **test suite** (.apk file) to the <BrandName /> servers using our **
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"C:/Users/varunkumarb/Downloads/ProverbialEspressoTest.apk"" --form "type=\"espresso-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@C:/Users/<user>/Downloads/ProverbialEspressoTest.apk" -F "type=espresso-android"`}
   </CodeBlock>
 </div>
 
@@ -462,7 +462,7 @@ If you are using the `deviceSelectionStrategy: all`,then in that case all the sp
 **For example:** If there are 3 shards, 2 devices in list (d1, d2) and test suites contains total 10 test cases.
 Then, d1 has 3 shards, i.e., total 3 devices of d1 configuration will be used. 10 test cases distributed among these 3 shards and similarly d2 also has 3 shards, i.e., total 3 devices of d2 configuration will be used. 10 test cases will be distributed among these 3 shards.
 
-If you are using the `deviceSelectionStrategy: any`, then each shard runs on one device from the list, not on every device.<br/>
+If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on just one device from the provided list.<br/>
 **For example:** If there are 2 shards mentioned in `.yaml`and 3 devices mentioned, the system will create 2 shards. These shards might use any 2 devices from the given 3 configurations. It's also possible that the same device configuration could be used for both shards. In this setup, test cases will be distributed between these shards.
 :::
 
@@ -575,7 +575,7 @@ If you are using the `deviceSelectionStrategy: all`, then in that case the tests
 **For example:** If the concurrency is 3, 2 devices in list (d1, d2) and test suites contains total 10 test cases.
 Then, d1 has 3 shards, i.e., total 3 devices of d1 configuration will be used. 10 test cases distributed among these 3 shards and similarly d2 also has 3 shards, i.e., total 3 devices of d2 configuration will be used. 10 test cases will be distributed among these 3 shards.
 
-If you are using the `deviceSelectionStrategy: any`, then the tests are split into as many shards as your concurrency, and each shard runs on one device from the list. <br/>
+If you are using the `deviceSelectionStrategy: any`, then in that case all the specified tests will be executed on each device from the provided list, considering the concurrency setting. <br/>
 **For example:** If the concurrency is set to 2 and 3 devices mentioned, the system will create 2 shards. These shards might use any 2 devices from the given 3 configurations. It's also possible that the same device configuration could be used for both shards. In this setup, test cases will be distributed between these shards.
 :::
 
@@ -615,7 +615,7 @@ You can filter the Classes / Tests that you'd like to execute using filters. Her
 
 <VerifiedTag value="Verified" />
 
-```java
+```yaml
 filters:
       attributes:
       - type: class

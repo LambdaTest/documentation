@@ -106,7 +106,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "export PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -120,7 +120,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -265,7 +265,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Create/Update your test",
-          "text": "You can clone the sample repository to run LambdaTest automation tests with SmartUI and use the plawrightCloud.js file present in the sdk folder.",
+          "text": "You can clone the sample repository to run LambdaTest automation tests with SmartUI and use the playwrightCloud.js file present in the sdk folder.",
           "url": "https://www.testmuai.com/support/docs/smartui-playwright-sdk/#step-1-createupdate-your-test"
         },
         {
@@ -333,7 +333,7 @@ Once you have created a SmartUI Project, you can generate screenshots by running
 
 ### Step 1: Create/Update your test
 
-You can clone the sample repository to run `LambdaTest` automation tests with `SmartUI` and use the `plawrightCloud.js` file present in the `sdk` folder.
+You can clone the sample repository to run `LambdaTest` automation tests with `SmartUI` and use the `playwrightCloud.js` file present in the `sdk` folder.
 
 <VerifiedTag value="Verified" />
 
@@ -465,6 +465,8 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -918,7 +920,6 @@ await smartuiSnapshot.smartuiSnapshot(page, "Page Loaded");
    }
    ```
 
-The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 3. Increase `waitForTimeout` in configuration
 
 4. Verify viewport size matches expected dimensions

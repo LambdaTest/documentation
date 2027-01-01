@@ -89,14 +89,6 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "hasPart": [
       {
         "@type": "SoftwareSourceCode",
-        "name": "Step 2: Setup Hub Endpoints and Capabilities",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "text",
-        "codeRepository": "https://github.com/LambdaTest/testng-selenium-hyperexecute-sample",
-        "text": "\n> You can also use **dev** and **beta** browser versions. To generate capabilities for your test requirements, you can use our inbuilt \ud83d\udd17 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator<\/a>.\n\n### Step 2: Setup the CLI in your Test Suite\n\nAfter cloning / downloading the sample repo, you need to setup the CLI and the environment variables.\n\n#### Download the HyperExecute CLI\n\nThe CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute.\n\nYou can download the CLI for your desired platform from the below mentioned links:\n\n| Platform | HyperExecute CLI |\n| ---------| ---------------- |\n| Windows | https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe |\n| MacOS | https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute |\n| Linux | https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute |\n\n#### Setup Environment Variable\n\nNow, you need to export your environment variables *LT_USERNAME* and *LT_ACCESS_KEY* that are available in the [<BrandName /> Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile).\n\nRun the below mentioned commands in your terminal to setup the CLI and the environment variables.\n\nimport Tabs from '@theme/Tabs';\nimport TabItem from '@theme/TabItem';\n\n<Tabs className=\"docs__val\">\n\n<TabItem value=\"bash\" label=\"Linux / MacOS\" default>\n\n  <div className=\"lambdatest__codeblock\">\n    <CodeBlock className=\"language-bash\">\n  {`export LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\"\nexport LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n\n<TabItem value=\"powershell\" label=\"Windows\" default>\n\n  <div className=\"lambdatest__codeblock\">\n    <CodeBlock className=\"language-powershell\">\n  {`set LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\"\nset LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n<\/Tabs>\n\n### Step 3: Configure YAML in your Test Suite\n\nConfigure your YAML file as per your use cases using **key value** pairs.\n\nIn this sample YAML file, we have mentioned:\n\n- **version** of the YAML file\n- **Timeouts** for executing your project\n- **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.\n- **Pre and Post** commands\n- **Reports and Artefacts** that will be generated after the completion of tests\n- and other necessary YAML Parameters\n\n\n```yaml reference title=\"HyperExecute AutoSplit YAML\"\nhttps://github.com/LambdaTest/testng-selenium-hyperexecute-sample/blob/main/yaml/linux/v2/testng_hyperexecute_autosplit_sample.yaml"
-      },
-      {
-        "@type": "SoftwareSourceCode",
         "name": "Run the below command in your terminal at the root folder of the project",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
@@ -147,37 +139,37 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Step 2: Setup the CLI in your Test Suite",
-          "text": "After cloning / downloading the sample repo, you need to setup the CLI and the environment variables. The CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute. You can download the CLI for your desired platform from the below mentioned links: Now, you need to export your environment variables LTUSERNAME and LTACCESSKEY* that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
-          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-2-setup-the-cli-in-your-test-suite"
+          "name": "Step 3: Setup Environment Variable",
+          "text": "After cloning / downloading the sample repo, you need to setup the CLI and the environment variables. The CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute. You can download the CLI for your desired platform from the below mentioned links: Now, you need to export your environment variables LT_USERNAME and LT_ACCESS_KEY that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
+          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-3-setup-environment-variable"
         },
         {
           "@type": "HowToStep",
           "position": 4,
-          "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
-          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-3-configure-yaml-in-your-test-suite"
+          "name": "Step 4: Configure YAML in your Test Suite",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre commands and other necessary YAML Parameters",
+          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-4-configure-yaml-in-your-test-suite"
         },
         {
           "@type": "HowToStep",
           "position": 5,
-          "name": "Step 4: Execute your Test Suite",
-          "text": "NOTE : In case of MacOS, if you get a permission denied warning while executing CLI, simply run chmod u+x ./hyperexecute to allow permission. In case you get a security popup, allow it from your System Preferences \u2192 Security & Privacy \u2192 General tab. Run the below command in your terminal at the root folder of the project: OR use this command if you have not exported your username and access key in the step 2. {./hyperexecute --user ${ YOURLAMBDATESTUSERNAME()} --key ${ YOURLAMBDATESTACCESSKEY()} --config RELATIVEPATHOFYOURYAMLFILE }",
-          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-4-execute-your-test-suite"
+          "name": "Step 5: Execute your Test Suite",
+          "text": "NOTE : In case of MacOS, if you get a permission denied warning while executing CLI, simply run chmod u+x ./hyperexecute to allow permission. In case you get a security popup, allow it from your System Preferences \u2192 Security & Privacy \u2192 General tab. Run the below command in your terminal at the root folder of the project: OR use this command if you have not exported your username and access key in Step 3. {./hyperexecute --user ${ YOURLAMBDATESTUSERNAME()} --key ${ YOURLAMBDATESTACCESSKEY()} --config RELATIVEPATHOFYOURYAMLFILE }",
+          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-5-execute-your-test-suite"
         },
         {
           "@type": "HowToStep",
           "position": 6,
-          "name": "Step 5: Monitor the Test Execution",
+          "name": "Step 6: Monitor the Test Execution",
           "text": "Visit the HyperExecute Dashboard and check your Job status.",
-          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-5-monitor-the-test-execution"
+          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-6-monitor-the-test-execution"
         },
         {
           "@type": "HowToStep",
           "position": 7,
-          "name": "Step 6: Download Artifacts and Reports",
+          "name": "Step 7: Download Artifacts and Reports",
           "text": "HyperExecute also facilitates the provision to download the Artifacts and Reports on your local machine. Click on the corresponding button to download your generated artifacts and reports.",
-          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-6-download-artifacts-and-reports"
+          "url": "https://www.testmuai.com/support/docs/testng-on-hyperexecute-grid/#step-7-download-artifacts-and-reports"
         }
       ]
     }
@@ -227,7 +219,7 @@ By setting up the Hub endpoint, you establish the communication channel between 
 
 <div className="lambdatest__codeblock">
   <CodeBlock className="language-bash">
-    {`./hyperexecute --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --config hyperexecute.yaml`}
+    {`./hyperexecute --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --config yaml/linux/v2/testng_hyperexecute_autosplit_sample.yaml`}
   </CodeBlock>
 </div>
 
@@ -296,12 +288,12 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
+    <CodeBlock className="language-batch">
   {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
@@ -317,7 +309,6 @@ Configure your YAML file as per your use cases using **key value** pairs.
 In this sample YAML file, we have mentioned:
 
 - **version** of the YAML file
-- **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre** commands
 - and other necessary YAML Parameters
@@ -341,7 +332,7 @@ Run the below command in your terminal at the root folder of the project:
 ./hyperexecute --config RELATIVE_PATH_OF_YOUR_YAML_FILE
 ```
 
-OR use this command if you have not exported your username and access key in the step 2.
+OR use this command if you have not exported your username and access key in Step 3.
 
 <VerifiedTag value="Verified" />
 

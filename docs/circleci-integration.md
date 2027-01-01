@@ -77,7 +77,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "hasPart": [
       {
         "@type": "SoftwareSourceCode",
-        "name": "To perform your karma tests with TestMu AI, you would need the following things to be already set up",
+        "name": "To run your Nightwatch tests with TestMu AI, you would need the following things to be already set up",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
         "text": "    $ brew install node"
@@ -214,7 +214,7 @@ jobs:
  
       # the working dir is github repo that you need to fork to become owner.
  
-    working_directory: ~/nightwatch-saple-for-circleci
+    working_directory: ~/nightwatch-sample-for-circleci
  
     steps:
  
@@ -317,6 +317,8 @@ To help you perform cross browser testing of your locally stored web pages, <Bra
 >- [Lambda Tunnel for Linux](https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip)
 
 The below example of *config.yml* file would demonstrate to you how to leverage <BrandName />’s Selenium grid by performing a browser test through your testing server contained in your CircleCI build.
+
+Set `LT_USERNAME` and `LT_ACCESS_KEY` in your CircleCI project's environment variables before you run it.
 
 <VerifiedTag value="Verified" />
 

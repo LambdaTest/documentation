@@ -30,7 +30,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
       "@id": "https://www.testmuai.com/support/docs/n8n-integration/"
     },
     "headline": "n8n Integration With TestMu AI for Browser Automation",
-    "description": "Install the TestMu AI Agent node in n8n to automate browser actions across 3,000+ real environments. No driver setup or local infrastructure required.",
+    "description": "Install the TestMu AI Agent node in n8n to automate browser actions across 10,000+ browser and device combinations. No driver setup or local infrastructure required.",
     "url": "https://www.testmuai.com/support/docs/n8n-integration/",
     "image": {
       "@type": "ImageObject",

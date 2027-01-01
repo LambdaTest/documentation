@@ -88,7 +88,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
         "codeRepository": "https://github.com/LambdaTest/hyperexecute-appium-testng",
-        "text": "\n### Step 3: Update your XML file\nCreate `.XML` file in order to run your test and define device capabilities. Please find sample code below for the same.\n\n```xml reference title=\"android-emulator.xml\"\nhttps://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/src/test/java/android-emulator.xml"
+        "text": "\n### Step 3: Update your XML file\nCreate an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`, so rename them before you run it. If you start from the sample file, rename `device` to `deviceName` and `version` to `platformVersion`; `platform` is not read.\n\n```xml reference title=\"android-emulator.xml\"\nhttps://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/src/test/java/android-emulator.xml"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -121,14 +121,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Configure your Test Script",
-          "text": "Write Your Automation Script in the client language of your choice from the ones supported by Appium. An automation script for the sample applications have been provided below. Here is a sample automation script in Java for the sample app downloaded above. Ensure to update the app_url, username and accesskey in the below code.",
+          "text": "Write Your Automation Script in the client language of your choice from the ones supported by Appium. An automation script for the sample applications have been provided below. Here is a sample automation script in Java for the sample app downloaded above. Set the app capability to the app URL from Step 1. The code reads your username and access key from the LT_USERNAME and LT_ACCESS_KEY environment variables.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-appium-virtual-device/#step-2-configure-your-test-script"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Update your XML file",
-          "text": "Create .XML file in order to run your test and define device capabilities. Please find sample code below for the same.",
+          "text": "Create an .xml file that lists the devices to run on. The test class above reads two parameters, deviceName and platformVersion, so name the parameters that way in your file. The sample file below still uses device, version and platform, so rename them before you run it. If you start from the sample file, rename device to deviceName and version to platformVersion; platform is not read.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-appium-virtual-device/#step-3-update-your-xml-file"
         },
         {
@@ -197,12 +197,12 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
+    <CodeBlock className="language-batch">
   {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
@@ -294,7 +294,7 @@ https://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/s
 ```
 
 ### Step 3: Update your XML file
-Create an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`, so rename them before you run it.
+Create an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`, so rename them before you run it. If you start from the sample file, rename `device` to `deviceName` and `version` to `platformVersion`; `platform` is not read.
 
 <VerifiedTag value="Verified" />
 

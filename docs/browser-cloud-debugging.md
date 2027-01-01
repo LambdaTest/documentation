@@ -250,7 +250,7 @@ Fix: Increase with `timeout: 600000` (10 minutes) in your session config.
 <VerifiedTag value="Verified" />
 
 ```
-Playwright requires Node.js 18 or higher.
+Playwright requires Node.js 20 or higher.
 ```
 
 Fix: Upgrade Node.js with `nvm install 22 && nvm use 22`.

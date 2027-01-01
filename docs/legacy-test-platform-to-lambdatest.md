@@ -239,9 +239,6 @@ When migrating your Selenium 4 tests from a local or older grid to <BrandName />
 ```
 LT_USERNAME="<your_username>"
 LT_ACCESS_KEY="<your_access_key>"
-
-<VerifiedTag value="Verified" />
-
 ```
 
 

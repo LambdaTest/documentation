@@ -99,7 +99,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "name": "Step 5: Configure the Test Capabilities (iOS)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value=\"android-config\" label=\"Android\" default>\n\n```csharp title=\"Android(.apk)\"\n  AppiumOptions caps = new AppiumOptions(); \n  caps.AddAdditionalCapability(\"LT_USERNAME\", \"username\"); \n  caps.AddAdditionalCapability(\"LT_ACCESSKEY\", \"accessKey\");\n\tcaps.setCapability(\"platformName\", \"Android\");\n\tcaps.setCapability(\"deviceName\", \"Galaxy S20\");\n\tcaps.setCapability(\"isRealMobile\", true);\n\tcaps.setCapability(\"platformVersion\",\"11\");\n\tcaps.setCapability(\"Visual\", true);\n\tcaps.setCapability(\"Console\", true);\n\tcaps.setCapability(\"Network\", false);\n"
+        "text": "  AppiumOptions caps = new AppiumOptions(); \n  caps.AddAdditionalCapability(\"user\", \"username\"); \n  caps.AddAdditionalCapability(\"accessKey\", \"accessKey\");\n\tcaps.AddAdditionalCapability(\"platformName\", \"Android\");\n\tcaps.AddAdditionalCapability(\"deviceName\", \"Galaxy S20\");\n\tcaps.AddAdditionalCapability(\"isRealMobile\", true);\n\tcaps.AddAdditionalCapability(\"platformVersion\",\"11\");\n\tcaps.AddAdditionalCapability(\"visual\", true);\n\tcaps.AddAdditionalCapability(\"console\", true);\n\tcaps.AddAdditionalCapability(\"network\", false);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -140,7 +140,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Setup the Environment Variables",
-          "text": "You need to export your environment variables LTUSERNAME and LTACCESSKEY* that are available in your TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "You need to export your environment variables LT_USERNAME and LT_ACCESS_KEY that are available in your TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the environment variables. {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/appium-csharp/#step-2-setup-the-environment-variables"
         },
         {
@@ -154,14 +154,14 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Update your Automation Script",
-          "text": "An automation script for the sample application given above has been provided here. Ensure to update the APP_URL, username and accessKey in the code scripts before running the tests. You must set isRealMobile capability to False in the config file to run on Virtual Devices",
+          "text": "An automation script for the sample application given above has been provided here. Ensure to update the APP_URL, username and accessKey in the code scripts before running the tests. You must set isRealMobile capability to false in your test script to run on Virtual Devices",
           "url": "https://www.testmuai.com/support/docs/appium-csharp/#step-4-update-your-automation-script"
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Configure the Test Capabilities",
-          "text": "You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as: You must set isRealMobile capability to False in the config file to run on Virtual Devices You must add the generated APPURL** to the app capability in the config file. You must set isRealMobile capability to False in the config file to run on Virtual Devices You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium.",
+          "text": "You can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url (generated earlier) along with other capabilities like build name and test name via capabilities object. The capabilities object in the sample code are defined as: You must set isRealMobile capability to false in your test script to run on Virtual Devices You must add the generated APPURL** to the app capability in the config file. You must set isRealMobile capability to false in your test script to run on Virtual Devices You can generate capabilities for your test requirements with the help of our inbuilt Capabilities Generator tool.For more details, please refer to our guide on Desired Capabilities in Appium.",
           "url": "https://www.testmuai.com/support/docs/appium-csharp/#step-5-configure-the-test-capabilities"
         },
         {
@@ -192,7 +192,7 @@ Prefer another language? See [all supported Appium languages and frameworks](/su
 Make sure you have the following set up before you start.
 
 - Your <BrandName /> [Username and Access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security).
-- Install MS Visual Studio 2022 or later for C#, with the .NET 6 SDK. The sample projects target .NET 6. They use Appium.WebDriver 4, so keep that version: later versions no longer have `AddAdditionalCapability` or the `IOSDriver<IOSElement>` form.
+- Install MS Visual Studio 2022 or later for C#, with the .NET 6 SDK. The vanilla sample projects target .NET 6, and the NUnit sample targets .NET Framework 4.8. They use Appium.WebDriver 4, so keep that version: later versions no longer have `AddAdditionalCapability` or the `IOSDriver<IOSElement>` form.
 - Access to an Android app (.apk or .aab file) or an iOS app (.ipa file).
 
 For **NUnit**, you also need:
@@ -215,11 +215,11 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
   </CodeBlock>
 </div>
 </TabItem>
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
+    <CodeBlock className="language-batch">
   {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
@@ -384,10 +384,6 @@ namespace csharp_appium_first
 
             driver.Navigate().Back();
 
-        driver.Quit();
-    }
-  }
-}
             IOSElement browser = (IOSElement)new WebDriverWait(driver, TimeSpan.FromSeconds(30)).Until(
                 SeleniumExtras.WaitHelpers.ExpectedConditions.ElementToBeClickable(MobileBy.AccessibilityId("Browser"))
             );
@@ -491,11 +487,12 @@ namespace csharp_appium {
         Thread.Sleep(5000);
 
         driver.Navigate().Back();
-```
 
-:::note
-The Android `csharp-appium-first.sln` snippet above is reproduced exactly as it appears in the source sample; the source ends here and does not include the remaining test steps or closing braces. Refer to the [sample repository](https://github.com/LambdaTest/LT-appium-csharp) for the full file.
-:::
+        driver.Quit();
+    }
+  }
+}
+```
 
 </TabItem>
 </Tabs>
@@ -514,8 +511,8 @@ The capabilities object in the sample code are defined as:
 
 ```csharp title="iOS(.ipa)"
   AppiumOptions caps = new AppiumOptions(); 
-  caps.AddAdditionalCapability("LT_USERNAME", "username"); 
-  caps.AddAdditionalCapability("LT_ACCESSKEY", "accessKey");
+  caps.AddAdditionalCapability("user", "username"); 
+  caps.AddAdditionalCapability("accessKey", "accessKey");
 	caps.AddAdditionalCapability("platformName", "iOS");
 	caps.AddAdditionalCapability("deviceName", "iPhone 13 Pro");
 	caps.AddAdditionalCapability("isRealMobile", true);
@@ -533,8 +530,8 @@ The capabilities object in the sample code are defined as:
 
 ```csharp title="Android(.apk)"
   AppiumOptions caps = new AppiumOptions(); 
-  caps.AddAdditionalCapability("LT_USERNAME", "username"); 
-  caps.AddAdditionalCapability("LT_ACCESSKEY", "accessKey");
+  caps.AddAdditionalCapability("user", "username"); 
+  caps.AddAdditionalCapability("accessKey", "accessKey");
 	caps.AddAdditionalCapability("platformName", "Android");
 	caps.AddAdditionalCapability("deviceName", "Galaxy S20");
 	caps.AddAdditionalCapability("isRealMobile", true);
@@ -806,7 +803,7 @@ namespace NUnitSelenium
 
 ```
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- You must set **isRealMobile** capability to `false` in your test script to run on **Virtual Devices**
 :::
 
 ### Step 3: Configure the Test Capabilities
@@ -831,13 +828,13 @@ capabilities.AddAdditionalCapability("isRealMobile", true);
 ```
 
 :::tip
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- You must set **isRealMobile** capability to `false` in your test script to run on **Virtual Devices**
 :::
 
 :::info
 
 - You must add the generated **APP_URL** to the `app` capability in the config file.
-- You must set **isRealMobile** capability to `False` in the config file to run on **Virtual Devices**
+- You must set **isRealMobile** capability to `false` in your test script to run on **Virtual Devices**
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::

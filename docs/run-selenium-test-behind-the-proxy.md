@@ -172,7 +172,7 @@ namespace TestSelenium3
             try
             {
                 /*
-                                driver = new RemoteWebDriver(new Uri("https://username:accesskey@hub.lambdatest.com/"), capability);
+                                driver = new RemoteWebDriver(new Uri("https://username:accesskey@hub.lambdatest.com/wd/hub"), capability);
                                     Console.WriteLine("----------------------------" + driver + "#####################################");
                 */
                 driver.Navigate().GoToUrl("https://www.google.com");

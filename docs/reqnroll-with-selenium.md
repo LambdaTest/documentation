@@ -85,13 +85,6 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 1: Clone the Sample Project",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "virtualenv venv"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Navigate to the newly created virtual environment",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
         "text": "git clone https://github.com/LambdaTest/reqnroll-automation-sample\ncd reqnroll-automation-sample/selenium_4"
       },
       {
@@ -132,21 +125,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Clone the Sample Project",
-          "text": "Clone the repository and set up the virtual environment. Navigate to the newly created virtual environment:",
+          "text": "Clone the repository and go to the Selenium 4 sample:",
           "url": "https://www.testmuai.com/support/docs/reqnroll-automation-with-selenium-appium-on-testmu/#step-1-clone-the-sample-project"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set Your Credentials",
-          "text": "Configure your credentials to connect to the TestMu AI grid. Fetch the TestMu AI Credentials from the TestMu AI Profile Section. You can export the environment variables by running the following commands in your terminal. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "Configure your credentials to connect to the TestMu AI grid. Fetch the TestMu AI Credentials from the TestMu AI Profile Section. You can export the environment variables by running the following commands in your terminal. {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/reqnroll-automation-with-selenium-appium-on-testmu/#step-2-set-your-credentials"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure Your Test Capabilities",
-          "text": "Update the TestMu AI Credentials in the Makefile or export them as environment variables as shown above. Use the TestMu AI Capabilities Generator to auto-generate the capabilities class for your test requirements.",
+          "text": "The tests read your credentials from the environment variables you set above. Set the browser and OS in Support/DriverFactory.cs. Use the TestMu AI Capabilities Generator to auto-generate the capabilities class for your test requirements.",
           "url": "https://www.testmuai.com/support/docs/reqnroll-automation-with-selenium-appium-on-testmu/#step-3-configure-your-test-capabilities"
         },
         {
@@ -193,19 +186,7 @@ Complete the following steps before running Reqnroll Selenium tests.
 
 ## Step 1: Clone the Sample Project
 ---
-Clone the repository and set up the virtual environment.
-
-<VerifiedTag value="Verified" />
-
-```bash
-virtualenv venv
-```
-
-<p align="center">
-<img loading="lazy" src={require('../assets/images/uploads/reqnroll-virtual-environment.webp').default} alt="cmd" width="768" height="373" className="doc_img"/>
-</p>
-
-Navigate to the newly created virtual environment:
+Clone the repository and go to the Selenium 4 sample:
 
 <VerifiedTag value="Verified" />
 
@@ -235,12 +216,12 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
+    <CodeBlock className="language-batch">
   {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>

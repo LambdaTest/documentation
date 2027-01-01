@@ -174,7 +174,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "If no filename is specified, results will be saved as results.json by default",
+        "name": "If no filename is specified, results will be saved to a JSON file named after the build ID by default",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "npx smartui capture urls.json --config config.json --fetch-results"
@@ -253,7 +253,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Obtain Results JSON File",
-          "text": "You can get the results.json file using one of the following methods: Use the --fetch-results flag when executing your SmartUI tests: For Capture Command: For Exec Command: Example with Capture: Example with Exec: If no filename is specified, results will be saved as results.json by default: You can also fetch the results JSON file directly from the SmartUI API using the Fetch Build Screenshots endpoint. API Endpoint: Parameters: project_id (required): Your SmartUI project ID build_id (optional): Specific build ID buildname (optional): Build name (if both buildid and buildname are provided, buildid takes priority) Example API Request: For detailed API documentation, visit the SmartUI API Swagger Documentation.",
+          "text": "You can get the results.json file using one of the following methods: Use the --fetch-results flag when executing your SmartUI tests: For Capture Command: For Exec Command: Example with Capture: Example with Exec: If no filename is specified, results will be saved to a JSON file named after the build ID by default: You can also fetch the results JSON file directly from the SmartUI API using the Fetch Build Screenshots endpoint. API Endpoint: Parameters: project_id (required): Your SmartUI project ID build_id (optional): Specific build ID buildname (optional): Build name (if both buildid and buildname are provided, buildid takes priority) Example API Request: For detailed API documentation, visit the SmartUI API Swagger Documentation.",
           "url": "https://www.testmuai.com/support/docs/smartui-sdk-fetch-results/#step-1-obtain-results-json-file"
         },
         {
