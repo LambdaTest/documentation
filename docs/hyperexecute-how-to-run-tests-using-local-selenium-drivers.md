@@ -81,7 +81,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Update YAML Configuration:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nparallelism: 1\nconcurrency: 1\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - m2_cache\n\npre:\n  - mvn dependency:resolve\n\nmergeArtifacts: true\nuploadArtefacts:\n - name: ExecutionSnapshots\n   path:\n    - target/surefire-reports/html/**\n\nreport: true\npartialReports:\n  location: target/surefire-reports/html\n  type: html\n  frameworkName: extent\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'test name' xml/testng.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\\x3e//g'\n\ntestRunnerCommand: mvn test dependency:resolve\nwinTestRunnerCommand: mvn test dependency:resolve\nmacTestRunnerCommand: mvn test dependency:resolve\nlinuxTestRunnerCommand: mvn test dependency:resolve\n\n#highlight-start\nplatformConfig:\n  platform:\n    - os: win10\n      browserName: chrome\n      browserVersion: latest\n      build: win10\n      network: false\n    - os: win11\n      browserName: chrome\n      goog:chromeOptions:\n        args: [ \"--start-maximized\", \"--disable-gpu\" ]\n    - os: mac\n      browserName: firefox\n      browserVersion: 119\n    - os: linux\n      browserName: firefox\n      browserVersion: 115\n    - os: android\n      deviceName: .*\n      browserName: chrome\n    - os: ios\n      deviceName: .*\n\n  config:\n    build: latest\n    network: true\n    console: true\n#highlight-end"
+        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\n\nruntime:\n  language: java\n  version: 17\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nparallelism: 1\nconcurrency: 1\n\n\n\npre:\n  - mvn dependency:resolve\n\nmergeArtifacts: true\nuploadArtefacts:\n - name: ExecutionSnapshots\n   path:\n    - target/surefire-reports/html/**\n\nreport: true\npartialReports:\n  location: target/surefire-reports/html\n  type: html\n  frameworkName: extent\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'test name' xml/testng.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\\x3e//g'\n\ntestRunnerCommand: mvn test dependency:resolve\nwinTestRunnerCommand: mvn test dependency:resolve\nmacTestRunnerCommand: mvn test dependency:resolve\nlinuxTestRunnerCommand: mvn test dependency:resolve\n\n#highlight-start\nplatformConfig:\n  platform:\n    - os: win10\n      browserName: chrome\n      browserVersion: latest\n      build: win10\n      network: false\n    - os: win11\n      browserName: chrome\n      goog:chromeOptions:\n        args: [ \"--start-maximized\", \"--disable-gpu\" ]\n    - os: mac\n      browserName: firefox\n      browserVersion: 119\n    - os: linux\n      browserName: firefox\n      browserVersion: 115\n    - os: android\n      deviceName: .*\n      browserName: chrome\n    - os: ios\n      deviceName: .*\n\n  config:\n    build: latest\n    network: true\n    console: true\n#highlight-end"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -122,7 +122,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-As a tester, whenever you switch from local web driver to remote web driver can be a tedious and time-consuming process. You will have to manually modify your tests which includes adding Desired Capabilities, and adjusting code just to get them running on a cloud testing platform. 
+Switching from a local web driver to a remote one can take a lot of time. You will have to manually modify your tests which includes adding Desired Capabilities, and adjusting code just to get them running on a cloud testing platform. 
 
 HyperExecute's support for **Local Selenium Driver** allows you to seamlessly run your tests on our platform with very minimal changes. It will help you in
 
@@ -161,6 +161,10 @@ testSuiteStep: 150
 
 runson: win
 
+runtime:
+  language: java
+  version: 17
+
 autosplit: true
 
 retryOnFailure: true
@@ -169,12 +173,6 @@ maxRetries: 1
 parallelism: 1
 concurrency: 1
 
-env:
-  CACHE_DIR: m2_cache_dir
-
-cacheKey: '{{ checksum "pom.xml" }}'
-cacheDirectories:
-  - m2_cache
 
 pre:
   - mvn dependency:resolve
@@ -284,6 +282,6 @@ So in the above example, `network:true` capability is applied to all the platfor
 While HyperExecute's native Selenium driver support offers significant advantages, it's essential to note the following constraints:
 
 - If you are using **IEDriver** in your scripts, the tests won’t be run on any platform beside **Windows 10**
-- Currently **SafariDriver** is not compatible with the following feature.
+- Currently **SafariDriver** is not compatible with this feature.
 - Scripts with hardcoded paths for Selenium drivers may require minor adjustments.
 - Support for **AndroidDriver** is not yet available; however, **Chromedriver** can be used for Appium testing.

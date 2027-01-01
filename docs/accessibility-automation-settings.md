@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "3. Best Practices Checks",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "accessibility.bestPractice: false"
+        "text": "accessibility.bestPractice: true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -116,7 +116,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-This document details the configuration options available for your automated accessibility tests, ensuring comprehensive and efficient assessments.
+Set `accessibility: true` to turn on accessibility scans in an automated test. The other settings on this page choose the WCAG version, add best-practice checks, and exclude rules.
 
 To enable the accessibility testing within your automated test suite, set the accessibility: true in your configuration file. You can also define other settings capabilities as described below.
 
@@ -167,7 +167,7 @@ accessibility.wcagVersion: 'wcag21a'
 <VerifiedTag value="Verified" />
 
 ```bash
-accessibility.bestPractice: false
+accessibility.bestPractice: true
 ```
 
 ### 4. Needs Review

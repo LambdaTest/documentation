@@ -145,7 +145,7 @@ In a few seconds, after you execute the command, an TCP with TLS 1.2 connection 
 
 <img loading="lazy" src={require('../assets/images/local-testing-for-linux/start-local-testing-on-linux-using-ssh-tunnel.webp').default} alt="Image"  className="doc_img"/>
 
->**Important Note:** Some Safari browsers, on both Mac machines and iOS browsers, doesn’t support automatic resolution of URL string "localhost". Therefore if you test on URLs like "`http://localhost/`" or "`http://localhost:8080`" etc, you would get an error in these browsers. A possible solution is to replace the string "`localhost`" with machine IP address. For example if you wanted to test "`http://localhost/dashboard`" or "`http://localhost/dashboard:8080`", and your machine IP is 192.168.2.6 you can instead test on "`http://192.168.2.6/dashboard`" or "`http://192.168.2.6/dashboard:8080`".
+>**Important Note:** Some Safari browsers, on both Mac machines and iOS browsers, doesn’t support automatic resolution of URL string "localhost". Therefore if you test on URLs like "`http://localhost/`" or "`http://localhost:8080`" etc, you would get an error in these browsers. A possible solution is to replace the string "`localhost`" with machine IP address. For example if you wanted to test "`http://localhost/dashboard`" or "`http://localhost:8080/dashboard`", and your machine IP is 192.168.2.6 you can instead test on "`http://192.168.2.6/dashboard`" or "`http://192.168.2.6:8080/dashboard`".
 
 ## Testing Local Folder Files Using <BrandName /> tunnel
 * * *
@@ -161,7 +161,7 @@ In a few seconds, after you execute the command, an TCP with TLS 1.2 connection 
 
 `LT --user example@lambdatest.com --key 123asd123 --dir "/home/lambda/Downloads"`
 
-**Step 2:** After you establish a TCP with TLS 1.2 connection, go to <BrandName /> and navigate to **Real Time test**. Enter local-folder.lambdatest.com" in URL bar. The list of all files/folders present under the selected directory will be displayed in the browser. Select the test configuration(OS, Browser and screen resolution) of your choice.
+**Step 2:** After you establish a TCP with TLS 1.2 connection, go to <BrandName /> and navigate to **Real Time test**. Enter "local-folder.lambdatest.com" in URL bar. The list of all files/folders present under the selected directory will be displayed in the browser. Select the test configuration(OS, Browser and screen resolution) of your choice.
 
 <img loading="lazy" src={require('../assets/images/local-testing-for-linux/For-linux-9.webp').default} alt="Image"  className="doc_img"/>
 
@@ -213,7 +213,7 @@ Example of full command:
 * * *
 **1. SERPs**: Search Engine Result Pages: For a website that is targeting audience from different parts of globes. It is always recommended to have a constant check on SERPs to address you website according to the respective trends of different geographies. This is extremely necessary for clothing brands. Traditional wearing differs from one country to another.
 
-**2. GDPR compliance**: General Data Protection Rule Compliance: Payment Gateways may differ from one geography to another due to different GDPR compliance for different geographies.
+**2. GDPR compliance**: General Data Protection Regulation Compliance: Privacy rules such as the GDPR apply in some regions and not in others. A cookie notice or consent form may have to look different depending on where the visitor is.
 
 **3. Billing**: Your billing page should support currency conversion with respect to the IP. So if a user from US would show up at your website then he/she should be billed in USD, similarly if one is visiting from France then the bill should be presented in Euros.
 

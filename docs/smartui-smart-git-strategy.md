@@ -115,7 +115,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use Case 1: Feature Branch Development",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# Create and switch to feature branch\ngit checkout -b feature/new-login\n\n# Enable Smart Git\nexport SMART_GIT=true\n\n# Make changes and run tests with different CLI commands\nnpx smartui --config .smartui.json exec -- <Your execution command> --buildName \"feature-login-tests\"\nnpx smartui upload-figma-web designs.json --buildName \"feature-login-designs\"\nnpx smartui capture urls.json --buildName \"feature-login-capture\""
+        "text": "# Create and switch to feature branch\ngit checkout -b feature/new-login\n\n# Enable Smart Git\nexport SMART_GIT=true\n\n# Make changes and run tests with different CLI commands\nnpx smartui --config .smartui.json exec --buildName \"feature-login-tests\" -- <Your execution command>\nnpx smartui upload-figma-web designs.json --buildName \"feature-login-designs\"\nnpx smartui capture urls.json --buildName \"feature-login-capture\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -232,7 +232,7 @@ git checkout -b feature/new-login
 export SMART_GIT=true
 
 # Make changes and run tests with different CLI commands
-npx smartui --config .smartui.json exec -- <Your execution command> --buildName "feature-login-tests"
+npx smartui --config .smartui.json exec --buildName "feature-login-tests" -- <Your execution command>
 npx smartui upload-figma-web designs.json --buildName "feature-login-designs"
 npx smartui capture urls.json --buildName "feature-login-capture"
 ```

@@ -76,7 +76,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here is the sample code for the Xcode plugin",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "Xcode plugin:\nCustom Xcode Script and Images attached below:\n\n#!/bin/sh\n\n#  ci_post_xcodebuild.sh\n#  Debug/Release build name if required\n#\n#  Created by Ankit Agarwal on 08/11/22.\n#\n\nAppUploadResponse=$(curl -w --location --request POST 'https://{username}:{accessKey}@manual-api.lambdatest.com/app/upload/realDevice' --form 'name=\"{name}\"' --form 'appFile=@\"{filePathWithNameAndExtension}\"' --form 'custom_id=\"{custom_id}\"')\n\nappId=$(awk '{sub(/.*\\\"app_url\\\":\\\"/,\"\");sub(/\\\",\\\"url.*/,\"\");print}' <<< \"$AppUploadResponse\")\n\necho \"$appId\"\n\nTestAppUploadResponse=$(curl -w --location --request POST 'https://{username}:{accessKey}@manual-api.lambdatest.com/app/upload/realDevice' --form 'name=\"{name}\"' --form 'appFile=@\"{filePathWithNameAndExtension}\"' --form 'custom_id=\"{custom_id}\"')\n\ntestAppID=$(awk '{sub(/.*\\\"app_url\\\":\\\"/,\"\");sub(/\\\",\\\"url.*/,\"\");print}' <<< \"$TestAppUploadResponse\")\n\necho \"$testAppID\"\n\nTestExeuctionPayload=\"{\\\"app\\\": \\\"$appId\\\", \\\"testSuite\\\": \\\"$testAppID\\\", \\\"device\\\": [ \\\"iPhone X-14\\\" ], \\\"tunnel\\\": false, \\\"network\\\": true, \\\"devicelog\\\": true, \\\"queueTimeout\\\": 3000, \\\"idleTimeout\\\": 200, \\\"build\\\": \\\"otrium1\\\", \\\"project\\\": \\\"testerror\\\" }\"\n\necho \"$TestExeuctionPayload\"\n\nXCUITTestExecution=$(curl -w --location --request POST 'https://{username}:{accessKey}@mobile-api.lambdatest.com/framework/v1/xcui/build' --header 'Content-Type: application/json' --data-raw \"$TestExeuctionPayload\")\n\necho \"$XCUITTestExecution\""
+        "text": "#!/bin/sh\n\n#  ci_post_xcodebuild.sh\n#  Debug/Release build name if required\n#\n\nAppUploadResponse=$(curl --location --request POST 'https://{username}:{accessKey}@manual-api.lambdatest.com/app/upload/realDevice' --form 'name=\"{name}\"' --form 'appFile=@\"{filePathWithNameAndExtension}\"' --form 'custom_id=\"{custom_id}\"')\n\nappId=$(awk '{sub(/.*\\\"app_url\\\":\\\"/,\"\");sub(/\\\",\\\"url.*/,\"\");print}' <<< \"$AppUploadResponse\")\n\necho \"$appId\"\n\nTestAppUploadResponse=$(curl --location --request POST 'https://{username}:{accessKey}@manual-api.lambdatest.com/app/upload/realDevice' --form 'name=\"{name}\"' --form 'appFile=@\"{filePathWithNameAndExtension}\"' --form 'custom_id=\"{custom_id}\"')\n\ntestAppID=$(awk '{sub(/.*\\\"app_url\\\":\\\"/,\"\");sub(/\\\",\\\"url.*/,\"\");print}' <<< \"$TestAppUploadResponse\")\n\necho \"$testAppID\"\n\nTestExecutionPayload=\"{\\\"app\\\": \\\"$appId\\\", \\\"testSuite\\\": \\\"$testAppID\\\", \\\"device\\\": [ \\\"iPhone X-14\\\" ], \\\"tunnel\\\": false, \\\"network\\\": true, \\\"devicelog\\\": true, \\\"queueTimeout\\\": 3000, \\\"idleTimeout\\\": 200, \\\"build\\\": \\\"my-build\\\", \\\"project\\\": \\\"testerror\\\" }\"\n\necho \"$TestExecutionPayload\"\n\nXCUITTestExecution=$(curl --location --request POST 'https://{username}:{accessKey}@mobile-api.lambdatest.com/framework/v1/xcui/build' --header 'Content-Type: application/json' --data-raw \"$TestExecutionPayload\")\n\necho \"$XCUITTestExecution\""
       }
     ],
     "dateModified": "2026-06-02T12:20:54+05:30"
@@ -121,34 +121,30 @@ Here is the sample code for the Xcode plugin:
 <VerifiedTag value="Verified" />
 
 ```bash
-Xcode plugin:
-Custom Xcode Script and Images attached below:
-
 #!/bin/sh
 
 #  ci_post_xcodebuild.sh
 #  Debug/Release build name if required
 #
-#  Created by Ankit Agarwal on 08/11/22.
-#
 
-AppUploadResponse=$(curl -w --location --request POST 'https://{username}:{accessKey}@manual-api.lambdatest.com/app/upload/realDevice' --form 'name="{name}"' --form 'appFile=@"{filePathWithNameAndExtension}"' --form 'custom_id="{custom_id}"')
+
+AppUploadResponse=$(curl --location --request POST 'https://{username}:{accessKey}@manual-api.lambdatest.com/app/upload/realDevice' --form 'name="{name}"' --form 'appFile=@"{filePathWithNameAndExtension}"' --form 'custom_id="{custom_id}"')
 
 appId=$(awk '{sub(/.*\"app_url\":\"/,"");sub(/\",\"url.*/,"");print}' <<< "$AppUploadResponse")
 
 echo "$appId"
 
-TestAppUploadResponse=$(curl -w --location --request POST 'https://{username}:{accessKey}@manual-api.lambdatest.com/app/upload/realDevice' --form 'name="{name}"' --form 'appFile=@"{filePathWithNameAndExtension}"' --form 'custom_id="{custom_id}"')
+TestAppUploadResponse=$(curl --location --request POST 'https://{username}:{accessKey}@manual-api.lambdatest.com/app/upload/realDevice' --form 'name="{name}"' --form 'appFile=@"{filePathWithNameAndExtension}"' --form 'custom_id="{custom_id}"')
 
 testAppID=$(awk '{sub(/.*\"app_url\":\"/,"");sub(/\",\"url.*/,"");print}' <<< "$TestAppUploadResponse")
 
 echo "$testAppID"
 
-TestExeuctionPayload="{\"app\": \"$appId\", \"testSuite\": \"$testAppID\", \"device\": [ \"iPhone X-14\" ], \"tunnel\": false, \"network\": true, \"devicelog\": true, \"queueTimeout\": 3000, \"idleTimeout\": 200, \"build\": \"otrium1\", \"project\": \"testerror\" }"
+TestExecutionPayload="{\"app\": \"$appId\", \"testSuite\": \"$testAppID\", \"device\": [ \"iPhone X-14\" ], \"tunnel\": false, \"network\": true, \"devicelog\": true, \"queueTimeout\": 3000, \"idleTimeout\": 200, \"build\": \"my-build\", \"project\": \"testerror\" }"
 
-echo "$TestExeuctionPayload"
+echo "$TestExecutionPayload"
 
-XCUITTestExecution=$(curl -w --location --request POST 'https://{username}:{accessKey}@mobile-api.lambdatest.com/framework/v1/xcui/build' --header 'Content-Type: application/json' --data-raw "$TestExeuctionPayload")
+XCUITTestExecution=$(curl --location --request POST 'https://{username}:{accessKey}@mobile-api.lambdatest.com/framework/v1/xcui/build' --header 'Content-Type: application/json' --data-raw "$TestExecutionPayload")
 
 echo "$XCUITTestExecution"
 ```

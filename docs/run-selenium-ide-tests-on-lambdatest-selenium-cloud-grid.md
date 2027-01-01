@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Executing Selenium IDE Tests on TestMu AI Selenium Cloud Grid",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "        capabilities = {\n                \"platform\" : \"Windows 10\",\n                \"browserName\" : \"Chrome\",\n                \"version\" : \"72.0\"\n        }"
+        "text": "        capabilities = {\n                \"platformName\" : \"Windows 10\",\n                \"browserName\" : \"Chrome\",\n                \"browserVersion\" : \"latest\"\n        }"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -114,21 +114,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Executing Selenium IDE Tests on TestMu AI Selenium Cloud Grid",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "selenium-side-runner --server <lambdatest grid=\"\" url=\"\"> --capabilities <\/lambdatest>"
+        "text": "selenium-side-runner --server \"<GRID_URL>\" --capabilities \"<CAPABILITIES>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": " selenium-side-runner --w <num of=\"\" parallel=\"\" processes=\"\">--server https://user-name:access-key@hub.lambdatest.com/wd/hub<\/num> "
+        "text": " selenium-side-runner -w <NUMBER_OF_PROCESSES> --server \"<GRID_URL>\" "
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 7",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "selenium-side-runner --max-workers <num of=\"\" parallel=\"\" processes=\"\">--server https://user-name:access-key@hub.lambdatest.com/wd/hub<\/num>"
+        "text": "selenium-side-runner --max-workers <NUMBER_OF_PROCESSES> --server \"<GRID_URL>\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -159,21 +159,21 @@ In this document, we will see how to run Selenium IDE tests on <BrandName /> clo
 
 * * *
 
-*   [Node.js](https://nodejs.org/en/download/) programming language (version 8 or 10).
+*   [Node.js](https://nodejs.org/en/download/) 22.23.4 or later on 22.x, 24.22.1 or later on 24.x, or 26.12.1 or later (or 24.22.1 or later, or 26.12.1 or later).
 *   [NPM or Node.js Package Manager](https://www.npmjs.com/get-npm).
 *   Selenium IDE Plugin, for either [Google Chrome](https://chrome.google.com/webstore/detail/selenium-ide/mooikfkahbdckldjjndioackbalphokd?hl=en) and [Mozilla Firefox](https://addons.mozilla.org/en-US/firefox/addon/selenium-ide/).
 *   Selenium IDE (SIDE) Runner. You can download SIDE runner using below code:
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```bash
     npm install -g selenium-side-runner
 ```
 
 
 *   You also need your <BrandName /> authentication credentials, which includes your <BrandName /> username, and access key. These will be set up as the Secrets for configuring the pipeline. To get your Username and Access Key, go to your [<BrandName /> automation dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/) and click on the "key" icon left to the help button, on the top right corner. 
 
-<img loading="lazy" src={require('../assets/images/uploads/profile-1.webp').default} alt="<BrandName /> Access Key" width="462" height="325" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/uploads/profile-1.webp').default} alt="" width="462" height="325" className="doc_img"/>
 
 For the demonstration of executing Selenium IDE tests on the <BrandName /> grid, we’ll create a test suite that comprises of four test cases- two to perform a search for ‘<BrandName />’ on Google & DuckDuckGo, and the other two to perform a search for ‘<BrandName /> Blog’ on Google & DuckDuckGo.
 
@@ -187,13 +187,13 @@ The parallel testing on the [Cloud Selenium Grid](https://www.testmuai.com/selen
 *   In the Settings window, tick the **Run in Parallel** checkbox. <img loading="lazy" src={require('../assets/images/uploads/enable-parallel-testing-in-Selenium-ide.webp').default} alt="Test Suite Properties" width="893" height="323" className="doc_img"/>
 *   Save the SIDE project.
 
-We have successfully activated Parallel Testing in Selenium IDE. Now we can execute tests Selenium IDE tests in parallel on <BrandName /> Selenium Cloud Grid.
+We have successfully activated Parallel Testing in Selenium IDE. Now we can execute Selenium IDE tests in parallel on <BrandName /> Selenium Cloud Grid.
 
 ## Executing Selenium IDE Tests on <BrandName /> Selenium Cloud Grid
 
 * * *
 
-1.  **Set the [Desired Capabilities in Selenium](/docs/selenium-automation-capabilities/).** For this article, we have set the Chrome browser (version 72.0) for Windows 10, to run our Selenium IDE tests.
+1.  **Set the [Desired Capabilities in Selenium](/docs/selenium-automation-capabilities/).** For this article, we have set the Chrome browser (latest version) on Windows 10, to run our Selenium IDE tests.
 
     The [<BrandName /> Selenium Desired Capabilities Generator](https://www.testmuai.com/capabilities-generator/) is used to generate the capabilities. Below are the desired capabilities used in this article for the required test combination, provided in Python Language.
 
@@ -201,16 +201,18 @@ We have successfully activated Parallel Testing in Selenium IDE. Now we can exec
 
 ```javascript
         capabilities = {
-                "platform" : "Windows 10",
+                "platformName" : "Windows 10",
                 "browserName" : "Chrome",
-                "version" : "72.0"
+                "browserVersion" : "latest"
         }
  ```       
 
 <VerifiedTag value="Verified" />
 
-```javascript
-    In the string format, it will be represented as: **"browserName='chrome' version='72.0' platform='Windows 10'"**
+In the string format, it will be represented as:
+
+```text
+"browserName='chrome' browserVersion='latest' platformName='Windows 10'"
 ```
 
 2.  **Get the Grid URL for executing tests on <BrandName />.** Get your username and access key from your <BrandName />'s Profile section (as shown in the prerequisites), and replace it in the below URL.
@@ -226,8 +228,8 @@ We have successfully activated Parallel Testing in Selenium IDE. Now we can exec
 
 <VerifiedTag value="Verified" />
 
-```javascript
-selenium-side-runner --server <lambdatest grid="" url=""> --capabilities </lambdatest>
+```bash
+selenium-side-runner --server "<GRID_URL>" --capabilities "<CAPABILITIES>"
 ```
 
 
@@ -235,25 +237,25 @@ selenium-side-runner --server <lambdatest grid="" url=""> --capabilities </lambd
 
 <VerifiedTag value="Verified" />
 
-```javascript
- selenium-side-runner --w <num of="" parallel="" processes="">--server https://user-name:access-key@hub.lambdatest.com/wd/hub</num> 
+```bash
+ selenium-side-runner -w <NUMBER_OF_PROCESSES> --server "<GRID_URL>" 
 ```
 OR
 
 <VerifiedTag value="Verified" />
 
-```javascript
-selenium-side-runner --max-workers <num of="" parallel="" processes="">--server https://user-name:access-key@hub.lambdatest.com/wd/hub</num>
+```bash
+selenium-side-runner --max-workers <NUMBER_OF_PROCESSES> --server "<GRID_URL>"
 ```    
         
     For this article, we have set the number of parallel processes as '4'
 
-5.  Now we have all the components of the SIDE Runner command to execute the tests. So we will **run the Selenium IDE tests on <BrandName /> Selenium Cloud Grid.** Navigate to the directory where the .SIDE file is located (here it is located at "_<BrandName />-IDE.side_") and execute the below command in the terminal, after replacing the GRID URL:
+5.  Now we have all the components of the SIDE Runner command to execute the tests. So we will **run the Selenium IDE tests on <BrandName /> Selenium Cloud Grid.** Navigate to the directory where the .SIDE file is located (here it is located at "_LambdaTest-IDE.side_") and execute the below command in the terminal, after replacing the GRID URL:
 
 <VerifiedTag value="Verified" />
 
-```javascript
-selenium-side-runner -w 4 "LambdaTest-IDE.side" --server https://user-name:acces-key@hub.lambdatest.com/wd/hub -c "browserName='chrome' version='72.0' platform='Windows 10'"
+```bash
+selenium-side-runner -w 4 "LambdaTest-IDE.side" --server https://user-name:access-key@hub.lambdatest.com/wd/hub -c "browserName='chrome' browserVersion='latest' platformName='Windows 10'"
 ```
 
 
@@ -271,11 +273,11 @@ Selenium IDE provides the feature to overcome this as well. In order to run mult
 
 1.  Click over the three dot option of the test suite. Choose the setting option. <img loading="lazy" src={require('../assets/images/uploads/click-on-3-dots-1.webp').default} alt="test suite settings" width="1905" height="1025"  className="doc_img"/>
 2.  Then choose persist session option and submit. <img loading="lazy" src={require('../assets/images/uploads/select-persist-sessions-1.webp').default} alt="persist session" width="1905" height="1025" className="doc_img"/>
-3.  For the second query, you pass the variable value through the SIDE Runner using command line. You can use the SIDE Runner's "**param**" flag to pass the values. For example:
+3.  For the second query, you pass the variable value through the SIDE Runner using command line. Version 3 of the SIDE Runner has a `--params` flag for this. Version 4 removed it, so install version 3 with `npm install -g selenium-side-runner@3` if you need it. For example:
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```bash
 selenium-side-runner --params "a='example-value' a.b='another example-value' a.b.c=[1,2,3]" 
 ```
 

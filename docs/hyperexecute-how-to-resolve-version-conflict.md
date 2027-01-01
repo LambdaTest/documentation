@@ -91,7 +91,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Selenium/Playwright - C# (.NET)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "XML",
-        "text": "<PropertyGroup>\n    <TargetFramework>net6.0<\/TargetFramework>\n    <OutputType>Library<\/OutputType>\n<\/PropertyGroup>"
+        "text": "<PropertyGroup>\n    <TargetFramework>net6.0</TargetFramework>\n    <OutputType>Library</OutputType>\n</PropertyGroup>\n<ItemGroup>\n    <!-- Use the same version as in the pre steps -->\n    <PackageReference Include=\"Selenium.WebDriver\" Version=\"4.1.0\" />\n</ItemGroup>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -155,4 +155,8 @@ For .NET projects, Selenium and Playwright versions should match between the YAM
     <TargetFramework>net6.0</TargetFramework>
     <OutputType>Library</OutputType>
 </PropertyGroup>
+<ItemGroup>
+    <!-- Use the same version as in the pre steps -->
+    <PackageReference Include="Selenium.WebDriver" Version="4.1.0" />
+</ItemGroup>
 ```

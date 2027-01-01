@@ -165,7 +165,7 @@ Your bugs will be logged right away.
 
 1. Login to your <BrandName /> account and visit Integrations from the left menu.
 
-2. Navigate to 'My Integrations'and click on **REMOVE** under the Bugsnag block.
+2. Navigate to 'My Integrations' and click on **REMOVE** under the Bugsnag block.
 
 <img loading="lazy" src={require('../assets/images/bugsnag-integration/remove-bugsnag.webp').default} alt="Image" width="1353" height="622"  className="doc_img"/>
 

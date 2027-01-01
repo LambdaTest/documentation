@@ -78,7 +78,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To start using TestMu AI Tunnel with HTTP/2 support, simply initiate the tunnel as you normally would",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "./LambdaTestTunnel --user YourLambdaTestUsername --key YourLambdaTestAccessKey"
+        "text": "./LT --user YourLambdaTestUsername --key YourLambdaTestAccessKey"
       }
     ],
     "dateModified": "2026-02-12T19:51:34+05:30"
@@ -105,7 +105,7 @@ To start using <BrandName /> Tunnel with HTTP/2 support, simply initiate the tun
 <VerifiedTag value="Verified" />
 
 ```sh
-./LambdaTestTunnel --user YourLambdaTestUsername --key YourLambdaTestAccessKey
+./LT --user YourLambdaTestUsername --key YourLambdaTestAccessKey
 ```
 
 With the tunnel running, any HTTP/2 traffic between your local development environment and the <BrandName /> cloud platform will be automatically proxied, allowing you to conduct thorough performance and functionality testing on your web applications.

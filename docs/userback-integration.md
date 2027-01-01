@@ -87,7 +87,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 # Userback Integration
 ***
 
-Userback is a platform that makes it easy for website and app teams to gather user feedback. It helps streamline the feedback process, allowing teams to collect and manage visual feedback from users directly on their websites or applications. This feedback can be in the form of screenshots, annotations, and comments, making it easier for teams to understand user suggestions or issues. 
+Connect Userback to <BrandName /> to send a bug from a test session to your Userback project.
 
 <div className="ytframe">
 <div className="youtube" data-embed="FuUuqsTrT2Y" data-loading-attribute="eager">

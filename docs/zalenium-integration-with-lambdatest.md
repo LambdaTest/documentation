@@ -79,21 +79,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "    $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n    $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "    export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n    export LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "    $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n    $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\n    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Specify TestMu AI Environment Variables Into Zalenium Docker",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "export LT_USERNAME=<your username>\n    export LT_ACCESS_KEY=<your accessKey>\n    export LT_URL=<your LT url : port number> # default value is \"https://hub.lambdatest.com\"\n    docker run --rm -ti --name zalenium -p 4444:4444 \\\n      -e LT_USERNAME -e LT_ACCESS_KEY -e LT_URL \\\n      -v /tmp/videos:/home/seluser/videos \\\n      -v /var/run/docker.sock:/var/run/docker.sock \\\n      --privileged dosel/zalenium start --lambdaTestEnabled true"
+        "text": "export LT_USERNAME=\"<your username>\"\n    export LT_ACCESS_KEY=\"<your accessKey>\"\n    export LT_URL=\"<your LT url : port number>\" # default value is \"https://hub.lambdatest.com\"\n    docker run --rm -ti --name zalenium -p 4444:4444 \\\n      -e LT_USERNAME -e LT_ACCESS_KEY -e LT_URL \\\n      -v /tmp/videos:/home/seluser/videos \\\n      -v /var/run/docker.sock:/var/run/docker.sock \\\n      --privileged dosel/zalenium start --lambdaTestEnabled true"
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -105,7 +105,7 @@ Brought up by Zalando, Zalenium is open-source with the vision to eliminate the 
 
 Zalenium offers capabilities to help you define your Desired Capabilities in your test automation suite. Zalenium also provides an intuitive dashboard representing all the detailed logs of your test script execution. Using Zalenium, you can even perform automation testing over your locally hosted web pages. However, you would only be able to perform automated cross browser testing over the browsers installed on your machine.
 
-<BrandName /> integration with Zalenium will help you perform automated cross browser testing for your locally hosted web pages for over 3000+ real browser and browser versions, installed, and hosted on-cloud.
+<BrandName /> integration with Zalenium will help you perform automated cross browser testing for your locally hosted web pages for over 3000 real browser and browser versions, installed, and hosted on-cloud.
 
 ## Prerequisites
 -----------------------------------------------------------------------------------------------------------------------------
@@ -117,17 +117,17 @@ Zalenium offers capabilities to help you define your Desired Capabilities in you
 
     <VerifiedTag value="Verified" />
 
-    ```
-    $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-    $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+    ```bash
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
     ```
 * For Windows: 
 
     <VerifiedTag value="Verified" />
 
-    ```
-    $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-    $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+    ```batch
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
     ```
 ## Specify <BrandName /> Environment Variables Into Zalenium Docker
 -----------------------------------------------------------------------------------------------------------------------------
@@ -135,19 +135,21 @@ Declare your <BrandName /> environment variable into your respective Zalenium Do
 
 <VerifiedTag value="Verified" />
 
-```
-export LT_USERNAME=<your username>
-    export LT_ACCESS_KEY=<your accessKey>
-    export LT_URL=<your LT url : port number> # default value is "https://hub.lambdatest.com"
+```bash
+export LT_USERNAME="<your username>"
+    export LT_ACCESS_KEY="<your accessKey>"
+    export LT_URL="<your LT url : port number>" # default value is "https://hub.lambdatest.com"
     docker run --rm -ti --name zalenium -p 4444:4444 \
       -e LT_USERNAME -e LT_ACCESS_KEY -e LT_URL \
       -v /tmp/videos:/home/seluser/videos \
       -v /var/run/docker.sock:/var/run/docker.sock \
       --privileged dosel/zalenium start --lambdaTestEnabled true
 ```
+
+Zalenium is no longer developed. Its last release was 3.141.59z, and its maintainers suggest moving to [docker-selenium](https://github.com/SeleniumHQ/docker-selenium/).
 Kudos! As simple as that, you have integrated Zalenium with the <BrandName /> account. In case you have any questions, feel free to let us know by dropping an email at [support@testmuai.com][2], or just giving a shout to our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24/7 chat support**</span>. Happy testing! 🙂
 
 [1]: https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com
-[2]: mailto:support%40lambdatest.com
+[2]: mailto:support@testmuai.com
 
   

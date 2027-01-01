@@ -54,7 +54,7 @@ The two can be combined. A session with AutoScan on can still call the hook for 
 |---|---|---|---|
 | `accessibility` | boolean | `false` | Master switch. Must be `true` for any accessibility capability to take effect. |
 | `accessibility.autoScan` | boolean | `false` | Scans automatically after every screen-changing command. See [What triggers a scan](#what-triggers-a-scan). |
-| `accessibility.intelligentScan` | boolean | `true` | Skips a scan when the screen has not visibly changed since the last one. Pass `false` to scan after every triggering command. |
+| `accessibility.intelligentScan` | boolean | `true` | Skips a scan when the screen matches one already scanned in the session. Pass `false` to scan after every triggering command. |
 | `accessibility.intelligentScanThreshold` | integer, 0 to 99 | `95` | Visual similarity percentage at or above which a screen counts as unchanged and the scan is skipped. Lower is more aggressive deduplication. |
 
 :::note
@@ -91,13 +91,16 @@ Enable accessibility, turn AutoScan on, target WCAG 2.1 AA, and leave intelligen
   <TabItem value="java" label="Java">
 
 ```java
-MutableCapabilities caps = new MutableCapabilities();
-caps.setCapability("isRealMobile", true);
+Map<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("isRealMobile", true);
 //highlight-start
-caps.setCapability("accessibility", true);
-caps.setCapability("accessibility.autoScan", true);
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.autoScan", true);
 //highlight-end
-caps.setCapability("accessibility.wcagVersion", "wcag21aa");
+ltOptions.put("accessibility.wcagVersion", "wcag21aa");
+
+MutableCapabilities caps = new MutableCapabilities();
+caps.setCapability("LT:Options", ltOptions);
 ```
 
   </TabItem>
@@ -157,9 +160,11 @@ To scan after **every** triggering command, including repeated actions on the sa
 
 ```json
 {
-  "accessibility": true,
-  "accessibility.autoScan": true,
-  "accessibility.intelligentScan": false
+  "LT:Options": {
+    "accessibility": true,
+    "accessibility.autoScan": true,
+    "accessibility.intelligentScan": false
+  }
 }
 ```
 
@@ -167,9 +172,10 @@ To scan after **every** triggering command, including repeated actions on the sa
   <TabItem value="java" label="Java">
 
 ```java
-caps.setCapability("accessibility", true);
-caps.setCapability("accessibility.autoScan", true);
-caps.setCapability("accessibility.intelligentScan", false);
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.autoScan", true);
+ltOptions.put("accessibility.intelligentScan", false);
+caps.setCapability("LT:Options", ltOptions);
 ```
 
   </TabItem>
@@ -177,9 +183,11 @@ caps.setCapability("accessibility.intelligentScan", false);
 
 ```python
 caps = {
-    "accessibility": True,
-    "accessibility.autoScan": True,
-    "accessibility.intelligentScan": False,
+    "LT:Options": {
+        "accessibility": True,
+        "accessibility.autoScan": True,
+        "accessibility.intelligentScan": False,
+    }
 }
 ```
 
@@ -188,9 +196,11 @@ caps = {
 
 ```js
 const capabilities = {
-  accessibility: true,
-  'accessibility.autoScan': true,
-  'accessibility.intelligentScan': false,
+  'LT:Options': {
+    accessibility: true,
+    'accessibility.autoScan': true,
+    'accessibility.intelligentScan': false,
+  },
 };
 ```
 
@@ -310,7 +320,7 @@ Plan for longer iOS runs before enabling AutoScan on a large suite. Raise any pe
 | `autoScan` | `intelligentScan` | `intelligentScanThreshold` | Behaviour |
 |---|---|---|---|
 | `false` | ignored | ignored | Hook-driven scanning only. Identical to the behaviour before AutoScan existed. |
-| `true` | `true` (default) | `95` (default) | A scan after each screen-changing command, skipped when the screen is at least 95% similar to the last scanned screen. The recommended starting point. |
+| `true` | `true` (default) | `95` (default) | A scan after each screen-changing command, skipped when the screen is at least 95% similar to a screen already scanned. The recommended starting point. |
 | `true` | `true` | `50` | Aggressive deduplication. Only clearly different screens are scanned. |
 | `true` | `false` | ignored | A scan after every screen-changing command, with no deduplication. Highest coverage and highest scan consumption. |
 

@@ -161,7 +161,7 @@ KEY|VALUE|DESCRIPTION
 --|--|--
 | deviceLog            | TYPE: BOOLEAN <br/> DEFAULT: False <br/> `deviceLog = false`<br/> OR `deviceLog = true` | Enable Device logs |
 
-### Network Logs `Will Be Available Soon`
+### Network Logs
 
 Network Logs record Network traffic data in detail which will show us the latency & HTTP requests. They’ll come in handy when we need to test our application on different network parameters.
 

@@ -81,7 +81,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The cypress-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "cypress-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "cypress-skill/\n├── SKILL.md\n├── reference/\n│   ├── cloud-integration.md\n│   ├── component-testing.md\n│   ├── custom-commands.md\n│   ├── debugging-flaky.md\n│   └── playbook.md\n├── scripts/\n│   └── scaffold-project.sh\n└── templates/\n    └── cypress.config.js"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -103,7 +103,7 @@ In the realm of the software development and testing, developers and QA engineer
 They needed a robust end-to-end testing framework that can help them to deal with issues like flaky tests, time travel debugging, parallel test execution, etc. Hence they turned to Cypress, that provides the following advantages:
 
 - **Parallel Test Execution :** Cypress supports parallel test execution, enabling faster test runs and optimized resource utilization.
-- **End-to-End Test Execution :** Cypress allows you to write and run end-to-end tests for web applications. You can easily run these tests locally on your machine verify the checks.
+- **End-to-End Test Execution :** Cypress allows you to write and run end-to-end tests for web applications. You can easily run these tests locally on your machine to verify the checks.
 - **Dashboard and Reports :** Cypress offers a Cloud Based Dashboard, a centralized location for all the reports and tests result visualizations.
 - **Flaky Test Detections :** Cypress is a great framework option for addressing flaky tests and providing a stable testing environment.
 
@@ -131,7 +131,7 @@ While Cypress offers basic [**test reports**](/support/docs/cypress-mochaawesome
 
 ### Fail Fast Mechanism
 
-Cypress prioritizes fast execution, but catching flaky tests early on can save time and prevent unnecessary re-runs. HyperExecute's smart "[**Fail Fast**](/support/docs/hyperexecute-failfast/)" mechanism identifies flaky tests quickly, stopping irrelevant test executions and focusing resources on reliable tests.
+Cypress prioritizes fast execution, but catching flaky tests early on can save time and prevent unnecessary re-runs. HyperExecute's smart "[**Fail Fast**](/support/docs/hyperexecute-failfast/)" mechanism stops a job after a set number of tests fail in a row, so a broken build does not use up machines.
 
 ### Mute Your Flaky Tests
 
@@ -184,9 +184,16 @@ The cypress-skill package includes:
 ```
 cypress-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── cloud-integration.md
+│   ├── component-testing.md
+│   ├── custom-commands.md
+│   ├── debugging-flaky.md
+│   └── playbook.md
+├── scripts/
+│   └── scaffold-project.sh
+└── templates/
+    └── cypress.config.js
 ```
 
 It provides structured guidance for:

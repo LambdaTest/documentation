@@ -166,7 +166,7 @@ export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ## Run Puppeteer Jest Tests on TestMu AI
 ***
 
-The sample test script searches for TestMu AI on DuckDuckGo and verifies the page title. Configure the capabilities, then run the suite with a single command.
+The sample searches DuckDuckGo for 'LambdaTest' and for 'Google', and checks the page titles. Configure the capabilities, then run the suite with a single command.
 
 1. To run the Puppeteer tests using Jest on TestMu AI, make the required changes to the `jest-puppeteer.config.js` file.
 

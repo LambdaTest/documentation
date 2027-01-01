@@ -3,7 +3,7 @@ id: selenified-integration-with-lambdatest
 title: How to integrate selenified with TestMu AI
 hide_title: true
 sidebar_label: Selenified
-description: "Run Selenified cross browser tests in parallel on 2000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure."
+description: "Run Selenified cross browser tests in parallel on 3,000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure."
 keywords:
   - selenified integration
   - selenified
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/selenified-integration-with-testmu/"
     },
     "headline": "How to integrate selenified with TestMu AI",
-    "description": "Run Selenified cross browser tests in parallel on 2000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure.",
+    "description": "Run Selenified cross browser tests in parallel on 3,000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure.",
     "url": "https://www.testmuai.com/support/docs/selenified-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",
@@ -79,28 +79,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "        $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n        $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "        export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n        export LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "        $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n        $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "        set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\n        set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Hub URL",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "-Dhub=https://LT_USERNAME:LT_ACCESS_KEY@hub.lambdatest.com"
+        "text": "-Dhub=https://$LT_USERNAME:$LT_ACCESS_KEY@hub.lambdatest.com"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Authentication Credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "-Dhub=https://LT_USERNAME:LT_ACCESS_KEY@hub.lambdatest.com"
+        "text": "-Dhub=https://$LT_USERNAME:$LT_ACCESS_KEY@hub.lambdatest.com"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -110,7 +110,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # Selenified Integration With <BrandName />
 Previously known as SecureCI™ Testing Framework, Selenified is an open-source test automation framework as a wrapper to Selenium with extra features such as detailed **traceable reporting**, **custom reporting**, ability to invoke **dynamic waits**, etc. so you could test your web-application across the web and even API level. The framework is built on top of TestNG, making it intuitive for beginners and offers support with multiple build tools such as Maven, Gradle, and Ant, making it easier to integrate with your DevOps build environments.
 
-With <BrandName /> integration to Selenified, you can perform cross browser testing in parallel on more than 2000 real browsers available at an online Selenium Grid offered by <BrandName />. So you don't have to worry about configuring an in-house testing infrastructure as <BrandName /> will take care of that for you.
+With <BrandName /> integration to Selenified, you can perform cross browser testing in parallel on 3,000+ real browsers available at an online Selenium Grid offered by <BrandName />. So you don't have to worry about configuring an in-house testing infrastructure as <BrandName /> will take care of that for you.
 
 ## Prerequisites
 -----------------------------------------------------------------------------------------------------------------------------
@@ -124,8 +124,8 @@ You will need your <BrandName /> authentication credentials i.e., your <BrandNam
         <VerifiedTag value="Verified" />
 
         ```
-        $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-        $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+        export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+        export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
         ```
 
     * For Windows: 
@@ -133,8 +133,8 @@ You will need your <BrandName /> authentication credentials i.e., your <BrandNam
         <VerifiedTag value="Verified" />
 
         ```
-        $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-        $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+        set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+        set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
         ```
 ## Running Selenified Tests On <BrandName /> Cloud Grid
 -----------------------------------------------------------------------------------------------------------------------------
@@ -150,8 +150,10 @@ By default, your Selenified tests would be executed over a standalone server. To
 <VerifiedTag value="Verified" />
 
 ```
--Dhub=https://LT_USERNAME:LT_ACCESS_KEY@hub.lambdatest.com
+-Dhub=https://$LT_USERNAME:$LT_ACCESS_KEY@hub.lambdatest.com
 ```
+
+In Windows CMD, use `%LT_USERNAME%` and `%LT_ACCESS_KEY%`.
 
 >**Note:** If required, you can also declare extra parameters such as a particular port or IP.
 
@@ -165,13 +167,15 @@ You can also run your Selenified test automation scripts on <BrandName /> Seleni
 <VerifiedTag value="Verified" />
 
 ```
--Dhub=https://LT_USERNAME:LT_ACCESS_KEY@hub.lambdatest.com
+-Dhub=https://$LT_USERNAME:$LT_ACCESS_KEY@hub.lambdatest.com
 ```
+
+In Windows CMD, use `%LT_USERNAME%` and `%LT_ACCESS_KEY%`.
 
 That is all you need to tweak to run your Selenified tests on <BrandName /> Selenium Grid. In case you have any questions, feel free to share them with us in the comments or wave them to our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24/7 in-app customer chat support**</span>. You could also email us through [support@testmuai.com][3]. Happy testing! 🙂
 
 [1]: https://github.com/Coveros/selenified
 [2]: https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com
-[3]: mailto:support%40lambdatest.com
+[3]: mailto:support@testmuai.com
 
   

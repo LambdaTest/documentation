@@ -99,7 +99,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 * * *
 QMetry is a codeless platform tailored for DevOps and Agile testing teams. It can be used to prepare and execute test scenarios on multiple platforms very easily. Not only that, but QMetry also allows you to record test cases in almost all major languages and frameworks, including the QMetry framework.
-<BrandName /> now integrates with the QMetry platform to help you execute cross-browser testing of your website, web app, or your mobile website, over 50,000+ real devices and 10,000+ browser/device combinations on its cloud-based selenium grid. This document is a comprehensive guide to help you understand how to integrate QMetry with your <BrandName /> account.
+<BrandName /> now integrates with the QMetry platform to help you execute cross-browser testing of your website, web app, or your mobile website, over 50,000 real devices and 10,000+ browser/device combinations on its cloud-based selenium grid. This document is a comprehensive guide to help you understand how to integrate QMetry with your <BrandName /> account.
 
 Considering a move off QMetry? See [QMetry alternatives](https://www.testmuai.com/blog/qmetry-alternatives/).
 
@@ -122,11 +122,11 @@ Once you have your project set up in the QMetry app and test suite ready, you ne
 <img loading="lazy" src={require('../assets/images/uploads/QMetry-4.webp').default} alt="Finding Username and Access Key" width="2882" height="1801" className="doc_img"/>
 
 >If you are on _[Lite](https://www.testmuai.com/pricing)_ or _[Live](https://www.testmuai.com/pricing)_ plan, and your provided automation minutes have been exhausted; the above step will throw an error. In such a case, you can wait for the next availability of automation minutes, or you can [upgrade](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/billing/plans) your account. To learn more about how to manage and upgrade your account, refer [this guide](/docs/manage-subscriptions/).
-6.  Once done, you will be able to select your desired capabilities in their corresponding fields, like the platform, browser, browser version, resolution, etc. To know more about desired capabilities, refer to [this guide](/docs/selenium-automation-capabilities/). 
+4.  Once done, you will be able to select your desired capabilities in their corresponding fields, like the platform, browser, browser version, resolution, etc. To know more about desired capabilities, refer to [this guide](/docs/selenium-automation-capabilities/). 
 
 <img loading="lazy" src={require('../assets/images/uploads/QMetry-3.webp').default} alt="Qmetry web capailities list" width="2882" height="1801" className="doc_img"/>
 
-7.  Click on **Save**, once you have selected the desired capabilities. The current account info and the capabilities will be saved with a name that you provide. 
+5.  Click on **Save**, once you have selected the desired capabilities. The current account info and the capabilities will be saved with a name that you provide. 
 
 <img loading="lazy" src={require('../assets/images/uploads/QMetry-4.webp').default} alt="Saving <BrandName /> Configuration in Qmetry App" width="2881" height="1801" className="doc_img"/>
 
@@ -138,12 +138,11 @@ For demo purpose, we have recorded a test scenario, which includes:
 
 <VerifiedTag value="Verified" />
 
-```javascript
+
 - Opening [LambdaTest ToDo App](https://lambdatest.github.io/sample-todo-app/)
 - Check the first item in the list
 - Check the second item in the list
 - Add a new item in the list, with text "Yey, Let's add it to list".
-```
 
 <img loading="lazy" src={require('../assets/images/uploads/QMetry-5.webp').default} alt="<BrandName /> Sample App" width="2881" height="1801" className="doc_img"/> 
 
@@ -153,7 +152,7 @@ For the desired capabilities, we have chosen the following details:
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```yaml
 platform: macOS High Sierra
 browserName: Chrome
 version: 87

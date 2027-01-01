@@ -224,7 +224,7 @@ You can then post the saved draft from:
 
 ### Mentions (@mentions)
 
-Mention teammates in your comments to notify them and bring them into the discussion.
+Mention teammates in your comments to bring them into the discussion.
 
 <img loading="lazy" className='doc_img' width="1300" height="776" src={require('../assets/images/smart-visual-testing/smart-comments/at_mention.png').default} alt="Using @mention in comments" />
 

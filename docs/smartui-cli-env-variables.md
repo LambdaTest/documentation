@@ -98,7 +98,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "1. Setting the Project Name",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR USERNAME\"\nset LT_ACCESS_KEY=\"YOUR ACCESS KEY\"\nset PROJECT_NAME=\"Required Project Name\""
+        "text": "set LT_USERNAME=YOUR USERNAME\nset LT_ACCESS_KEY=YOUR ACCESS KEY\nset PROJECT_NAME=Required Project Name"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -119,7 +119,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "2: Set your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -140,7 +140,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "3. Setting the Baseline Branch",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set BASELINE_BRANCH=\"Required branch\""
+        "text": "set BASELINE_BRANCH=Required branch"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -161,7 +161,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "4. Setting the current branch",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set CURRENT_BRANCH=\"Required branch\""
+        "text": "set CURRENT_BRANCH=Required branch"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -182,7 +182,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "HTTP_PROXY:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set HTTP_PROXY=\"http://<username>:<password>@<domain.com>:<port>\""
+        "text": "set \"HTTP_PROXY=http://<username>:<password>@<domain.com>:<port>\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -203,7 +203,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "HTTPS_PROXY:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set HTTPS_PROXY=\"https://<username>:<password>@<domain.com>:<port>\""
+        "text": "set \"HTTPS_PROXY=https://<username>:<password>@<domain.com>:<port>\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -259,14 +259,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For SDK integrations (non-Selenium), set the SmartUI server address",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export SMARTUI_SERVER_ADDRESS=\"http://localhost:8080\""
+        "text": "export SMARTUI_SERVER_ADDRESS=\"http://localhost:49152\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "8. Setting Server Address",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set SMARTUI_SERVER_ADDRESS=\"http://localhost:8080\""
+        "text": "set SMARTUI_SERVER_ADDRESS=http://localhost:49152"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -280,9 +280,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK.
-
-This guide is designed to provide you with comprehensive information about the various environment variables options available within the SmartUI SDK. SmartUI retrieves additional details from the environment it is running in, like the branch name, baseline branch,proxies etc. You can modify certain aspects of SmartUI behavior by configuring these environment variables within your CI environment:
+Set these environment variables in your terminal or CI job to tell the SmartUI CLI which project to use, which Git branches to compare, which proxy to go through, and how much to log. You can point to a project by its token, or by its name together with your username and access key.
 
 ## 1. Setting the Project Name
 
@@ -303,9 +301,9 @@ export PROJECT_NAME="Required Project Name"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="YOUR USERNAME"
-set LT_ACCESS_KEY="YOUR ACCESS KEY"
-set PROJECT_NAME="Required Project Name"
+set LT_USERNAME=YOUR USERNAME
+set LT_ACCESS_KEY=YOUR ACCESS KEY
+set PROJECT_NAME=Required Project Name
 ```
 
 </TabItem>
@@ -339,7 +337,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value="Windows-1" label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -373,7 +371,7 @@ export BASELINE_BRANCH="Required branch"
 <TabItem value="Windows-2" label='Windows - CMD'>
 
 ```bash
-set BASELINE_BRANCH="Required branch"
+set BASELINE_BRANCH=Required branch
 ```
 
 </TabItem>
@@ -403,7 +401,7 @@ export CURRENT_BRANCH="Required branch"
 <TabItem value="Windows-3" label='Windows - CMD'>
 
 ```bash
-set CURRENT_BRANCH="Required branch"
+set CURRENT_BRANCH=Required branch
 ```
 
 </TabItem>
@@ -429,10 +427,13 @@ In case you are accessing your network using corporate proxies, set the proxies 
 
 ```bash
 export HTTP_PROXY="http://<username>:<password>@<domain.com>:<port>/"
+```
+
+</TabItem>
 <TabItem value="Windows-4" label='Windows - CMD'>
 
 ```bash
-set HTTP_PROXY="http://<username>:<password>@<domain.com>:<port>"
+set "HTTP_PROXY=http://<username>:<password>@<domain.com>:<port>"
 ```
 
 </TabItem>
@@ -460,7 +461,7 @@ export HTTPS_PROXY="https://<username>:<password>@<domain.com>:<port>"
 <TabItem value='Windows-5' label='Windows - CMD'>
 
 ```bash
-set HTTPS_PROXY="https://<username>:<password>@<domain.com>:<port>"
+set "HTTPS_PROXY=https://<username>:<password>@<domain.com>:<port>"
 ```
 
 </TabItem>
@@ -546,14 +547,14 @@ For SDK integrations (non-Selenium), set the SmartUI server address:
 <TabItem value='MacOS/Linux-8' label='MacOS/Linux' default>
 
 ```bash
-export SMARTUI_SERVER_ADDRESS="http://localhost:8080"
+export SMARTUI_SERVER_ADDRESS="http://localhost:49152"
 ```
 
 </TabItem>
 <TabItem value='Windows-8' label='Windows - CMD'>
 
 ```bash
-set SMARTUI_SERVER_ADDRESS="http://localhost:8080"
+set SMARTUI_SERVER_ADDRESS=http://localhost:49152
 ```
 
 </TabItem>

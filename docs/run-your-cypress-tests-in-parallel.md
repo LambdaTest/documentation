@@ -112,7 +112,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The cypress-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "cypress-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "cypress-skill/\n├── SKILL.md\n├── reference/\n│   ├── cloud-integration.md\n│   ├── component-testing.md\n│   ├── custom-commands.md\n│   ├── debugging-flaky.md\n│   └── playbook.md\n├── scripts/\n│   └── scaffold-project.sh\n└── templates/\n    └── cypress.config.js"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -139,7 +139,7 @@ If you want to run your End-to-End (E2E) testing parallelly on the <BrandName />
 
 ---
 
-To perform Cypress testing parallelly using the CLI, you need to use the "`--parallels`" option while running your tests.
+To perform Cypress testing parallelly using the CLI, you need to use the "`--parallels`" option while running your tests. If the CLI is not installed yet, run `npm install -g lambdatest-cypress-cli`.
 
 **Syntax:**
 
@@ -157,7 +157,7 @@ For example, if you want to run your Cypress tests on 5 parallel sessions, you c
 lambdatest-cypress run --parallels 5
 ```
 
-## 2. Run your Cypress tests Parallelly using the lambdatest-configuration.json file
+## 2. Run your Cypress tests Parallelly using the lambdatest-config.json file
 
 ---
 
@@ -211,9 +211,16 @@ The cypress-skill package includes:
 ```
 cypress-skill/
 ├── SKILL.md
-└── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+├── reference/
+│   ├── cloud-integration.md
+│   ├── component-testing.md
+│   ├── custom-commands.md
+│   ├── debugging-flaky.md
+│   └── playbook.md
+├── scripts/
+│   └── scaffold-project.sh
+└── templates/
+    └── cypress.config.js
 ```
 
 It provides structured guidance for:

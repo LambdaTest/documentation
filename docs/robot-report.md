@@ -76,7 +76,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Add the following configurations in your YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testRunnerCommand: YOUR_RUNNER_COMMAND --outputdir Reports \n\nreport: true\npartialReports:\n  type: json\n  location: Reports\n  frameworkName: robot"
+        "text": "testRunnerCommand: robot --outputdir Reports YOUR_TEST_PATH\n\nreport: true\npartialReports:\n  type: json\n  location: Reports\n  frameworkName: robot"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -97,7 +97,7 @@ Add the following configurations in your YAML file:
 <VerifiedTag value="Verified" />
 
 ```yaml
-testRunnerCommand: YOUR_RUNNER_COMMAND --outputdir Reports 
+testRunnerCommand: robot --outputdir Reports YOUR_TEST_PATH
 
 report: true
 partialReports:

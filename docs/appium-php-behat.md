@@ -97,7 +97,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites (Linux)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "sudo apt-get install curl libcurl3 libcurl3-dev php"
+        "text": "sudo apt-get install curl libcurl4 libcurl4-openssl-dev php"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,28 +118,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\nEnsure to update the `APP_URL`, `username` and `accessKey` in the code scripts before running the tests. The capabilities object in the sample code are defined as:\n\n<Tabs className=\"docs__val\">\n<TabItem value=\"ios-config\" label=\"iOS\" default>\n\n```php title=\"iossingle.conf.yml\"\nuser: \"YOUR USERNAME HERE\"       #Add LambdaTest username here \nkey: \"YOUR ACCESS KEY HERE\"      #Add LambdaTest accessKey here\n    capabilities:\n        build: \"behat-appium-ios\"\n        name: \"single-behat-test\"\n        isRealMobile: true\n        app: \"lt://proverbial-ios\"    #Add app url here\n    environments:\n        -\n        deviceName: iPhone 11\n        platform: ios\n        platformVersion: 14"
+        "text": "\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\nEnsure to update the `APP_URL`, `username` and `accessKey` in the code scripts before running the tests. The capabilities object in the sample code are defined as:\n\n<Tabs className=\"docs__val\">\n<TabItem value=\"ios-config\" label=\"iOS\" default>\n\n```php title=\"iossingle.conf.yml\"\nuser: \"YOUR USERNAME HERE\"       #Add LambdaTest username here \nkey: \"YOUR ACCESS KEY HERE\"      #Add LambdaTest accessKey here\ncapabilities:\n    build: \"behat-appium-ios\"\n    name: \"single-behat-test\"\n    isRealMobile: true\n    app: \"lt://proverbial-ios\"    #Add app url here\nenvironments:\n    -\n        deviceName: iPhone 11\n        platform: ios\n        platformVersion: 14\n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "environments",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<\/Tabs>\n\n:::info\n\n- You must add the generated **APP_URL** to the `app` capability in the config file.\n- You must set **isRealMobile** capability to `false` in the config file to run on **Virtual Devices**\n- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).\n\n:::\n\n### Step 6: Execute and Monitor your Tests\n\n- Execute the following command to run your test on <BrandName /> platform:\n\n<Tabs className=\"docs__val\">\n\n<TabItem value=\"ios\" label=\"iOS\" default>\n\n```php\ncomposer iossingle   #for single tests\ncomposer iosparallel  #for parallel tests"
+        "text": "\n</TabItem>\n</Tabs>\n\n:::info\n\n- Put the generated **APP_URL** in the `app` capability.\n- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`\n- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).\n\n:::\n\n### Step 6: Execute and Monitor your Tests\n\n- Execute the following command to run your test on <BrandName /> platform:\n\n<Tabs className=\"docs__val\">\n\n<TabItem value=\"ios\" label=\"iOS\" default>\n\n```php\ncomposer iossingle   #for single tests\ncomposer parallelios  #for parallel tests"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 6: Execute and Monitor your Tests (Android)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PHP",
-        "text": "composer androidsingle   #for single tests\ncomposer androidparallel  #for parallel tests"
+        "text": "composer androidsingle   #for single tests\ncomposer parallelandroid  #for parallel tests"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "The behat-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "behat-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "behat-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -180,7 +180,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk or .aab file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Below is an example cURL request to upload your app using our REST API: {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\"} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\"} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample apps, :link: Android app or :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - lt://APP123456789123456789 and will be used in the next step",
           "url": "https://www.testmuai.com/support/docs/appium-php-behat/#step-3-upload-your-application"
         },
         {
@@ -209,7 +209,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-In this documentation, you will learn how to trigger a automation script of **Behat** for application testing with **Appium** on <BrandName />, set the [**desired capabilities**](/support/docs/desired-capabilities-in-appium/) for appium testing, and other advanced features of <BrandName />.
+This guide runs Behat scenarios on <BrandName /> real devices. It covers installing PHP, Composer and the Behat packages, uploading the app, and setting the device [capabilities](/support/docs/desired-capabilities-in-appium/).
 
 ## Prerequisites
 
@@ -233,7 +233,7 @@ brew install php
 <TabItem value="phplinux" label="Linux" default>
 
 ```bash
-sudo apt-get install curl libcurl3 libcurl3-dev php
+sudo apt-get install curl libcurl4 libcurl4-openssl-dev php
 ```
 </TabItem>
 
@@ -257,11 +257,11 @@ copy C:\ProgramData\ComposerSetup\bin\composer.phar
 ```
 :::
 
-- Install the composer dependencies in the current project directory using the command below:
+- After you clone the sample repository in Step 1 below, install its packages from the repository folder. `composer update` needs the `composer.json` file there:
 
 <VerifiedTag value="Verified" />
 
-```php
+```bash
 composer update
 php composer.phar require phpwhois/phpwhois
 php composer.phar install
@@ -296,14 +296,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
   </CodeBlock>
 </div>
 </TabItem>
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 </TabItem>
@@ -322,7 +322,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -333,7 +333,7 @@ Make sure to add the path of the **appFile** in the cURL request. Below is an ex
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
+      {`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"`}
     </CodeBlock>
   </div>
 </TabItem>
@@ -418,16 +418,16 @@ Ensure to update the `APP_URL`, `username` and `accessKey` in the code scripts b
 <Tabs className="docs__val">
 <TabItem value="ios-config" label="iOS" default>
 
-```php title="iossingle.conf.yml"
+```yaml title="iossingle.conf.yml"
 user: "YOUR USERNAME HERE"       #Add LambdaTest username here 
 key: "YOUR ACCESS KEY HERE"      #Add LambdaTest accessKey here
-    capabilities:
-        build: "behat-appium-ios"
-        name: "single-behat-test"
-        isRealMobile: true
-        app: "lt://proverbial-ios"    #Add app url here
-    environments:
-        -
+capabilities:
+    build: "behat-appium-ios"
+    name: "single-behat-test"
+    isRealMobile: true
+    app: "lt://proverbial-ios"    #Add app url here
+environments:
+    -
         deviceName: iPhone 11
         platform: ios
         platformVersion: 14
@@ -436,16 +436,16 @@ key: "YOUR ACCESS KEY HERE"      #Add LambdaTest accessKey here
 </TabItem>
 <TabItem value="android-config" label="Android" default>
 
-```php title="androidsingle.conf.yml"
+```yaml title="androidsingle.conf.yml"
 user: "YOUR USERNAME HERE"       #Add LambdaTest username here 
 key: "YOUR ACCESS KEY HERE"      #Add LambdaTest accessKey here
-    capabilities:
-        build: "behat-appium-android"
-        name: "single-behat-test"
-        isRealMobile: true
-        app: "lt://proverbial-android"   #Add your app url here
-    environments:
-        -
+capabilities:
+    build: "behat-appium-android"
+    name: "single-behat-test"
+    isRealMobile: true
+    app: "lt://proverbial-android"   #Add your app url here
+environments:
+    -
         deviceName: Galaxy S21 Ultra 5G
         platform: Android
         platformVersion: 11
@@ -456,8 +456,8 @@ key: "YOUR ACCESS KEY HERE"      #Add LambdaTest accessKey here
 
 :::info
 
-- You must add the generated **APP_URL** to the `app` capability in the config file.
-- You must set **isRealMobile** capability to `false` in the config file to run on **Virtual Devices**
+- Put the generated **APP_URL** in the `app` capability.
+- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`
 - You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).
 
 :::
@@ -472,18 +472,18 @@ key: "YOUR ACCESS KEY HERE"      #Add LambdaTest accessKey here
 
 <TabItem value="ios" label="iOS" default>
 
-```php
+```bash
 composer iossingle   #for single tests
-composer iosparallel  #for parallel tests
+composer parallelios  #for parallel tests
 ```
 
 </TabItem>
 
 <TabItem value="android" label="Android" default>
 
-```php
+```bash
 composer androidsingle   #for single tests
-composer androidparallel  #for parallel tests
+composer parallelandroid  #for parallel tests
 ```
 
 </TabItem>
