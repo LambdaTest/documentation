@@ -116,7 +116,7 @@ options.setCapability("accessibility", true);
 AppiumDriver driver = new AndroidDriver(new URL("https://mobile-hub.lambdatest.com/wd/hub"), options);
 ```
 
-Use the **official capability set** your account documentation lists for the current Appium version. The critical addition is `"accessibility": true`.
+Use the **official capability set** your account documentation lists for the current Appium version. The critical addition is `accessibility` set to `true` inside `LT:Options`.
 
 :::note
 To scan every screen your test reaches without a hook call at each one, set `accessibility.autoScan` to `true` on the session. See [AutoScan for Mobile App Accessibility](/support/docs/accessibility-mobile-autoscan/). Keep the hook where you need a scan at an exact moment.

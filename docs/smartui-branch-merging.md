@@ -122,14 +122,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Scenario: Feature Development with Multiple Iterations",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# Initial feature development\ngit checkout -b feature/new-dashboard\n\n# First iteration of changes\nnpx smartui --config .smartui.json exec -- <Your execution command> --buildName \"dashboard-v1-tests\"\n\n# Create first PR\ngit push origin feature/new-dashboard\n# Create PR on GitHub/GitLab/etc.\n\n# After review feedback, make changes\ngit commit -m \"Address review comments\"\nnpx smartui exec -- <Your execution command> --buildName \"dashboard-v2-capture\"\n\n# PR is approved and ready to merge\n# First, merge the visual changes\nnpx smartui merge branch --source feature/new-dashboard --target main\n\n# Then merge the code\ngit checkout main\ngit merge feature/new-dashboard\n\n# Run final tests on main\nnpx smartui --config .smartui.json exec -- <Your execution command> --buildName \"main-dashboard-merge\""
+        "text": "# Initial feature development\ngit checkout -b feature/new-dashboard\n\n# First iteration of changes\nnpx smartui --config .smartui.json exec --buildName \"dashboard-v1-tests\" -- <Your execution command>\n\n# Create first PR\ngit push origin feature/new-dashboard\n# Create PR on GitHub/GitLab/etc.\n\n# After review feedback, make changes\ngit commit -am \"Address review comments\"\nnpx smartui --config .smartui.json exec --buildName \"dashboard-v2-capture\" -- <Your execution command>\n\n# PR is approved and ready to merge\n# First, merge the visual changes\nnpx smartui merge branch --source feature/new-dashboard --target main\n\n# Then merge the code\ngit checkout main\ngit merge feature/new-dashboard\n\n# Run final tests on main\nnpx smartui --config .smartui.json exec --buildName \"main-dashboard-merge\" -- <Your execution command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here's a GitHub Actions workflow that automates the branch merging process in your CI/CD pipeline",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "name: Visual Regression Tests with Branch Merging\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened]\n    branches: [ main, develop ]\n\njobs:\n  visual-tests:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v2\n        with:\n          node-version: '16'\n\n      - name: Install dependencies\n        run: npm install\n\n      - name: Run SmartUI tests\n        env:\n          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}\n        run: |\n          # Run different types of tests\n          npx smartui --config .smartui.json exec -- <Your execution command> --buildName \"pr-${{ github.event.pull_request.number }}-tests\"\n\n  merge-visual-changes:\n    needs: visual-tests\n    if: github.event.pull_request.merged == true\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v2\n        with:\n          node-version: '16'\n\n      - name: Install dependencies\n        run: npm install\n\n      - name: Merge visual changes\n        env:\n          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}\n        run: |\n          # Merge visual changes from PR branch to target branch\n          # Creates: merged-branch/<pr-branch>-<target-branch>\n          npx smartui merge branch --source ${{ github.event.pull_request.head.ref }} --target ${{ github.event.pull_request.base.ref }}"
+        "text": "name: Visual Regression Tests with Branch Merging\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened]\n    branches: [ main, develop ]\n\njobs:\n  visual-tests:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v2\n        with:\n          node-version: '16'\n\n      - name: Install dependencies\n        run: npm install\n\n      - name: Run SmartUI tests\n        env:\n          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}\n        run: |\n          # Run different types of tests\n          npx smartui --config .smartui.json exec -- <Your execution command> --buildName \"pr-${{ github.event.pull_request.number }}-tests\"\n\n  merge-visual-changes:\n    needs: visual-tests\n    if: github.event.pull_request.merged == true\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v2\n        with:\n          node-version: '16'\n\n      - name: Install dependencies\n        run: npm install\n\n      - name: Merge visual changes\n        env:\n          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}\n        run: |\n          # Merge visual changes from PR branch to target branch\n          # Creates: merged-branch/<pr-branch>-<target-branch>\n          npx smartui merge branch --source ${{ github.event.pull_request.head.ref }} --target ${{ github.event.pull_request.base.ref }}"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -299,15 +299,15 @@ Let's walk through a complete workflow where a team is developing a new feature 
 git checkout -b feature/new-dashboard
 
 # First iteration of changes
-npx smartui --config .smartui.json exec -- <Your execution command> --buildName "dashboard-v1-tests"
+npx smartui --config .smartui.json exec --buildName "dashboard-v1-tests" -- <Your execution command>
 
 # Create first PR
 git push origin feature/new-dashboard
 # Create PR on GitHub/GitLab/etc.
 
 # After review feedback, make changes
-git commit -m "Address review comments"
-npx smartui exec -- <Your execution command> --buildName "dashboard-v2-capture"
+git commit -am "Address review comments"
+npx smartui --config .smartui.json exec --buildName "dashboard-v2-capture" -- <Your execution command>
 
 # PR is approved and ready to merge
 # First, merge the visual changes
@@ -318,7 +318,7 @@ git checkout main
 git merge feature/new-dashboard
 
 # Run final tests on main
-npx smartui --config .smartui.json exec -- <Your execution command> --buildName "main-dashboard-merge"
+npx smartui --config .smartui.json exec --buildName "main-dashboard-merge" -- <Your execution command>
 ```
 
 ### CI/CD Integration with Branch Merging
@@ -332,19 +332,19 @@ name: Visual Regression Tests with Branch Merging
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, closed]
     branches: [ main, develop ]
 
 jobs:
   visual-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: '16'
+          node-version: '20'
 
       - name: Install dependencies
         run: npm install
@@ -354,19 +354,19 @@ jobs:
           PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
         run: |
           # Run different types of tests
-          npx smartui --config .smartui.json exec -- <Your execution command> --buildName "pr-${{ github.event.pull_request.number }}-tests"
+          npx smartui --config .smartui.json exec --buildName "pr-${{ github.event.pull_request.number }}-tests" -- <Your execution command>
 
   merge-visual-changes:
     needs: visual-tests
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: '16'
+          node-version: '20'
 
       - name: Install dependencies
         run: npm install

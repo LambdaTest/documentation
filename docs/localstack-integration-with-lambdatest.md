@@ -138,7 +138,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "codeRepository": "https://github.com/macnev2013/sample-serverless-image-resizer-s3-lambda",
-        "text": "version: \"0.1\"\nrunson: linux\nautosplit: true\nparallelism: 2\nconcurrency: 2\nscenarioCommandStatusOnly: true\nruntime:\n  language: python\n  version: 3.9.16\npre:\n  - pip install -r requirements-dev.txt\n  - LOCALSTACK_API_KEY=${{ .secrets.LOCALSTACK_API_KEY }} localstack start -d\n  - localstack wait -t 60\n  - bin/deploy.sh\ntestDiscovery:\ntype: raw\nmode: remote\ncommand: pytest --co -q tests | sed '$d'\ntestRunnerCommand: pytest $test\nsourcePayload:\n  platform: git\n  link: https://github.com/macnev2013/sample-serverless-image-resizer-s3-lambda\n  ref: main\n  accessToken: ${{ .secrets.PAT }}"
+        "text": "version: \"0.1\"\nrunson: linux\nautosplit: true\nparallelism: 2\nconcurrency: 2\nscenarioCommandStatusOnly: true\nruntime:\n  language: python\n  version: 3.9.16\npre:\n  - pip install -r requirements-dev.txt\n  - LOCALSTACK_API_KEY=${{ .secrets.LOCALSTACK_API_KEY }} localstack start -d\n  - localstack wait -t 60\n  - bin/deploy.sh\ntestDiscovery:\n  type: raw\nmode: remote\ncommand: pytest --co -q tests | sed '$d'\ntestRunnerCommand: pytest $test\nsourcePayload:\n  platform: git\n  link: https://github.com/macnev2013/sample-serverless-image-resizer-s3-lambda\n  ref: main\n  accessToken: ${{ .secrets.PAT }}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -165,124 +165,91 @@ LocalStack is a tool that acts as a drop-in replacement for AWS on your local ma
 
 LocalStack and <BrandName /> have partnered to create a special combination that makes your tests run faster. Using LocalStack's local cloud emulation abilities and <BrandName />'s smart AI solutions, developers and testers can speed up their work and get products out quickly. This collaboration helps you test things faster and bring your products to market sooner.
 
-With this integration, teams can perform tests at an impressive speed without constant internet connectivity. By leveraging the advanced AI solutions from <BrandName />, teams can enjoy an unmatched experience when it comes to executing tests. This results in enhanced productivity and efficiency throughout the development and testing lifecycle.
+You can run the tests on your own machine first, then run the same tests on HyperExecute from your CI pipeline.
 
 
 ## Prerequisites
 ***
 
 1. A <BrandName /> account. Don't have an account, <a href="https://www.testmuai.com/register/?redirectTo=https://hyperexecute.lambdatest.com/" onClick={CookieTrackingSignup}>register for free</a>.
-2. A LocalStack account. Don’t have an account, you can create one [here](https://app.localstack.cloud/sign-in).
+2. A LocalStack account. If you don’t have one, [sign up at LocalStack](https://app.localstack.cloud/sign-in).
 
 
 ## Installing LocalStack CLI
 ***
+LocalStack runs in Docker, so install Docker and start its engine first. The sample project on this page uses `lstk`, the LocalStack command-line tool. Install it with npm:
 
-The easiest way to begin using LocalStack is by using the `LocalStack` CLI. This handy tool allows you to start LocalStack directly from your command line. However, before you start, ensure your machine has Docker pre-installed, and you can start your Docker engine.
+```bash
+npm install -g @localstack/lstk
+```
 
-You can refer to the [LocalStack support documentation for installing LocalStack CLI](https://docs.localstack.cloud/getting-started/installation/)  per your system requirements. 
+For other ways to install it, see the [`lstk` documentation](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/).
 
-
-## Generating LocalStack API Key
+## Getting Your LocalStack Auth Token
 ***
+LocalStack replaced its older API keys and CI keys with [auth tokens](https://blog.localstack.cloud/completing-the-transition-to-auth-tokens/). Sign in to LocalStack and copy your token from the [Auth Tokens page](https://app.localstack.cloud/workspace/auth-token).
 
-In this section, we will set up out LocalStack account to generate our API keys.
-
-**Step 1:** To get generate your API key, head to **Account**. 
-
-<img loading="lazy" src={require('../assets/images/localstack-integration/local-three.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
-
-**Step 2:** Select the **API Keys** tab.  
-
-<img loading="lazy" src={require('../assets/images/localstack-integration/local-four.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
-
-**Step 3:** Generate and **copy your API Key**. 
-
-## Starting LocalStack CLI
-
+## Setting the Auth Token
 ***
-
-To ensure LocalStack functions properly, your API key must be available in the environment variable called `LOCALSTACK_API_KEY`. You have two options for setting this variable: define it beforehand in your environment or set it while starting LocalStack using the LocalStack CLI.
+LocalStack reads the token from the `LOCALSTACK_AUTH_TOKEN` environment variable. Set it in the terminal you will use to start LocalStack.
 
 ### **For macOS/Linux:**
 
 <VerifiedTag value="Verified" />
 
 ```bash
-export LOCALSTACK_API_KEY=<YOUR_API_KEY>
-localstack start -d
+export LOCALSTACK_AUTH_TOKEN="<YOUR_AUTH_TOKEN>"
 ```
 
-### **For Windows:**
+### **For Windows (PowerShell):**
 
 <VerifiedTag value="Verified" />
 
-```bash
-$env:LOCALSTACK_API_KEY=<YOUR_API_KEY> localstack start -d
+```powershell
+$env:LOCALSTACK_AUTH_TOKEN="<YOUR_AUTH_TOKEN>"
 ```
 ## Running LocalStack Test Cases on Your Local Machine
 ***
 
-To showcase how you can run LocalStack on your local machine and execute your tests, we will showcase a sample solution to resize images uploaded to a local S3 through a serverless application. The solution will feature a simple web user interface that uses local Lambda functions to generate S3 pre-signed URLs allowing the S3 bucket notifications to trigger a Python Lambda that runs image resizing. 
+This walkthrough uses LocalStack's [image resizer sample](https://github.com/localstack-samples/sample-serverless-image-resizer-s3-lambda). A small web page asks a Lambda function for an S3 pre-signed URL, you upload an image, and an S3 notification starts a Python Lambda that resizes it.
 
-> **Note:** The code for the solution in this post is located in this [repository on GitHub](https://github.com/localstack-samples/sample-serverless-image-resizer-s3-lambda). You can clone this repository and install its local dependencies by executing the following commands in your terminal:
+Besides Docker and `lstk`, the sample needs the AWS CLI, Python 3.11, `make` and `jq`.
 
-<VerifiedTag value="Verified" />
+**Step 1:** Clone the sample and install its Python packages.
 
 ```bash
-git clone 
-git@github.com:localstack-samples/sample-serverless-image-resizer-s3-lambda.git
+git clone https://github.com/localstack-samples/sample-serverless-image-resizer-s3-lambda.git
 cd sample-serverless-image-resizer-s3-lambda
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-dev.txt
+make install
 ```
 
-The above commands will create a Python virtual environment inside the project directory, activate the virtual environment, and install the Python dependencies. To mock the `AWS` commands against LocalStack, you can use `awslocal`, our wrapper around the `AWS CLI`. 
-
-**Step 1:** Install it using `pip`.
-
-<VerifiedTag value="Verified" />
+**Step 2:** Start LocalStack. The command stops with a message if `LOCALSTACK_AUTH_TOKEN` is not set.
 
 ```bash
-pip install awscli-local
+make start
 ```
 
-**Step 2:** After the installation of `awslocal`, you can create the AWS infrastructure on LocalStack by running the following command:
-
-<VerifiedTag value="Verified" />
+**Step 3:** Build the Lambda functions and create the AWS resources on LocalStack.
 
 ```bash
-bin/deploy.sh
+make deploy
 ```
 
-The above command will create the **S3 buckets**, put the bucket names into the parameter store, create the `DLQ Topic` for failed Lambda invokes, create the Lambda functions, connect the S3 bucket to the resizer lambda, and create the web application.
+This creates the **S3 buckets**, stores the bucket names in the parameter store, creates a topic for failed resizes, creates the Lambda functions, connects the S3 bucket to the resize function, and deploys the web page. The output ends with the function URLs of the `presign` and `list` functions.
 
-> **Note:** You can visit **webapp.s3-website.localhost.localstack.cloud:4566** on your web browser and paste the function URL of the pre sign Lambda function you created earlier.
+**Step 4:** Open **https://webapp.s3-website.localhost.localstack.cloud:4566/** in your browser and paste the two function URLs into the form.
 
-<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-one.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-one.webp').default} alt="" width="1346" height="647" className="doc_img"/>
 
-**Step 3:** You can fetch the function URL by running the following commands:
+**Step 5:** Upload an image and download the resized file from the `localstack-thumbnails-app-resized` bucket.
 
-<VerifiedTag value="Verified" />
+**Step 6:** Run the integration tests.
 
 ```bash
-awslocal lambda list-function-url-configs --function-name presign 
-awslocal lambda list-function-url-configs --function-name list
-```
-<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-two.webp').default} alt="remove" width="1347" height="644" className="doc_img"/>
-
-**Step 4:** You can now upload an image file and download the resized file from the `localstack-thumbnails-app-resized` bucket.
-
-**Step 5:** To run the automated integration tests, use `pytest`. Run the following command to execute the tests for your application:
-
-<VerifiedTag value="Verified" />
-
-```bash
-pytest tests/
+make test
 ```
 
-Now that you have successfully set up an AWS Serverless application on our local machine, executed integration tests, and created local AWS resources, you can look into how to accelerate your testing over HyperExecute to achieve agile & nimble test-driven development.
+Next, run the same tests on HyperExecute.
 
 ## Running LocalStack Test Cases On Your HyperExecute
 ***
@@ -290,13 +257,13 @@ Now that you have successfully set up an AWS Serverless application on our local
 One way to run LocalStack test cases on HyperExecute is by leveraging GitHub Actions, the in-built continuous integration, and continuous delivery (CI/CD) platform provided by GitHub. To setup HyperExecute on GitHub Actions, we will create two files:
 
 * A GitHub Action workflow located at .github/workflows/main.yml downloads the HyperExecute CLI binary and sets it up.
-* A HyperExecute file located at he.yml declares the workflow of the pipeline execution via a YAML configuration.
+* A HyperExecute file named `he.yml` declares the workflow of the pipeline execution via a YAML configuration.
 
-**Step 1:** Navigate to the root directory and click on **Add File** button. Name the file `he.yml` and add the following configuration:
+**Step 1:** Navigate to the root directory and click on **Add File** button. Name the file `he.yml` and add the following configuration. It runs a fork of the sample that still has the older layout, with the deploy script in `bin/`. Change `link` to your own repository when you use your own project:
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 version: "0.1"
 runson: linux
 autosplit: true
@@ -308,13 +275,13 @@ runtime:
   version: 3.9.16
 pre:
   - pip install -r requirements-dev.txt
-  - LOCALSTACK_API_KEY=${{ .secrets.LOCALSTACK_API_KEY }} localstack start -d
+  - LOCALSTACK_AUTH_TOKEN=${{ .secrets.LOCALSTACK_AUTH_TOKEN }} localstack start -d
   - localstack wait -t 60
   - bin/deploy.sh
 testDiscovery:
-type: raw
-mode: remote
-command: pytest --co -q tests | sed '$d'
+  type: raw
+  mode: remote
+  command: pytest --co -q tests | sed '$d'
 testRunnerCommand: pytest $test
 sourcePayload:
   platform: git
@@ -323,13 +290,15 @@ sourcePayload:
   accessToken: ${{ .secrets.PAT }}
 ```
 
-<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-three.webp').default} alt="remove" width="1347" height="644" className="doc_img"/>
+`${{ .secrets.PAT }}` is a GitHub access token saved as the `PAT` secret in HyperExecute. It is needed for a private repository only. For a public one, such as this sample, delete the `accessToken` line.
 
-**Step 2:** Commit the he.yml file on your repository. Ensure that the `LOCALSTACK_API_KEY` secret has been configured in your GitHub repository as a secret. 
+<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-three.webp').default} alt="" width="1347" height="644" className="doc_img"/>
 
-**Step 3:** Navigate to the **Settings** page of the repository, and from the sidebar, click **Secrets and Variables**. Click **Actions** and click the **New Repository Secret** button to add the `HE. LOCALSTACK_API_KEY`. This key is added to the HyperExecute Portal.
+**Step 2:** Commit the he.yml file on your repository. Ensure that the `LOCALSTACK_AUTH_TOKEN` secret has been configured in your GitHub repository as a secret. 
 
-<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-four.webp').default} alt="remove" width="1347" height="644" className="doc_img"/>
+**Step 3:** Navigate to the **Settings** page of the repository, and from the sidebar, click **Secrets and Variables**. Click **Actions** and click the **New Repository Secret** button to add three secrets: `HE` with your access key, `LT_USERNAME` with your username, and `LOCALSTACK_AUTH_TOKEN`. The `LOCALSTACK_AUTH_TOKEN` secret is also added in the HyperExecute portal.
+
+<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-four.webp').default} alt="" width="1347" height="644" className="doc_img"/>
 
 **Step 4:** To create the GitHub Actions pipeline `YAML` file, navigate to the repository where your code is available. In this example, you can assume that we are adding this to the previous code sample that we demonstrated. 
 
@@ -337,7 +306,7 @@ sourcePayload:
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 name: HyperExecute
 on:
   push:
@@ -347,22 +316,20 @@ jobs:
   HE:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - run: |
-
-wget https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute
+          wget https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute
           chmod +x hyperexecute
-          ./hyperexecute --user ${{ secrets.LT_USERNAME }} --key ${{ secrets.HE }} 
---config he.yaml        
+          ./hyperexecute --user ${{ secrets.LT_USERNAME }} --key ${{ secrets.HE }} --config he.yml
 ```
 
 **Step 6:** Save the configuration in your GitHub Actions pipeline. Below is an example of how a test that is run on the GitHub Actions pipeline gets executed:
 
-<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-five.webp').default} alt="remove" width="1347" height="644" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-five.webp').default} alt="" width="1347" height="644" className="doc_img"/>
 
 Below is an example of a **HyperExecute** job that was triggered through the above pipeline:
 
-<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-six.webp').default} alt="remove" width="1347" height="644" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/localstack-integration/localstack-six.webp').default} alt="" width="1347" height="644" className="doc_img"/>
 
 > That was all you need to know for <BrandName /> + LocalStack Integration. Increase your productivity with our integrations. If you still have any questions for us, please feel free to let us know. Our experts are always available on <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**chat**</span> to help you out with any roadblock regarding our product. Happy testing!
 

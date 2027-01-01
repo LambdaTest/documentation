@@ -23,7 +23,7 @@ import RealDeviceTag from '../src/component/realDevice';
 
 <RealDeviceTag value="Real Device" />
 
-This page is the reference for running Mobilewright on <BrandName />: the options of the <BrandName /> driver, the options of the Mobilewright test runner, and help with errors and known differences.
+Look up the options of the <BrandName /> driver for Mobilewright, the options of the Mobilewright test runner, common errors, and how cloud runs differ from local ones.
 
 :::info Currently in BETA
 Mobilewright testing on <BrandName /> is currently in **Beta**. To share feedback or report an issue, contact our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>support team</span>.

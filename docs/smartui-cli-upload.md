@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -142,7 +142,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Setup with Continuous Integration (CI)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "steps:\n  - name: Running SmartUI CLI Tests\n    - run: |\n       npm install @lambdatest/smartui-cli\n       npx playwright install-deps\n       npx smartui upload <Directory Name> --removeExtensions"
+        "text": "steps:\n  - name: Running SmartUI CLI Tests\n    - run: |\n      npm install @lambdatest/smartui-cli\n       npx playwright install-deps\n       npx smartui upload <Directory Name> --removeExtensions"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -203,7 +203,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-With SmartUI CLI, you can seamlessly perform visual regression testing on the <BrandName /> platform using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of uploading and comparing images using the SmartUI CLI. Already using an open-source tool? See how to [upload BackstopJS screenshots to SmartUI](https://www.testmuai.com/blog/backstopjs-guide/) without rewriting your scenarios.
+If you already have screenshots, upload the folder to SmartUI with one command and compare them with a baseline. No browser or test code is needed. Already using an open-source tool? See how to [upload BackstopJS screenshots to SmartUI](https://www.testmuai.com/blog/backstopjs-guide/) without rewriting your scenarios.
 
 ## Prerequisites for running SmartUI CLI
 
@@ -263,7 +263,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -330,8 +330,8 @@ If you are using the Continuous Integration (CI) pipeline for your application a
 ```yaml
 steps:
   - name: Running SmartUI CLI Tests
-    - run: |
-       npm install @lambdatest/smartui-cli
+    run: |
+      npm install @lambdatest/smartui-cli
        npx playwright install-deps
        npx smartui upload <Directory Name> --removeExtensions
 ```
@@ -354,7 +354,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 You can fetch build results by adding the `--fetch-results` flag to your test execution command. Here are different ways to use this feature:
 
 ### Default Usage
-If no filename is specified, results will be stored in `results.json`:
+If no filename is specified, results are written to `<build-id>.json` in the current directory:
 
 <VerifiedTag value="Verified" />
 

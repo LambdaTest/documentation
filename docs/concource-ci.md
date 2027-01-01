@@ -147,21 +147,17 @@ npm install npm@latest -g
 
     * **For Linux/Mac:**
 
-    ---
-    $ export LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-    
-    $ export LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
-
-    ---
+    ```bash
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+    ```
 
     * **For Windows:**
 
-    ---
-    $ set LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
-    
-    $ set LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
-
-    ---
+    ```batch
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+    ```
 
 4. Install Concourse and start a Concourse server at port 8080 i.e. ``http://127.0.0.1:8080``.
 
@@ -189,13 +185,13 @@ Next, we need to update the environment variables in the `YAML` file. To access 
 
 <VerifiedTag value="Verified" />
 
-```js
+```yaml
 resources:
   - name: nodejs-selenium-sample
     type: git
     icon: github
     source:
-      url: https://github.com/sushobhit-lt/nodejs-selenium-sample.git
+      uri: https://github.com/LambdaTest/concourse-nodejs-selenium-sample.git
 
 jobs:
   - name: 'Run over Lambdatest Hub'
@@ -208,7 +204,7 @@ jobs:
           platform: linux
           image_resource:
             type: registry-image
-            source: { repository: node, tag: "12" }
+            source: { repository: node, tag: "24" }
           inputs:
             - name: nodejs-selenium-sample
           run:
@@ -231,7 +227,7 @@ After you specify the right configuration in the `pipeline-config.yml`, you now 
 $ fly -t ci set-pipeline -p nodejs-lambda-sample -c pipeline-config.yml
 ```
 
-Now, you will find the nodejs-selenium-sample pipeline in the Concourse Web UI. You can run the pipeline over <BrandName /> Selenium Grid from the UI itself.
+Now, you will find the `nodejs-lambda-sample` pipeline in the Concourse Web UI. You can run the pipeline over <BrandName /> Selenium Grid from the UI itself.
 
 <img loading="lazy" src={require('../assets/images/concource-ci/nodejs-lambda-sample-pipeline.webp').default} alt="find the nodejs-selenium-sample pipeline in the Concourse Web UI" width="2556" height="1366" className="doc_img"/>
  

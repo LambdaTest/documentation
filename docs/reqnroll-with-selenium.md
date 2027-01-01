@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Navigate to the newly created virtual environment",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "source venv/bin/activate"
+        "text": "git clone https://github.com/LambdaTest/reqnroll-automation-sample\ncd reqnroll-automation-sample/selenium_4"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -188,7 +188,7 @@ Complete the following steps before running Reqnroll Selenium tests.
 2. Install the latest version of **Reqnroll**.
 3. Install the **.Net** framework for developing applications using C#.
 4. Download [Selenium WebDriver Language Binding](https://www.selenium.dev/downloads/) for C# and extract them to the appropriate folder.
-5. Install a [.NET Core SDK](https://dotnet.microsoft.com/en-us/download) of 2.1 or greater version.
+5. Install the [.NET SDK](https://dotnet.microsoft.com/en-us/download), version 8. A later SDK can build it too, but the tests still need the .NET 8 runtime.
 6. Get your TestMu AI Username and Access Key from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
 
 ## Step 1: Clone the Sample Project
@@ -210,7 +210,8 @@ Navigate to the newly created virtual environment:
 <VerifiedTag value="Verified" />
 
 ```bash
-source venv/bin/activate
+git clone https://github.com/LambdaTest/reqnroll-automation-sample
+cd reqnroll-automation-sample/selenium_4
 ```
 
 ## Step 2: Set Your Credentials
@@ -240,8 +241,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -250,7 +251,7 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ## Step 3: Configure Your Test Capabilities
 ---
-Update the TestMu AI Credentials in the Makefile or export them as environment variables as shown above.
+The tests read your credentials from the environment variables you set above. Set the browser and OS in `Support/DriverFactory.cs`.
 
 :::tip Capabilities Generator
 Use the TestMu AI [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to auto-generate the capabilities class for your test requirements.

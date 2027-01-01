@@ -108,21 +108,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "We have used the appId and testSuiteAppID here.",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "chmod u+x <cliFileNAme>\n./<cliFileNAme> -user <userName> -key <accessKey> --verbose -i <yamlFileName>.yaml"
+        "text": "chmod u+x <cliFileName>\n./<cliFileName> --user <userName> --key <accessKey> --verbose --config <yamlFileName>.yaml"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "You can refer to this example and screenshot below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "./hyperexecute -user my_user_name -key xyx123abc --verbose -i hyperexecute.yaml"
+        "text": "./hyperexecute --user my_user_name --key xyx123abc --verbose --config hyperexecute.yaml"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Filters in Sharding",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "filters:\n      attributes:\n      - type: class\n        values: [\"com.lambdatest.proverbial.BrowserTest\",\"com.lambdatest.proverbial.MainActivityTest\"]\n      - type: package\n        values: [\"com.lambdatest.proverbial\"]"
+        "text": "<img loading=\"lazy\" src={require('../assets/images/app-automation/example-folder.webp').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n\n\n5. After the test is started you can follow the test on the below links.\n- [<BrandName /> Automation](https://www.testmuai.com/login/?redirectTo=https://appautomation.lambdatest.com/build)\n<img loading=\"lazy\" src={require('../assets/images/app-automation/espresso_sharding.png').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n- [<BrandName /> HyperExecute](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute)\n<img loading=\"lazy\" src={require('../assets/images/app-automation/espresso_cli.png').default} alt=\"cmd\" width=\"768\" height=\"373\" className=\"doc_img\"/>\n\n:::note\n**globalTimeout** ​ The globalTimeout value determines the maximum duration (in minutes) of a Job . It can be set between 5 and 180 minutes, and has a default value of 10 minutes. \n:::\n\n## Filters in Sharding\n\nYou can filter the Classes / Tests that you'd like to execute using filters. Here's an example of the same.\n\n<VerifiedTag value=\"Verified\" />\n\n```java\nfilters:\n      attributes:\n      - type: class\n        values: [\"com.lambdatest.proverbial.BrowserTest\",\"com.lambdatest.proverbial.MainActivityTest\"]\n      - type: package\n        values: [\"com.lambdatest.proverbial\"]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -136,7 +136,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To generate artifacts for your Espresso tests, add the artifacts: true, and report: true flag in your YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "report: true\nframework:\n  name: \"android/espresso\"\n  args:\n    artifacts: true\n    ...//"
+        "text": "report: true\nframework:\n  name: \"android/espresso\"\n  args:\n    artifacts: true\n    # ... rest of your framework args"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -155,7 +155,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload Your Application",
-          "text": "Upload your android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format ``Username:AccessKey`` in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\\ --form 'appFile=@\"/Users/macuser/Downloads/proverbial.apk\"' \\\\ --form 'type=\"espresso-android\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/uploadFramework\" -F \"appFile=@\"/Users/macuser/Downloads/proverbial.apk\"\" -F \"type=\"espresso-android\"\"} Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step as appId.",
+          "text": "Upload your android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format ``Username:AccessKey`` in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: Using App File: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\\ --form 'appFile=@\"/Users/macuser/Downloads/proverbial.apk\"' \\\\ --form 'type=\"espresso-android\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/uploadFramework\" -F \"appFile=@/Users/macuser/Downloads/proverbial.apk\" -F \"type=espresso-android\"} Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step as appId.",
           "url": "https://www.testmuai.com/support/docs/sharding-espresso-rd-hyperexecute/#step-1-upload-your-application"
         },
         {
@@ -239,7 +239,7 @@ Here is an example cURL request to upload your app using our REST API:
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@"/Users/macuser/Downloads/proverbial.apk"" -F "type="espresso-android""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@/Users/macuser/Downloads/proverbial.apk" -F "type=espresso-android"`}
   </CodeBlock>
 </div>
 
@@ -345,7 +345,7 @@ framework:
     # Both examples are given below.
 
     appPath: Proverbial.apk
-    testSuitePath: ProverbialExpressoTest.apk
+    testSuitePath: ProverbialEspressoTest.apk
     # We have used the appPath and testSuitePath here.
 
     appId: lt://APP1016025651781520733656681
@@ -412,7 +412,7 @@ framework:
     # Both examples are given below.
 
     appPath: Proverbial.apk
-    testSuitePath: ProverbialExpressoTest.apk
+    testSuitePath: ProverbialEspressoTest.apk
     # We have used the appPath and testSuitePath here.
 
     appId: lt://APP1016025651781520733656681
@@ -462,7 +462,7 @@ If you are using the `deviceSelectionStrategy: all`,then in that case all the sp
 **For example:** If there are 3 shards, 2 devices in list (d1, d2) and test suites contains total 10 test cases.
 Then, d1 has 3 shards, i.e., total 3 devices of d1 configuration will be used. 10 test cases distributed among these 3 shards and similarly d2 also has 3 shards, i.e., total 3 devices of d2 configuration will be used. 10 test cases will be distributed among these 3 shards.
 
-If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on just one device from the provided list.<br/>
+If you are using the `deviceSelectionStrategy: any`, then each shard runs on one device from the list, not on every device.<br/>
 **For example:** If there are 2 shards mentioned in `.yaml`and 3 devices mentioned, the system will create 2 shards. These shards might use any 2 devices from the given 3 configurations. It's also possible that the same device configuration could be used for both shards. In this setup, test cases will be distributed between these shards.
 :::
 
@@ -504,7 +504,7 @@ framework:
     # Both examples are given below.
 
     appPath: Proverbial.apk
-    testSuitePath: ProverbialExpressoTest.apk
+    testSuitePath: ProverbialEspressoTest.apk
     # We have used the appPath and testSuitePath here.
 
     appId: lt://APP1016025651781520733656681
@@ -548,7 +548,7 @@ framework:
     # Both examples are given below.
 
     appPath: Proverbial.apk
-    testSuitePath: ProverbialExpressoTest.apk
+    testSuitePath: ProverbialEspressoTest.apk
     # We have used the appPath and testSuitePath here.
 
     appId: lt://APP1016025651781520733656681
@@ -575,7 +575,7 @@ If you are using the `deviceSelectionStrategy: all`, then in that case the tests
 **For example:** If the concurrency is 3, 2 devices in list (d1, d2) and test suites contains total 10 test cases.
 Then, d1 has 3 shards, i.e., total 3 devices of d1 configuration will be used. 10 test cases distributed among these 3 shards and similarly d2 also has 3 shards, i.e., total 3 devices of d2 configuration will be used. 10 test cases will be distributed among these 3 shards.
 
-If you are using the `deviceSelectionStrategy: any`, then in that case all the specified tests will be executed on each device from the provided list, considering the concurrency setting. <br/>
+If you are using the `deviceSelectionStrategy: any`, then the tests are split into as many shards as your concurrency, and each shard runs on one device from the list. <br/>
 **For example:** If the concurrency is set to 2 and 3 devices mentioned, the system will create 2 shards. These shards might use any 2 devices from the given 3 configurations. It's also possible that the same device configuration could be used for both shards. In this setup, test cases will be distributed between these shards.
 :::
 
@@ -586,15 +586,15 @@ If you are using the `deviceSelectionStrategy: any`, then in that case all the s
 <VerifiedTag value="Verified" />
 
 ```bash
-chmod u+x <cliFileNAme>
-./<cliFileNAme> -user <userName> -key <accessKey> --verbose -i <yamlFileName>.yaml
+chmod u+x <cliFileName>
+./<cliFileName> --user <userName> --key <accessKey> --verbose --config <yamlFileName>.yaml
 ```
 
 You can refer to this example and screenshot below:
 <VerifiedTag value="Verified" />
 
-```
-./hyperexecute -user my_user_name -key xyx123abc --verbose -i hyperexecute.yaml
+```bash
+./hyperexecute --user my_user_name --key xyx123abc --verbose --config hyperexecute.yaml
 ```
 <img loading="lazy" src={require('../assets/images/app-automation/example-folder.webp').default} alt="cmd" width="768" height="373" className="doc_img"/>
 

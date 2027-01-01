@@ -131,7 +131,7 @@ Here, ‘N’ could be browser version  number(s) that are common between the tw
 
 In matrix multiplexing strategy, *`key`:`value`* pairs mentioned in the source code override the same `key`:`value`  pairs mentioned in the HyperExecute YAML file.
 
-Let’s modify the above YAML file to run the scenarios on "latest" version of the Firefox browser:
+Let’s modify the above YAML file to run the scenarios on Windows and Linux, on three browser versions, and on Chrome and Firefox:
 
 <VerifiedTag value="Verified" />
 
@@ -151,11 +151,11 @@ A combination of test scenarios is generated using the following formula:
 
 > **Total Test Scenarios** = *[Entries in os  List] x [Entries in browser version  List] x [Entries in browser  List] x [Entries in Files List]*
 
-Let’s take a case where the test scenarios are implemented in Java. Files File1.java and File2. java contains one test method each. In such a scenario, the total number of test combinations would be  (1 x 1 x 2 x 2)  →  4. Here is the list of the  total test scenarios that would be run on HyperExecute (based on the YAML file shown earlier):
+Let’s take a case where the test scenarios are implemented in Java. Files File1.java and File2.java contain one test method each. In such a scenario, the number of test combinations is 2 x 3 x 2 x 2 = 24, because the YAML above has 2 operating systems, 3 versions, 2 browsers and 2 files. These are 4 of the 24, for Windows and the latest version:
 
 | Test Number | FileName | OS | Browser | Browser Version |
 |---|---|---|---|---|
-| 1 | @File1 (Test Method_1) | Win (Windows 11) | Chrome | latest |
+| 1 | @File1 (Test Method_1) | Win (Windows 10) | Chrome | latest |
 | 2 | @File1 (Test Method_1) | Win (Windows 11) | Firefox | latest |
 | 3 | @File2 (Test Method_2) | Win (Windows 11) | Chrome | latest |
 | 4 | @File2 (Test Method_2) | Win (Windows 11) | Firefox | latest |

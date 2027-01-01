@@ -95,7 +95,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: false\n\nmaxRetries: 1\nconcurrency: 1\n\nenv:\n  # PAT: ${{ .secrets.testKey }}\n  CACHE_DIR: m2_cache_dir\n  TARGET_OS: linux\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\nshell: bash\n\npre:\n  # install playwright version to be used.\n  - npm install playwright@1.23.0 --save-exact\n  # Download and install packages in the CACHE_DIR.\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install\n\npost:\n  - cat yaml/linux/junit_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Surefire-Report\n   path:\n    - target/surefire-reports/**\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'public class' src/test/java/SampleTest.java | awk '{print$3}'\n\ntestRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dtest=$test test surefire-report:report\n\njobLabel: [playwright-Junit, linux, autosplit] "
+        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: linux\n\nruntime:\n  language: java\n  version: 21\n\nautosplit: true\nretryOnFailure: false\n\nmaxRetries: 1\nconcurrency: 2\n\nenv:\n  # PAT: ${{ .secrets.testKey }}\n\n  TARGET_OS: linux\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - .m2\n\nshell: bash\n\npre:\n  # install playwright version to be used.\n  - npm install playwright@1.57.0 --save-exact\n  # Download and install packages in the CACHE_DIR.\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install\n\npost:\n  - cat yaml/linux/junit_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Surefire-Report\n   path:\n    - target/surefire-reports/**\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -rl '@ParameterizedTest' src/test/java | awk -F'/' '{print substr($NF, 1, length($NF)-5)}'\n\ntestRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=./.m2 -Dtest=$test test surefire-report:report\n\njobLabel: [playwright-Junit, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -109,7 +109,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "The junit-5-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "junit-5-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "junit-5-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -180,7 +180,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 />
 
 # Running JUnit Framework Tests on HyperExecute
-JUnit is a widely-used testing framework for Java applications, designed to simplify and enhance the testing process for developers. It provides a flexible and powerful platform for running test suites, enabling effective unit testing, integration testing, and end-to-end testing of Java applications
+Run your Playwright Java tests on HyperExecute with JUnit, from your own machine or from Gitpod.
 
 HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
 
@@ -270,8 +270,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -302,29 +302,33 @@ testSuiteStep: 150
 
 runson: linux
 
+runtime:
+  language: java
+  version: 21
+
 autosplit: true
 retryOnFailure: false
 
 maxRetries: 1
-concurrency: 1
+concurrency: 2
 
 env:
   # PAT: ${{ .secrets.testKey }}
-  CACHE_DIR: m2_cache_dir
+
   TARGET_OS: linux
 
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-  - ${CACHE_DIR}
+  - .m2
 
 shell: bash
 
 pre:
   # install playwright version to be used.
-  - npm install playwright@1.23.0 --save-exact
+  - npm install playwright@1.57.0 --save-exact
   # Download and install packages in the CACHE_DIR.
   # Skip execution of the tests in the pre step
-  - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install
+  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
 
 post:
   - cat yaml/linux/junit_hyperexecute_autosplit_sample.yaml
@@ -339,11 +343,11 @@ uploadArtefacts:
 testDiscovery:
   type: raw
   mode: remote
-  command: grep 'public class' src/test/java/SampleTest.java | awk '{print$3}'
+  command: grep -rl '@ParameterizedTest' src/test/java | awk -F'/' '{print substr($NF, 1, length($NF)-5)}'
 
-testRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dtest=$test test surefire-report:report
+testRunnerCommand: mvn -Dplatname=linux -Dmaven.repo.local=./.m2 -Dtest=$test test surefire-report:report
 
-jobLabel: [playwright-Junit, linux, autosplit] 
+jobLabel: [playwright-Junit, linux, autosplit]
 ```
 
 ### Step 4: Execute your Test Suite
@@ -386,6 +390,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/testng_autosplit_2.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 

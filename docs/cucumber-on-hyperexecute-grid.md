@@ -91,14 +91,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "DesiredCapabilities capability = new DesiredCapabilities();\ncapability.setCapability(CapabilityType.BROWSER_NAME, browser);\ncapability.setCapability(CapabilityType.VERSION,version);\ncapability.setCapability(CapabilityType.PLATFORM, platform);\ncapability.setCapability(\"build\", \"Your Build Name\");"
+        "text": "ChromeOptions browserOptions = new ChromeOptions();\nbrowserOptions.setCapability(\"platformName\", platform);\nbrowserOptions.setCapability(\"browserVersion\", version);\n\nHashMap<String, Object> ltOptions = new HashMap<String, Object>();\nltOptions.put(\"build\", \"Your Build Name\");\nltOptions.put(\"w3c\", true);\nbrowserOptions.setCapability(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 4\n\nenv:\n  # PAT: ${{ .secrets.testKey }}\n  CACHE_DIR: m2_cache_dir\n\n# Dependency caching for Windows\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\nshell: bash\n\npre:\n  # Download and install packages in the CACHE_DIR.\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install\n\npost:\n  - cat yaml/linux/cucumber_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n  - name: XmlReports\n    path:\n      - target/surefire-reports/testng-results.xml\n  - name: JsonReports\n    path:\n      - target/cucumber-reports/CucumberTestReport.json\n\nreport: true\npartialReports:\n  location: target/cucumber-reports/\n  frameworkName: cucumber\n  type: json\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  #Parallel execution at feature level\n  #command: grep -rni 'Features' -e 'Feature:' | sed 's/.*://'\n  command: grep -nri '@' src/main/java/Features --include=\\*.feature | sed 's/^.*://'\n\ntestRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dcucumber.options=\"--tags $test\"\n\njobLabel: [selenium-cucumber-java, linux, autosplit]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nruntime:\n  language: java\n  version: \"21\"\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 4\n\nenv:\n  # PAT: ${{ .secrets.testKey }}\n  CACHE_DIR: m2_cache_dir\n\n# Dependency caching\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\nshell: bash\n\npre:\n  # Download and install packages in the CACHE_DIR.\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=${CACHE_DIR} -Dmaven.test.skip=true clean install\n\npost:\n  - cat yaml/linux/cucumber_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n  - name: XmlReports\n    path:\n      - target/surefire-reports/testng-results.xml\n  - name: JsonReports\n    path:\n      - target/cucumber-reports/CucumberTestReport.json\n\nreport: true\npartialReports:\n  location: target/cucumber-reports/\n  frameworkName: cucumber\n  type: json\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  #Parallel execution at feature level\n  #command: grep -rni 'Features' -e 'Feature:' | sed 's/.*://'\n  command: grep -nri '@' src/main/java/Features --include=\\*.feature | sed 's/^.*://'\n\ntestRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dcucumber.filter.tags=\"$test\"\n\njobLabel: [selenium-cucumber-java, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -112,7 +112,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "The cucumber-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "cucumber-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "cucumber-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -183,7 +183,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 />
 
 # Running Cucumber Framework Tests on HyperExecute
-Cucumber is a widely-used testing framework for Java applications, designed to simplify and enhance the testing process for developers. It provides a flexible and powerful platform for running test suites, enabling effective unit testing, integration testing, and end-to-end testing of Java applications
+Run your Cucumber tests on HyperExecute from your own machine or from Gitpod. Cucumber runs tests that are written as plain-language scenarios. The sample project on this page uses Java and Maven.
 
 HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
 
@@ -211,7 +211,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Cucumber code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/lambdatest/cucumber-selenium-hyperexecute-sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -226,12 +226,15 @@ Configure the desired capabilities based on your test requirements. For example:
 
 <VerifiedTag value="Verified" />
 
-```bash
-DesiredCapabilities capability = new DesiredCapabilities();
-capability.setCapability(CapabilityType.BROWSER_NAME, browser);
-capability.setCapability(CapabilityType.VERSION,version);
-capability.setCapability(CapabilityType.PLATFORM, platform);
-capability.setCapability("build", "Your Build Name");
+```java
+ChromeOptions browserOptions = new ChromeOptions();
+browserOptions.setCapability("platformName", platform);
+browserOptions.setCapability("browserVersion", version);
+
+HashMap<String, Object> ltOptions = new HashMap<String, Object>();
+ltOptions.put("build", "Your Build Name");
+ltOptions.put("w3c", true);
+browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
 > You can generate capabilities for your test requirements with the help of our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
@@ -284,8 +287,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -316,6 +319,10 @@ testSuiteStep: 90
 
 runson: linux
 
+runtime:
+  language: java
+  version: "21"
+
 autosplit: true
 retryOnFailure: true
 
@@ -326,7 +333,7 @@ env:
   # PAT: ${{ .secrets.testKey }}
   CACHE_DIR: m2_cache_dir
 
-# Dependency caching for Windows
+# Dependency caching
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
   - ${CACHE_DIR}
@@ -364,7 +371,7 @@ testDiscovery:
   #command: grep -rni 'Features' -e 'Feature:' | sed 's/.*://'
   command: grep -nri '@' src/main/java/Features --include=\*.feature | sed 's/^.*://'
 
-testRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dcucumber.options="--tags $test"
+testRunnerCommand: mvn test -Dplatname=linux -Dmaven.repo.local=m2_cache_dir -Dcucumber.filter.tags="$test"
 
 jobLabel: [selenium-cucumber-java, linux, autosplit]
 ```
@@ -408,6 +415,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/testng_autosplit_2.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 

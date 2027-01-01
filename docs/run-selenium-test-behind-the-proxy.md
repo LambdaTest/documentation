@@ -84,14 +84,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Define proxy programmatically by adding the below snippet in your code",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "HttpCommandExecutor commandExecutor = new HttpCommandExecutor(new Uri(\"https://username:accesskey@hub.lambdatest.com/\"), TimeSpan.FromSeconds(60));\nWebProxy myproxy = new WebProxy(\"proxy_host:proxy_port\", false);\nIWebDriver driver;"
+        "text": "HttpCommandExecutor commandExecutor = new HttpCommandExecutor(new Uri(\"https://username:accesskey@hub.lambdatest.com/wd/hub\"), TimeSpan.FromSeconds(60));\ncommandExecutor.Proxy = new WebProxy(\"proxy_host:proxy_port\", false);\nIWebDriver driver = new RemoteWebDriver(commandExecutor, options.ToCapabilities());"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "NUnit code that shows the insertion of the above code snippet to define proxy settings",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "using System;\nusing System.Drawing.Text;\nusing System.Threading;\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\nusing OpenQA.Selenium.Remote;\nusing NUnit.Framework;\nusing System.Net;\nnamespace TestSelenium3\n{\n    public class Program\n    {\n        static void setProxy()\n        {\n            /* HttpWebRequest myWebRequest = (HttpWebRequest)WebRequest.Create(\"http://3.86.55.62:8888\");\n             // Obtain the 'Proxy' of the  Default browser.  \n             IWebProxy proxy = myWebRequest.Proxy;\n             // Print the Proxy Url to the console.\n             if (proxy != null)\n             {\n                 Console.WriteLine(\"Proxy: {0}\", proxy.GetProxy(myWebRequest.RequestUri));\n             }\n             else\n             {\n                 Console.WriteLine(\"Proxy is null; no proxy will be used\");\n             }\n             */\n        }\n        public static void Main(String[] args)\n        {\n            // Init\n            setProxy();\n            HttpCommandExecutor commandExecutor = new HttpCommandExecutor(new Uri(\"https://username:accesskey@hub.lambdatest.com/\"), TimeSpan.FromSeconds(60));\n            commandExecutor.Proxy = new WebProxy(\"proxy_host:proxy_port\", false);\n            IWebDriver driver;\n            DesiredCapabilities capabilities = new DesiredCapabilities();\n            capabilities.SetCapability(\"build\", \"your build name\");\n            capabilities.SetCapability(\"name\", \"your test name\");\n            capabilities.SetCapability(\"platform\", \"Windows 10\");\n            capabilities.SetCapability(\"browserName\", \"Chrome\");\n            capabilities.SetCapability(\"version\", \"89.0\");\n            driver = new RemoteWebDriver(commandExecutor, capabilities);\n            \n            Console.WriteLine(\"----------------------------\" + capabilities + \"#####################################\");\n            try\n            {\n                /*\n                                driver = new RemoteWebDriver(new Uri(\"https://username:accesskey@hub.lambdatest.com/\"), capability);\n                                    Console.WriteLine(\"----------------------------\" + driver + \"#####################################\");\n                */\n                driver.Navigate().GoToUrl(\"https://www.google.com\");\n            }\n            catch (Exception e)\n            {\n                Console.WriteLine(e);\n                Thread.Sleep(500000);\n            }\n        }\n    }\n}"
+        "text": "using System;\nusing System.Collections.Generic;\n\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\nusing OpenQA.Selenium.Remote;\n\nusing System.Net;\nnamespace TestSelenium3\n{\n    public class Program\n    {\n        static void setProxy()\n        {\n            /* HttpWebRequest myWebRequest = (HttpWebRequest)WebRequest.Create(\"http://proxy_host:proxy_port\");\n             // Obtain the 'Proxy' of the  Default browser.  \n             IWebProxy proxy = myWebRequest.Proxy;\n             // Print the Proxy Url to the console.\n             if (proxy != null)\n             {\n                 Console.WriteLine(\"Proxy: {0}\", proxy.GetProxy(myWebRequest.RequestUri));\n             }\n             else\n             {\n                 Console.WriteLine(\"Proxy is null; no proxy will be used\");\n             }\n             */\n        }\n        public static void Main(String[] args)\n        {\n            // Init\n            setProxy();\n            HttpCommandExecutor commandExecutor = new HttpCommandExecutor(new Uri(\"https://username:accesskey@hub.lambdatest.com/wd/hub\"), TimeSpan.FromSeconds(60));\n            commandExecutor.Proxy = new WebProxy(\"proxy_host:proxy_port\", false);\n            IWebDriver driver;\n            ChromeOptions options = new ChromeOptions();\n            options.BrowserVersion = \"89.0\";\n            options.PlatformName = \"Windows 10\";\n            options.AddAdditionalOption(\"LT:Options\", new Dictionary<string, object>\n            {\n                { \"build\", \"your build name\" },\n                { \"name\", \"your test name\" }\n            });\n            driver = new RemoteWebDriver(commandExecutor, options.ToCapabilities());\n            \n            Console.WriteLine(\"----------------------------\" + options.ToCapabilities() + \"#####################################\");\n            try\n            {\n                /*\n                                driver = new RemoteWebDriver(new Uri(\"https://username:accesskey@hub.lambdatest.com/wd/hub\"), capability);\n                                    Console.WriteLine(\"----------------------------\" + driver + \"#####################################\");\n                */\n                driver.Navigate().GoToUrl(\"https://www.google.com\");\n            }\n            catch (Exception e)\n            {\n                Console.WriteLine(e);\n            }\n            finally\n            {\n                driver.Quit();\n            }\n        }\n    }\n}\n"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -114,23 +114,22 @@ You can define proxy programmatically by adding the below snippet in your code.
 <VerifiedTag value="Verified" />
 
 ```csharp
-HttpCommandExecutor commandExecutor = new HttpCommandExecutor(new Uri("https://username:accesskey@hub.lambdatest.com/"), TimeSpan.FromSeconds(60));
-WebProxy myproxy = new WebProxy("proxy_host:proxy_port", false);
-IWebDriver driver;
+HttpCommandExecutor commandExecutor = new HttpCommandExecutor(new Uri("https://username:accesskey@hub.lambdatest.com/wd/hub"), TimeSpan.FromSeconds(60));
+commandExecutor.Proxy = new WebProxy("proxy_host:proxy_port", false);
+IWebDriver driver = new RemoteWebDriver(commandExecutor, options.ToCapabilities());
 ```
 
-Below is the NUnit code that shows the insertion of the above code snippet to define proxy settings.
+Below is a C# console program with the proxy settings in place.
 
 <VerifiedTag value="Verified" />
 
 ```csharp
 using System;
-using System.Drawing.Text;
-using System.Threading;
+using System.Collections.Generic;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Remote;
-using NUnit.Framework;
+
 using System.Net;
 namespace TestSelenium3
 {
@@ -138,7 +137,7 @@ namespace TestSelenium3
     {
         static void setProxy()
         {
-            /* HttpWebRequest myWebRequest = (HttpWebRequest)WebRequest.Create("http://3.86.55.62:8888");
+            /* HttpWebRequest myWebRequest = (HttpWebRequest)WebRequest.Create("http://proxy_host:proxy_port");
              // Obtain the 'Proxy' of the  Default browser.  
              IWebProxy proxy = myWebRequest.Proxy;
              // Print the Proxy Url to the console.
@@ -156,18 +155,20 @@ namespace TestSelenium3
         {
             // Init
             setProxy();
-            HttpCommandExecutor commandExecutor = new HttpCommandExecutor(new Uri("https://username:accesskey@hub.lambdatest.com/"), TimeSpan.FromSeconds(60));
+            HttpCommandExecutor commandExecutor = new HttpCommandExecutor(new Uri("https://username:accesskey@hub.lambdatest.com/wd/hub"), TimeSpan.FromSeconds(60));
             commandExecutor.Proxy = new WebProxy("proxy_host:proxy_port", false);
             IWebDriver driver;
-            DesiredCapabilities capabilities = new DesiredCapabilities();
-            capabilities.SetCapability("build", "your build name");
-            capabilities.SetCapability("name", "your test name");
-            capabilities.SetCapability("platform", "Windows 10");
-            capabilities.SetCapability("browserName", "Chrome");
-            capabilities.SetCapability("version", "89.0");
-            driver = new RemoteWebDriver(commandExecutor, capabilities);
+            ChromeOptions options = new ChromeOptions();
+            options.BrowserVersion = "89.0";
+            options.PlatformName = "Windows 10";
+            options.AddAdditionalOption("LT:Options", new Dictionary<string, object>
+            {
+                { "build", "your build name" },
+                { "name", "your test name" }
+            });
+            driver = new RemoteWebDriver(commandExecutor, options.ToCapabilities());
             
-            Console.WriteLine("----------------------------" + capabilities + "#####################################");
+            Console.WriteLine("----------------------------" + options.ToCapabilities() + "#####################################");
             try
             {
                 /*
@@ -179,14 +180,17 @@ namespace TestSelenium3
             catch (Exception e)
             {
                 Console.WriteLine(e);
-                Thread.Sleep(500000);
+            }
+            finally
+            {
+                driver.Quit();
             }
         }
     }
 }
 ```
 
-Execute the above NUnit test scripts, and you can run your Selenium tests directly on the TestMu AI Selenium grid behind the proxy server. Proxy configuration is one of several network-level options; explore the full range of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) to tune the rest of your session.
+Run the program with `dotnet run`. Your Selenium session then reaches the TestMu AI Selenium grid through the proxy. Proxy configuration is one of several network-level options; explore the full range of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) to tune the rest of your session.
 
 ## Whitelist the Proxy
 ---

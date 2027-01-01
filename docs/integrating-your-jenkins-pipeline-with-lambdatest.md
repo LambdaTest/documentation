@@ -90,7 +90,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites For Configuring Jenkins Pipeline With TestMu AI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "    $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n    $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\n    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -126,18 +126,18 @@ Be aware of your <BrandName /> authentication credentials i.e. your <BrandName /
 
     <VerifiedTag value="Verified" />
 
-    ```javascript
-    $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-    $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+    ```bash
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
     ```
 
 *   For Windows:
 
     <VerifiedTag value="Verified" />
 
-    ```javascript
-    $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-    $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+    ```batch
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
     ```
 
 ## Setting Up Jenkins Pipeline
@@ -166,11 +166,11 @@ node {
       sh "wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip"
 
       //Required if unzip is not installed
-      sh 'sudo apt-get install --no-act unzip'
+      sh 'sudo apt-get install -y unzip'
       sh 'unzip -o LT_Linux.zip'
 
       //Starting Tunnel Process 
-      sh "./LT -user ${env.LT_USERNAME} -key ${env.LT_ACCESS_KEY} &"
+      sh "./LT --user ${env.LT_USERNAME} --key ${env.LT_ACCESS_KEY} &"
       sh  "rm -rf LT_Linux.zip"
     }
     catch (err){

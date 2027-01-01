@@ -77,7 +77,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Generate your Testing Result XML Files",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "java org.testng.TestNG testng1.xml"
+        "text": "java -cp \"<path to TestNG, its dependencies and your compiled tests>\" org.testng.TestNG testng1.xml"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -91,14 +91,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure TestMo in your Project",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "export TESTMO_TOKEN=<YOUR_API_TOKEN>"
+        "text": "export TESTMO_TOKEN=\"<YOUR_API_TOKEN>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Configure TestMo in your Project",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "testmo automation:run:submit --instance <https://<your_testmo_address>.testmo.net\n --project-id 1 --name \"lambdatest\" --source \"frontend\" --results \n <your_test_result_file_path>.xml"
+        "text": "testmo automation:run:submit --instance https://<your_testmo_address>.testmo.net \\\n --project-id 1 --name \"lambdatest\" --source \"frontend\" --results \\\n <your_test_result_file_path>.xml"
       }
     ],
     "dateModified": "2026-08-26T14:02:45+05:30"
@@ -170,7 +170,7 @@ For this case, we are using TestNG Framework. Run the below command to generate 
 <VerifiedTag value="Verified" />
 
 ```
-java org.testng.TestNG testng1.xml
+java -cp "<path to TestNG, its dependencies and your compiled tests>" org.testng.TestNG testng1.xml
 ```
 
 The `testng1.xml` file here specifies one of your TestNG suites. After executing your tests, TestNG will automatically generate JUnit-style XML report files in the test-output directory (if this is not the case, please make sure that the org.testng.reporters.JUnitXMLReporter listener is active).
@@ -193,14 +193,14 @@ testmo -h
 <VerifiedTag value="Verified" />
 
 ```
-export TESTMO_TOKEN=<YOUR_API_TOKEN>
+export TESTMO_TOKEN="<YOUR_API_TOKEN>"
 ```
 
 <VerifiedTag value="Verified" />
 
 ```
-testmo automation:run:submit --instance <https://<your_testmo_address>.testmo.net
- --project-id 1 --name "lambdatest" --source "frontend" --results 
+testmo automation:run:submit --instance https://<your_testmo_address>.testmo.net \
+ --project-id 1 --name "lambdatest" --source "frontend" --results \
  <your_test_result_file_path>.xml
 ```
 
