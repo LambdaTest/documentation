@@ -95,7 +95,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set the Selenium address, enable the grid, and define your desired capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"run\": {\n    \"baseUrl\": \"https://www.seleniumeasy.com/test/\",\n    \"seleniumAddress\": \"https://{userName}:{ApiKey}@hub.lambdatest.com/wd/hub\",\n    \"by\": {\n      \"tag\": [\"FO1\"]\n    },\n    \"browser\": {\n      \"name\": [\"chrome\"]\n    },\n    \"capabilities\": {\n      \"chrome\": {\n        \"build\": \"Tesbo_With_TestMuAI\",\n        \"name\": \"Tesbo\",\n        \"platformName\": \"Windows 10\",\n        \"browserName\": \"Chrome\",\n        \"browserVersion\": \"latest\"\n      }\n    },\n    \"parallel\": {\n      \"status\": false,\n      \"count\": \"3\"\n    },\n    \"retryAnalyser\": {\n      \"count\": \"0\"\n    },\n    \"highlightElement\": true,\n    \"IsGrid\": true\n  }\n}"
+        "text": "{\n  \"run\": {\n    \"baseUrl\": \"https://www.seleniumeasy.com/test/\",\n    \"seleniumAddress\": \"https://{userName}:{ApiKey}@hub.lambdatest.com/wd/hub\",\n    \"by\": {\n      \"tag\": [\"FO1\"]\n    },\n    \"browser\": {\n      \"name\": [\"chrome\"]\n    },\n    \"capabilities\": {\n      \"chrome\": {\n        \"build\": \"Tesbo_With_TestMuAI\",\n        \"name\": \"Tesbo\",\n        \"platform\": \"Windows 10\",\n        \"browserName\": \"Chrome\",\n        \"version\": \"latest\"\n      }\n    },\n    \"parallel\": {\n      \"status\": false,\n      \"count\": \"3\"\n    },\n    \"retryAnalyser\": {\n      \"count\": \"0\"\n    },\n    \"highlightElement\": true,\n    \"IsGrid\": true\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -190,7 +190,7 @@ Make sure you have the following set up before you start.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) 1.6 or higher.
+3. Install [Java Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) 1.8 or higher.
 4. Install an IDE such as Eclipse or IntelliJ.
 
 ## Step 1: Clone the Sample Project
@@ -227,14 +227,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -265,9 +265,9 @@ Update `config.json` to point to the TestMu AI Selenium Grid. Set the Selenium a
       "chrome": {
         "build": "Tesbo_With_TestMuAI",
         "name": "Tesbo",
-        "platformName": "Windows 10",
+        "platform": "Windows 10",
         "browserName": "Chrome",
-        "browserVersion": "latest"
+        "version": "latest"
       }
     },
     "parallel": {
@@ -353,9 +353,9 @@ Check the Automation Dashboard to see exactly what happened during your test.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your test results. Each session includes:
 
 - **Video recording** of the full test execution
-- **Screenshots** captured at each step
-- **Console logs** from the browser
-- **Network logs** for every request and response
+- **Screenshots** of each command, if you set the `visual` capability to `true` (it is off by default)
+- **Console logs** from the browser, if you set the `console` capability to `true`
+- **Network logs** for every request and response, if you set the `network` capability to `true`
 - **Selenium command logs** showing each driver action
 
 

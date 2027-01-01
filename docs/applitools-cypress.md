@@ -198,7 +198,7 @@ With Applitools ready, configure the TestMu AI CLI so the tests run on the cloud
 
   This creates a **lambdatest-config.json** file in the root directory of your project.
 
-- Add the spec file path in the `run_setting` and your **TestMu AI credentials** in the auth section of the `lambdatest-config.json` file as shown in the image below.
+- Add the spec file path in the `run_settings` and your **TestMu AI credentials** in the auth section of the `lambdatest-config.json` file as shown in the image below.
 
   <img loading="lazy" src={require('../assets/images/applitools-cypress/applitools2.webp').default} alt="Spec file path and TestMu AI credentials configured in the lambdatest-config.json file" width="1353" height="622" className="doc_img"/>
 

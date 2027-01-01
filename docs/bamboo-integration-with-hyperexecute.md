@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 5: Configure Job",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl -O https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute\nchmod +x hyperexecute\n./hyperexecute --user <username>--key <key> --config <file>"
+        "text": "curl -O https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute\nchmod +x hyperexecute\n./hyperexecute --user <username> --key <key> --config <file>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "How To Integrate Bamboo CI Pipeline with HyperExecute",
-      "description": "*** To integrate CircleCI Pipeline with HyperExecute, follow the below steps: You can refer to different supported versions from here as per your requirements. Below are the mentioned softwares used for this documentation: Java 11 DataBase - PostgreSQL 14.9 Operating System - Linux Ubuntu 22.04 LTS",
+      "description": "*** To integrate Bamboo with HyperExecute, follow the below steps: You can refer to different supported versions from here as per your requirements. Below are the mentioned softwares used for this documentation: Java 11 DataBase - PostgreSQL 14.9 Operating System - Linux Ubuntu 22.04 LTS",
       "step": [
         {
           "@type": "HowToStep",
@@ -168,7 +168,7 @@ This document will show you how to integrate Bamboo CI Pipeline with HyperExecut
 ## How To Integrate Bamboo CI Pipeline with HyperExecute
 ***
 
-To integrate CircleCI Pipeline with HyperExecute, follow the below steps:
+To integrate Bamboo with HyperExecute, follow the below steps:
 
 ### Pre-requisite:
 
@@ -281,7 +281,7 @@ cd ROOT_FOLDER
 ```bash
 curl -O https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute
 chmod +x hyperexecute
-./hyperexecute --user <username>--key <key> --config <file>
+./hyperexecute --user <username> --key <key> --config <file>
 ```
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/bamboo/9.png').default} alt="Image"  className="doc_img"/>

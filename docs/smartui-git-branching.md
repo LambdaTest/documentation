@@ -60,7 +60,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "Visual Regression Test Automation"
     ],
     "proficiencyLevel": "Beginner",
-    "dependencies": "You have an account with TestMu AI.; You must have an active subscription plan with valid screenshots limit.; You must have created an Project on the SmartUI web app..",
+    "dependencies": "You have an account with TestMu AI.; You must have an active subscription plan with valid screenshots limit.; You must have created a project on the SmartUI web app..",
     "author": {
       "@type": "Organization",
       "@id": "https://www.testmuai.com/#organization",
@@ -93,42 +93,42 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Go to your current StoryBook repository and run the following command",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "git init --y"
+        "text": "git init"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Now, make your changes in your .stories files and then commit the changes to your Git",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "git commit -m \"Your commit message\""
+        "text": "git add .\ngit commit -m \"Your commit message\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Execute your SmartUI StoryBook CLI command to execute the Visual Regression tests for your .stories files",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm run storybook                                                 // Starts your local StoryBook server\nsmartui storybook http://localhost:6006 --config .smartui.json    // Captures all the stories running on local server"
+        "text": "npm run storybook    # starts your local Storybook server\nsmartui storybook http://localhost:6006 --config .smartui.json    # Captures all the stories running on local server"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm run build-storybook                                           // Creates a Static Build Folder of StoryBook Stories\nsmartui storybook ./storybook-static --config .smartui.json       // Captures all the stories added in the static build folder"
+        "text": "npm run build-storybook    # creates a static build folder of your stories\nsmartui storybook ./storybook-static --config .smartui.json    # Captures all the stories added in the static build folder"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "And, if you have created a project and set your Baseline branch name to master then executed the following commands",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "// Your current branch name\n$ git branch\n* <Your Current Active branch>\n  <--Other branches-->\n\n// Adds a new commit to your current active branch\n$ git commit -m \"Your commit message\"\n\n// Executing the SmartUI StoryBook tests\n$ smartui storybook <Your localhost URL or Static Build folder path> --config .smartui.json"
+        "text": "# Your current branch name\n$ git branch\n* <Your Current Active branch>\n  <--Other branches-->\n\n# Adds a new commit to your current active branch\n$ git commit -am \"Your commit message\"\n\n# Executing the SmartUI StoryBook tests\n$ smartui storybook <Your localhost URL or Static Build folder path> --config .smartui.json"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here is an example of the above workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "$ git branch\n* master\n\n$ git commit -m \"Second Build Changes\"\n\n$ smartui storybook http://localhost:6006 --config .smartui.json"
+        "text": "$ git branch\n* master\n\n$ git commit -am \"Second Build Changes\"\n\n$ smartui storybook http://localhost:6006 --config .smartui.json"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -193,10 +193,11 @@ This is the guide to understand our Git Branching with SmartUI projects which ca
 
 - You have an account with [TestMu AI](https://www.testmuai.com/login/).
 - You must have an active [subscription](https://www.testmuai.com/pricing/) plan with valid screenshots limit.
-- You must have created an Project on the SmartUI web app.
+- You must have created a project on the SmartUI web app.
+- The SmartUI Storybook CLI: `npm install -g @lambdatest/smartui-storybook`
 
 :::caution Warning
-This feature is currently supported for only [**StoryBook**](/support/docs/smart-ui-storybook/) projects on the SmartUI platform. Please contact support@testmuai.com for further information or requests.
+This page covers [**StoryBook**](/support/docs/smart-ui-storybook/) projects. For SDK and static URL projects, see [Git Branching for CLI projects](/support/docs/smartui-cli-git-branching-strategy/). Please contact support@testmuai.com for further information or requests.
 :::
 
 The following steps will guide you in running your Git branching Visual Regression test on <BrandName /> SmartUI platform:
@@ -231,7 +232,7 @@ The following are the steps to execute your SmartUI CLI with Git commits on Stor
 <VerifiedTag value="Verified" />
 
 ```bash
-git init --y
+git init
 ```
 
 :::tip
@@ -243,6 +244,7 @@ You can ignore the above step if you already have a repository with `Git` initia
 <VerifiedTag value="Verified" />
 
 ```bash
+git add .
 git commit -m "Your commit message"
 ```
 
@@ -254,16 +256,16 @@ git commit -m "Your commit message"
 <TabItem value='locally-hosted' label='For Locally Hosted Server' default>
 
 ```bash
-npm run storybook                                                 // Starts your local StoryBook server
-smartui storybook http://localhost:6006 --config .smartui.json    // Captures all the stories running on local server
+npm run storybook    # starts your local Storybook server
+smartui storybook http://localhost:6006 --config .smartui.json    # Captures all the stories running on local server
 ```
 
 </TabItem>
 <TabItem value='static-build-or-ci' label='For Static Build'>
 
 ```bash
-npm run build-storybook                                           // Creates a Static Build Folder of StoryBook Stories
-smartui storybook ./storybook-static --config .smartui.json       // Captures all the stories added in the static build folder
+npm run build-storybook    # creates a static build folder of your stories
+smartui storybook ./storybook-static --config .smartui.json    # Captures all the stories added in the static build folder
 ```
 
 </TabItem>
@@ -317,15 +319,15 @@ And, if you have created a project and set your **Baseline** branch name to `mas
 <VerifiedTag value="Verified" />
 
 ```bash
-// Your current branch name
+# Your current branch name
 $ git branch
 * <Your Current Active branch>
   <--Other branches-->
 
-// Adds a new commit to your current active branch
-$ git commit -m "Your commit message"
+# Adds a new commit to your current active branch
+$ git commit -am "Your commit message"
 
-// Executing the SmartUI StoryBook tests
+# Executing the SmartUI StoryBook tests
 $ smartui storybook <Your localhost URL or Static Build folder path> --config .smartui.json
 ```
 
@@ -341,7 +343,7 @@ Here is an example of the above workflow:
 $ git branch
 * master
 
-$ git commit -m "Second Build Changes"
+$ git commit -am "Second Build Changes"
 
 $ smartui storybook http://localhost:6006 --config .smartui.json
 ```

@@ -82,7 +82,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 Bitrise offers a mobile CI/CD platform as a service (PaaS) to accelerate the automation of your software development projects. It provides different mobile-first features like exhaustive mobile stack coverage, store code anywhere in cloud or on-premise, and zero hardware setup that make building, testing, and deploying faster and easier.
 
-Using <BrandName /> with Bitrise, you can effortlessly perform [XCUI testing](https://www.testmuai.com/xcuitest-app-testing/) of your mobile apps on an [online device farm](https://www.testmuai.com/online-device-farm/) of real Android devices.
+Using <BrandName /> with Bitrise, you can effortlessly perform [XCUI testing](https://www.testmuai.com/xcuitest-app-testing/) of your mobile apps on an [online device farm](https://www.testmuai.com/online-device-farm/) of real iOS devices.
 
 ## Prerequisites
 ***
@@ -113,7 +113,7 @@ If you are getting started with Bitrise CI, please refer to our documentation on
 
 3. In **Input Variables**, enter **App ipa path** and **Test suite ipa path**.
 
-> You can add a public link if your files are accessible through public link. In case, you don't an apk link handy, you can use <BrandName />’s sample application Proverbial for running your first test.
+> You can add a public link if your files are accessible through public link. If you do not have an app link, you can use <BrandName />’s sample application Proverbial for running your first test.
 * [Proverbial iOS](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios.ipa)
 * [XCUITest Suite](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_ios_xcuitest.ipa)
 

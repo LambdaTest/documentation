@@ -112,7 +112,7 @@ If you are getting started with Bitrise CI, please refer to our documentation on
 
 3. In **Input Variables**, enter **App apk path** and **Test suite apk path**.
 
-> You can add a public link if your files are accessible through public link. In case, you don't an apk link handy, you can use <BrandName />’s sample application Proverbial for running your first test.
+> You can add a public link if your files are accessible through public link. If you do not have an app link, you can use <BrandName />’s sample application Proverbial for running your first test.
 * [Proverbial APK](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk)
 * [Test Suite APK](https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android_expressotest.apk)
 

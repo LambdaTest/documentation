@@ -78,7 +78,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 # DevRev Integration
 ***
 
-DevRev is a customer relationship management (CRM) system that seamlessly integrates customer support conversations and tickets with developer issues and product enhancements.
+Connect DevRev to <BrandName /> to create a DevRev ticket from a bug you find in a test session.
 
 With the help of <BrandName /> and DevRev Integration, you can file bugs while performing live-interactive testing of your web applications from the <BrandName /> platform to your DevRev instance, thus saving time and effort.
 
@@ -169,7 +169,7 @@ It will log your bugs to the DevRev instance.
 
 6. Navigate to the <BrandName /> Dashboard and go to **Manage > Issue Tracker**. 
 
-8. In Issue Tracker, you will see the bugs that you just logged in DevRev along with their associated test environment details. To view your logged bugs, click on the **upper right arrow in the square button**.
+7. In Issue Tracker, you will see the bugs that you just logged in DevRev along with their associated test environment details. To view your logged bugs, click on the **upper right arrow in the square button**.
 
 <img loading="lazy" src={require('../assets/images/devrev-integration/arrow_icon.png').default} alt="Image" width="1127" height="425"  className="doc_img"/>
 

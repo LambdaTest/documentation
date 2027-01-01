@@ -77,7 +77,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-<BrandName /> empowers developers with a comprehensive testing environment, enabling thorough examination of mobile applications and websites across real devices and browsers. One standout feature is the ability to start testing sessions with pre-installed applications, enhancing efficiency, and reducing test start time,  in **private cloud** setups where data retention and reusability are paramount.
+On your **private cloud** devices, you can start a manual or Appium session with an app that is already installed, so you do not upload and install it each time.
 
 :::note
 To access the pre-installed apps, you need to have a **Private Cloud** Plan. 

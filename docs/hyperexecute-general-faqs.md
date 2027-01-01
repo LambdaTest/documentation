@@ -170,7 +170,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 ## 14. **Can I run performance tests with HyperExecute?**
 
-  Though HyperExecute currently doesn’t have a deep support for performance testing, nothing stops the users from running performance tests. HyperExecute will still orchestrate and run performance tests in parallel and provide the terminal logs like all other tests.
+  Yes. HyperExecute has guides for [JMeter](/support/docs/hyperexecute-run-jmeter-tests/), [Gatling](/support/docs/hyperexecute-gattling-testing/) and [k6](/support/docs/hyperexecute-k6-testing/). For other tools, HyperExecute runs the tests in parallel and gives you the terminal logs, as for any other test.
 
 ***
 
@@ -191,7 +191,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
    cap.setCapability("appArguments", " /e ");
   ```
 
-  This will ensure that your Excel file is opened after 15 seconds, and that it is opened in edit mode. If you want your file to open after a certain period of time, just enter that time in the `ms:waitForAppLaunch` field. 
+  The `/e` switch starts Excel without a blank workbook. `ms:waitForAppLaunch` is the number of seconds WinAppDriver waits after it starts the app before it looks for the window, so raise it if Excel is slow to open. 
 
 ***
 

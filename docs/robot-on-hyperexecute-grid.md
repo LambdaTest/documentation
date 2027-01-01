@@ -90,7 +90,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 2\n\nenv:\n#  PAT: ${{ .secrets.testKey }}\n TARGET_OS: LINUX\n\n# Dependency caching for Windows\ncacheKey: '{{ checksum \"requirements.txt\" }}'\ncacheDirectories:\n  - pip_cache\n  - poetry_cache\npre:\n  # Robot Framework and Robot Selenium Library need to be installed globally\n  # Rest of the packages can be installed in venv\n  - pip3 install -r requirements.txt --cache-dir pip_cache\n  - poetry config virtualenvs.path poetry_cache\n  - poetry install\npost:\n  - cat yaml/linux/robot_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: HTML_Reports\n   path:\n    - /*.html\n - name: XML_Reports\n   path:\n    - /*.xml\n\nreport: true\npartialReports:\n    type: json\n    location: /\n    frameworkName: extent\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'test_linux' Makefile | sed 's/\\(.*\\):/\\1 /'\n\ntestRunnerCommand: make $test\n\njobLabel: [selenium-robot, linux, autosplit]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 2\n\nenv:\n#  PAT: ${{ .secrets.testKey }}\n TARGET_OS: LINUX\n\n# Dependency caching\ncacheKey: '{{ checksum \"requirements.txt\" }}'\ncacheDirectories:\n  - pip_cache\n  - poetry_cache\npre:\n  # Robot Framework and Robot Selenium Library need to be installed globally\n  # Rest of the packages can be installed in venv\n  - pip3 install -r requirements.txt --cache-dir pip_cache\n  - poetry config virtualenvs.path poetry_cache\n  - poetry install\npost:\n  - cat yaml/linux/robot_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: HTML_Reports\n   path:\n    - /*.html\n - name: XML_Reports\n   path:\n    - /*.xml\n\nreport: true\npartialReports:\n    type: json\n    location: /\n    frameworkName: extent\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep 'test_linux' Makefile | sed 's/\\(.*\\):/\\1 /'\n\ntestRunnerCommand: make $test\n\njobLabel: [selenium-robot, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -104,7 +104,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "The robot-framework-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "robot-framework-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "robot-framework-skill/\n├── SKILL.md\n└── reference/\n    ├── advanced-patterns.md\n    ├── cloud-integration.md\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -205,7 +205,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Robot Framework code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/robot-selenium-hyperexecute-sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -262,14 +262,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -310,7 +310,7 @@ env:
 #  PAT: ${{ .secrets.testKey }}
  TARGET_OS: LINUX
 
-# Dependency caching for Windows
+# Dependency caching
 cacheKey: '{{ checksum "requirements.txt" }}'
 cacheDirectories:
   - pip_cache
@@ -391,6 +391,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 
 ## 2. Testing Using Gitpod
 
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
+
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 
 Follow the below steps to run Test using Gitpod:
@@ -448,8 +450,9 @@ The robot-framework-skill package includes:
 robot-framework-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    ├── cloud-integration.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:

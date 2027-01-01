@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure and Update your Test Scripts",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.2\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 4\nshell: bash\nenv:\n  # PAT: ${{ .secrets.testKey }}\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - .m2\n\npre:\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=./.m2 dependency:resolve\n\npost:\n  - ls target/surefire-reports/\n\nmergeArtifacts: true\n\n\nuploadArtefacts:\n - name: ExecutionSnapshots\n   path:\n    - target/surefire-reports/html/**\n\nreport: true\npartialReports:\n  location: target/surefire-reports/html\n  type: html\n  frameworkName: extent\n\nframework:\n  name: maven/testng\n  defaultReports: false\n  flags:\n    - \"-Dplatname=mac\"\n\njobLabel: [selenium-testng, mac, autosplit, migration]\n"
+        "text": "---\nversion: 0.2\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 4\nshell: bash\nenv:\n  # PAT: ${{ .secrets.testKey }}\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - .m2\n\npre:\n  # Skip execution of the tests in the pre step\n  - mvn -Dmaven.repo.local=./.m2 dependency:resolve\n\npost:\n  - ls target/surefire-reports/\n\nmergeArtifacts: true\n\n\nuploadArtefacts:\n - name: ExecutionSnapshots\n   path:\n    - target/surefire-reports/html/**\n\nreport: true\npartialReports:\n  location: target/surefire-reports/html\n  type: html\n  frameworkName: extent\n\nframework:\n  name: maven/testng\n  defaultReports: false\n  flags:\n    - \"-Dplatname=win\"\n\njobLabel: [selenium-testng, win, autosplit, migration]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -294,9 +294,9 @@ framework:
   name: maven/testng
   defaultReports: false
   flags:
-    - "-Dplatname=mac"
+    - "-Dplatname=win"
 
-jobLabel: [selenium-testng, mac, autosplit, migration]
+jobLabel: [selenium-testng, win, autosplit, migration]
 
 ```
 
@@ -333,6 +333,8 @@ capabilities.setCapability("network",true);
 capabilities.setCapability("console",true);
 capabilities.setCapability("visual",true);
 ```
+
+With Selenium 4.9 or later, put these settings in an `LT:Options` map. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 #### Update the **Hub URL** and **Authentication** in the Test Scripts
 

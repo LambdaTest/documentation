@@ -95,7 +95,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "const capability = {\n\t\"browserName\": \"Chrome\",\n\t\"browserVersion\": \"122.0\",\n\t\"LT:Options\": {\n\t\t\"username\": \"YOUR_USERNAME\",\n\t\t\"accessKey\": \"YOUR_ACCESS_KEY\",\n\t\t\"platformName\": \"Windows 10\",\n\t\t\"project\": \"Untitled\",\n\t\t\"w3c\": true,\n\t\t\"plugin\": \"node_js-jest\"\n\t}\n}"
+        "text": "const caps = {\n  browserName: 'Chrome',\n  browserVersion: 'latest',\n  'LT:Options': {\n    platform: process.env.HYPEREXECUTE_PLATFORM,\n    build: 'Sample Puppeteer-Jest',\n    name: 'Puppeteer-jest test on Chrome',\n    user: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n    network: true,\n    visual: true,\n    console: true\n  }\n};"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,7 +143,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Configure Your Test Suite",
-          "text": "You can use your own project to configure and test it. For demo purposes, we are using the sample repository. Download or Clone the code sample for the JUnit from the TestMu AI GitHub repository to run the tests on the HyperExecute. If you are using your own project, make sure you update the Hub endpoint in your tests file. By setting up the Hub endpoint, you establish the communication channel between your tests and the browser nodes, enabling effective test distribution and execution. Configure the desired capabilities based on your test requirements. For example: You can also use dev and beta browser versions. To generate capabilities for your test requirements, you can use our inbuilt \ud83d\udd17 Capabilities Generator.",
+          "text": "You can use your own project to configure and test it. For demo purposes, we are using the sample repository. Download or clone the Puppeteer Jest code sample from the TestMu AI GitHub repository to run the tests on the HyperExecute. If you are using your own project, make sure you update the Hub endpoint in your tests file. By setting up the Hub endpoint, you establish the communication channel between your tests and the browser nodes, enabling effective test distribution and execution. Configure the desired capabilities based on your test requirements. For example: You can also use dev and beta browser versions. To generate capabilities for your test requirements, you can use our inbuilt 🔗 Capabilities Generator.",
           "url": "https://www.testmuai.com/support/docs/jest-on-hyperexecute/#step-1-configure-your-test-suite"
         },
         {
@@ -157,7 +157,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre commands and other necessary YAML Parameters",
           "url": "https://www.testmuai.com/support/docs/jest-on-hyperexecute/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -215,7 +215,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Puppeteer Jest code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/hyperexecute-puppeteer-jest-sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -230,19 +230,21 @@ Configure the desired capabilities based on your test requirements. For example:
 
 <VerifiedTag value="Verified" />
 
-```bash
-const capability = {
-	"browserName": "Chrome",
-	"browserVersion": "122.0",
-	"LT:Options": {
-		"username": "YOUR_USERNAME",
-		"accessKey": "YOUR_ACCESS_KEY",
-		"platformName": "Windows 10",
-		"project": "Untitled",
-		"w3c": true,
-		"plugin": "node_js-jest"
-	}
-}
+```javascript title="jest-puppeteer.config.js"
+const caps = {
+  browserName: 'Chrome',
+  browserVersion: 'latest',
+  'LT:Options': {
+    platform: process.env.HYPEREXECUTE_PLATFORM,
+    build: 'Sample Puppeteer-Jest',
+    name: 'Puppeteer-jest test on Chrome',
+    user: process.env.LT_USERNAME,
+    accessKey: process.env.LT_ACCESS_KEY,
+    network: true,
+    visual: true,
+    console: true
+  }
+};
 ```
 
 > You can also use **dev** and **beta** browser versions. To generate capabilities for your test requirements, you can use our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
@@ -288,14 +290,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -311,8 +313,7 @@ In this sample YAML file, we have mentioned:
 - **version** of the YAML file
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
-- **Pre and Post** commands
-- **Reports and Artefacts** that will be generated after the completion of tests
+- **Pre** commands
 - and other necessary YAML Parameters
 
 <VerifiedTag value="Verified" />
@@ -389,6 +390,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/testng_autosplit_2.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 

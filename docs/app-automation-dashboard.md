@@ -77,28 +77,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Debugging Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"devicelog\", \"true\")"
+        "text": "capabilities.setCapability(\"devicelog\", \"true\");"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Debugging Tests",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"network\", \"true\")"
+        "text": "capabilities.setCapability(\"network\", \"true\");"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"visual\", \"true\")"
+        "text": "capabilities.setCapability(\"visual\", \"true\");"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"video\", \"true\")"
+        "text": "capabilities.setCapability(\"video\", \"true\");"
       }
     ],
     "dateModified": "2026-08-25T02:41:52+05:30"
@@ -123,19 +123,19 @@ Use the `devicelog` capability to enable the Device logs.
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("devicelog", "true")
+capabilities.setCapability("devicelog", "true");
 ```
 
 2. **Network Logs**
 
-Network logs enables you to take screenshots of multiple network requests during testing and to monitor the performance of network requests and responses.
+Network logs let you capture the network requests during testing and monitor the performance of network requests and responses.
 
 Use the `network` capability to enable the Network logs.
 
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("network", "true")
+capabilities.setCapability("network", "true");
 ```
 
 3. **Appium Logs**
@@ -153,22 +153,24 @@ Use the `visual` capability to enable the Visual logs.
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("visual", "true")
+capabilities.setCapability("visual", "true");
 ```
 
 >**Note**: To capture screenshots only at specific steps, keep `visual` set to `false` and call the [`lambda-screenshot` hook](/support/docs/appium-testmu-hooks/#capture-screenshots-on-demand) where you need them.
 
 5. **Video Logs**
 
-Visual logs enables you to record the video of the complete test session.
+Video logs let you record a video of the complete test session.
 
 Use the `video` capability to enable the Video logs.
 
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("video", "true")
+capabilities.setCapability("video", "true");
 ```
+
+With Selenium 4.9 or later, set these four capabilities in an `LT:Options` map. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 ## Muting Known-Broken Tests
 ***

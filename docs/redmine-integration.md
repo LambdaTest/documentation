@@ -102,7 +102,7 @@ The domain name is any website's name having unique IP address that the user ent
 >* ** What is an API Token?**   
 When two different applications communicate, a server-to – server connection is established. The API token is used to authenticate user identity from one server to another by extracting user-owned resources accessible on the server from where the communication is initiated. The API token is required to preserve the protection and integrity of any application. They're just as valuable to the end user as they are to the application. API tokens are important if the end user logs to the application via a two step authentication process.   
 >* **Where can I get my API Token?**    
-Make sure you have your Redmine credentials. If not registered, you can register yourself by navigating to the **'Register'** button on the top-left, then login to your Redmine account and click on **'My Account'** on the top-left. Navigate to **'Show'** under **'API access key'** header on the left. Copy this API access token as you will need to provide it on the <BrandName /> application to integrate with Redmine. This API token is auto-generated though you can regenerate it as per your need.   
+Make sure you have your Redmine credentials. If not registered, you can register yourself by navigating to the **'Register'** button on the top right, then login to your Redmine account and click on **'My Account'** on the top right. Click **'Show'** under the **'API access key'** header on the right. Copy this API access token as you will need to provide it on the <BrandName /> application to integrate with Redmine. This API token is auto-generated though you can regenerate it as per your need.   
 ><img loading="lazy" src={require('../assets/images/redmine-integration/Screenshot-307-1.webp').default} alt="api access key"  className="doc_img" width="1352" height="436"/>   
 
 **Step 5:** Then enter your **'Domain'** and paste the **'API Token'** into the field provided at <BrandName /> & press the **'Install'** button.   
@@ -139,7 +139,7 @@ Make sure you have your Redmine credentials. If not registered, you can register
 * You can select the issue **‘Status’** of the project.
 
 ---
-**Note**: To mark bugs, you will need to change one of the your statuses to Default. To do this, navigate to **Administration > Issue Statuses**.
+**Note**: To mark bugs, you will need to change one of your statuses to Default. To do this, navigate to **Administration > Issue Statuses**.
 
 **Step 1**: Click on the status that you wish to change to Default.
 

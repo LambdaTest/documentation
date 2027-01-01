@@ -91,7 +91,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "public class GroupIntegrationTest {\n\n    @BeforeGroups(\"database\")\n    public void setupDB() {\n        System.out.println(\"setupDB()\");\n    }\n\n    @AfterGroups(\"database\")\n    public void cleanDB() {\n        System.out.println(\"cleanDB()\");\n    }\n\n    @Test(groups = \"selenium-test\")\n    public void runSelenium() {\n        System.out.println(\"runSelenium()\");\n    }\n\n    @Test(groups = \"selenium-test\")\n    public void runSelenium1() {\n        System.out.println(\"runSelenium()1\");\n    }\n\n    @Test(groups = \"database\")\n    public void testConnectOracle() {\n        System.out.println(\"testConnectOracle()\");\n    }\n\n    @Test(groups = \"database\")\n    public void testConnectMsSQL() {\n        System.out.println(\"testConnectMsSQL\");\n    }\n\n}"
+        "text": "import org.testng.annotations.*;\n\npublic class GroupIntegrationTest {\n\n    @BeforeGroups(\"database\")\n    public void setupDB() {\n        System.out.println(\"setupDB()\");\n    }\n\n    @AfterGroups(\"database\")\n    public void cleanDB() {\n        System.out.println(\"cleanDB()\");\n    }\n\n    @Test(groups = \"selenium-test\")\n    public void runSelenium() {\n        System.out.println(\"runSelenium()\");\n    }\n\n    @Test(groups = \"selenium-test\")\n    public void runSelenium1() {\n        System.out.println(\"runSelenium()1\");\n    }\n\n    @Test(groups = \"database\")\n    public void testConnectOracle() {\n        System.out.println(\"testConnectOracle()\");\n    }\n\n    @Test(groups = \"database\")\n    public void testConnectMsSQL() {\n        System.out.println(\"testConnectMsSQL\");\n    }\n\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -153,7 +153,7 @@ To discover and manage dependent tests using the Test Discovery command, you can
 mvn test -Dmode=discover -Dplatname=win -Dframework=testng -Ddiscovery=dependent
 ```
 
-This command will provide a Test Discovery Result that lists the tests and their dependencies, ensuring that dependent tests are executed in the correct order, such as ["Test1#SignIn,Test1#LogOut,Test1#OpenBrowser"].
+This command will provide a Test Discovery Result that lists the tests and their dependencies, ensuring that dependent tests are executed in the correct order, such as ["DependsOnTest#SignIn,DependsOnTest#LogOut,DependsOnTest#OpenBrowser"].
 
 ## Group-Based Test Discovery in TestNG
 
@@ -166,6 +166,8 @@ For example:
 <VerifiedTag value="Verified" />
 
 ```java
+import org.testng.annotations.*;
+
 public class GroupIntegrationTest {
 
     @BeforeGroups("database")

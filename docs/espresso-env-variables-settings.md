@@ -89,21 +89,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 1: Create Variables in Your Test Suite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n``` bash title=\"Examples\"\nString stage = InstrumentationRegistry.getArguments().getString(\u201cSTAGE\u201d);\nString prod = InstrumentationRegistry.getArguments().getString(\u201cPROD\u201d);"
+        "text": "String stage = InstrumentationRegistry.getArguments().getString(\"STAGE\");\nString prod = InstrumentationRegistry.getArguments().getString(\"PROD\");"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 4: Executing The Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' \\\n--header 'Authorization: Basic BASIC_AUTH_TOKEN' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n    \"app\" : \"APP_ID\",\n    \"testSuite\": \"TEST_SUITE_ID\",\n    \"device\" :  [\"Galaxy S21 5G-12\"],\n    \"queueTimeout\": 10800,\n    \"IdleTimeout\": 150,\n    \"deviceLog\": true,\n    \"network\": false,\n   \"build\" : \"Proverbial-Espresso\"\n   # highlight-start\n   \"envVariables\":{                     //setting up environment variables\n      \"STAGE\":\"stg1\",\n      \"PROD\":\"prod1\"\n    }\n    # highlight-end\n}'"
+        "text": "curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' \\\n--header 'Authorization: Basic BASIC_AUTH_TOKEN' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n    \"app\" : \"APP_ID\",\n    \"testSuite\": \"TEST_SUITE_ID\",\n    \"device\" :  [\"Galaxy S21 5G-12\"],\n    \"queueTimeout\": 10800,\n    \"IdleTimeout\": 150,\n    \"deviceLog\": true,\n    \"network\": false,\n   \"build\" : \"Proverbial-Espresso\",\n   # highlight-start\n   \"envVariables\":{\n      \"STAGE\":\"stg1\",\n      \"PROD\":\"prod1\"\n    }\n    # highlight-end\n}'"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Run your test in HyperExecute",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: \"0.2\"\nconcurrency: 4\nrunson: android\nautosplit: true\nmaxRetries: 2\n# highlight-start\nenv:\n  STAGE: stg1\n  PROD: prod1\n# highlight-end\nframework:\n  name: \"android/espresso\"\n  args:\n    reservation: false \n    buildName: \"Test Espresso Sharding\"\n    appId: <TARGET_SUITE>\n    testSuiteAppId: <TEST_SUITE>\n    deviceSelectionStrategy: any\n    devices: [\".*\"]\n    shards:\n      mappings:\n      - name: shard1\n        strategy: \"only-testing/skip-testing\"\n        values: [\"<className>/<className/testName>\"]\n     - name: shard2\n       strategy: \"only-testing/skip-testing\"\n       values: [\"<className>/<className/testName>\", \"<className>/<className/testName>\"]"
+        "text": "---\nversion: \"0.2\"\nconcurrency: 4\nrunson: android\nautosplit: false\nmaxRetries: 2\n# highlight-start\nenv:\n  STAGE: stg1\n  PROD: prod1\n# highlight-end\nframework:\n  name: \"android/espresso\"\n  args:\n    reservation: false \n    buildName: \"Test Espresso Sharding\"\n    appId: <APP_ID>\n    testSuiteAppId: <TEST_SUITE_ID>\n    deviceSelectionStrategy: any\n    devices: [\".*\"]\n    shards:\n      mappings:\n      - name: shard1\n        strategy: \"class\"\n        values: [\"<package.className>\"]\n      - name: shard2\n        strategy: \"package\"\n        values: [\"<package>\"]\n"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -129,7 +129,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Upload Your Application",
-          "text": "To begin testing, upload your Android application (.apk file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"espresso-android\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"\"\" --form \"type=\\\"espresso-android\\\"\"} Provide the path of your android application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
+          "text": "To begin testing, upload your Android application (.apk file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"espresso-android\"'} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\" --form \"type=\\\"espresso-android\\\"\"} Provide the path of your android application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/espresso-env-variables-settings/#step-2-upload-your-application"
         },
         {
@@ -159,15 +159,15 @@ Define environment variables in your Espresso test suite to fetch the variable v
 
 <VerifiedTag value="Verified" />
 
-```bash title="Sample Script"
+```java title="Sample Script"
 String envVar = InstrumentationRegistry.getArguments().getString(ENV_VAR);
 ```
 
 <VerifiedTag value="Verified" />
 
-``` bash title="Examples"
-String stage = InstrumentationRegistry.getArguments().getString(“STAGE”);
-String prod = InstrumentationRegistry.getArguments().getString(“PROD”);
+```java title="Examples"
+String stage = InstrumentationRegistry.getArguments().getString("STAGE");
+String prod = InstrumentationRegistry.getArguments().getString("PROD");
 ```
 
 ## Step 2: Upload Your Application
@@ -197,7 +197,7 @@ To begin testing, upload your Android application (.apk file) to <BrandName />'s
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_ANDROID_APP>"" --form "type=\"espresso-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@<PATH_OF_YOUR_ANDROID_APP>" --form "type=\"espresso-android\""`}
   </CodeBlock>
 </div>
 
@@ -235,7 +235,7 @@ The following sample cURL command shows how to upload a test suite:
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"" --form "type=\"espresso-android\""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>" --form "type=\"espresso-android\""`}
   </CodeBlock>
 </div>
 
@@ -243,7 +243,7 @@ The following sample cURL command shows how to upload a test suite:
 </Tabs>
 
 :::info
-- Provide the path of your android application in the above URL in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
+- Provide the path of your Espresso test suite in the above command in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 :::
 
@@ -263,7 +263,7 @@ Take note of the base64 encoded authentication which needs to be added in the 
 
 - Once you have uploaded your app and test suite, you can execute your test by running the following command:
  
-> Enter your **BASIC_AUTH_TOKEN**, **APP_ID** (generated in the first step) and **TEST_SUITE_ID** (generated in the second step) in the below command.
+> Enter your **BASIC_AUTH_TOKEN**, **APP_ID** (from Step 2) and **TEST_SUITE_ID** (from Step 3) in the below command.
 
 <VerifiedTag value="Verified" />
 
@@ -279,9 +279,9 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/e
     "IdleTimeout": 150,
     "deviceLog": true,
     "network": false,
-   "build" : "Proverbial-Espresso"
+   "build" : "Proverbial-Espresso",
    # highlight-start
-   "envVariables":{                     //setting up environment variables
+   "envVariables":{
       "STAGE":"stg1",
       "PROD":"prod1"
     }
@@ -290,7 +290,7 @@ curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/e
 ```
 
 ## Run your test in HyperExecute
-To execute your test suite in HyperExecute, configure your YAML file by specifying the `<RELATIVE_APP_PATH>` and `<RELATIVE_TEST_SUITE_PATH>`.
+To execute your test suite in HyperExecute, add the variables under `env` in your YAML file, and replace `<APP_ID>` and `<TEST_SUITE_ID>` with the IDs from steps 2 and 3.
 
 <VerifiedTag value="Verified" />
 
@@ -299,7 +299,7 @@ To execute your test suite in HyperExecute, configure your YAML file by specifyi
 version: "0.2"
 concurrency: 4
 runson: android
-autosplit: true
+autosplit: false
 maxRetries: 2
 # highlight-start
 env:
@@ -311,18 +311,18 @@ framework:
   args:
     reservation: false 
     buildName: "Test Espresso Sharding"
-    appId: <TARGET_SUITE>
-    testSuiteAppId: <TEST_SUITE>
+    appId: <APP_ID>
+    testSuiteAppId: <TEST_SUITE_ID>
     deviceSelectionStrategy: any
     devices: [".*"]
     shards:
       mappings:
       - name: shard1
-        strategy: "only-testing/skip-testing"
-        values: ["<className>/<className/testName>"]
-     - name: shard2
-       strategy: "only-testing/skip-testing"
-       values: ["<className>/<className/testName>", "<className>/<className/testName>"]
+        strategy: "class"
+        values: ["<package.className>"]
+      - name: shard2
+        strategy: "package"
+        values: ["<package>"]
 ``` 
 
 

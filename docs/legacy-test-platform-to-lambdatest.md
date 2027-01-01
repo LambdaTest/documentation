@@ -90,7 +90,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run Your Script Locally",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "// TextValidationTest.java\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\npublic class TextValidationTest {\n\n    public static void main(String[] args) throws Exception {\n\n        // ================== Start Local WebDriver ==================\n        WebDriver driver = new ChromeDriver();\n\n        // 1. Open Website\n        driver.get(\"https://ecommerce-playground.lambdatest.io/\");\n\n        // 2. Validate expected UI text\n        String expectedText = \"This is a dummy website for Web Automation Testing\";\n        boolean isTextPresent = driver.getPageSource().contains(expectedText);\n\n        if (isTextPresent) {\n            System.out.println(\"\u2714 Text validation PASSED\");\n            System.out.println(\"Found: \" + expectedText);\n        } else {\n            System.out.println(\"\u2718 Text validation FAILED\");\n        }\n\n        driver.quit();\n    }\n}\n\n``` -->\n\n## Connect Your Local Script to <BrandName />\n\nTo migrate your existing local script to <BrandName />, you only need to update your WebDriver configuration with cloud capabilities and the <BrandName /> Hub URL. Once the credentials and capabilities are added, the same test can run on remote browsers without code logic changes.\n\n\n\n### Authentication\nFirstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href=\"https://www.testmuai.com/register/?redirectTo=https://hyperexecute.lambdatest.com/\" onClick={CookieTrackingSignup}><BrandName /> signup page<\/a> and create a new account.\n\n\nWhen migrating your Selenium 4 tests from BrowserStack to <BrandName />, the following updates are required in your existing code:\n\n1.  <b>Get <BrandName /> Credentials<\/b>: You can find these credentials under Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey) and copy your Username and Access Key, then add them to the .env file to keep them safe from public exposure.\n\n2. <b>Create .env file<\/b>: Securely store your <BrandName /> credentials, create a .env file in the root of your project and add the following values:\n"
+        "text": "// TextValidationTest.java\nimport org.openqa.selenium.By;\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.chrome.ChromeDriver;\n\npublic class TextValidationTest {\n\n    public static void main(String[] args) throws Exception {\n\n        // ================== Start Local WebDriver ==================\n        WebDriver driver = new ChromeDriver();\n\n        // 1. Open Website\n        driver.get(\"https://ecommerce-playground.lambdatest.io/\");\n\n        // 2. Validate expected UI text\n        String expectedText = \"This is a dummy website for Web Automation Testing\";\n        boolean isTextPresent = driver.getPageSource().contains(expectedText);\n\n        if (isTextPresent) {\n            System.out.println(\"✔ Text validation PASSED\");\n            System.out.println(\"Found: \" + expectedText);\n        } else {\n            System.out.println(\"✘ Text validation FAILED\");\n        }\n\n        driver.quit();\n    }\n}\n\n``` -->\n\n## Connect Your Local Script to <BrandName />\n\nTo migrate your existing local script to <BrandName />, you only need to update your WebDriver configuration with cloud capabilities and the <BrandName /> Hub URL. Once the credentials and capabilities are added, the same test can run on remote browsers without code logic changes.\n\n\n\n### Authentication\nFirstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href=\"https://www.testmuai.com/register/?redirectTo=https://hyperexecute.lambdatest.com/\" onClick={CookieTrackingSignup}><BrandName /> signup page</a> and create a new account.\n\n\nWhen migrating your Selenium 4 tests from a local or older grid to <BrandName />, the following updates are required in your existing code:\n\n1.  <b>Get <BrandName /> Credentials</b>: You can find these credentials under Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey) and copy your Username and Access Key, then add them to the .env file to keep them safe from public exposure.\n\n2. <b>Create .env file</b>: Securely store your <BrandName /> credentials, create a .env file in the root of your project and add the following values:"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,14 +118,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Test Scenario (TestMu AI Execution With Selenium 4 Capabilities)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "// TextValidationTest.java\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.openqa.selenium.JavascriptExecutor;\nimport org.openqa.selenium.safari.SafariOptions;\n\nimport java.net.URL;\nimport java.util.HashMap;\n\npublic class TextValidationTest {\n\n\n    public static void main(String[] args) throws Exception {\n\n        String username = System.getenv(\"LT_USERNAME\") == null ? \n        \"Your LT Username\" : System.getenv(\"LT_USERNAME\");\n\n        String authkey = System.getenv(\"LT_ACCESS_KEY\") == null ? \n        \"Your LT AccessKey\\n\"  : System.getenv(\"LT_ACCESS_KEY\");\n\n        String GRID_URL = \"https://\" + username + \":\" + authkey + \"@hub.lambdatest.com/wd/hub\";\n\n\n        SafariOptions browserOptions = new SafariOptions();\n        browserOptions.setPlatformName(\"MacOS Tahoe\");\n        browserOptions.setBrowserVersion(\"26\");\n        HashMap<String, Object> ltOptions = new HashMap<String, Object>();\n        ltOptions.put(\"username\", \"<your_username>\");\n        ltOptions.put(\"accessKey\", \"<your_access_key>\");\n        ltOptions.put(\"project\", \"Text Validation Test\");\n        ltOptions.put(\"build\", \"Text Validation Test Build\");\n        ltOptions.put(\"w3c\", true);\n        browserOptions.setCapability(\"LT:Options\", ltOptions);\n\n        WebDriver driver = new RemoteWebDriver(new URL(GRID_URL), browserOptions);\n\n        try {\n\n            driver.get(\"https://ecommerce-playground.lambdatest.io/\");\n\n            String expectedText = \"This is a dummy website for Web Automation Testing\";\n            boolean isTextPresent = driver.getPageSource().contains(expectedText);\n\n            if (isTextPresent) {\n                ((JavascriptExecutor) driver).executeScript(\"lambda-status=passed\");\n                System.out.println(\"\u2714 Text validation PASSED\");\n            } else {\n                ((JavascriptExecutor) driver).executeScript(\"lambda-status=failed\");\n                System.out.println(\"\u2718 Text validation FAILED\");\n            }\n\n        } catch (Exception e) {\n            ((JavascriptExecutor) driver).executeScript(\"lambda-status=pass\");\n            e.printStackTrace();\n        } finally {\n            driver.quit();   // \ud83d\udd39 Correctly placed \u2013 runs even if test fails\n        }\n    }\n}"
+        "text": "// TextValidationTest.java\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.openqa.selenium.JavascriptExecutor;\nimport org.openqa.selenium.safari.SafariOptions;\n\nimport java.net.URL;\nimport java.util.HashMap;\n\npublic class TextValidationTest {\n\n\n    public static void main(String[] args) throws Exception {\n\n        String username = System.getenv(\"LT_USERNAME\") == null ? \n        \"Your LT Username\" : System.getenv(\"LT_USERNAME\");\n\n        String authkey = System.getenv(\"LT_ACCESS_KEY\") == null ? \n        \"Your LT AccessKey\"  : System.getenv(\"LT_ACCESS_KEY\");\n\n        String GRID_URL = \"https://\" + username + \":\" + authkey + \"@hub.lambdatest.com/wd/hub\";\n\n\n        SafariOptions browserOptions = new SafariOptions();\n        browserOptions.setPlatformName(\"MacOS Tahoe\");\n        browserOptions.setBrowserVersion(\"26\");\n        HashMap<String, Object> ltOptions = new HashMap<String, Object>();\n        ltOptions.put(\"username\", \"<your_username>\");\n        ltOptions.put(\"accessKey\", \"<your_access_key>\");\n        ltOptions.put(\"project\", \"Text Validation Test\");\n        ltOptions.put(\"build\", \"Text Validation Test Build\");\n        ltOptions.put(\"w3c\", true);\n        browserOptions.setCapability(\"LT:Options\", ltOptions);\n\n        WebDriver driver = new RemoteWebDriver(new URL(GRID_URL), browserOptions);\n\n        try {\n\n            driver.get(\"https://ecommerce-playground.lambdatest.io/\");\n\n            String expectedText = \"This is a dummy website for Web Automation Testing\";\n            boolean isTextPresent = driver.getPageSource().contains(expectedText);\n\n            if (isTextPresent) {\n                ((JavascriptExecutor) driver).executeScript(\"lambda-status=passed\");\n                System.out.println(\"✔ Text validation PASSED\");\n            } else {\n                ((JavascriptExecutor) driver).executeScript(\"lambda-status=failed\");\n                System.out.println(\"✘ Text validation FAILED\");\n            }\n\n        } catch (Exception e) {\n            ((JavascriptExecutor) driver).executeScript(\"lambda-status=failed\");\n            e.printStackTrace();\n        } finally {\n            driver.quit();   // 🔹 Correctly placed – runs even if test fails\n        }\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "TestMu AI Execution With Selenium 3 Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "// TextValidationTest.java \u2013 Selenium 3 Configuration\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.openqa.selenium.JavascriptExecutor;\n\nimport java.net.URL;\nimport java.util.HashMap;\n\npublic class TextValidationTest {\n\n\n    public static void main(String[] args) throws Exception {\n\n        String username = System.getenv(\"LT_USERNAME\") == null ? \n        \"Your LT Username\" : System.getenv(\"LT_USERNAME\");\n\n        String authkey = System.getenv(\"LT_ACCESS_KEY\") == null ? \n        \"Your LT AccessKey\" : System.getenv(\"LT_ACCESS_KEY\");\n\n        String GRID_URL = \"https://\" + username + \":\" + authkey + \"@hub.lambdatest.com/wd/hub\";\n        \n        DesiredCapabilities capabilities = new DesiredCapabilities();\n        capabilities.setCapability(\"browserName\", \"Safari\");\n        capabilities.setCapability(\"browserVersion\", \"26\");\n        HashMap<String, Object> ltOptions = new HashMap<String, Object>();\n        ltOptions.put(\"username\", \"<your_username>\");\n        ltOptions.put(\"accessKey\", \"<your_access_key>\");\n        ltOptions.put(\"platformName\", \"MacOS Tahoe\");\n        ltOptions.put(\"visual\", true);\n        ltOptions.put(\"video\", true);\n        capabilities.setCapability(\"LT:Options\", ltOptions);\n\n        WebDriver driver = new RemoteWebDriver(new URL(GRID_URL), capabilities);\n\n        try {\n\n            driver.get(\"https://ecommerce-playground.lambdatest.io/\");\n\n            String expectedText = \"This is a dummy website for Web Automation Testing\";\n            boolean isTextPresent = driver.getPageSource().contains(expectedText);\n\n            if (isTextPresent) {\n                ((JavascriptExecutor) driver).executeScript(\"lambda-status=passed\");\n                System.out.println(\"\u2714 Text validation PASSED\");\n            } else {\n                ((JavascriptExecutor) driver).executeScript(\"lambda-status=failed\");\n                System.out.println(\"\u2718 Text validation FAILED\");\n            }\n\n        } catch (Exception e) {\n            ((JavascriptExecutor) driver).executeScript(\"lambda-status=pass\");\n            e.printStackTrace();\n        } finally {\n            driver.quit();   // \ud83d\udd39 Correctly placed \u2013 runs even if test fails\n        }\n    }\n}"
+        "text": "// TextValidationTest.java – Selenium 3 Configuration\nimport org.openqa.selenium.WebDriver;\nimport org.openqa.selenium.remote.DesiredCapabilities;\nimport org.openqa.selenium.remote.RemoteWebDriver;\nimport org.openqa.selenium.JavascriptExecutor;\n\nimport java.net.URL;\nimport java.util.HashMap;\n\npublic class TextValidationTest {\n\n\n    public static void main(String[] args) throws Exception {\n\n        String username = System.getenv(\"LT_USERNAME\") == null ? \n        \"Your LT Username\" : System.getenv(\"LT_USERNAME\");\n\n        String authkey = System.getenv(\"LT_ACCESS_KEY\") == null ? \n        \"Your LT AccessKey\" : System.getenv(\"LT_ACCESS_KEY\");\n\n        String GRID_URL = \"https://\" + username + \":\" + authkey + \"@hub.lambdatest.com/wd/hub\";\n        \n        DesiredCapabilities capabilities = new DesiredCapabilities();\n        capabilities.setCapability(\"browserName\", \"Safari\");\n        capabilities.setCapability(\"browserVersion\", \"26\");\n        HashMap<String, Object> ltOptions = new HashMap<String, Object>();\n        ltOptions.put(\"username\", \"<your_username>\");\n        ltOptions.put(\"accessKey\", \"<your_access_key>\");\n        ltOptions.put(\"platformName\", \"MacOS Tahoe\");\n        ltOptions.put(\"visual\", true);\n        ltOptions.put(\"video\", true);\n        capabilities.setCapability(\"LT:Options\", ltOptions);\n\n        WebDriver driver = new RemoteWebDriver(new URL(GRID_URL), capabilities);\n\n        try {\n\n            driver.get(\"https://ecommerce-playground.lambdatest.io/\");\n\n            String expectedText = \"This is a dummy website for Web Automation Testing\";\n            boolean isTextPresent = driver.getPageSource().contains(expectedText);\n\n            if (isTextPresent) {\n                ((JavascriptExecutor) driver).executeScript(\"lambda-status=passed\");\n                System.out.println(\"✔ Text validation PASSED\");\n            } else {\n                ((JavascriptExecutor) driver).executeScript(\"lambda-status=failed\");\n                System.out.println(\"✘ Text validation FAILED\");\n            }\n\n        } catch (Exception e) {\n            ((JavascriptExecutor) driver).executeScript(\"lambda-status=failed\");\n            e.printStackTrace();\n        } finally {\n            driver.quit();   // 🔹 Correctly placed – runs even if test fails\n        }\n    }\n}"
       }
     ],
     "dateModified": "2026-08-14T19:24:28+05:30"
@@ -147,7 +147,7 @@ If you'd rather have <BrandName /> engineers move a large suite off your in-hous
 
 Developers and testers require a robust test execution platform that is reliable, secure, scalable, fast, and affordable. On the other hand, enterprises seek innovation that orchestrates tests and bring in much-needed intelligence to provide faster developer feedback and quicker time-to-market. This is exactly where <BrandName /> steps in to help you in meeting these requirements.
 
-*<BrandName /> is an AI-based test orchestration and execution platform that allows you to perform manual and automated tests at scale on over 50,000+ real devices and 10,000+ browser/device combinations.*
+*<BrandName /> is an AI-based test orchestration and execution platform that allows you to perform manual and automated tests at scale on over 50,000 real devices and 10,000+ browser/device combinations.*
 
 Here's why you should shift from legacy test execution platform to <BrandName />.
 
@@ -230,7 +230,7 @@ To migrate your existing local script to <BrandName />, you only need to update 
 Firstly, you need to change the authentication in your configuration settings of your test suite. For running tests on <BrandName /> Selenium Grid, you need to have a valid user_name and access_key to perform tests on our Grid. In case you do not have an account on <BrandName />, visit the <a href="https://www.testmuai.com/register/?redirectTo=https://hyperexecute.lambdatest.com/" onClick={CookieTrackingSignup}><BrandName /> signup page</a> and create a new account.
 
 
-When migrating your Selenium 4 tests from BrowserStack to <BrandName />, the following updates are required in your existing code:
+When migrating your Selenium 4 tests from a local or older grid to <BrandName />, the following updates are required in your existing code:
 
 1.  <b>Get <BrandName /> Credentials</b>: You can find these credentials under Account Settings > [Password & Security](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security/username-accesskey) and copy your Username and Access Key, then add them to the .env file to keep them safe from public exposure.
 
@@ -239,9 +239,6 @@ When migrating your Selenium 4 tests from BrowserStack to <BrandName />, the fol
 ```
 LT_USERNAME="<your_username>"
 LT_ACCESS_KEY="<your_access_key>"
-
-<VerifiedTag value="Verified" />
-
 ```
 
 
@@ -267,7 +264,7 @@ Add your capabilities using the [<BrandName /> Capabilities Generator](https://w
 
 <TabItem value="android" label="Selenium 4 TestMu AI Capabilities" default>
 
-```js
+```java
 SafariOptions browserOptions = new SafariOptions();
 browserOptions.setPlatformName("MacOS Tahoe");
 browserOptions.setBrowserVersion("26");
@@ -281,7 +278,7 @@ browserOptions.setCapability("LT:Options", ltOptions);
 
 <TabItem value="ios" label="Selenium 3 TestMu AI Capabilities" default>
 
-```js
+```java
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("browserName", "Safari");
 capabilities.setCapability("browserVersion", "26");
@@ -336,7 +333,7 @@ public class TextValidationTest {
         "Your LT Username" : System.getenv("LT_USERNAME");
 
         String authkey = System.getenv("LT_ACCESS_KEY") == null ? 
-        "Your LT AccessKey\n"  : System.getenv("LT_ACCESS_KEY");
+        "Your LT AccessKey"  : System.getenv("LT_ACCESS_KEY");
 
         String GRID_URL = "https://" + username + ":" + authkey + "@hub.lambdatest.com/wd/hub";
 
@@ -370,7 +367,7 @@ public class TextValidationTest {
             }
 
         } catch (Exception e) {
-            ((JavascriptExecutor) driver).executeScript("lambda-status=pass");
+            ((JavascriptExecutor) driver).executeScript("lambda-status=failed");
             e.printStackTrace();
         } finally {
             driver.quit();   // 🔹 Correctly placed – runs even if test fails
@@ -435,7 +432,7 @@ public class TextValidationTest {
             }
 
         } catch (Exception e) {
-            ((JavascriptExecutor) driver).executeScript("lambda-status=pass");
+            ((JavascriptExecutor) driver).executeScript("lambda-status=failed");
             e.printStackTrace();
         } finally {
             driver.quit();   // 🔹 Correctly placed – runs even if test fails

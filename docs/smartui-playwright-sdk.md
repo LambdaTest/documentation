@@ -106,21 +106,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "export PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -232,7 +232,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Try different port if default is in use",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- <command\">"
+        "text": "   npx smartui exec -P 5000 -- <command>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -265,7 +265,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Create/Update your test",
-          "text": "You can clone the sample repository to run LambdaTest automation tests with SmartUI and use the plawrightCloud.js file present in the sdk folder.",
+          "text": "You can clone the sample repository to run LambdaTest automation tests with SmartUI and use the playwrightCloud.js file present in the sdk folder.",
           "url": "https://www.testmuai.com/support/docs/smartui-playwright-sdk/#step-1-createupdate-your-test"
         },
         {
@@ -308,9 +308,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK.
-
-Integrating seamlessly into your existing Playwright testing suite, SmartUI SDK revolutionizes the way you approach visual regression testing. Our robust solution empowers you to effortlessly capture, compare, and analyze screenshots across a multitude of browsers and resolutions, ensuring comprehensive coverage and accuracy in your visual testing endeavors.
+Add a SmartUI snapshot to a Playwright script, then run the script through the CLI, for example `npx smartui exec node playwrightCloud.js --config .smartui.json`. Each snapshot is compared with the approved baseline in your SmartUI project.
 
 ## Prerequisites
 
@@ -335,7 +333,7 @@ Once you have created a SmartUI Project, you can generate screenshots by running
 
 ### Step 1: Create/Update your test
 
-You can clone the sample repository to run `LambdaTest` automation tests with `SmartUI` and use the `plawrightCloud.js` file present in the `sdk` folder.
+You can clone the sample repository to run `LambdaTest` automation tests with `SmartUI` and use the `playwrightCloud.js` file present in the `sdk` folder.
 
 <VerifiedTag value="Verified" />
 
@@ -367,21 +365,50 @@ Setup your project token shown in the **SmartUI** app after creating your projec
 <TabItem value='MacOS/Linux' label='MacOS/Linux' default>
 
 ```bash
-export PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 </TabItem>
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+$env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+```
+
+</TabItem>
+</Tabs>
+
+The cloud script logs in to the grid, so set your [username and access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security) too:
+
+<Tabs className='docs__val' groupId='language'>
+<TabItem value='MacOS/Linux' label='MacOS/Linux' default>
+
+```bash
+export LT_USERNAME="YOUR_USERNAME"
+export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+```
+
+</TabItem>
+<TabItem value='Windows' label='Windows - CMD'>
+
+```bash
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
+```
+
+</TabItem>
+<TabItem value='PowerShell' label='PowerShell'>
+
+```powershell
+$env:LT_USERNAME="YOUR_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ```
 
 </TabItem>
@@ -438,6 +465,8 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -446,7 +475,7 @@ Once, the configuration file will be created, you will be seeing the default con
 
 ### Step 5: Adding SmartUI function to take screenshot
 
-- You can incorporate SmartUI into your custom `Playwright` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of Playwright script of which we would like to take the screenshot, as shown below:
+- You can incorporate SmartUI into your custom `Playwright` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of Playwright script of which we would like to take the screenshot, as shown below. To run this one on your own machine, install the browser first with `npx playwright install chromium`:
 
 <VerifiedTag value="Verified" />
 
@@ -496,7 +525,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `smartuiSnapshot` function
 
 The following are the different options which are currently supported:
 
@@ -573,7 +602,7 @@ let options = {
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='SelectID' label='Select ID' default>
 
-```js title="This is a sample for your configuration for Playwright to select by" ID."
+```js title="This is a sample for your configuration for Playwright to select by ID"
 let options = {
             selectDOM: {
                 id: ["ID-1", "ID-2"],
@@ -913,7 +942,7 @@ await smartuiSnapshot.smartuiSnapshot(page, "Page Loaded");
 2. Check configuration file syntax
 3. Try different port if default is in use:
    ```bash
-   npx smartui exec -P 5000 -- <command">
+   npx smartui exec -P 5000 -- <command>
    ```
 4. Check file permissions for configuration and project files
 

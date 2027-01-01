@@ -80,20 +80,20 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Locale",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl --location --request POST 'https://mobile-api.lambdatest.com/espresso/v1/build' \\\n--header 'Authorization: Basic <Enter_Basic_Auth>' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n    \"app\" : \"app_id\",\n    \"testSuite\": \"testsuite_id\",\n    \"device\" :  [\"Galaxy S20-10\"],\n    \"queueTimeout\": 360,\n    \"IdleTimeout\": 150,\n    \"deviceLog\": true,\n    \"build\" : \"Proverbial-Espresso\",\n    \"language\": \"fr\",\n    \"locale\": \"CA\"\n}'"
+        "text": "curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' \\\n--header 'Authorization: Basic <Enter_Basic_Auth>' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n    \"app\" : \"app_id\",\n    \"testSuite\": \"testsuite_id\",\n    \"device\" :  [\"Galaxy S20-10\"],\n    \"queueTimeout\": 360,\n    \"IdleTimeout\": 150,\n    \"deviceLog\": true,\n    \"build\" : \"Proverbial-Espresso\",\n    \"language\": \"fr\",\n    \"locale\": \"CA\"\n}'"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
 
-Espresso testing on TestMu AI supports a wide range of Android and iOS locales and language codes. Use the tables to find the correct code, then configure Appium's language capability to test how your app renders localized strings across regions.
+Espresso testing on TestMu AI supports a wide range of Android and iOS locales and language codes. Use the tables to find the correct code, then set the `language` and `locale` parameters in the Espresso build request to test how your app renders localized strings across regions.
 
 ## Android Locales and Language Codes
 
-To test localised strings in your android app, configure Appium's language capability with language code. 
+To test localised strings in your android app, set the `language` parameter in the Espresso build request to one of these codes. 
 :::info
-Language to be passed in the capability - language:'fr' where fr is language code for french
+Pass the language in the request body, for example `"language": "fr"` for French.
 :::
 
 ### Android Language and Language Codes
@@ -140,10 +140,10 @@ Language to be passed in the capability - language:'fr' where fr is language cod
 
 ### Android Locale and Locale Codes
 
-Set Appium's locale capability with an appropriate country code to display or format data such as dates, times, decimal separators, and calendars in accordance with the specified country's regional conventions.
+Set the `locale` parameter in the Espresso build request to an appropriate country code to display or format data such as dates, times, decimal separators, and calendars in accordance with the specified country's regional conventions.
 
 :::info
-Locale to be passed in the capability - locale:'FR' where FR is the locale code for France
+Pass the locale in the request body, for example `"locale": "FR"` for France.
 :::
 
 | Locale                 | Locale Code                |
@@ -175,7 +175,7 @@ Locale to be passed in the capability - locale:'FR' where FR is the locale code 
 | Latvia                 |  LV                        | 
 | Liechtenstein          |  LI                        | 
 | Lithuania              |  LT                        | 
-| Mexico                 |  ES                        | 
+| Mexico                 |  MX                        | 
 | Netherlands            |  NL                        | 
 | New Zealand            |  NZ                        | 
 | Norway                 |  NO                        | 
@@ -199,7 +199,7 @@ Locale to be passed in the capability - locale:'FR' where FR is the locale code 
 | US                     |  US                        | 
 | USA                    |  US                        | 
 | Vietnam                |  VN                        | 
-| Zimbabwe               |  ZA                        | 
+| South Africa           |  ZA                        | 
 
 
 ## How to Setup Locale and Language
@@ -227,7 +227,7 @@ To test a localized version of your app on <BrandName />, use the `locale` param
 <VerifiedTag value="Verified" />
 
 ```bash
-curl --location --request POST 'https://mobile-api.lambdatest.com/espresso/v1/build' \
+curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' \
 --header 'Authorization: Basic <Enter_Basic_Auth>' \
 --header 'Content-Type: application/json' \
 --data-raw '{

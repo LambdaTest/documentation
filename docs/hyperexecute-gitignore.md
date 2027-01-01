@@ -117,7 +117,7 @@ examplename/
 The above file would make sure that following are excluded while the zip is created:
 
 1. **examplename**: All files and folder with the name `examplename`.
-2. **examplename.type**: All files with the name `examplename` and format `type`.
+2. **hyperexecute.exe**: All files with the name `hyperexecute.exe`.
 3. ***.type**: All files of the format `type`.
 4. **examplename/**: All files and folders under the parent folder called `examplename`.
 

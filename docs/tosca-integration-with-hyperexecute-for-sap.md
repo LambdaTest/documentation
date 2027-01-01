@@ -121,7 +121,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Tosca Integration for SAP
 
-This documentation provides a detailed guide on seamlessly integrating Tosca with HyperExecute.
+To test SAP with Tosca on HyperExecute, create a project in the HyperExecute dashboard, enter your Tosca license, database and workspace details, and pick the execution lists to run.
 
 ## Prerequisite
     
@@ -170,4 +170,4 @@ To Integrate Tosca with HyperExecute, follow the below mentioned steps:
 - Now go to the [**Jobs**](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute/jobs) section and check the results.
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/tosca/tosca-commander/Step8.webp').default} alt="Image" width="1365" height="650" className="doc_img"/>
 
-> Results will get updated in the **Common Repository** once execution is completed on HyperExecute. The live video of running tests can be viewed from the [HyperExecute job-detail](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute/jobs)dashboard.
+> Results will get updated in the **Common Repository** once execution is completed on HyperExecute. The live video of running tests can be viewed from the [HyperExecute job-detail](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute/jobs) dashboard.

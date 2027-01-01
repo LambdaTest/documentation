@@ -156,7 +156,7 @@ To check the background service logs, follow the below mentioned steps:
 
 <details><summary>Will the Database, for example, run on a single VM and be accessible for testing on other VMs?</summary> No, the background service can only be accessed from within the same VM.</details>
 
-<details><summary>Will the identical set of background services be initiated within every VM?</summary> Yes, if the same set of background services, such as **`npm run server`**, are establishing HTTP servers on the same port, it is likely that one of the commands will encounter a binding issue and fail. </details>
+<details><summary>Will the identical set of background services be initiated within every VM?</summary> Yes. Every VM starts its own copy of the services, and tests on that VM use that copy. Copies on different VMs do not clash. Two services on the same VM do clash if they use the same port, so give each one its own port. </details>
 
 
 <!-- <details><summary>Will the identical set of background services be initiated within every VM?</summary>

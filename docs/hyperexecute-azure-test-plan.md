@@ -112,11 +112,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 />
 > It is a **Premium** feature of Azure. You will have to buy access to [Azure Test Plans](https://learn.microsoft.com/en-us/azure/devops/organizations/billing/buy-access-tfs-test-hub?view=azure-devops-2022#buy-monthly-access-to-azure-test-plans)
 
-In this fast-paced world of software development, ensuring fast and quality testing cycle in not an option anymore, but a necessity. Imagine a scenario where your team is diligently working on a project, but managing test plans, suites, spreadsheets, and cases becomes a maze of complexity. This is where Azure Test Plan comes in as your bestfriend.
+Link the test cases in your Azure test plan to tests that run on HyperExecute. Azure Test Plans is a Microsoft service for managing test plans, test suites and test cases for web and desktop applications. It also has a browser extension for exploratory testing and for collecting feedback.
 
-Azure Test Plan is a Microsoft Azure cloud-based testing service that allows you to manage test plans, test suites, and test cases for your web and desktop applications. Using test plans, you can Azure Test Plans also provides a browser extension for exploratory testing and gathering feedback from stakeholders.
-
-It includes other features as well to assist you in improving the quality of your software, including:
+With Azure Test Plans you get:
 
 - **Test Case Management:** You can create, edit, and organize your test cases in a central location.
 - **Test Execution:** Run your test cases manually or using automated tools.

@@ -247,6 +247,8 @@ body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
 }
 ```
 
+4. Pass the configuration file when you run your tests, for example `npx smartui --config .smartui.json exec -- npm test`. Without `--config`, the CLI does not read it.
+
 ## Method 2: Embedded String
 
 The embedded string method is useful for quick edits and single-use CSS rules. Provide the CSS directly as a JSON string value.

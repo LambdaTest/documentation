@@ -80,13 +80,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prioritize your Jobs using jobLabel",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "jobLabel: ['high', 'medium', 'low']"
+        "text": "jobLabel: ['high']"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-HyperExecute's job prioritization feature empowers you to ensure that your most crucial tests are executed with precision and timeliness. This feature not only enhances the order of execution but also enables effortless searchability within your testing repository.
+When jobs are waiting, HyperExecute runs those labelled `high` first, then `medium`, then `low`. You set the priority with the `jobLabel` key in the YAML file, and the default is medium.
 
 ## `jobLabel`
 
@@ -99,7 +99,7 @@ You can prioritize your jobs by assigning the job labels **low**, **medium** or 
 <VerifiedTag value="Verified" />
 
 ```yaml
-jobLabel: ['high', 'medium', 'low']
+jobLabel: ['high']
 ```
 
 :::note
@@ -109,7 +109,7 @@ jobLabel: ['high', 'medium', 'low']
 :::
 
 ## Visualizing Priority Levels
-As you can see in the diagram below, we have executed 6 jobs; one job is designated as **high** priority, three are assigned as **medium** priority, while the remaining two hold **lower** priority labels. HyperExecute is configured to adhere to this prioritization framework during execution. As a result, the high-priority job takes precedence and is processed first, followed sequentially by the medium-priority job and subsequently the low-priority job, even though the higher-priority job is executed later. This prioritized execution sequence ensures efficient task management aligned with the specified priority levels.
+As you can see in the diagram below, we have executed 6 jobs; one job is designated as **high** priority, three are assigned as **medium** priority, while the remaining two hold **lower** priority labels. HyperExecute is configured to adhere to this prioritization framework during execution. As a result, the high-priority job takes precedence and is processed first, followed sequentially by the medium-priority job and subsequently the low-priority job, even if you started it later. This prioritized execution sequence ensures efficient task management aligned with the specified priority levels.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/features/job-prioritization/job_prioritize.png').default} alt="Image" width="1347" height="616"  className="doc_img"/>
 

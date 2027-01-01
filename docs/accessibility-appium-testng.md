@@ -69,7 +69,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Illustrative Java pattern (adapt platform names, device, and app paths to your suite)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "UiAutomator2Options options = new UiAutomator2Options();\noptions.setDeviceName(\"Pixel.*\");\noptions.setApp(\"lt://APP_ID\"); // or storage URL per your setup\noptions.setCapability(\"accessibility\", true);\nAppiumDriver driver = new AndroidDriver(new URL(\"https://mobile-hub.lambdatest.com/wd/hub\"), options);"
+        "text": "UiAutomator2Options options = new UiAutomator2Options();\noptions.setDeviceName(\"Pixel.*\");\noptions.setApp(\"lt://APP_ID\"); // or storage URL per your setup\noptions.setCapability(\"LT:Options\", new HashMap<>(Map.of(\"accessibility\", true)));\nAppiumDriver driver = new AndroidDriver(new URL(\"https://mobile-hub.lambdatest.com/wd/hub\"), options);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -112,11 +112,11 @@ Illustrative Java pattern (adapt platform names, device, and app paths to your s
 UiAutomator2Options options = new UiAutomator2Options();
 options.setDeviceName("Pixel.*");
 options.setApp("lt://APP_ID"); // or storage URL per your setup
-options.setCapability("accessibility", true);
+options.setCapability("LT:Options", new HashMap<>(Map.of("accessibility", true)));
 AppiumDriver driver = new AndroidDriver(new URL("https://mobile-hub.lambdatest.com/wd/hub"), options);
 ```
 
-Use the **official capability set** your account documentation lists for the current Appium version. The critical addition is `"accessibility": true`.
+Use the **official capability set** your account documentation lists for the current Appium version. The critical addition is `accessibility` set to `true` inside `LT:Options`.
 
 :::note
 To scan every screen your test reaches without a hook call at each one, set `accessibility.autoScan` to `true` on the session. See [AutoScan for Mobile App Accessibility](/support/docs/accessibility-mobile-autoscan/). Keep the hook where you need a scan at an exact moment.

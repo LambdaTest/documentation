@@ -161,7 +161,7 @@ Scroll down to view the complete details of the marked bugs: Screenshot, Test ID
 
 1. Login to your <BrandName /> account and visit Integrations from the left menu.
 
-2. Navigate to 'My Integrations'and click on **'REMOVE'**.
+2. Navigate to 'My Integrations' and click on **'REMOVE'**.
 
 <img loading="lazy" src={require('../assets/images/bugzilla-integration/remove-integration.webp').default} alt="Image" width="1353" height="622"  className="doc_img"/>
 

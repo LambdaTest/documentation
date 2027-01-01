@@ -214,8 +214,8 @@ Like Puppeteer, the main change is how you connect - replacing
 `chromium.launch()` with `client.playwright.connect()`.
 
 :::note
-Playwright requires **Node.js 18+**. If you see a version error,
-upgrade with `nvm install 18 && nvm use 18`.
+The current Playwright release requires **Node.js 20 or later**, and the current Puppeteer release
+requires 22.12 or later. If you see a version error, upgrade with `nvm install 22 && nvm use 22`.
 :::
 
 <VerifiedTag value="Verified" />

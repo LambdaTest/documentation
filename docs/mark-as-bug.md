@@ -84,20 +84,20 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 - **Real Time Testing:** To help you test your web-app with live interaction by running it on VMs hosted by <BrandName /> cloud server.
 
-- **Screenshot Testing:** Automated bulk [screenshot testing](/support/docs/automated-screenshot-testing/) on 25(browsers + OS) combinations in a single test session.
+- **Screenshot Testing:** Automated bulk [screenshot testing](/support/docs/automated-screenshot-testing/) on many browser and OS combinations in a single test session. This feature is deprecated and no longer supported. Use a [Web Scanner](/support/docs/web-scanner-getting-started/) Visual UI scan instead.
 
-- **Responsive Testing:** Perform cross browser testing across various mobile & desktop devices to ensure your website renders well across different view-ports. Run responsive testing on 46 devices in a single test session.
+- **Responsive Testing:** Perform cross browser testing across various mobile & desktop devices to ensure your website renders well across different view-ports. This feature is deprecated and no longer supported. Use a [Web Scanner](/support/docs/web-scanner-getting-started/) Visual UI scan instead.
 
 - **Automation Testing:** Perform automated cross browser testing with our on-cloud Selenium Grid. You can execute parallel testing to trim down your test cycles drastically. Our [Selenium Grid](https://www.testmuai.com/blog/why-selenium-grid-is-ideal-for-automated-browser-testing/) is compatible with every test automation framework that supports Selenium.
 
 - **Smart UI Testing:** Automated visual regression testing that performs a pixel-to-pixel comparison between multiple images & highlights any UI deviations such as padding, icon, text, etc., concerning the baseline images. For SmartUI, see [Report a Bug from SmartUI](/support/docs/smartui-report-bug/).
 
 > **Did You Know?**
-<BrandName /> offers more than 3000+ real browsers and browser versions on every type of testing so you could maximize test coverage of your cross browser testing.
+<BrandName /> offers more than 3000 real browsers and browser versions on every type of testing so you could maximize test coverage of your cross browser testing.
 
 ## How Can I Mark As Bug While Screenshot Testing?
 
-**Note:** Below is a demonstration of marking a bug from Screenshot testing.
+**Note:** Below is a demonstration of marking a bug from Screenshot testing, which is deprecated. For other tools, see [Mark as Bug in real-time testing](/support/docs/mark-as-bug/).
 
 **Step 1:** Go to Screenshot testing from the left navigation menu, select your desired browser to test from, and hit the **Capture** button.
 

@@ -98,7 +98,7 @@ XCUI supported capabilities on TestMu AI let you configure iOS XCUITest automati
 | queueTimeout Real &amp; Virtual| Integer | Enter the time in seconds after which you want your build to timeout from queue. Example: `queueTimeout: 300` |
 | idleTimeout Real &amp; Virtual| Integer | Enter the time in seconds for maximum running time of a test in a build. Example: `idleTimeout: 120`|
 | deviceLog Real &amp; Virtual| Boolean | To generate the device logs, pass the value as `deviceLog: true` |
-| network Real &amp; Virtual| String | To generate the network logs, pass the value as `network: true`. |
+| network Real &amp; Virtual| Boolean | To generate the network logs, pass the value as `network: true`. |
 | build Real &amp; Virtual| String | To set the Espresso build name. Example: `build: My Espresso Build`. |
 | geoLocation Real| String | Set the geolocation [country code](/support/docs/appium-ip-geolocation/#supported-ip-geolocations) if you want to enable the same in your test. Example: `geoLocation: FR`|
 | gpsLocation Real &amp; Virtual| Decimal | The capability should be defined to override the device’s default GPS coordinates and should be provided as a comma-separated string. Example: `"location": {"lat": "-50","long": "150.028333"}`.|
