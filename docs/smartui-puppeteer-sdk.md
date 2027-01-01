@@ -115,7 +115,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -199,7 +199,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "await page.goto('https://example.com');\nawait page.waitForSelector('#main-content', { visible: true });\nawait page.waitForLoadState('networkidle');\nawait smartuiSnapshot(page, \"Page Loaded\");"
+        "text": "await page.goto('https://example.com');\nawait page.waitForSelector('#main-content', { visible: true });\nawait page.waitForNetworkIdle();\nawait smartuiSnapshot(page, \"Page Loaded\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -234,7 +234,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Try different port if default is in use",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- <command\">"
+        "text": "   npx smartui exec -P 5000 -- <command>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -310,9 +310,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK. 
-
-Integrating seamlessly into your existing Puppeteer testing suite, SmartUI SDK revolutionizes the way you approach visual regression testing. Our robust solution empowers you to effortlessly capture, compare, and analyze screenshots across a multitude of browsers and resolutions, ensuring comprehensive coverage and accuracy in your visual testing endeavors.
+This guide adds visual checks to Puppeteer. You take a snapshot in your script and run it with `npx smartui exec node puppeteerCloud.js --config .smartui.json`; the build then appears in your SmartUI project.
 
 ## Prerequisites
 
@@ -369,21 +367,50 @@ Setup your project token shown in the **SmartUI** app after creating your projec
 <TabItem value='MacOS/Linux' label='MacOS/Linux' default>
 
 ```bash
-export PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 </TabItem>
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+$env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+```
+
+</TabItem>
+</Tabs>
+
+The cloud script logs in to the grid, so set your [username and access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security) too:
+
+<Tabs className='docs__val' groupId='language'>
+<TabItem value='MacOS/Linux' label='MacOS/Linux' default>
+
+```bash
+export LT_USERNAME="YOUR_USERNAME"
+export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+```
+
+</TabItem>
+<TabItem value='Windows' label='Windows - CMD'>
+
+```bash
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
+```
+
+</TabItem>
+<TabItem value='PowerShell' label='PowerShell'>
+
+```powershell
+$env:LT_USERNAME="YOUR_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ```
 
 </TabItem>
@@ -498,13 +525,13 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `smartuiSnapshot` function
 
 The following are the different options which are currently supported:
 
 | Key                       | Description                                                                                                                                                                                                                                                                                                 |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `driver` (instance)    | The instance of the web driver used in your tests. |
+| `page` (instance)    | The Puppeteer page used in your tests. |
 | `"Screenshot Name"` (string)    | Specify a name for the screenshot in your tests to match the same screenshot with the name from your baseline. |
 | `options` (object)    | Specify one or a combination of selectors in the `ignoreDOM` or `selectDOM` objects. These selectors can be based on `HTML DOM IDs, CSS classes, CSS selectors, or XPaths` used by your webpage. They define elements that should be excluded from or included in the visual comparison.|
 
@@ -524,7 +551,7 @@ let options = {
             }
         }
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -537,7 +564,7 @@ let options = {
             }
         }
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -550,7 +577,7 @@ let options = {
             }
         }
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -564,7 +591,7 @@ let options = {
             }
         }
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 </TabItem>
 
@@ -575,14 +602,14 @@ let options = {
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='SelectID' label='Select ID' default>
 
-```js title="This is a sample for your configuration for Puppeteer to select by" ID."
+```js title="This is a sample for your configuration for Puppeteer to select by ID"
 let options = {
             selectDOM: {
                 id: ["ID-1", "ID-2"],
             }
         }
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -595,7 +622,7 @@ let options = {
             }
         }
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -608,7 +635,7 @@ let options = {
             }
         }
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -622,7 +649,7 @@ let options = {
             }
         }
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 </TabItem>
 
@@ -644,7 +671,7 @@ let options = {
       }
   };
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -657,7 +684,7 @@ let options = {
       }
   };
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -670,7 +697,7 @@ let options = {
       }
   };
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -684,7 +711,7 @@ let options = {
       }
   };
         await page.goto('Required URL');
-        await smartuiSnapshot.smartuiSnapshot(page, "Screenshot Name", options);
+        await smartuiSnapshot(page, "Screenshot Name", options);
 ```
 </TabItem>
 
@@ -896,6 +923,7 @@ await smartuiSnapshot(page, "Page Loaded");
    }
    ```
 
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 3. Increase `waitForTimeout` in configuration
 
 4. Verify viewport size matches expected dimensions
@@ -918,7 +946,7 @@ await smartuiSnapshot(page, "Page Loaded");
 2. Check configuration file syntax
 3. Try different port if default is in use:
    ```bash
-   npx smartui exec -P 5000 -- <command">
+   npx smartui exec -P 5000 -- <command>
    ```
 4. Check file permissions for configuration and project files
 

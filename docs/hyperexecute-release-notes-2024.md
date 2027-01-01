@@ -177,16 +177,16 @@ We are excited to announce the addition of four new regions for performance test
 
 The new regions are:
 - **Central India** - Pune, Maharashtra
-- **Malaysia** - Southeast Asia (Singapore)
-- **Argentina** - South America (Brazil South)
-- **Mexico** - Mexico Central
+- **Southeast Asia** - Singapore
+- **Brazil South** - São Paulo State, Brazil
+- **Mexico Central** - Querétaro State, Mexico
 
 > 📕 Visit our [Performance Testing Documentation](/support/docs/hyperexecute-run-jmeter-tests/) for step-by-step instructions on configuring your tests and making the most of HyperExecute's enhanced regional coverage.
 
 ### Download Reports for XCUI Framework
 Now, you can download the [JUnit XML report](/support/docs/junit-xml-report/) for your test runs on the XCUI framework.
 
-To generate reports for your XCUI tests, add the `reports: true` flag in your [HyperExecute YAML](/support/docs/hyperexecute-yaml-parameters/) file and pass the `--download-report` flag with the CLI command.
+To generate reports for your XCUI tests, add the `report: true` flag in your [HyperExecute YAML](/support/docs/hyperexecute-yaml-parameters/) file and pass the `--download-report` flag with the CLI command.
 
 > 📕 Refer to our detailed documentation to [Generate XCUI Reports](/support/docs/hyperexecute-xcui-testing/#step-5-generate-reports-and-artifacts)
 
@@ -511,7 +511,7 @@ To maintain browser compatibility and access the newest features, we've incorpor
 
 ### HyperExecute now integrates with k6
 
-HyperExecute now supports k6, a powerful open-source performance testing tool. HyperExecute supports all versions of k6 (till 0.52). To use any particular version, all you have to do is mention that specific version in the [runson flag](/support/docs/deep-dive-into-hyperexecute-yaml/#runson) in your [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/) file.
+HyperExecute now supports k6, a powerful open-source performance testing tool. HyperExecute supports all versions of k6 (till 0.52). To use any particular version, all you have to do is set that version under the [runtime flag](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) in your [HyperExecute YAML](/support/docs/deep-dive-into-hyperexecute-yaml/) file.
 
 <VerifiedTag value="Verified" />
 
@@ -631,7 +631,7 @@ You can now create multiple reports from different frameworks for your job. This
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 partialReports:
   - location: reports/json
     type: json
@@ -692,7 +692,7 @@ Add a runtime flag to your YAML file and define your required version.
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 runtime:
   - language: katalon
     version: 8.6.5

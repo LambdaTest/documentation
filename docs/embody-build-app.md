@@ -31,7 +31,7 @@ See [How credits and plans work in TestMu Embody](/support/docs/embody-credits-p
 | | |
 | --- | --- |
 | Machine | Mac (`ios-simulator` or `macos-...`) |
-| Example cost | 20 minutes = 30 credits |
+| Example cost | 20 minutes = 20 credits |
 | Plan | Free and up (a Free lease lasts at most 30 minutes) |
 
 ## Ask

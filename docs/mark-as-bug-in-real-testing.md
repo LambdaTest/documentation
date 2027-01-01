@@ -96,14 +96,14 @@ Now, you can avoid the hassle of capturing a screenshot, annotating the same bef
 
 **Note:** Mark as Bug feature is not restricted to any particular feature at <BrandName />. In other words, every type of testing that you perform on <BrandName /> will have **mark as bug** embedded in it. Below are various types of testing that we offer at <BrandName />.
 * **Real Time Testing:** To help you test your web-app with live interaction by running it on VMs hosted by <BrandName /> cloud server.
-* **Screenshot Testing:** Automated bulk screenshot testing on 25(browsers + OS) combination in a single test session.
-* **Responsive Testing:** Perform cross browser testing across a variety of mobile & desktop devices to ensure your website renders well across different view-ports. Run responsive testing on 46 devices in a single test session.
-* **Automation Testing:** Perform automated cross browser testing with our on-cloud Selenium Grid. You can execute parallel testing to trim down your test cycles drastically. Our Selenium Grid supports is compatible with every test automation framework that supports Selenium.
+* **Screenshot Testing:** Automated bulk screenshot testing on many browser and OS combinations in a single test session. This feature is deprecated and no longer supported. Use a [Web Scanner](/support/docs/web-scanner-getting-started/) Visual UI scan instead.
+* **Responsive Testing:** Perform cross browser testing across a variety of mobile & desktop devices to ensure your website renders well across different view-ports. This feature is deprecated and no longer supported. Use a [Web Scanner](/support/docs/web-scanner-getting-started/) Visual UI scan instead.
+* **Automation Testing:** Perform automated cross browser testing with our on-cloud Selenium Grid. You can execute parallel testing to trim down your test cycles drastically. Our Selenium Grid is compatible with every test automation framework that supports Selenium.
 * **Smart UI Testing:** Automated visual regression testing that performs a pixel-to-pixel comparison between multiple images & highlights any UI deviations such as padding, icon, text, etc with respect to the baseline images.
 
 >
 **Did You Know?**<br />
-<BrandName /> offers more than 2000 real browsers and browser versions on every type of testing so you could maximize test coverage of your cross browser testing.
+<BrandName /> offers 3,000+ real browsers and browser versions on every type of testing so you could maximize test coverage of your cross browser testing.
 
 ## How Can I Mark As Bug ?
 
@@ -127,7 +127,7 @@ Now, you can avoid the hassle of capturing a screenshot, annotating the same bef
 
    <img loading="lazy" src={require('../assets/images/mark-as-bug-in-realtime-testing/mark-as-bug-2.webp').default} alt="mark as bug"  className="doc_img" width="1335" height="650"/>
    
-   *  Choose from a variety of colors for to make the bug more noticeable.
+   *  Choose from a variety of colors to make the bug more noticeable.
 
    <img loading="lazy" src={require('../assets/images/mark-as-bug-in-realtime-testing/mark-as-bug-5.webp').default} alt="mark as bug"  className="doc_img" width="1335" height="650"/>
    
@@ -166,7 +166,7 @@ You can access the saved screenshot from the below-highlighted gallery button on
 *   [**Paymo**](/support/docs/paymo-integration/)
 *   [**Teamwork**](/support/docs/teamwork-integration/)
 *   [**Hive**](/support/docs/hive-integration/)
-*   [**Clubhouse**](/support/docs/shortcut-integration/)
+*   [**Shortcut**](/support/docs/shortcut-integration/)
 *   [**BugHerd**](/support/docs/bugherd-integration/)
 *   [**Mantis**](/support/docs/mantis-integration/)
 *   [**Monday.com**](/support/docs/monday-com-integration/)

@@ -210,7 +210,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the PyTest code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/pytest-selenium-hyperexecute-sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -278,14 +278,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -401,6 +401,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/testng_autosplit_2.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 

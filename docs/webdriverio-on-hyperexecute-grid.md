@@ -112,7 +112,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "The webdriverio-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "webdriverio-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "webdriverio-skill/\n├── SKILL.md\n└── reference/\n    ├── advanced-patterns.md\n    ├── cloud-integration.md\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -183,7 +183,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 />
 
 # Running WebdriverIO Framework Tests on HyperExecute
-WebdriverIO is a widely-used testing framework for Java applications, designed to simplify and enhance the testing process for developers. It provides a flexible and powerful platform for running test suites, enabling effective unit testing, integration testing, and end-to-end testing of Java applications
+Run your WebdriverIO tests on HyperExecute from your own machine or from Gitpod. WebdriverIO is a test framework for Node.js that automates browsers and mobile apps.
 
 HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
 
@@ -211,7 +211,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the WebdriverIO code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/WebdriverIO-Cucumber-HyperExecute-Sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -281,14 +281,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -304,7 +304,7 @@ In this sample YAML file, we have mentioned:
 - **version** of the YAML file
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
-- **Pre and Post** commands
+- **Pre** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
 
@@ -399,6 +399,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 
 ## 2. Testing Using Gitpod
 
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
+
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 
 Follow the below steps to run Test using Gitpod:
@@ -457,8 +459,9 @@ The webdriverio-skill package includes:
 webdriverio-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    ├── cloud-integration.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:

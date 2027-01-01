@@ -111,7 +111,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The SDK fully supports parallel test execution with TestNG",
         "codeSampleType": "code snippet",
         "programmingLanguage": "XML",
-        "text": "<suite name=\"Parallel Suite\" parallel=\"tests\" thread-count=\"5\">\n    <test name=\"Chrome Test\">\n        <parameter name=\"browser\" value=\"chrome\"/>\n        <classes>\n            <class name=\"com.example.Test1\"/>\n        <\/classes>\n    <\/test>\n    <test name=\"Firefox Test\">\n        <parameter name=\"browser\" value=\"firefox\"/>\n        <classes>\n            <class name=\"com.example.Test1\"/>\n        <\/classes>\n    <\/test>\n<\/suite>"
+        "text": "<suite name=\"Parallel Suite\" parallel=\"tests\" thread-count=\"5\">\n    <test name=\"Chrome Test\">\n        <parameter name=\"browser\" value=\"chrome\"/>\n        <classes>\n            <class name=\"com.example.Test1\"/>\n        </classes>\n    </test>\n    <test name=\"Firefox Test\">\n        <parameter name=\"browser\" value=\"firefox\"/>\n        <classes>\n            <class name=\"com.example.Test1\"/>\n        </classes>\n    </test>\n</suite>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -185,7 +185,7 @@ Complete these steps before using the SDK.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you do not have one.
 2. Get your TestMu AI [Username and Access Key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install Java 8 or higher.
+3. Install JDK 11 or later. The `pom.xml` below compiles for Java 10, so Java 8 cannot build it.
 4. Install and configure Maven.
 5. Prepare an existing Java test project using TestNG (support for additional frameworks is coming soon).
 
@@ -218,7 +218,7 @@ Add the TestMu AI Selenium Java SDK dependency to your `pom.xml`. Configure the 
             <artifactId>maven-compiler-plugin</artifactId>
             <version>3.7.0</version>
             <configuration>
-                <release>10</release>
+                <release>10</release> <!-- set this to your Java version; use source and target 1.8 on Java 8 -->
             </configuration>
         </plugin>
 
@@ -351,6 +351,12 @@ Add the TestMu AI status listener to your TestNG configuration:
         </classes>
     </test>
 </suite>
+```
+
+Run the suite. The `pom.xml` takes the suite file from the `suite` property:
+
+```bash
+mvn test -Dsuite=testng.xml
 ```
 
 That's it! Your tests are now configured to run on TestMu AI. No code changes required in your existing test methods.

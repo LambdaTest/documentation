@@ -90,14 +90,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.SetCapability(CapabilityType.BrowserName, \"Chrome\");\ncapabilities.SetCapability(CapabilityType.Version, \"96\");\ncapabilities.SetCapability(CapabilityType.Platform, \"Windows 10\");"
+        "text": "var options = new ChromeOptions();\noptions.BrowserVersion = \"latest\";\noptions.PlatformName = \"Windows 10\";\noptions.AddAdditionalOption(\"LT:Options\", new Dictionary<string, object>\n{\n    { \"build\", \"SpecFlow sample\" },\n    { \"user\", LT_USERNAME },\n    { \"accessKey\", LT_ACCESS_KEY }\n});"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 3\n\nenv:\n  NUGET_PACKAGES: '/home/ltuser/.nuget/packages/'\n  NUGET_HTTP_CACHE_PATH: '/home/ltuser/.local/share/NuGet/v3-cache'\n  NUGET_PLUGINS_CACHE_PATH: '/home/ltuser/.local/share/NuGet/plugins-cache'\n\npre:\n - dotnet restore\n - dotnet list OnlySpecTest.csproj package > packages.txt\n#  - chmod 777 /tmp/NuGetScratch\n#  - nuget locals all -clear\n - dotnet build -c Release\n \ncacheKey: '{{ checksum \"packages.txt\" }}'\n\npost:\n  - cat yaml/linux/specflow_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Execution_Report\n   path:\n    - Report/**\n - name: Execution_Screenshots\n   path:\n    - Screenshots/**/**\n\nreport: true\npartialReports:\n  location: Report/\n  type: html\n  frameworkName: specflow\n\n# The below testDiscovery command will give the feature name in the respective feature files\ntestDiscovery:\n  type: raw\n  mode: remote\n  #Parallel execution at feature level\n  #command: grep -rni 'Features' -e 'Feature:' | sed 's/.*://'\n\n  command: grep -rni 'Features' -e '@' --include=\\*.feature | sed 's/.*@//'\n\n#Parallel execution at feature level\n#testRunnerCommand: dotnet test --filter \"(Name~$test)\"\ntestRunnerCommand: dotnet test --filter \"(Category=$test)\"\n\njobLabel: [selenium-specflow, linux, autosplit]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nruntime:\n  language: dotnet\n  version: 8\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 3\n\nenv:\n  NUGET_PACKAGES: '/home/ltuser/.nuget/packages/'\n  NUGET_HTTP_CACHE_PATH: '/home/ltuser/.local/share/NuGet/v3-cache'\n  NUGET_PLUGINS_CACHE_PATH: '/home/ltuser/.local/share/NuGet/plugins-cache'\n\npre:\n - dotnet restore\n - dotnet list OnlySpecTest.csproj package > packages.txt\n#  - chmod 777 /tmp/NuGetScratch\n#  - nuget locals all -clear\n - dotnet build -c Release\n \ncacheKey: '{{ checksum \"packages.txt\" }}'\n\npost:\n  - cat yaml/linux/specflow_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Execution_Report\n   path:\n    - Report/**\n - name: Execution_Screenshots\n   path:\n    - Screenshots/**/**\n\nreport: true\npartialReports:\n  location: Report/\n  type: html\n  frameworkName: specflow\n\n# The below testDiscovery command will give the feature name in the respective feature files\ntestDiscovery:\n  type: raw\n  mode: remote\n  #Parallel execution at feature level\n  #command: grep -rni 'Features' -e 'Feature:' | sed 's/.*://'\n\n  command: grep -rni 'Features' -e '@' --include=\\*.feature | sed 's/.*@//'\n\n#Parallel execution at feature level\n#testRunnerCommand: dotnet test --filter \"(Name~$test)\"\ntestRunnerCommand: dotnet test --filter \"(Category=$test)\"\n\njobLabel: [selenium-specflow, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -210,7 +210,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the SpecFlow code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/specflow-selenium-hyperexecute-sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -225,11 +225,16 @@ Configure the desired capabilities based on your test requirements. For example:
 
 <VerifiedTag value="Verified" />
 
-```bash
-DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.SetCapability(CapabilityType.BrowserName, "Chrome");
-capabilities.SetCapability(CapabilityType.Version, "96");
-capabilities.SetCapability(CapabilityType.Platform, "Windows 10");
+```csharp
+var options = new ChromeOptions();
+options.BrowserVersion = "latest";
+options.PlatformName = "Windows 10";
+options.AddAdditionalOption("LT:Options", new Dictionary<string, object>
+{
+    { "build", "SpecFlow sample" },
+    { "user", LT_USERNAME },
+    { "accessKey", LT_ACCESS_KEY }
+});
 ```
 
 > You can also use **dev** and **beta** browser versions. To generate capabilities for your test requirements, you can use our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
@@ -276,14 +281,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -313,6 +318,10 @@ testSuiteTimeout: 90
 testSuiteStep: 90
 
 runson: linux
+
+runtime:
+  language: dotnet
+  version: 8
 
 autosplit: true
 retryOnFailure: true
@@ -409,6 +418,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/testng_autosplit_2.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 

@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-[PractiTest](https://www.practitest.com/) is a QA and test management solution to provide users with better control of their testing and development process. Enabling organizations to guarantee visibility and communication with relevant stakeholders. It also helps project development teams to streamline and manage their testing processes while providing management with a clear and simple view of their project status at all times.
+Connect PractiTest to <BrandName /> with an API token to file a PractiTest issue from a live test session. You choose the project, task list and priority in the form.
 
 <BrandName />'s integration with PractiTest will further help to log bugs to your projects on PractiTest. You can easily find and report any cross browser compatibility issues to your team instantly.
 
@@ -92,7 +92,7 @@ Considering a move off PractiTest? See [PractiTest alternatives](https://www.tes
 <source src= {require('../assets/images/practitest-integration/1.mp4').default} type="video/mp4" />
 </video>
 
-**Step 4:** Now, provide your PractiTest API Token and Teamwork site address to establish integration with <BrandName /> and click on install button.
+**Step 4:** Now, fill in the form, including your PractiTest API Token to establish integration with <BrandName /> and click on install button.
 
 :::tip How to Get your API Token
 

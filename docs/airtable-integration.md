@@ -78,6 +78,10 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Airtable Integration
 
+:::note
+Airtable stopped accepting API keys on 1 February 2024 and moved to [personal access tokens](https://support.airtable.com/docs/creating-personal-access-tokens). The steps below show the older API key. If your account has no API key, ask [TestMu AI support](mailto:support@testmuai.com) which token to use.
+:::
+
 * * *
 
 Airtable is a cloud-collaboration platform to help you organize your team with intuitive & interactive spreadsheets that works like a database. It offers a variety of views such as Grid view, Kanban view, Calendar view, Form view. You can log a task with priority, notes, deadline and more. You can even tag attachments to a task with a simple drag-and-drop. Be it marketing, project management, product design & UX, or a simple distribution record for offline businesses, Airtable helps you to manage a track of anything.
@@ -151,7 +155,7 @@ Kudos! You've successfully integrated <BrandName /> with Airtable. You will find
 
 <img loading="lazy" src={require('../assets/images/airtable-integration/airtable-integration-13.webp').default} alt="Airtable Integration" width="1252" height="599" className="doc_img"/>
 
->You can simply field the Name field and create a bug or you can go in-depth around the bug by providing the below details as well:
+>You can fill in only the Name field and create a bug or you can go in-depth around the bug by providing the below details as well:
 >* Name
 * Priority
 * Status
@@ -185,7 +189,7 @@ Kudos! You've successfully integrated <BrandName /> with Airtable. You will find
 
 **Step 2:** Select **'Integrations'** from the left-navigation menu. This will guide you to a screen where you will find 3rd party applications, available to integrate with your <BrandName /> account.
 
-**Step 3:** Under "My Integrations", click on **'Remove'** button. You can find also find the remove button under the 'Airtable' block.
+**Step 3:** Under "My Integrations", click on **'Remove'** button. You can also find the remove button under the 'Airtable' block.
 
 <img loading="lazy" src={require('../assets/images/airtable-integration/airtable-integration-18.webp').default} alt="Airtable Integration" width="1335" height="503" className="doc_img"/>
 

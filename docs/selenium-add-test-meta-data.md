@@ -194,13 +194,12 @@ ltOptions.put("customData", new HashMap<String, Object>() {{
 <TabItem value="Python" label="Python" default>
 
 ```python title="Test.py"
-"LT:Options": {
-  "customData": {
-    "jiraTicket": "JIRA-12345",
-    "githubPR": "https://github.com/organization/repo/pull/678",
-    "testDescription": "This test validates login functionality under high load."
-  }
+lt_options["customData"] = {
+  "jiraTicket": "JIRA-12345",
+  "githubPR": "https://github.com/organization/repo/pull/678",
+  "testDescription": "This test validates login functionality under high load."
 }
+options.set_capability("LT:Options", lt_options)
 ```
 </TabItem>
 

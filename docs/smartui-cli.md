@@ -107,7 +107,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 2: Create URL file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "smartui config:create-web-static urls.json"
+        "text": "npx smartui config:create-web-static urls.json"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -121,7 +121,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -170,7 +170,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Example usage in a configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"name\": \"Example Page\",\n  \"url\": \"https://example.com/\",\n  \"waitForTimeout\": 3000,\n  \"execute\": {\n    \"afterNavigation\": \"await page.waitForSelector('.loading', { hidden: true })\",\n    \"beforeSnapshot\": \"document.querySelector('.cookie-banner').click()\"\n  }\n}"
+        "text": "{\n  \"name\": \"Example Page\",\n  \"url\": \"https://example.com/\",\n  \"waitForTimeout\": 3000,\n  \"execute\": {\n    \"afterNavigation\": \"document.querySelector('.announcement-bar')?.remove()\",\n    \"beforeSnapshot\": \"document.querySelector('.cookie-banner').click()\"\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -260,7 +260,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-With SmartUI CLI, you can seamlessly perform visual regression testing on the <BrandName /> platform using your command line, identifying Visual UI Regression bugs effortlessly. This guide will walk you through the process of running successful Visual Regression tests using SmartUI CLI.
+To compare pages without writing tests, list their URLs in a file and run SmartUI CLI. It takes the screenshots in the browsers and viewports you choose and shows what changed.
 
 <div className='storylane-iframe'>
   <script async src="https://js.storylane.io/js/v2/storylane.js"></script>
@@ -315,10 +315,10 @@ If you face any problems executing tests with SmartUI-CLI `versions >= v4.x.x`, 
 
 <VerifiedTag value="Verified" />
 
+```bash
+npx smartui config:create-web-static urls.json
 ```
-smartui config:create-web-static urls.json
-```
-Once, the `URLs` file will be created, you will be seeing the sample pre-filled URLs in the `urls.json` file:
+Once the file is created, you see sample URLs in the `urls.json` file:
 
 <VerifiedTag value="Verified" />
 
@@ -336,6 +336,8 @@ Once, the `URLs` file will be created, you will be seeing the sample pre-filled 
 ]
 
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 :::caution Please Note
 The `waitForTimeout` is an optional configuration.
 
@@ -360,7 +362,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -373,7 +375,7 @@ $env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 </TabItem>
 </Tabs>
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/project-token-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/project-token-primer.webp').default} alt="" width="768" height="373" className='doc_img'/>
 
 ## Step 4: Create and Configure SmartUI Config
 
@@ -423,6 +425,8 @@ Once, the configuration file will be created, you will be seeing the default con
 }
 ```
 
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 ### For capturing viewport screenshots
 
 To capture a screenshot of the content currently visible in your viewport, rather than the entire page, it's important to define the viewport's width and height in your configuration settings. Specify the desired width and height parameters as demonstrated in the following example to ensure that the screenshot encompasses only the viewport area.
@@ -461,7 +465,7 @@ Please read the following table for more information about the configuration fil
 
 ## **Step 5:** Execute the Tests on SmartUI Cloud using CLI
 
-You can now execute tests for `Visual Regression Testing` using the following options:.
+You can now execute tests for `Visual Regression Testing` using the following options:
 
 <VerifiedTag value="Verified" />
 
@@ -524,20 +528,22 @@ Example usage in a configuration:
   "url": "https://example.com/",
   "waitForTimeout": 3000,
   "execute": {
-    "afterNavigation": "await page.waitForSelector('.loading', { hidden: true })",
+    "afterNavigation": "document.querySelector('.announcement-bar')?.remove()",
     "beforeSnapshot": "document.querySelector('.cookie-banner').click()"
   }
 }
 ```
 
-This example waits for a loading element to disappear after navigation and clicks a cookie banner before taking a snapshot.
+This example removes an announcement bar after navigation and clicks a cookie banner before taking a snapshot.
+
+The code runs inside the page. You cannot use `await` at the top level, or the Playwright `page` object. To wait for content, use `waitForTimeout`.
 
 ## Fetch results
 
 You can fetch build results by adding the `--fetch-results` flag to your test execution command. Here are different ways to use this feature:
 
 ### Default Usage
-If no filename is specified, results will be stored in `results.json`:
+If no filename is specified, results are written to `<build-id>.json` in the current directory:
 
 <VerifiedTag value="Verified" />
 
@@ -572,7 +578,7 @@ npx smartui capture urls.json --config .smartui.json --buildName "Sample Build N
 
 ## Setup with Continuous Integration (CI)
 
-If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI CLI` execution then the following are the steps needs to be added to your `.yaml` file:
+If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI CLI` execution add these steps to your `.yaml` file:
 
 <VerifiedTag value="Verified" />
 
@@ -598,7 +604,7 @@ The following are supported `CLI (Command Line Interface)` options for Visual Re
 
 You can see the SmartUI dashboard to view the results. This will help you identify the Mismatches from the existing `Baseline` build and do the required visual testing.
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="" width="768" height="373" className='doc_img'/>
 
 ## Parallel execution of static URLs
 

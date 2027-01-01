@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-Microsoft Teams is a leading communication and collaboration platform that combines workplace chat, video conferencing, file storage, and app integration. Designed for teamwork, it enables seamless interaction and productivity within organizations, making it an ideal tool for managing projects and workflows.
+Connect Microsoft Teams to <BrandName /> to post a bug, with its screenshot, to a Teams channel from a test session. You need a webhook URL for that channel.
 
 The Microsoft Teams integration with <BrandName /> enables seamless collaboration and real-time updates on your test automation workflows. With this integration, you can:
 - Receive instant notifications on test status and results directly in your Microsoft Teams channels.
@@ -111,7 +111,7 @@ The Microsoft Teams integration with <BrandName /> enables seamless collaboratio
 
 ## Lodge your First Bug
 
-> Note: If you are using Rocket.Chat for the first time, then make sure to create a project for yourself. It is a pre-requisite in order to push screenshots from your <BrandName /> account.
+> Note: If you are using Microsoft Teams for the first time, create a team and a channel first. It is a pre-requisite in order to push screenshots from your <BrandName /> account.
 
 **Step 1:** Start with any type of testing, for the demo purpose we are going with the **Real Time Testing**.
 

@@ -114,7 +114,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -191,14 +191,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "await smartuiSnapshot(driver, 'HomePage-Header');\nawait smartuiSnapshot(driver, 'ProductPage-MainContent');"
+        "text": "await smartuiSnapshot(browser, 'HomePage-Header');\nawait smartuiSnapshot(browser, 'ProductPage-MainContent');"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "await browser.url('https://example.com');\nawait $('#main-content').waitForDisplayed({ timeout: 10000 });\nawait smartuiSnapshot(driver, 'Page Loaded');"
+        "text": "await browser.url('https://example.com');\nawait $('#main-content').waitForDisplayed({ timeout: 10000 });\nawait smartuiSnapshot(browser, 'Page Loaded');"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -233,7 +233,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Try different port if default is in use",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- <command\">"
+        "text": "   npx smartui exec -P 5000 -- <command>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -309,9 +309,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK.
-
-Integrating seamlessly into your existing WebdriverIO testing suite, SmartUI SDK revolutionizes the way you approach visual regression testing. Our robust solution empowers you to effortlessly capture, compare, and analyze screenshots across a multitude of browsers and resolutions, ensuring comprehensive coverage and accuracy in your visual testing endeavors.
+WebdriverIO tests get visual checks by taking a SmartUI snapshot in the test and starting the runner through the CLI: `npx smartui --config .smartui.json exec -- wdio run ./wdio.conf.js`. This page takes you from project token to first build.
 
 ## Prerequisites
 
@@ -379,14 +377,43 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+$env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+```
+
+</TabItem>
+</Tabs>
+
+The cloud script logs in to the grid, so set your [username and access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security) too:
+
+<Tabs className='docs__val' groupId='language'>
+<TabItem value='MacOS/Linux' label='MacOS/Linux' default>
+
+```bash
+export LT_USERNAME="YOUR_USERNAME"
+export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+```
+
+</TabItem>
+<TabItem value='Windows' label='Windows - CMD'>
+
+```bash
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
+```
+
+</TabItem>
+<TabItem value='PowerShell' label='PowerShell'>
+
+```powershell
+$env:LT_USERNAME="YOUR_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ```
 
 </TabItem>
@@ -491,7 +518,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `smartuiSnapshot` function
 
 The following are the different options which are currently supported:
 
@@ -630,7 +657,7 @@ You can capture screenshots of targeted elements by leveraging various locator m
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='ElementID' label='Capture Element by ID' default>
 
-```js title="This is a sample for your configuration for JavaScript to capture an element by" ID."
+```js title="This is a sample for your configuration for JavaScript to capture an element by ID"
 let options = {
       element: {
           id: 'Required ID',
@@ -826,6 +853,7 @@ await smartuiSnapshot(driver, 'Page Loaded');
    }
    ```
 
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 3. Increase `waitForTimeout` in configuration
 
 4. Verify viewport size matches expected dimensions
@@ -848,7 +876,7 @@ await smartuiSnapshot(driver, 'Page Loaded');
 2. Check configuration file syntax
 3. Try different port if default is in use:
    ```bash
-   npx smartui exec -P 5000 -- <command">
+   npx smartui exec -P 5000 -- <command>
    ```
 4. Check file permissions for configuration and project files
 

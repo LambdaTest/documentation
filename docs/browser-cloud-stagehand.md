@@ -101,7 +101,7 @@ Stagehand 4 attaches to a browser differently. Its `localBrowser.connect()` look
 
 ## Requirements for Running Stagehand on Browser Cloud
 
-- **Node.js 20.19 or later, or 22.12 or later.** Stagehand 3.7.4 declares these versions in its `engines` field.
+- **Node.js 22.12 or later.** The Puppeteer version that npm installs with the Browser Cloud SDK needs it.
 - **Your TestMu AI username and access key.** [Launch Your First Browser Session](/support/docs/launch-first-session/) shows where to find them.
 - **An API key for the model Stagehand calls.** The example uses `openai/gpt-4.1-mini`, which reads `OPENAI_API_KEY`. To use another provider, change `model` to that provider's `provider/model` name and set its key, for example `ANTHROPIC_API_KEY` for an `anthropic/...` model.
 

@@ -388,7 +388,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-This guide covers common language-specific use cases for running tests on HyperExecute, organized by framework: **Java + TestNG**, **Python**, and **C#**.
+Find the setup you need for Java projects with TestNG or Cucumber on HyperExecute: the Java version, test discovery, tags, runner commands and projects with several Maven modules.
 
 ## TestNG Use Cases
 
@@ -483,8 +483,8 @@ ignoredTags: ["@tag3", "@tag2"]
 
 | Cucumber Version | Runner Command Example                 |
 | ---------------- | -------------------------------------- |
-| v6 and below     | `mvn test -Dcucumber.options="$test"`  |
-| v7 and above     | `mvn test -Dcucumber.features="$test"` |
+| v4 and below     | `mvn test -Dcucumber.options="$test"`  |
+| v5 and above     | `mvn test -Dcucumber.features="$test"` |
 
 ### Q: What if my project has multiple Maven modules?
 In projects with modules (web, api, mobile), discovered test paths may include the module prefix (e.g., web/), causing mismatches.
@@ -495,11 +495,7 @@ In projects with modules (web, api, mobile), discovered test paths may include t
 
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
-  command: .hyperexecute/snooper --targetOs=win \
-           --featureFilePaths=web/src/test/resources/features \
-           --frameWork=java \
-           --specificTags=@AccountCombineSet \
-  | awk '{gsub("web/", ""); print}'
+  command: .hyperexecute/snooper --targetOs=win --featureFilePaths=web/src/test/resources/features --frameWork=java --specificTags=@AccountCombineSet | awk '{gsub("web/", ""); print}'
   mode: static
   type: raw
 ```

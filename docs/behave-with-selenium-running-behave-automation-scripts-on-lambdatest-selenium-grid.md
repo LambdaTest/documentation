@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure Your Test Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "[\n    {\n      \"platformName\": \"Windows 10\",\n      \"browserName\": \"chrome\",\n      \"browserVersion\": \"latest\",\n      \"build\": \"Behave Selenium Sample\",\n      \"name\": \"Behave Sample Test\"\n    }\n  ]"
+        "text": "[\n    {\n    \"platform\": \"Windows 10\",\n    \"browserName\": \"chrome\",\n    \"version\": \"latest\",\n      \"build\": \"Behave Selenium Sample\",\n      \"name\": \"Behave Sample Test\"\n    }\n  ]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -151,7 +151,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "text": "Clone the repository and set up the environment. Create a virtual environment and activate it: Install the required packages:",
           "url": "https://www.testmuai.com/support/docs/behave-with-selenium-running-behave-automation-scripts-on-testmu-selenium-grid/#step-1-clone-the-sample-project"
         },
-        {
+      {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set Your Credentials",
@@ -165,14 +165,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "text": "Define browser, version, and OS settings for your test run. In config/config.json, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object. Use the TestMu AI Capabilities Generator to auto-generate the capabilities class for your test requirements.",
           "url": "https://www.testmuai.com/support/docs/behave-with-selenium-running-behave-automation-scripts-on-testmu-selenium-grid/#step-3-configure-your-test-capabilities"
         },
-        {
+      {
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Run the Test",
           "text": "Execute the Behave test from the command line.",
           "url": "https://www.testmuai.com/support/docs/behave-with-selenium-running-behave-automation-scripts-on-testmu-selenium-grid/#step-4-run-the-test"
         },
-        {
+      {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
@@ -192,7 +192,7 @@ Run Behave tests on the TestMu AI cloud grid. This guide covers setup, running a
 All the code used in this guide is available in the sample repository.
 
 <div style={{display: 'flex', justifyContent: 'flex-start'}}>
-<a href="https://github.com/LambdaTest/Python-Behave-Selenium" className="github__anchor" target="_blank"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
+<a href="https://github.com/LambdaTest/Python-Behave-Selenium" className="github__anchor" target="_blank"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="" className="doc_img"/> View on GitHub</a>
 </div>
 :::
 
@@ -260,14 +260,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -278,20 +278,20 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 ---
 Define browser, version, and OS settings for your test run.
 
-In `config/config.json`, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object.
+In `config/config.json`, set the browser version, the build name and the test name. The browser comes from the tag on each scenario in `features/test.feature`: `@Chrome`, `@Firefox` or `@Edge`. The operating system for each browser is set in `features/environment.py`.
 
 <VerifiedTag value="Verified" />
 
-```python
+```json title="config/config.json"
 [
-    {
-      "platformName": "Windows 10",
-      "browserName": "chrome",
-      "browserVersion": "latest",
-      "build": "Behave Selenium Sample",
-      "name": "Behave Sample Test"
-    }
-  ]
+  {
+    "platform": "Windows 10",
+    "browserName": "chrome",
+    "version": "latest",
+    "build": "Behave Selenium Sample",
+    "name": "Behave Sample Test"
+  }
+]
 ```
 
 :::tip Capabilities Generator
@@ -315,7 +315,7 @@ Check the test output on the console and the TestMu AI dashboard.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to view your test results. The dashboard provides:
 
 - Text logs for each test step
-- Screenshots captured during execution
+- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
 - Video recordings of the full test session
 
 ## Run Behave Tests Using Agent Skills
