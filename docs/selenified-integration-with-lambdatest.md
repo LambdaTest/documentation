@@ -3,7 +3,7 @@ id: selenified-integration-with-lambdatest
 title: How to integrate selenified with TestMu AI
 hide_title: true
 sidebar_label: Selenified
-description: "Run Selenified cross browser tests in parallel on 2000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure."
+description: "Run Selenified cross browser tests in parallel on 3,000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure."
 keywords:
   - selenified integration
   - selenified
@@ -30,7 +30,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@id": "https://www.testmuai.com/support/docs/selenified-integration-with-testmu/"
     },
     "headline": "How to integrate selenified with TestMu AI",
-    "description": "Run Selenified cross browser tests in parallel on 2000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure.",
+    "description": "Run Selenified cross browser tests in parallel on 3,000+ real browsers on TestMu AI Selenium Grid, with no in-house test infrastructure to configure.",
     "url": "https://www.testmuai.com/support/docs/selenified-integration-with-testmu/",
     "image": {
       "@type": "ImageObject",
@@ -153,6 +153,8 @@ By default, your Selenified tests would be executed over a standalone server. To
 -Dhub=https://$LT_USERNAME:$LT_ACCESS_KEY@hub.lambdatest.com
 ```
 
+In Windows CMD, use `%LT_USERNAME%` and `%LT_ACCESS_KEY%`.
+
 >**Note:** If required, you can also declare extra parameters such as a particular port or IP.
 
 ### Authentication Credentials
@@ -167,6 +169,8 @@ You can also run your Selenified test automation scripts on <BrandName /> Seleni
 ```
 -Dhub=https://$LT_USERNAME:$LT_ACCESS_KEY@hub.lambdatest.com
 ```
+
+In Windows CMD, use `%LT_USERNAME%` and `%LT_ACCESS_KEY%`.
 
 That is all you need to tweak to run your Selenified tests on <BrandName /> Selenium Grid. In case you have any questions, feel free to share them with us in the comments or wave them to our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>**24/7 in-app customer chat support**</span>. You could also email us through [support@testmuai.com][3]. Happy testing! 🙂
 

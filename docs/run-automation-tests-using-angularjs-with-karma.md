@@ -97,28 +97,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure Your Test Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "customLaunchers: {\n        chrome: {\n             base: 'WebDriver',\n             config: webdriverConfig,\n             browserName: 'chrome',\n             platform: 'windows 10',\n             version: '71.0',\n             name: 'Karma With Heartbeat',\n             tunnel: true, // In case karma is running on local machine\n             video: true, // capture video for your test\n             user: process.env.LT_USERNAME,\n             accessKey: process.env.LT_ACCESS_KEY,\n             pseudoActivityInterval: 15000 // 15000 ms heartbeat to avoid timeouts\n        }\n    }"
+        "text": "customLaunchers: {\n  chrome: {\n    base: 'WebDriver',\n    config: { hostname: 'hub.lambdatest.com', port: 80 },\n    browserName: 'chrome',\n    platform: 'Windows 11',\n    version: 'latest',\n    build: 'Angular Karma Sample',\n    name: 'Angular Karma Sample',\n    tunnel: true,\n    tunnelName,\n    video: true, // capture video for your test\n    user,\n    accessKey: key,\n    pseudoActivityInterval: 15000 // heartbeat so the session is not closed as idle\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 4: Run the Test",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "karma start karma.conf.js"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Or run the test using",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "npm test"
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Step 4: Run the Test",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "ng test"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -152,14 +138,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set Your Credentials",
-          "text": "Set your TestMu AI username and access key as environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "Set your TestMu AI username and access key as environment variables. {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/angularjs-with-karma-running-angular-tests-on-testmu-selenium-grid/#step-2-set-your-credentials"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure Your Test Capabilities",
-          "text": "Update the capabilities in the karma.conf.js file to define the browser and platform settings. Generate capabilities for your test requirements with the Capabilities Generator.",
+          "text": "Set the browser and platform in customLaunchers in src/karma.conf.js.",
           "url": "https://www.testmuai.com/support/docs/angularjs-with-karma-running-angular-tests-on-testmu-selenium-grid/#step-3-configure-your-test-capabilities"
         },
         {
@@ -202,7 +188,7 @@ All the code used in this guide is available in the sample repository.
 Complete these steps before running AngularJS tests with Karma on TestMu AI.
 
 1. Create a [TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) and get your username and access key from the dashboard.
-2. Install [Node.js](https://nodejs.org/en/) 20.19 or later. Angular CLI and Karma come with `npm install`, so you need no global installs.
+2. Install [Node.js](https://nodejs.org/en/) 20.19+ (20.x), 22.12+ (22.x) or 24 or later. Angular CLI and Karma come with `npm install`, so you need no global installs.
 
 ## Step 1: Clone the Sample Project
 ---
@@ -258,7 +244,7 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
 ## Step 3: Configure Your Test Capabilities
 ---
-Set the browser and platform in `customLaunchers` in `src/karma.conf.js`:
+Set the browser and platform in `customLaunchers` in `src/karma.conf.js`. `user`, `key` and `tunnelName` are defined earlier in the same file.
 
 <VerifiedTag value="Verified" />
 

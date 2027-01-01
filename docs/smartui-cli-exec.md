@@ -409,7 +409,7 @@ export SMARTUI_SERVER_ADDRESS='http://localhost:49152'
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set SMARTUI_SERVER_ADDRESS='http://localhost:49152'
+set SMARTUI_SERVER_ADDRESS=http://localhost:49152
 ```
 
 </TabItem>

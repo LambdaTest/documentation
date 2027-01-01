@@ -97,7 +97,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For this, make a YAML configuration file as see shown below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "kind: pipeline\nname: Build\n\ntrigger:\n  event:\n  - push\n\nsteps: \n- name: Tunnel\n  image: lambdatest/tunnel\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - ls\n  - apt-get update\\n  - apt-get upgrade -y && \\\n  - apt-get install -y wget unzip\n  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip && \\ \n  - unzip LT_Linux.zip && \\\n  - rm LT_Linux.zip && \\\n  - chmod +x /LT\n  - ls\n  - /LT -user $USERNAME -key $PASSWORD &\n  \n- name: Test\n  image: node\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - export LT_USERNAME=$USERNAME\n  - export LT_ACCESS_KEY=$PASSWORD\n  - npm install"
+        "text": "kind: pipeline\ntype: docker\nname: Build\n\ntrigger:\n  event:\n  - push\n\nsteps: \n- name: Tunnel\n  image: lambdatest/tunnel\n  detach: true\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - /LT --user $USERNAME --key $PASSWORD\n  \n- name: SampleTest\n  image: node\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - export LT_USERNAME=$USERNAME\n  - export LT_ACCESS_KEY=$PASSWORD\n  - npm install"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,7 +118,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "- name: Tunnel\n  image: lambdatest/tunnel\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - ls\n  - apt-get update\\n  - apt-get upgrade -y && \\\n  - apt-get install -y wget unzip\n  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip && \\ \n  - unzip LT_Linux.zip && \\\n  - rm LT_Linux.zip && \\\n  - chmod +x /LT\n  - ls\n  - /LT -user $USERNAME -key $PASSWORD &"
+        "text": "- name: Tunnel\n  image: lambdatest/tunnel\n  detach: true\n  environment:\n    PASSWORD:\n      from_secret: LT_ACCESS_KEY\n    USERNAME:\n      from_secret: LT_USERNAME\n  commands:\n  - /LT --user $USERNAME --key $PASSWORD"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -146,7 +146,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Parallel Testing",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "npm test"
+        "text": "npm run parallel"
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -264,15 +264,6 @@ steps:
     USERNAME:
       from_secret: LT_USERNAME
   commands:
-  - ls
-  - apt-get update
-  - apt-get upgrade -y
-  - apt-get install -y wget unzip
-  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip
-  - unzip LT_Linux.zip -d /
-  - rm LT_Linux.zip
-  - chmod +x /LT
-  - ls
   - /LT --user $USERNAME --key $PASSWORD
   
 - name: SampleTest
@@ -330,19 +321,10 @@ Here the pipeline will be triggered when the event will be a push event received
     USERNAME:
       from_secret: LT_USERNAME
   commands:
-  - ls
-  - apt-get update
-  - apt-get upgrade -y
-  - apt-get install -y wget unzip
-  - wget https://downloads.lambdatest.com/tunnel/alpha/linux/64bit/LT_Linux.zip
-  - unzip LT_Linux.zip -d /
-  - rm LT_Linux.zip
-  - chmod +x /LT
-  - ls
   - /LT --user $USERNAME --key $PASSWORD
 ```
 
-Here we are giving a name to our step, i.e. "Tunnel". Image is used for builder containers and commands are the steps to be executed to download and start the <BrandName /> Tunnel. `detach: true` keeps this step running in the background while the next steps run. Here the LT_ACCESS_KEY and LT_USERNAME are fetched from Secrets.
+Here we are giving a name to our step, i.e. "Tunnel". Image is used for builder containers and the command starts the <BrandName /> Tunnel, which is already included in the image. `detach: true` keeps this step running in the background while the next steps run. Here the LT_ACCESS_KEY and LT_USERNAME are fetched from Secrets.
 
 **Step II:**
 

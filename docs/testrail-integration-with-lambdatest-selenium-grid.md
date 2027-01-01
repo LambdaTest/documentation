@@ -106,7 +106,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Then call it\u2019s method as below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "trh.updateResultToTestRail(executionstatus, run_id, testcase_id);"
+        "text": "trh.updateResultToTestRail(executionstatus, testcase_id, run_id);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -197,7 +197,7 @@ TestRailHandler trh = new TestRailHandler(testrailusername,testrailpassword, tes
 <VerifiedTag value="Verified" />
 
 ```
-trh.updateResultToTestRail(executionstatus, run_id, testcase_id);
+trh.updateResultToTestRail(executionstatus, testcase_id, run_id);
 ```
 
 **Step 4:**  In above arguments execution status is numeric number that denotes pass, fail statuses defined in TestRail. Example: Pass -> 1, Fail -> 5 etc. To post results with these status IDs yourself, see our [TestRail API guide](https://www.testmuai.com/blog/testrail-api/).

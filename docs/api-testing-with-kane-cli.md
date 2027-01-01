@@ -300,7 +300,7 @@ Real-world workflows often span several dependent API calls, for example logging
 <source src="https://assets.testmuai.com/resources/videos/kane-cli/use-cases/multi-step-api-transaction.mp4" type="video/mp4" />
 </video>
 
-1. Run `kane-cli run "Open [your site], then send a POST request to /api/shop/login with a JSON body of {"email":"...","password":"..."}"`.
+1. Run `kane-cli run "Open [your site], then send a POST request to /api/shop/login with a JSON body of {\"email\":\"...\",\"password\":\"...\"}"`.
 2. Assert the login succeeded and capture the token, for example `confirm the response status is 200 and the token is non-empty`.
 3. Chain a cart request using that token, for example `then send a POST request to /api/shop/cart with an Authorization header of 'Bearer ' plus that token and a JSON body listing the product id and quantity`.
 4. Assert the cart total, for example `confirm the response status is 201 and the lineTotal is 159.98`.

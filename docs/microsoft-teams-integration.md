@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-Connect Microsoft Teams to <BrandName /> to post a bug, with its screenshot, to a Teams channel from a test session. You need a webhook URL for that channel.
+Connect Microsoft Teams to <BrandName /> to get a notification in a Teams channel when you log a bug from a test session. You need a workflow webhook URL for that channel, and a connected bug tracker or project management tool.
 
 The Microsoft Teams integration with <BrandName /> enables seamless collaboration and real-time updates on your test automation workflows. With this integration, you can:
 - Receive instant notifications on test status and results directly in your Microsoft Teams channels.

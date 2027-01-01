@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "hasPart": [
       {
         "@type": "SoftwareSourceCode",
-        "name": "In order to perform your karma tests with TestMu AI, you would need the below things to be already set up",
+        "name": "In order to perform your Selenium tests with TestMu AI, you would need the below things to be already set up",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
         "text": "$ brew install node"

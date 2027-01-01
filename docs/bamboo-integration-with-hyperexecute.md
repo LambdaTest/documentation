@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "@context": "https://schema.org",
       "@type": "HowTo",
       "name": "How To Integrate Bamboo CI Pipeline with HyperExecute",
-      "description": "*** To integrate CircleCI Pipeline with HyperExecute, follow the below steps: You can refer to different supported versions from here as per your requirements. Below are the mentioned softwares used for this documentation: Java 11 DataBase - PostgreSQL 14.9 Operating System - Linux Ubuntu 22.04 LTS",
+      "description": "*** To integrate Bamboo with HyperExecute, follow the below steps: You can refer to different supported versions from here as per your requirements. Below are the mentioned softwares used for this documentation: Java 11 DataBase - PostgreSQL 14.9 Operating System - Linux Ubuntu 22.04 LTS",
       "step": [
         {
           "@type": "HowToStep",

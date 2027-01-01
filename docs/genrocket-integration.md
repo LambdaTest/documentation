@@ -218,7 +218,7 @@ mkdir /home/ltuser/.genrocket
 cp ******Profile.grp /home/ltuser/.genrocket
 ```
 
-* Once done, the [pre section](/support/docs/deep-dive-into-hyperexecute-yaml/#predirectives) inside the HyperExecute YAML will look like as shown below (already present inside the sample project).
+* Once done, the [pre section](/support/docs/deep-dive-into-hyperexecute-yaml/#pre) inside the HyperExecute YAML will look like as shown below (already present inside the sample project).
 
 <img loading="lazy" src={require('../assets/images/genrocket-integration/gen-eight.webp').default} alt="Integrating <BrandName /> With genrocket" width="1366" height="625" className="doc_img"/>
 

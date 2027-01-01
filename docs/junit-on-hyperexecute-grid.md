@@ -153,7 +153,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands and other necessary YAML Parameters",
           "url": "https://www.testmuai.com/support/docs/junit-on-hyperexecute-grid/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -174,7 +174,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 6,
           "name": "Step 6: Download Artifacts and Reports",
-          "text": "HyperExecute also facilitates the provision to download the Artifacts and Reports on your local machine. Click on the corresponding button to download your generated artifacts and reports.",
+          "text": "HyperExecute also facilitates the provision to download the Artifacts on your local machine. Click on the corresponding button to download your generated artifacts.",
           "url": "https://www.testmuai.com/support/docs/junit-on-hyperexecute-grid/#step-6-download-artifacts-and-reports"
         }
       ]
@@ -308,7 +308,6 @@ In this sample YAML file, we have mentioned:
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
-- **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
 
 <VerifiedTag value="Verified" />
@@ -406,7 +405,7 @@ Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=ht
 
 ### Step 6: Download Artifacts and Reports
 
-HyperExecute also facilitates the provision to download the [Artifacts](/support/docs/hyperexecute-artifacts/) and [Reports](/support/docs/hyperexecute-reports/) on your local machine. Click on the corresponding button to download your generated artifacts and reports.
+HyperExecute also lets you download the [Artifacts](/support/docs/hyperexecute-artifacts/) on your local machine.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/junit/artefact_report.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 

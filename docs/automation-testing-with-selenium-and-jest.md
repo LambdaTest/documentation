@@ -162,7 +162,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "After running the test, view your results on the TestMu AI Automation Dashboard. The dashboard provides: Video recordings of each test session Screenshots captured at each step Console logs from the browser Network logs for debugging Detailed command logs",
+          "text": "After running the test, view your results on the TestMu AI Automation Dashboard. The dashboard provides: Video recordings of each test session Screenshots of each command, if you set the visual capability to true Console logs from the browser, if you set the console capability to true Network logs for debugging, if you set the network capability to true Detailed command logs",
           "url": "https://www.testmuai.com/support/docs/automation-testing-with-selenium-and-jest/#step-5-view-your-results"
         }
       ]

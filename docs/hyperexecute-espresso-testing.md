@@ -178,7 +178,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Configure YAML in your Test Suite",
-          "text": "Enter your ` and ` in the YAML file that you have fetched in the above step. You can use either the appId and testSuiteAppId or provide the path of the application using appPath and testSuitePath. Both examples are given below. The uploadArtefact flag is currently not available for Espresso framework tests. To run adb commands in the pre and post-steps, include the following two flags in your YAML file: To execute it, you must have purchased an equivalent number of parallels for both HyperExecute and Real Device.",
+          "text": "Enter your ` and ` in the YAML file that you have fetched in the above step. You can use either the appId and testSuiteAppId or provide the path of the application using appPath and testSuitePath. Both examples are given below. The uploadArtefact flag is currently not available for Espresso framework tests. To run adb commands in the pre and post-steps, include the following two flags in your YAML file. To run it, you must have purchased an equivalent number of parallels for both HyperExecute and Real Device.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-espresso-testing/#step-5-configure-yaml-in-your-test-suite"
         },
         {
@@ -414,7 +414,7 @@ framework:
           values:
             - com.lambdatest.proverbial
     # The strategy for this shard is based on "package". 
-    # This shard will run all tests that belong to the package com.lambdatest.proverbial.l.
+    # This shard will run all tests that belong to the package com.lambdatest.proverbial.
         - name: shard3
           strategy: skipClass
           values:
@@ -452,7 +452,7 @@ framework:
   name: "android/espresso"
   args:
     artifacts: true
-    ...//
+    # ... rest of your framework args
 ```
 
 To download these artifacts in your local machine, you can pass the `--download-artifacts` and `--download-report` flag with the CLI command to execute the tests as shown in the next step.
@@ -510,7 +510,7 @@ The system intelligently determines the distribution of tests across devices, em
 - **When Shards are not added :**
    - If you are using the `deviceSelectionStrategy: all`, then in that case the tests will be executed on all mentioned devices in `.yaml` based on the concurrency.  <br/>
 
-   - If you are using the `deviceSelectionStrategy: any`, then the tests are split into as many shards as your concurrency, and each shard runs on one device from the list. <br/>
+   - If you are using the `deviceSelectionStrategy: any`, then in that case all the specified tests will be executed on each device from the provided list, considering the concurrency setting. <br/>
 :::
 
 ## Conclusion

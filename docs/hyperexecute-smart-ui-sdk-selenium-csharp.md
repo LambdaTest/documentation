@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Configuring your Project",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### Adding SmartUI function to take screenshot\n\nYou can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below: \n  \n```java title=\"LTCloudTest.cs\"\nusing System;\nusing System.Threading.Tasks;\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\nusing LambdaTest.Selenium.Driver;\n\nnamespace LambdaTest.Selenium.TestProject\n{\n  public static class LocalTest{\n    public static async Task Run(){\n      using IWebDriver driver = new ChromeDriver();\n      try {   \n        Console.WriteLine(\"Driver started\");\n        driver.Navigate().GoToUrl(\"Required URL\");\n        // highlight-next-line\n        await SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\"); //utilize this function to take the dom snapshot of your test\n      }catch (Exception ex) {\n        Console.WriteLine(ex);\n      }finally {\n          driver.Quit();\n      }\n    }\n  }\n}"
+        "text": "\n### Adding SmartUI function to take screenshot\n\nYou can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below: \n  \n```csharp title=\"LTCloudTest.cs\"\nusing System;\nusing System.Threading.Tasks;\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\nusing LambdaTest.Selenium.Driver;\n\nnamespace LambdaTest.Selenium.TestProject\n{\n  public static class LocalTest{\n    public static async Task Run(){\n      using IWebDriver driver = new ChromeDriver();\n      try {   \n        Console.WriteLine(\"Driver started\");\n        driver.Navigate().GoToUrl(\"Required URL\");\n        // highlight-next-line\n        await SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\"); //utilize this function to take the dom snapshot of your test\n      }catch (Exception ex) {\n        Console.WriteLine(ex);\n      }finally {\n          driver.Quit();\n      }\n    }\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -129,14 +129,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Setup Your Test Suite",
-          "text": "You can use your own project to configure and test it. For demo purposes, we are using the sample repository. <!-- :::tip Sample repo Download or Clone the code sample for the Selenium - JavaScript framework from the TestMu AI GitHub repository to run the tests on the HyperExecute. Add the following dependencies in your .csproj file You can check the latest version of TestMu AI.Selenium.Driver and update the latest version accordingly. You can configure your project meta information from here, like build name, project name, defining the platform, browser, browser version, your credentials etc. You can incorporate SmartUI into your custom Selenium automation test (any platform) script by adding the smartuiSnapshot function in the required segment of selenium script of which we would like to take the screenshot, as shown below:",
+          "text": "You can use your own project to configure and test it. For demo purposes, we are using the sample repository. <!-- :::tip Sample repo Download or Clone the code sample for the Selenium C# project from the TestMu AI GitHub repository to run the tests on the HyperExecute. Add the following dependencies in your .csproj file You can check the latest version of LambdaTest.Selenium.Driver and update the latest version accordingly. You can configure your project meta information from here, like build name, project name, defining the platform, browser, browser version, your credentials etc. You can incorporate SmartUI into your custom Selenium automation test (any platform) script by adding the smartuiSnapshot function in the required segment of selenium script of which we would like to take the screenshot, as shown below:",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-selenium-csharp/#step-2-setup-your-test-suite"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Setup the CLI in your Test Suite",
-          "text": "After cloning / downloading the sample repo, you need to setup the CLI and the environment variables. The CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute. You can download the CLI for your desired platform from the below mentioned links: Now, you need to export your environment variables LTUSERNAME and LTACCESSKEY* that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "After cloning / downloading the sample repo, you need to setup the CLI and the environment variables. The CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute. You can download the CLI for your desired platform from the below mentioned links: Now, you need to export your environment variables LTUSERNAME and LTACCESSKEY* that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-selenium-csharp/#step-3-setup-the-cli-in-your-test-suite"
         },
         {
@@ -165,7 +165,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-Use these steps to run Selenium C# tests on HyperExecute with SmartUI SDK snapshots: get the sample project, add your SmartUI project token, configure the YAML file, and run the job.
+Use these steps to run Selenium C# tests on HyperExecute with SmartUI SDK snapshots: add the SDK to your project, add your SmartUI project token, configure the YAML file, and run the job.
 
 ## Prerequisites
 

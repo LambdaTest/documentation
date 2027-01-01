@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "C#",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "ltOptions.Add(\"visual\", true);\nltOptions.Add(\"smartUI.project\", \"Your_Project_Name\");\nltOptions.Add(\"smartUI.smartIgnore\", true);\nbrowserOptions.AddAdditionalOption(\"LT:Options\", ltOptions);"
+        "text": "var browserOptions = new ChromeOptions();\nvar ltOptions = new Dictionary<string, object>();\nltOptions.Add(\"visual\", true);\nltOptions.Add(\"smartUI.project\", \"Your_Project_Name\");\nltOptions.Add(\"smartUI.smartIgnore\", true);\nbrowserOptions.AddAdditionalOption(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -242,6 +242,8 @@ options.set_capability("LT:Options", lt_options)
 <TabItem value="csharp" label="C#">
 
 ```csharp
+var browserOptions = new ChromeOptions();
+var ltOptions = new Dictionary<string, object>();
 ltOptions.Add("visual", true);
 ltOptions.Add("smartUI.project", "Your_Project_Name");
 ltOptions.Add("smartUI.smartIgnore", true);

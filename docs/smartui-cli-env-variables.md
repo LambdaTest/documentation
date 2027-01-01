@@ -161,7 +161,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "4. Setting the current branch",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set CURRENT_BRANCH=\"Required branch\""
+        "text": "set CURRENT_BRANCH=Required branch"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -182,7 +182,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "HTTP_PROXY:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set HTTP_PROXY=http://<username>:<password>@<domain.com>:<port>"
+        "text": "set \"HTTP_PROXY=http://<username>:<password>@<domain.com>:<port>\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -203,7 +203,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "HTTPS_PROXY:",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set HTTPS_PROXY=https://<username>:<password>@<domain.com>:<port>"
+        "text": "set \"HTTPS_PROXY=https://<username>:<password>@<domain.com>:<port>\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -401,7 +401,7 @@ export CURRENT_BRANCH="Required branch"
 <TabItem value="Windows-3" label='Windows - CMD'>
 
 ```bash
-set CURRENT_BRANCH="Required branch"
+set CURRENT_BRANCH=Required branch
 ```
 
 </TabItem>
@@ -433,7 +433,7 @@ export HTTP_PROXY="http://<username>:<password>@<domain.com>:<port>/"
 <TabItem value="Windows-4" label='Windows - CMD'>
 
 ```bash
-set HTTP_PROXY=http://<username>:<password>@<domain.com>:<port>
+set "HTTP_PROXY=http://<username>:<password>@<domain.com>:<port>"
 ```
 
 </TabItem>
@@ -461,7 +461,7 @@ export HTTPS_PROXY="https://<username>:<password>@<domain.com>:<port>"
 <TabItem value='Windows-5' label='Windows - CMD'>
 
 ```bash
-set HTTPS_PROXY=https://<username>:<password>@<domain.com>:<port>
+set "HTTPS_PROXY=https://<username>:<password>@<domain.com>:<port>"
 ```
 
 </TabItem>

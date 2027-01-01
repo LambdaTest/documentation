@@ -112,7 +112,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "highlight-end (C#)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value=\"ruby\" label=\"Ruby\">\n\n```ruby title=\"Pass thresholds as a hash to smartui_snapshot\"\n# Screenshot using build/project-level thresholds (no override)\nsmartui_snapshot(driver, \"Homepage\")\n\n# Screenshot with a custom threshold for a dynamic page\n# highlight-start\nsmartui_snapshot(driver, \"Live Dashboard\", {\n  approvalThreshold: 5,\n  rejectionThreshold: 10\n})\n# highlight-end"
+        "text": "\n</TabItem>\n<TabItem value=\"ruby\" label=\"Ruby\">\n\n```ruby title=\"Pass thresholds as a hash to smartui_snapshot\"\n# Screenshot using build/project-level thresholds (no override)\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Homepage\")\n\n# Screenshot with a custom threshold for a dynamic page\n# highlight-start\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Live Dashboard\", {\n  approvalThreshold: 5,\n  rejectionThreshold: 10\n})\n# highlight-end"
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -315,7 +315,7 @@ await smartuiSnapshot(driver, "Live Dashboard", {
 
 ```java title="Pass thresholds as a Map to smartuiSnapshot"
 // Screenshot using build/project-level thresholds (no override)
-await SmartUISnapshot.CaptureSnapshot(driver, "Homepage");
+SmartUISnapshot.smartuiSnapshot(driver, "Homepage");
 
 // Screenshot with a custom threshold for a dynamic page
 // highlight-start
@@ -358,7 +358,7 @@ var options = new Dictionary<string, object>
     { "approvalThreshold", 5 },
     { "rejectionThreshold", 10 }
 };
-SmartUISnapshot.smartuiSnapshot(driver, "Live Dashboard", options);
+await SmartUISnapshot.CaptureSnapshot(driver, "Live Dashboard", options);
 // highlight-end
 ```
 
@@ -371,7 +371,7 @@ Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Homepage")
 
 # Screenshot with a custom threshold for a dynamic page
 # highlight-start
-smartui_snapshot(driver, "Live Dashboard", {
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Live Dashboard", {
   approvalThreshold: 5,
   rejectionThreshold: 10
 })

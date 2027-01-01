@@ -108,7 +108,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "export PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -122,7 +122,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -150,42 +150,42 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Handling Dynamic Data in SmartUI SDK ****",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='IgoreClass' label='Ignore Class'>\n\n```js title=\"This is a sample for your configuration for Puppeteer to ignore by Class\"\nlet options = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n<TabItem value='IgoreClass' label='Ignore Class'>\n\n```js title=\"This is a sample for your configuration for Puppeteer to ignore by Class\"\nlet options = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 10",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='IgnoreSelector' label='Ignore CSS Selector'>\n\n```js title=\"This is a sample for your configuration for Puppeteer to ignore by CSS Selector\"\nlet options = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n\n<TabItem value='IgnoreSelector' label='Ignore CSS Selector'>\n\n```js title=\"This is a sample for your configuration for Puppeteer to ignore by CSS Selector\"\nlet options = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 11",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='SelectClass' label='Select Class'>\n\n```js title=\"This is a sample for your configuration for Puppeteer to select by Class\"\nlet options = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n<TabItem value='SelectClass' label='Select Class'>\n\n```js title=\"This is a sample for your configuration for Puppeteer to select by Class\"\nlet options = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 12",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='SelectSelector' label='Select CSS Selector'>\n\n```js title=\"This is a sample for your webhook configuration for Puppeteer to select by CSS Selector\"\nlet options = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n\n<TabItem value='SelectSelector' label='Select CSS Selector'>\n\n```js title=\"This is a sample for your webhook configuration for Puppeteer to select by CSS Selector\"\nlet options = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await page.goto('Required URL');\n        await smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For capturing the screenshot of a specific element",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='ElementClass' label='Capture Element by Class'>\n\n```js title=\"This is a sample for your configuration for Puppeteer to capture an element by Class\"\nlet options = {\n      element: {\n          class: 'Required Class',\n      }\n  };\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n<TabItem value='ElementClass' label='Capture Element by Class'>\n\n```js title=\"This is a sample for your configuration for Puppeteer to capture an element by Class\"\nlet options = {\n      element: {\n          class: 'Required Class',\n      }\n  };\n        await page.goto('Required URL');\n        await smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 14",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='ElementSelector' label='Capture Element by Selector'>\n\n```js title=\"This is a sample for your webhook configuration for Puppeteer to capture an element by CSS Selector\"\nlet options = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  };\n        await page.goto('Required URL');\n        await smartuiSnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n\n<TabItem value='ElementSelector' label='Capture Element by Selector'>\n\n```js title=\"This is a sample for your webhook configuration for Puppeteer to capture an element by CSS Selector\"\nlet options = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  };\n        await page.goto('Required URL');\n        await smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -220,7 +220,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Add explicit waits before screenshots",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "   await page.goto('https://example.com');\n   await page.waitForSelector('#content', { visible: true });\n   await page.waitForLoadState('networkidle');"
+        "text": "   await page.goto('https://example.com');\n   await page.waitForSelector('#content', { visible: true });\n   await page.waitForNetworkIdle();"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -467,6 +467,9 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -664,7 +667,7 @@ You can capture screenshots of targeted elements by leveraging various locator m
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='ElementID' label='Capture Element by ID' default>
 
-```js title="This is a sample for your configuration for Puppeteer to capture an element by" ID."
+```js title="This is a sample for your configuration for Puppeteer to capture an element by ID"
 let options = {
       element: {
           id: 'Required ID',
@@ -806,7 +809,7 @@ await smartuiSnapshot(page, "ProductPage-MainContent");
 ```javascript
 await page.goto('https://example.com');
 await page.waitForSelector('#main-content', { visible: true });
-await page.waitForLoadState('networkidle');
+await page.waitForNetworkIdle();
 await smartuiSnapshot(page, "Page Loaded");
 ```
 
@@ -913,7 +916,7 @@ await smartuiSnapshot(page, "Page Loaded");
    ```javascript
    await page.goto('https://example.com');
    await page.waitForSelector('#content', { visible: true });
-   await page.waitForLoadState('networkidle');
+   await page.waitForNetworkIdle();
    ```
 
 2. Enable JavaScript in configuration:
@@ -923,7 +926,7 @@ await smartuiSnapshot(page, "Page Loaded");
    }
    ```
 
-The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 3. Increase `waitForTimeout` in configuration
 
 4. Verify viewport size matches expected dimensions

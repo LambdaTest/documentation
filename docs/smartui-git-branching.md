@@ -93,14 +93,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Go to your current StoryBook repository and run the following command",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "git init --y"
+        "text": "git init"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Now, make your changes in your .stories files and then commit the changes to your Git",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "git commit -m \"Your commit message\""
+        "text": "git add .\ngit commit -m \"Your commit message\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -121,14 +121,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "And, if you have created a project and set your Baseline branch name to master then executed the following commands",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# Your current branch name\n$ git branch\n* <Your Current Active branch>\n  <--Other branches-->\n\n// Adds a new commit to your current active branch\n$ git commit -m \"Your commit message\"\n\n// Executing the SmartUI StoryBook tests\n$ smartui storybook <Your localhost URL or Static Build folder path> --config .smartui.json"
+        "text": "# Your current branch name\n$ git branch\n* <Your Current Active branch>\n  <--Other branches-->\n\n# Adds a new commit to your current active branch\n$ git commit -am \"Your commit message\"\n\n# Executing the SmartUI StoryBook tests\n$ smartui storybook <Your localhost URL or Static Build folder path> --config .smartui.json"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Here is an example of the above workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "$ git branch\n* master\n\n$ git commit -m \"Second Build Changes\"\n\n$ smartui storybook http://localhost:6006 --config .smartui.json"
+        "text": "$ git branch\n* master\n\n$ git commit -am \"Second Build Changes\"\n\n$ smartui storybook http://localhost:6006 --config .smartui.json"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -324,10 +324,10 @@ $ git branch
 * <Your Current Active branch>
   <--Other branches-->
 
-// Adds a new commit to your current active branch
+# Adds a new commit to your current active branch
 $ git commit -am "Your commit message"
 
-// Executing the SmartUI StoryBook tests
+# Executing the SmartUI StoryBook tests
 $ smartui storybook <Your localhost URL or Static Build folder path> --config .smartui.json
 ```
 

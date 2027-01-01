@@ -240,7 +240,7 @@ Below is the screenshot of the above-executed parallel tests.
 
 * * *
 
-To run local tests on <BrandName /> cloud, you will need to make minor tweaks in `cloudbuild.yml` file.
+To run local tests on <BrandName /> cloud, you will need to make minor tweaks in `cloudbuild.yaml` file.
 
 <VerifiedTag value="Verified" />
 
@@ -265,6 +265,8 @@ steps:
 Add the below command to **args**.
 
 `mvn test -Dsuite=single.xml`
+
+In your test's `LT:Options`, set `tunnel` to `true` and `tunnelName` to `GCloud` so the session uses the tunnel.
 
 Below is the screenshot of the above-executed local tests. 
 

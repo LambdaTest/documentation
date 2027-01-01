@@ -92,7 +92,7 @@ Considering a move off PractiTest? See [PractiTest alternatives](https://www.tes
 <source src= {require('../assets/images/practitest-integration/1.mp4').default} type="video/mp4" />
 </video>
 
-**Step 4:** Now, fill in the form, including your PractiTest API Token to establish integration with <BrandName /> and click on install button.
+**Step 4:** Now, fill in the form, including your PractiTest API Token, to establish integration with <BrandName />, and click the **Install** button.
 
 :::tip How to Get your API Token
 

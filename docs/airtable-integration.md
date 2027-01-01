@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Airtable Integration
 
 :::note
-Airtable stopped accepting API keys on 1 February 2024 and moved to [personal access tokens](https://support.airtable.com/docs/creating-personal-access-tokens). The steps below show the older API key. If your account has no API key, ask [TestMu AI support](mailto:support@testmuai.com) which token to use.
+Airtable stopped accepting API keys on 1 February 2024 and moved to [personal access tokens](https://support.airtable.com/articles/9934989703-creating-personal-access-tokens), so the API key steps below are out of date. Ask [TestMu AI support](mailto:support@testmuai.com) how to connect with a token.
 :::
 
 * * *

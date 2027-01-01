@@ -388,7 +388,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-Find the setup you need for Java projects with TestNG or Cucumber on HyperExecute: the Java version, test discovery, tags, runner commands and projects with several Maven modules.
+Find the setup you need for Java (TestNG or Cucumber), Python and C# projects on HyperExecute: runtime versions, test discovery, tags, runner commands and multi-module projects.
 
 ## TestNG Use Cases
 
@@ -462,11 +462,7 @@ Example: Logical Tag Filtering
 
 ```yaml title="hyperexecute.yaml"
 testDiscovery:
-  command: .hyperexecute/snooper --targetOs=win \
-           --featureFilePaths=web/src/test/resources/features \
-           --frameWork=java \
-           --query="@UAT2Miniregression and not @FLNAUAT2" \
-  | awk '{gsub("web/", ""); print}'
+  command: .hyperexecute/snooper --targetOs=win --featureFilePaths=web/src/test/resources/features --frameWork=java --query="@UAT2Miniregression and not @FLNAUAT2" | awk '{gsub("web/", ""); print}'
   mode: static
   type: raw
 ```

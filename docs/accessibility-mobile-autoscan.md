@@ -94,8 +94,8 @@ Enable accessibility, turn AutoScan on, target WCAG 2.1 AA, and leave intelligen
 Map<String, Object> ltOptions = new HashMap<>();
 ltOptions.put("isRealMobile", true);
 //highlight-start
-caps.setCapability("accessibility", true);
-caps.setCapability("accessibility.autoScan", true);
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.autoScan", true);
 //highlight-end
 ltOptions.put("accessibility.wcagVersion", "wcag21aa");
 
@@ -172,9 +172,10 @@ To scan after **every** triggering command, including repeated actions on the sa
   <TabItem value="java" label="Java">
 
 ```java
-caps.setCapability("accessibility", true);
-caps.setCapability("accessibility.autoScan", true);
-caps.setCapability("accessibility.intelligentScan", false);
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.autoScan", true);
+ltOptions.put("accessibility.intelligentScan", false);
+caps.setCapability("LT:Options", ltOptions);
 ```
 
   </TabItem>

@@ -88,7 +88,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "To do so, open the configuration.properties file and add the below profile in it",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "Next you need to add the TestMu AI cloud as the executing platform. To do so, open the configuration.properties file and add the below profile in it:"
+        "text": "configuration.profiles=lambdatest/web,web/desktop/chrome"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -102,21 +102,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For demo purpose, we have recorded a test scenario, which includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "- Opening <a href=\"https://lambdatest.github.io/sample-todo-app/\" rel=\"noopener\" target=\"_blank\">LambdaTest ToDo App<\/a>\n- Check the first item in the list\n- Check the second item in the list\n- Add a new item in the list, with text \"Yey, Let's add it to list\"."
+        "text": "- Opening the LambdaTest ToDo App (https://lambdatest.github.io/sample-todo-app/)\n- Check the first item in the list\n- Check the second item in the list\n- Add a new item in the list, with text \"Yey, Let's add it to list\"."
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Running Tests From Your Vividus App On TestMu AI Platform",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "selenium.grid.capabilities.<capability>=<value>"
+        "text": "selenium.grid.capabilities.<capability>=<value>\nselenium.grid.capabilities.LT\\:Options.<capability>=<value>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For example, we have used the below desired capabilities for demo purpose",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "selenium.grid.capabilities.build=VividusDemo\nselenium.grid.capabilities.visual=true\nselenium.grid.capabilities.console=true\nselenium.grid.capabilities.network=true\nselenium.grid.capabilities.version=13.0\nselenium.grid.capabilities.platform=MacOS Big Sur"
+        "text": "selenium.grid.platform-name=macOS\nselenium.grid.platform-version=Big Sur\nselenium.grid.capabilities.browserVersion=latest\nselenium.grid.capabilities.LT\\:Options.build=VividusDemo\nselenium.grid.capabilities.LT\\:Options.visual=true\nselenium.grid.capabilities.LT\\:Options.console=true\nselenium.grid.capabilities.LT\\:Options.network=true"
       },
       {
         "@type": "SoftwareSourceCode",

@@ -87,7 +87,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "import unittest\nimport os\nfrom selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom selenium.webdriver.chrome.options import Options as ChromeOptions\n\nusername = os.getenv(\"LT_USERNAME\")  # Replace the username\naccess_key = os.getenv(\"LT_ACCESS_KEY\")  # Replace the access key\n\n\n# paste your capability options below\noptions = ChromeOptions()\noptions.browser_version = \"latest\"\noptions.platform_name = \"win10\"\nlt_options = {}\nlt_options[\"username\"] = username\nlt_options[\"accessKey\"] = access_key\nlt_options[\"video\"] = True\nlt_options[\"resolution\"] = \"1920x1080\"\nlt_options[\"network\"] = True\nlt_options[\"build\"] = \"test_build\"\nlt_options[\"project\"] = \"unit_testing\"\nlt_options[\"name\"] = \"basic_unit_selenium\"\nlt_options[\"w3c\"] = True\nlt_options[\"plugin\"] = \"python-python\"\noptions.set_capability(\"LT:Options\", lt_options)\n\nclass FirstSampleTest(unittest.TestCase):\n    driver = None\n\n    def setUp(self):\n        self.driver = webdriver.Remote(\n            command_executor=\"https://{}:{}@hub.lambdatest.com/wd/hub\".format(\n                username, access_key\n            ),\n            options=options,\n        )\n\n    # \"\"\" You can write the test cases here \"\"\"\n    def test_demo_site(self):\n        # try:\n        driver = self.driver\n        driver.implicitly_wait(10)\n        driver.set_page_load_timeout(30)\n        driver.set_window_size(1920, 1080)\n\n        # Url\n        print(\"Loading URL\")\n        driver.get(\n            \"https://lambdatest.github.io/sample-todo-app/\"\n        )\n\n        # Let's click on an element\n        driver.find_element(By.NAME, \"li1\").click()\n        location = driver.find_element(By.NAME, \"li2\")\n        location.click()\n        print(\"Clicked on the second element\")\n\n        # Let's add a checkbox\n        driver.find_element(By.ID, \"sampletodotext\").send_keys(\"LambdaTest\")\n        add_button = driver.find_element(By.ID, \"addbutton\")\n        add_button.click()\n        print(\"Added LambdaTest checkbox\")\n\n        # print the heading\n        search = driver.find_element(By.CSS_SELECTOR, \".container h2\")\n        assert search.is_displayed(), \"heading is not displayed\"\n        print(search.text)\n        search.click()\n        driver.implicitly_wait(3)\n\n        # Let's download the invoice\n        heading = driver.find_element(By.CSS_SELECTOR, \".container h2\")\n        if heading.is_displayed():\n            heading.click()\n            driver.execute_script(\"lambda-status=passed\")\n            print(\"Tests are run successfully!\")\n        else:\n            driver.execute_script(\"lambda-status=failed\")\n\n    # tearDown runs after each test case\n    def tearDown(self):\n        self.driver.quit()\n\n\nif __name__ == \"__main__\":\n    unittest.main()"
+        "text": "import unittest\nimport os\nfrom selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom selenium.webdriver.chrome.options import Options as ChromeOptions\n\nusername = os.getenv(\"LT_USERNAME\")  # Replace the username\naccess_key = os.getenv(\"LT_ACCESS_KEY\")  # Replace the access key\n\n\n# paste your capability options below\noptions = ChromeOptions()\noptions.browser_version = \"latest\"\noptions.platform_name = \"win10\"\nlt_options = {}\nlt_options[\"username\"] = username\nlt_options[\"accessKey\"] = access_key\nlt_options[\"video\"] = True\nlt_options[\"resolution\"] = \"1920x1080\"\nlt_options[\"network\"] = True\nlt_options[\"build\"] = \"test_build\"\nlt_options[\"project\"] = \"unit_testing\"\nlt_options[\"name\"] = \"basic_unit_selenium\"\nlt_options[\"w3c\"] = True\nlt_options[\"plugin\"] = \"python-python\"\noptions.set_capability(\"LT:Options\", lt_options)\n\nclass FirstSampleTest(unittest.TestCase):\n    driver = None\n\n    def setUp(self):\n        self.driver = webdriver.Remote(\n            command_executor=\"https://{}:{}@hub.lambdatest.com/wd/hub\".format(\n                username, access_key\n            ),\n            options=options,\n        )\n\n    # \"\"\" You can write the test cases here \"\"\"\n    def test_demo_site(self):\n        # try:\n        driver = self.driver\n        driver.implicitly_wait(10)\n        driver.set_page_load_timeout(30)\n        driver.set_window_size(1920, 1080)\n\n        # Url\n        print(\"Loading URL\")\n        driver.get(\n            \"https://www.testmuai.com/selenium-playground/todo-app/\"\n        )\n\n        # Let's click on an element\n        driver.find_element(By.NAME, \"li1\").click()\n        location = driver.find_element(By.NAME, \"li2\")\n        location.click()\n        print(\"Clicked on the second element\")\n\n        # Let's add a checkbox\n        driver.find_element(By.ID, \"sampletodotext\").send_keys(\"LambdaTest\")\n        add_button = driver.find_element(By.ID, \"addbutton\")\n        add_button.click()\n        print(\"Added LambdaTest checkbox\")\n\n        # print the heading\n        search = driver.find_element(By.XPATH, \"//h1[contains(@class,'font-bold')]\")\n        assert search.is_displayed(), \"heading is not displayed\"\n        print(search.text)\n        search.click()\n        driver.implicitly_wait(3)\n\n        # Let's download the invoice\n        heading = driver.find_element(By.XPATH, \"//h1[contains(@class,'font-bold')]\")\n        if heading.is_displayed():\n            heading.click()\n            driver.execute_script(\"lambda-status=passed\")\n            print(\"Tests are run successfully!\")\n        else:\n            driver.execute_script(\"lambda-status=failed\")\n\n    # tearDown runs after each test case\n    def tearDown(self):\n        self.driver.quit()\n\n\nif __name__ == \"__main__\":\n    unittest.main()"
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -123,7 +123,7 @@ Teams can quickly and easily build, test, and deploy their applications on any c
 
 **Step 3:** After the creation of pipeline, you must see the workflow YAML got generated, with your selected github repository.
 
-<img loading="lazy" src={require('../assets/images/codefresh-integration/workflow.png').default} alt="opt for Codeship Basic" width="798" height="415" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/codefresh-integration/workflow.png').default} alt="Generated workflow YAML in Codefresh" width="798" height="415" className="doc_img"/>
 
 **Step 4:** You will have option to choose your runtime image as per your requirements, or test scripts.
   - Choose your runtime image
@@ -170,11 +170,11 @@ steps:
 
 You can see the pipeline running.
 
-<img loading="lazy" src={require('../assets/images/codefresh-integration/pipeline_ruuning.png').default} alt="opt for Codeship Basic" width="798" height="415" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/codefresh-integration/pipeline_ruuning.png').default} alt="Codefresh pipeline running" width="798" height="415" className="doc_img"/>
 
 **Step 4:** Login to the <BrandName /> Dashboard, Navigate to Automation -> Web Automation. You can see your codefresh pipeline build has been executed on <BrandName />
 
-<img loading="lazy" src={require('../assets/images/codefresh-integration/lt_dash.png').default} alt="opt for Codeship Basic" width="798" height="415" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/codefresh-integration/lt_dash.png').default} alt="Codefresh build on the TestMu AI dashboard" width="798" height="415" className="doc_img"/>
 
 Similarly you can run test scripts based on any framework using this above described method.
 Here is the selenium test script for your reference.
@@ -204,7 +204,7 @@ lt_options["resolution"] = "1920x1080"
 lt_options["network"] = True
 lt_options["build"] = "test_build"
 lt_options["project"] = "unit_testing"
-lt_options["name"] = "basic_unit_selinium"
+lt_options["name"] = "basic_unit_selenium"
 lt_options["w3c"] = True
 lt_options["plugin"] = "python-python"
 options.set_capability("LT:Options", lt_options)
@@ -214,7 +214,7 @@ class FirstSampleTest(unittest.TestCase):
 
     def setUp(self):
         self.driver = webdriver.Remote(
-            command_executor="http://{}:{}@hub.lambdatest.com/wd/hub".format(
+            command_executor="https://{}:{}@hub.lambdatest.com/wd/hub".format(
                 username, access_key
             ),
             options=options,
@@ -231,10 +231,10 @@ class FirstSampleTest(unittest.TestCase):
         # Url
         print("Loading URL")
         driver.get(
-            "https://lambdatest.github.io/sample-todo-app/"
+            "https://www.testmuai.com/selenium-playground/todo-app/"
         )
 
-        # Let's click on a element
+        # Let's click on an element
         driver.find_element(By.NAME, "li1").click()
         location = driver.find_element(By.NAME, "li2")
         location.click()
@@ -247,14 +247,14 @@ class FirstSampleTest(unittest.TestCase):
         print("Added LambdaTest checkbox")
 
         # print the heading
-        search = driver.find_element(By.CSS_SELECTOR, ".container h2")
+        search = driver.find_element(By.XPATH, "//h1[contains(@class,'font-bold')]")
         assert search.is_displayed(), "heading is not displayed"
         print(search.text)
         search.click()
         driver.implicitly_wait(3)
 
         # Let's download the invoice
-        heading = driver.find_element(By.CSS_SELECTOR, ".container h2")
+        heading = driver.find_element(By.XPATH, "//h1[contains(@class,'font-bold')]")
         if heading.is_displayed():
             heading.click()
             driver.execute_script("lambda-status=passed")

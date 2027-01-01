@@ -87,13 +87,13 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-Espresso testing on TestMu AI supports a wide range of Android and iOS locales and language codes. Use the tables to find the correct code, then configure Appium's language capability to test how your app renders localized strings across regions.
+Espresso testing on TestMu AI supports a wide range of Android and iOS locales and language codes. Use the tables to find the correct code, then set the `language` and `locale` parameters in the Espresso build request to test how your app renders localized strings across regions.
 
 ## Android Locales and Language Codes
 
 To test localised strings in your android app, set the `language` parameter in the Espresso build request to one of these codes. 
 :::info
-Language to be passed in the capability - language:'fr' where fr is language code for french
+Pass the language in the request body, for example `"language": "fr"` for French.
 :::
 
 ### Android Language and Language Codes
@@ -143,7 +143,7 @@ Language to be passed in the capability - language:'fr' where fr is language cod
 Set the `locale` parameter in the Espresso build request to an appropriate country code to display or format data such as dates, times, decimal separators, and calendars in accordance with the specified country's regional conventions.
 
 :::info
-Locale to be passed in the capability - locale:'FR' where FR is the locale code for France
+Pass the locale in the request body, for example `"locale": "FR"` for France.
 :::
 
 | Locale                 | Locale Code                |
@@ -227,7 +227,7 @@ To test a localized version of your app on <BrandName />, use the `locale` param
 <VerifiedTag value="Verified" />
 
 ```bash
-curl --location --request POST 'https://mobile-api.lambdatest.com/espresso/v1/build' \
+curl --location --request POST 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' \
 --header 'Authorization: Basic <Enter_Basic_Auth>' \
 --header 'Content-Type: application/json' \
 --data-raw '{

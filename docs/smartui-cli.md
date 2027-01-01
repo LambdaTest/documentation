@@ -170,11 +170,11 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Example usage in a configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"name\": \"Example Page\",\n  \"url\": \"https://example.com/\",\n  \"waitForTimeout\": 3000,\n  \"execute\": {\n    \"afterNavigation\": \"document.querySelector('.announcement-bar')?.remove()\",\n    \"beforeSnapshot\": \"document.querySelector('.cookie-banner').click()\"\n  }\n}"
+        "text": "{\n  \"name\": \"Example Page\",\n  \"url\": \"https://example.com/\",\n  \"waitForTimeout\": 3000,\n  \"execute\": {\n    \"beforeSnapshot\": \"document.querySelector('.announcement-bar')?.remove(); document.querySelector('.cookie-banner')?.click()\"\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "If no filename is specified, results will be stored in results.json",
+        "name": "If no filename is specified, results are written to <build-id>.json",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "npx smartui capture urls.json --config .smartui.json --fetch-results"
@@ -231,7 +231,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Create URL file",
-          "text": "Once, the URLs file will be created, you will be seeing the sample pre-filled URLs in the urls.json file: The waitForTimeout is an optional configuration. If you are using any async components, you can add wait time for the page to load the DOM of your components. This can help avoid false-positive results for your tests. You can add the wait time in milliseconds, which might increase the execution time of your tests.",
+          "text": "Once the file is created, you see sample URLs in the urls.json file: The waitForTimeout is an optional configuration. If you are using any async components, you can add wait time for the page to load the DOM of your components. This can help avoid false-positive results for your tests. You can add the wait time in milliseconds, which might increase the execution time of your tests.",
           "url": "https://www.testmuai.com/support/docs/smartui-cli/#step-2-create-url-file"
         },
         {
@@ -252,7 +252,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Execute the Tests on SmartUI Cloud using CLI",
-          "text": "You can now execute tests for Visual Regression Testing using the following options:. You can also use the following options with the capture command: --scheduled - Specify schedule ID for scheduled test runs --userName - Override TestMu AI username --accessKey - Override TestMu AI access key --buildName - Specify a custom build name --fetch-results [filename] - Fetch and save results to JSON file Example with additional options:",
+          "text": "You can now execute tests for Visual Regression Testing using the following options: You can also use the following options with the capture command: --scheduled - Specify schedule ID for scheduled test runs --userName - Override TestMu AI username --accessKey - Override TestMu AI access key --buildName - Specify a custom build name --fetch-results [filename] - Fetch and save results to JSON file Example with additional options:",
           "url": "https://www.testmuai.com/support/docs/smartui-cli/#step-5-execute-the-tests-on-smartui-cloud-using-cli"
         }
       ]
@@ -514,7 +514,7 @@ document.querySelector('.my-button-example').click();
 
 The `execute` option accepts an object with the following keys:
 
-- **afterNavigation**: This function is called after the page navigates to the specified URL. It is useful for actions that need to occur once the page has loaded.
+- **afterNavigation**: Runs after the first page load. The CLI then reloads the page for each viewport, so page changes made here are not in the screenshot. Make those in `beforeSnapshot`.
 
 - **beforeSnapshot**: This function is called just before SmartUI captures a snapshot. It is ideal for final adjustments or interactions needed to prepare the page for capture.
 
@@ -528,13 +528,12 @@ Example usage in a configuration:
   "url": "https://example.com/",
   "waitForTimeout": 3000,
   "execute": {
-    "afterNavigation": "document.querySelector('.announcement-bar')?.remove()",
-    "beforeSnapshot": "document.querySelector('.cookie-banner').click()"
+    "beforeSnapshot": "document.querySelector('.announcement-bar')?.remove(); document.querySelector('.cookie-banner')?.click()"
   }
 }
 ```
 
-This example removes an announcement bar after navigation and clicks a cookie banner before taking a snapshot.
+This example removes an announcement bar and clicks a cookie banner before taking a snapshot.
 
 The code runs inside the page. You cannot use `await` at the top level, or the Playwright `page` object. To wait for content, use `waitForTimeout`.
 
@@ -578,7 +577,7 @@ npx smartui capture urls.json --config .smartui.json --buildName "Sample Build N
 
 ## Setup with Continuous Integration (CI)
 
-If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI CLI` execution add these steps to your `.yaml` file:
+If you are using the Continuous Integration (CI) pipeline for your application and want to integrate `SmartUI CLI` execution, add these steps to your `.yaml` file:
 
 <VerifiedTag value="Verified" />
 

@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "'use strict';\nconst puppeteer = require('puppeteer');\n\n(async () => {    \n    const capabilities = {\n        'browserName': 'Chrome',\n        'browserVersion': 'latest',\n        'LT:Options': {\n            'platform': 'Windows 10',\n            'build': 'puppeteer-build-1',\n            'name': 'My first Puppeteer test',\n            'resolution':'1366x768',\n            'user': process.env.LT_USERNAME || \"Your Username\",\n            'accessKey': process.env.LT_ACCESS_KEY || \"Your Access Key\",\n            'tunnel': true, // Routes the test through your tunnel\n            'tunnelName': 'your-tunnel-name' // The name you passed with --tunnelName\n        }\n    };\n\n    const browser = await puppeteer.connect({\n        browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`\n    });\n    const page = await browser.newPage();\n    await page.goto('http://localhost:3000'); // Your local URL\n    await browser.close();\n})();\n"
+        "text": "import puppeteer from 'puppeteer';\n\n(async () => {    \n    const capabilities = {\n        'browserName': 'Chrome',\n        'browserVersion': 'latest',\n        'LT:Options': {\n            'platform': 'Windows 10',\n            'build': 'puppeteer-build-1',\n            'name': 'My first Puppeteer test',\n            'resolution':'1366x768',\n            'user': process.env.LT_USERNAME || \"Your Username\",\n            'accessKey': process.env.LT_ACCESS_KEY || \"Your Access Key\",\n            'tunnel': true, // Routes the test through your tunnel\n            'tunnelName': 'your-tunnel-name' // The name you passed with --tunnelName\n        }\n    };\n\n    const browser = await puppeteer.connect({\n        browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(JSON.stringify(capabilities))}`\n    });\n    const page = await browser.newPage();\n    await page.goto('http://localhost:3000'); // Your local URL\n    await browser.close();\n})();\n"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -185,7 +185,7 @@ If multiple tunnels are running, you can add `tunnel` and `tunnelName` capabilit
 ```js
 'use strict';
 
-const puppeteer = require('puppeteer');
+import puppeteer from 'puppeteer';
 
 
 (async () => {    

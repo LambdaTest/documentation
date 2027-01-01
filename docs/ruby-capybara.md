@@ -164,7 +164,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set Your Credentials",
-          "text": "Configure your credentials to connect to the TestMu AI Selenium Grid. Set TestMu AI Username and Access Key in environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "Configure your credentials to connect to the TestMu AI Selenium Grid. Set TestMu AI Username and Access Key in environment variables. {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/ruby-with-capybara-running-automation-scripts-on-testmu-selenium-grid/#step-2-set-your-credentials"
         },
         {
@@ -185,7 +185,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Screenshots captured during execution Video recordings of the full test session",
+          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Screenshots of each command Video recordings of the full test session",
           "url": "https://www.testmuai.com/support/docs/ruby-with-capybara-running-automation-scripts-on-testmu-selenium-grid/#step-5-view-your-results"
         }
       ]
@@ -286,7 +286,7 @@ set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 ---
 Define browser, version, and OS settings for your test run.
 
-Open `config/single.config.yml` and set the browser, its version and the operating system. For parallel runs, edit `config/parallel.config.yml`. The other grid options, such as `video` and `visual`, are in the `lt_options` hash in `features/support/lambdatest.rb`.
+Open `config/single.config.yml` and set the browser, its version and the operating system. For parallel runs, edit `config/parallel.config.yml`, and name each browser with the `browserName` key. The sample file uses `browser`, which the code ignores, so it runs Chrome. The other grid options, such as `video` and `visual`, are in the `lt_options` hash in `features/support/lambdatest.rb`.
 
 <VerifiedTag value="Verified" />
 
@@ -331,7 +331,7 @@ Check the test output on the console and the TestMu AI dashboard.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to view your test results. The dashboard provides:
 
 - Text logs for each test step
-- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
+- Screenshots of each command, because the sample sets the `visual` capability to `true`
 - Video recordings of the full test session
 
 ## Run Capybara Tests Using Agent Skills

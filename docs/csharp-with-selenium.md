@@ -131,7 +131,7 @@ Complete these before running any framework below.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install the [.NET Core SDK](https://dotnet.microsoft.com/download) for the framework you use: the NUnit, xUnit and Reqnroll samples need version 8, and the MSTest sample needs 3.0. A later SDK can build them too, but the tests still need the runtime of the version named here.
+3. Install the [.NET SDK](https://dotnet.microsoft.com/download) for the framework you use: the NUnit sample needs version 8 or newer, the xUnit and Reqnroll samples target .NET 8, and the MSTest sample targets .NET Core 3.0.
 4. Install the [Selenium WebDriver C# bindings](https://www.selenium.dev/downloads/).
 
 ## Set Your Credentials
@@ -206,7 +206,7 @@ Each tab lists the framework-specific pieces. Clone the matching repo (it contai
 
 <TabItem value="nunit" label="NUnit" default>
 
-NUnit runs with `dotnet test` on Windows, macOS and Linux. It needs the [.NET SDK](https://dotnet.microsoft.com/download) 8.
+NUnit runs with `dotnet test` on Windows, macOS and Linux. It needs the [.NET SDK](https://dotnet.microsoft.com/download) 8 or newer.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/CSharp-NUnit-Selenium):
 
@@ -249,7 +249,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 <TabItem value="mstest" label="MSTest">
 
-MSTest requires .NET Core SDK 3.0.0 and runs via `dotnet test` or the Test Explorer.
+MSTest requires .NET Core SDK 3.0.0 and runs via `dotnet test` or the Test Explorer. Before you run it, change `||` to `??` in the sample's `src/test/LocalMSTest.cs`, because C# does not allow `||` between strings.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/MSTest-Selenium-Sample):
 
@@ -386,7 +386,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 
 <TabItem value="reqnroll" label="Reqnroll">
 
-Reqnroll is the actively-maintained, open-source successor to SpecFlow. It is a BDD framework for .NET: you write Gherkin feature files, and step definitions drive WebDriver. It needs the .NET SDK 8. Reqnroll itself comes with the sample as a NuGet package.
+Reqnroll is the actively-maintained, open-source successor to SpecFlow. It is a BDD framework for .NET: you write Gherkin feature files, and step definitions drive WebDriver. It needs the .NET SDK 8. Reqnroll itself comes with the sample as a NuGet package. Set the `EXEC_PLATFORM` environment variable to `cloud`, so the sample reports pass or fail to the dashboard.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/reqnroll-automation-sample):
 

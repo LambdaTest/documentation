@@ -48,7 +48,7 @@ import TabItem from '@theme/TabItem';
       "stagehand remote browser"
     ],
     "proficiencyLevel": "Intermediate",
-    "dependencies": "Node.js 20.19+ or 22.12+; npm install @browserbasehq/stagehand@3 zod @testmuai/browser-cloud; LT_USERNAME and LT_ACCESS_KEY set; an API key for the model Stagehand calls, such as OPENAI_API_KEY.",
+    "dependencies": "Node.js 22.12+; npm install @browserbasehq/stagehand@3 zod @testmuai/browser-cloud; LT_USERNAME and LT_ACCESS_KEY set; an API key for the model Stagehand calls, such as OPENAI_API_KEY.",
     "author": {
       "@type": "Organization",
       "@id": "https://www.testmuai.com/#organization",

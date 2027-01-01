@@ -95,7 +95,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "3. In the e2e.js file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n#### 4. In the `cypress.config.js` file\n\nAdd this code snippet in your `cypress.config.js` file.\n\n```javascript title=\"cypress.config.js\"\nconst { defineConfig } = require(\"cypress\");\nconst lambdatestAccessibility = require('lambdatest-cypress-cli/accessibility/plugin');\n\nmodule.exports = defineConfig({\n    ...//\n    e2e: {\n      setupNodeEvents(on, config) {\n        // implement node event listeners here\n        lambdatestAccessibility(on, config);\n        return config;\n      },\n    },\n    ...//\n});"
+        "text": "\n#### 4. In the `cypress.config.js` file\n\nAdd this code snippet in your `cypress.config.js` file.\n\n```javascript title=\"cypress.config.js\"\nconst { defineConfig } = require(\"cypress\");\nconst lambdatestAccessibility = require('lambdatest-cypress-cli/accessibility/plugin');\n\nmodule.exports = defineConfig({\n    // other settings\n    e2e: {\n      setupNodeEvents(on, config) {\n        // implement node event listeners here\n        lambdatestAccessibility(on, config);\n        return config;\n      },\n    },\n    // other settings\n});"
       },
       {
         "@type": "SoftwareSourceCode",

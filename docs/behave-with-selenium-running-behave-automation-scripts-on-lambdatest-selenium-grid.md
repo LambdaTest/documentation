@@ -155,14 +155,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set Your Credentials",
-          "text": "Configure your credentials to connect to the TestMu AI Selenium Grid. Set TestMu AI Username and Access Key in environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`}",
+          "text": "Configure your credentials to connect to the TestMu AI Selenium Grid. Set TestMu AI Username and Access Key in environment variables. {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/behave-with-selenium-running-behave-automation-scripts-on-testmu-selenium-grid/#step-2-set-your-credentials"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure Your Test Capabilities",
-          "text": "Define browser, version, and OS settings for your test run. In config/config.json, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object. Use the TestMu AI Capabilities Generator to auto-generate the capabilities class for your test requirements.",
+          "text": "Define browser, version, and OS settings for your test run. In config/config.json, set the browser version, the build name and the test name. The browser comes from the tag on each scenario in features/test.feature. The operating system for each browser is set in features/environment.py.",
           "url": "https://www.testmuai.com/support/docs/behave-with-selenium-running-behave-automation-scripts-on-testmu-selenium-grid/#step-3-configure-your-test-capabilities"
         },
       {
@@ -176,7 +176,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Screenshots captured during execution Video recordings of the full test session",
+          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Screenshots of each command, if the visual capability is on Video recordings of the full test session",
           "url": "https://www.testmuai.com/support/docs/behave-with-selenium-running-behave-automation-scripts-on-testmu-selenium-grid/#step-5-view-your-results"
         }
       ]
@@ -294,6 +294,8 @@ In `config/config.json`, set the browser version, the build name and the test na
 ]
 ```
 
+The sample ignores the `platform` and `browserName` keys.
+
 :::tip Capabilities Generator
 Use the TestMu AI [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to auto-generate the capabilities class for your test requirements.
 :::
@@ -315,7 +317,7 @@ Check the test output on the console and the TestMu AI dashboard.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to view your test results. The dashboard provides:
 
 - Text logs for each test step
-- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
+- Screenshots of each command, if you turn on the `visual` capability (it is off by default). The sample does not read it from `config/config.json`, so set it on `options` in `features/environment.py`
 - Video recordings of the full test session
 
 ## Run Behave Tests Using Agent Skills

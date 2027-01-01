@@ -87,7 +87,7 @@ Hearing "not selected" without knowing what option is being referred to is usele
 ## Remediation guidance
 
 - set `accessibilityLabel` on the checkbox element to describe the option
-- make the view that holds the checkbox and its label one element: set `isAccessibilityElement = true` on it and give it the label
+- make the view that holds the checkbox and its label one element: set `isAccessibilityElement = true` on it and give it the label, and expose the checked state through its `accessibilityValue` or traits
 - in SwiftUI, use `.accessibilityLabel("Option description")` on toggle or checkbox views
 - test with VoiceOver to confirm the full announcement includes both the label and the state
 

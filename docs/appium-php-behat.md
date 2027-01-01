@@ -118,14 +118,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\nEnsure to update the `APP_URL`, `username` and `accessKey` in the code scripts before running the tests. The capabilities object in the sample code are defined as:\n\n<Tabs className=\"docs__val\">\n<TabItem value=\"ios-config\" label=\"iOS\" default>\n\n```php title=\"iossingle.conf.yml\"\nuser: \"YOUR USERNAME HERE\"       #Add LambdaTest username here \nkey: \"YOUR ACCESS KEY HERE\"      #Add LambdaTest accessKey here\ncapabilities:\n        build: \"behat-appium-ios\"\n        name: \"single-behat-test\"\n        isRealMobile: true\n        app: \"lt://proverbial-ios\"    #Add app url here\n    environments:\n        -\n        deviceName: iPhone 11\n        platform: ios\n        platformVersion: 14"
+        "text": "\n### Step 5: Configure the Test Capabilities\n\nYou can update your custom capabilities in test scripts. In this sample project, we are passing platform name, platform version, device name and app url _(generated earlier)_ along with other capabilities like build name and test name via capabilities object.\n\nEnsure to update the `APP_URL`, `username` and `accessKey` in the code scripts before running the tests. The capabilities object in the sample code are defined as:\n\n<Tabs className=\"docs__val\">\n<TabItem value=\"ios-config\" label=\"iOS\" default>\n\n```php title=\"iossingle.conf.yml\"\nuser: \"YOUR USERNAME HERE\"       #Add LambdaTest username here \nkey: \"YOUR ACCESS KEY HERE\"      #Add LambdaTest accessKey here\ncapabilities:\n    build: \"behat-appium-ios\"\n    name: \"single-behat-test\"\n    isRealMobile: true\n    app: \"lt://proverbial-ios\"    #Add app url here\nenvironments:\n    -\n        deviceName: iPhone 11\n        platform: ios\n        platformVersion: 14\n"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "environments",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<\/Tabs>\n\n:::info\n\n- You must add the generated **APP_URL** to the `app` capability in the config file.\n- You must set **isRealMobile** capability to `false` in the config file to run on **Virtual Devices**\n- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).\n\n:::\n\n### Step 6: Execute and Monitor your Tests\n\n- Execute the following command to run your test on <BrandName /> platform:\n\n<Tabs className=\"docs__val\">\n\n<TabItem value=\"ios\" label=\"iOS\" default>\n\n```php\ncomposer iossingle   #for single tests\ncomposer iosparallel  #for parallel tests"
+        "text": "\n</TabItem>\n</Tabs>\n\n:::info\n\n- Put the generated **APP_URL** in the `app` capability.\n- To run on **Virtual Devices**, set the **isRealMobile** capability to `false`\n- You can generate capabilities for your test requirements with the help of our inbuilt [**Capabilities Generator tool**](https://www.testmuai.com/capabilities-generator/).For more details, please refer to our guide on [**Desired Capabilities in Appium**](/support/docs/desired-capabilities-in-appium/).\n\n:::\n\n### Step 6: Execute and Monitor your Tests\n\n- Execute the following command to run your test on <BrandName /> platform:\n\n<Tabs className=\"docs__val\">\n\n<TabItem value=\"ios\" label=\"iOS\" default>\n\n```php\ncomposer iossingle   #for single tests\ncomposer parallelios  #for parallel tests"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -359,8 +359,6 @@ An automation script for the sample application given above has been provided he
 
 require "vendor/autoload.php";
 
-use Facebook\WebDriver\WebDriverBy;
-
 class FeatureContext extends LambdaContext {
     /**
      * @Given I am on the proverbial home page
@@ -485,7 +483,7 @@ composer parallelios  #for parallel tests
 
 ```bash
 composer androidsingle   #for single tests
-composer androidparallel  #for parallel tests
+composer parallelandroid  #for parallel tests
 ```
 
 </TabItem>

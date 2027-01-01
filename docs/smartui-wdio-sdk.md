@@ -121,7 +121,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -149,42 +149,42 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Handling Dynamic Data in SmartUI SDK ****",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='IgoreClass' label='Ignore Class'>\n\n```js title=\"This is a sample for your configuration for JavaScript to ignore by Class\"\nlet options = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await browser.url('Required URL');\n        await smartuiSnapshot(driver, 'Screenshot Name', options);"
+        "text": "\n<\/TabItem>\n<TabItem value='IgoreClass' label='Ignore Class'>\n\n```js title=\"This is a sample for your configuration for JavaScript to ignore by Class\"\nlet options = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await browser.url('Required URL');\n        await smartuiSnapshot(browser, 'Screenshot Name', options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 10",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='IgnoreSelector' label='Ignore CSS Selector'>\n\n```js title=\"This is a sample for your configuration for JavaScript to ignore by CSS Selector\"\nlet options = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await browser.url('Required URL');\n        await smartuiSnapshot(driver, 'Screenshot Name', options);"
+        "text": "\n<\/TabItem>\n\n<TabItem value='IgnoreSelector' label='Ignore CSS Selector'>\n\n```js title=\"This is a sample for your configuration for JavaScript to ignore by CSS Selector\"\nlet options = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await browser.url('Required URL');\n        await smartuiSnapshot(browser, 'Screenshot Name', options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 11",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='SelectClass' label='Select Class'>\n\n```js title=\"This is a sample for your configuration for JavaScript to select by Class\"\nlet options = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await browser.url('Required URL');\n        await smartuiSnapshot(driver, 'Screenshot Name', options);"
+        "text": "\n<\/TabItem>\n<TabItem value='SelectClass' label='Select Class'>\n\n```js title=\"This is a sample for your configuration for JavaScript to select by Class\"\nlet options = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\n        await browser.url('Required URL');\n        await smartuiSnapshot(browser, 'Screenshot Name', options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 12",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='SelectSelector' label='Select CSS Selector'>\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to select by CSS Selector\"\nlet options = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await browser.url('Required URL');\n        await smartuiSnapshot(driver, 'Screenshot Name', options);"
+        "text": "\n<\/TabItem>\n\n<TabItem value='SelectSelector' label='Select CSS Selector'>\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to select by CSS Selector\"\nlet options = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\n        await browser.url('Required URL');\n        await smartuiSnapshot(browser, 'Screenshot Name', options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For capturing the screenshot of a specific element",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='ElementClass' label='Capture Element by Class'>\n\n```js title=\"This is a sample for your configuration for JavaScript to capture an element by Class\"\nlet options = {\n      element: {\n          class: 'Required Class',\n      }\n  };\n        await browser.url('Required URL');\n        await smartuiSnapshot(driver, 'Screenshot Name', options);"
+        "text": "\n<\/TabItem>\n<TabItem value='ElementClass' label='Capture Element by Class'>\n\n```js title=\"This is a sample for your configuration for JavaScript to capture an element by Class\"\nlet options = {\n      element: {\n          class: 'Required Class',\n      }\n  };\n        await browser.url('Required URL');\n        await smartuiSnapshot(browser, 'Screenshot Name', options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 14",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='ElementSelector' label='Capture Element by Selector'>\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to capture an element by CSS Selector\"\nlet options = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  };\n        await browser.url('Required URL');\n        await smartuiSnapshot(driver, 'Screenshot Name', options);"
+        "text": "\n<\/TabItem>\n\n<TabItem value='ElementSelector' label='Capture Element by Selector'>\n\n```js title=\"This is a sample for your webhook configuration for JavaScript to capture an element by CSS Selector\"\nlet options = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  };\n        await browser.url('Required URL');\n        await smartuiSnapshot(browser, 'Screenshot Name', options);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -470,6 +470,9 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -544,7 +547,7 @@ let options = {
             }
         }
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -557,7 +560,7 @@ let options = {
             }
         }
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -570,7 +573,7 @@ let options = {
             }
         }
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -584,7 +587,7 @@ let options = {
             }
         }
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 </TabItem>
 
@@ -602,7 +605,7 @@ let options = {
             }
         }
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -615,7 +618,7 @@ let options = {
             }
         }
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -628,7 +631,7 @@ let options = {
             }
         }
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -642,7 +645,7 @@ let options = {
             }
         }
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 </TabItem>
 
@@ -664,7 +667,7 @@ let options = {
       }
   };
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -677,7 +680,7 @@ let options = {
       }
   };
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -690,7 +693,7 @@ let options = {
       }
   };
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 
 </TabItem>
@@ -704,7 +707,7 @@ let options = {
       }
   };
         await browser.url('Required URL');
-        await smartuiSnapshot(driver, 'Screenshot Name', options);
+        await smartuiSnapshot(browser, 'Screenshot Name', options);
 ```
 </TabItem>
 
@@ -726,8 +729,8 @@ let options = {
 
 **Example:**
 ```javascript
-await smartuiSnapshot(driver, 'HomePage-Header');
-await smartuiSnapshot(driver, 'ProductPage-MainContent');
+await smartuiSnapshot(browser, 'HomePage-Header');
+await smartuiSnapshot(browser, 'ProductPage-MainContent');
 ```
 
 </TabItem>
@@ -743,7 +746,7 @@ await smartuiSnapshot(driver, 'ProductPage-MainContent');
 ```javascript
 await browser.url('https://example.com');
 await $('#main-content').waitForDisplayed({ timeout: 10000 });
-await smartuiSnapshot(driver, 'Page Loaded');
+await smartuiSnapshot(browser, 'Page Loaded');
 ```
 
 </TabItem>
@@ -853,7 +856,7 @@ await smartuiSnapshot(driver, 'Page Loaded');
    }
    ```
 
-The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 3. Increase `waitForTimeout` in configuration
 
 4. Verify viewport size matches expected dimensions

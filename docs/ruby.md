@@ -90,7 +90,7 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "name": "A capabilities hash passing your browser and OS choices to the grid",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "lt_options = {\n  \"build\" => \"Ruby Selenium Build\",\n  \"name\" => \"Ruby Selenium Test\",\n  \"platformName\" => \"Windows 10\",\n  \"video\" => true\n}"
+        "text": "lt_options = {\n  \"build\" => \"Ruby Selenium Build\",\n  \"name\" => \"Ruby Selenium Test\",\n  \"platformName\" => \"Windows 10\",\n  \"video\" => true\n}\n\noptions = Selenium::WebDriver::Options.chrome\noptions.browser_version = \"latest\"\noptions.add_option('LT:Options', lt_options)"
       },
       {
         "@type": "SoftwareSourceCode",
