@@ -88,7 +88,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
         "codeRepository": "https://github.com/LambdaTest/hyperexecute-appium-testng",
-        "text": "\n### Step 3: Update your XML file\nCreate an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`, so rename them before you run it. If you start from the sample file, rename `device` to `deviceName` and `version` to `platformVersion`; `platform` is not read.\n\n```xml reference title=\"android-emulator.xml\"\nhttps://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/src/test/java/android-emulator.xml"
+        "text": "\n### Step 3: Update your XML file\nCreate an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`. Before you run it, rename `device` to `deviceName` and `version` to `platformVersion`; `platform` is not read.\n\n```xml reference title=\"android-emulator.xml\"\nhttps://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/src/test/java/android-emulator.xml"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -128,7 +128,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Update your XML file",
-          "text": "Create an .xml file that lists the devices to run on. The test class above reads two parameters, deviceName and platformVersion, so name the parameters that way in your file. The sample file below still uses device, version and platform, so rename them before you run it. If you start from the sample file, rename device to deviceName and version to platformVersion; platform is not read.",
+          "text": "Create an .xml file that lists the devices to run on. The test class above reads two parameters, deviceName and platformVersion, so name the parameters that way in your file. The sample file below still uses device, version and platform. Before you run it, rename device to deviceName and version to platformVersion; platform is not read.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-appium-virtual-device/#step-3-update-your-xml-file"
         },
         {
@@ -294,7 +294,7 @@ https://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/s
 ```
 
 ### Step 3: Update your XML file
-Create an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`, so rename them before you run it. If you start from the sample file, rename `device` to `deviceName` and `version` to `platformVersion`; `platform` is not read.
+Create an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`. Before you run it, rename `device` to `deviceName` and `version` to `platformVersion`; `platform` is not read.
 
 <VerifiedTag value="Verified" />
 

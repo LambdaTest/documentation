@@ -144,7 +144,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Setup the CLI in your Test Suite",
-          "text": "After cloning / downloading the sample repo, you need to setup the CLI and the environment variables. The CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute. You can download the CLI for your desired platform from the below mentioned links: Now, you need to export your environment variables LTUSERNAME and LTACCESSKEY* that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LT_USERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOURLAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOURLAMBDATESTACCESS_KEY()}`}",
+          "text": "After cloning / downloading the sample repo, you need to setup the CLI and the environment variables. The CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute. You can download the CLI for your desired platform from the below mentioned links: Now, you need to export your environment variables LT_USERNAME and LT_ACCESS_KEY that are available in the TestMu AI Profile page. Run the below mentioned commands in your terminal to setup the CLI and the environment variables. {`export LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\" export LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`} {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()} set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-selenium-javascript/#step-3-setup-the-cli-in-your-test-suite"
         },
         {
@@ -158,7 +158,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: Execute your Test Suite",
-          "text": "NOTE : In case of macOS, if you get a permission denied warning while executing CLI, simply run chmod u+x ./hyperexecute to allow permission. In case you get a security popup, allow it from your System Preferences \u2192 Security & Privacy \u2192 General tab. Run the below command in your terminal at the root folder of the project: OR use this command if you have not exported your username and access key in the step 3. {./hyperexecute --user ${ YOURLAMBDATESTUSERNAME()} --key ${ YOURLAMBDATESTACCESSKEY()} --config RELATIVEPATHOFYOURYAMLFILE }",
+          "text": "NOTE : In case of macOS, if you get a permission denied warning while executing CLI, simply run chmod u+x ./hyperexecute to allow permission. In case you get a security popup, allow it from your System Preferences \u2192 Security & Privacy \u2192 General tab. Run the below command in your terminal at the root folder of the project: OR use this command if you have not exported your username and access key in the step 3. {./hyperexecute --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()} --config RELATIVEPATHOFYOURYAMLFILE }",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-sdk-selenium-javascript/#step-5-execute-your-test-suite"
         },
         {

@@ -186,7 +186,7 @@ LocalStack replaced its older API keys and CI keys with [auth tokens](https://bl
 ***
 LocalStack reads the token from the `LOCALSTACK_AUTH_TOKEN` environment variable. Set it in the terminal you will use to start LocalStack.
 
-For HyperExecute or any CI pipeline, use a CI Auth Token (created by a workspace admin), not your personal developer token.
+For HyperExecute or any CI pipeline, use a CI Auth Token, not your personal developer token.
 
 ### **For macOS/Linux:**
 
@@ -208,7 +208,7 @@ $env:LOCALSTACK_AUTH_TOKEN="<YOUR_AUTH_TOKEN>"
 
 This walkthrough uses LocalStack's [image resizer sample](https://github.com/localstack-samples/sample-lambda-s3-image-resizer-hot-reload). A small web page asks a Lambda function for an S3 pre-signed URL, you upload an image, and an S3 notification starts a Python Lambda that resizes it.
 
-Besides Docker and `lstk`, the sample needs the AWS CLI, Python 3.11, `make`, `jq` and `zip`. On Windows, run these steps in WSL.
+Besides Docker and `lstk`, the sample needs the AWS CLI, Python 3.11, `make`, `jq` and `zip`.
 
 **Step 1:** Clone the sample and install its Python packages.
 
