@@ -1,4 +1,4 @@
-# LambdaTest OpenAPI Specifications — Combined Reference
+# TestMu AI OpenAPI Specifications — Combined Reference
 
 > All 12 OpenAPI YAML specs fetched on 2026-07-09 from live Swagger servers.
 
