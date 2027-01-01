@@ -174,7 +174,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 6,
           "name": "Step 6: Download Artifacts and Reports",
-          "text": "HyperExecute also facilitates the provision to download the Artifacts on your local machine. Click on the corresponding button to download your generated artifacts.",
+          "text": "HyperExecute also lets you download the Artifacts on your local machine.",
           "url": "https://www.testmuai.com/support/docs/junit-on-hyperexecute-grid/#step-6-download-artifacts-and-reports"
         }
       ]
