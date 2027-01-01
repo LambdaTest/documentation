@@ -159,7 +159,7 @@ In this document, we will see how to run Selenium IDE tests on <BrandName /> clo
 
 * * *
 
-*   [Node.js](https://nodejs.org/en/download/) 22.23.4 or later on 22.x, 24.22.1 or later on 24.x, or 26.12.1 or later (or 24.22.1 or later, or 26.12.1 or later).
+*   [Node.js](https://nodejs.org/en/download/) 22.23.4 or later on 22.x, 24.22.1 or later on 24.x, or 26.12.1 or later.
 *   [NPM or Node.js Package Manager](https://www.npmjs.com/get-npm).
 *   Selenium IDE Plugin, for either [Google Chrome](https://chrome.google.com/webstore/detail/selenium-ide/mooikfkahbdckldjjndioackbalphokd?hl=en) and [Mozilla Firefox](https://addons.mozilla.org/en-US/firefox/addon/selenium-ide/).
 *   Selenium IDE (SIDE) Runner. You can download SIDE runner using below code:
