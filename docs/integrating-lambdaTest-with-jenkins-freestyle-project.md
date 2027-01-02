@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 Integrate <BrandName /> Jenkins plugin with your Jenkins Freestyle project for:   
 *   Configure your <BrandName /> credentials for your Jenkins jobs.
 *   Set up and tear down the Lambda Tunnel binary file to perform automated cross browser testing even on your locally hosted web apps.
-*   Embed all the test results such as video logs, network logs, and screenshots of every step performed through <BrandName /> with your Jenkins job results.
+*   Embed all the test results such as video logs, network logs and screenshots of tests run through <BrandName /> with your Jenkins job results.
 
 > Note: Before you proceed, make sure to integrate [<BrandName /> plugin for Jenkins](/docs/jenkins-with-testmu/).
 
@@ -100,14 +100,14 @@ Integrate <BrandName /> Jenkins plugin with your Jenkins Freestyle project for:
 <img loading="lazy" src={require('../assets/images/integrating-lambdaTest-with-jenkins-freestyle-project/1.webp').default} alt="Image" width="1919" height="900" className="doc_img"/> 
 **Step 2:** Go to Source Code Management and feed the repository URL.
 <img loading="lazy" src={require('../assets/images/integrating-lambdaTest-with-jenkins-freestyle-project/2.webp').default} alt="Image" width="1024" height="482" className="doc_img"/> 
-**Step 3:** Under the Built Environments, select <BrandName /> and specify your desired capabilities. If you wish to run multiple jobs in parallel then you can **Add Selenium Test Capability**. 
+**Step 3:** Under Build Environment, select <BrandName /> and specify your desired capabilities. If you wish to run multiple jobs in parallel then you can **Add Selenium Test Capability**. 
 <img loading="lazy" src={require('../assets/images/integrating-lambdaTest-with-jenkins-freestyle-project/3.webp').default} alt="Image" width="1024" height="483" className="doc_img"/> 
 
 >**Note:** It is recommended to check your network connectivity by **pinging <BrandName />**.
 
 **Step 4:** Add a build step to **Execute Shell**. 
 <img loading="lazy" src={require('../assets/images/integrating-lambdaTest-with-jenkins-freestyle-project/4.webp').default} alt="Image" width="1024" height="481" className="doc_img"/> 
-**Step 5:** Hit the below command to **Execute Shell** and hit **save**.
+**Step 5:** Enter the command that runs your tests in **Execute Shell** and hit **save**. This example runs the script from the [Python guide](/support/docs/run-python-tests-on-selenium-grid/), saved in your repository as `google-search-lambdatest.py`.
 
 <VerifiedTag value="Verified" />
 

@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Configure Your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -123,7 +123,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Import the required SmartUI class and add the screenshot capture code where needed",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "\npublic class YourTestClass {\n    @Test\n    public void testMethod() {\n        // Initialize SmartUI\n        SmartUIAppSnapshot SmartUI = new SmartUIAppSnapshot();\n\n        // Configure screenshot settings\n        Map<String, String> ssConfig = new HashMap<>();\n        // Either use environment variable\n        ssConfig.put(\"projectToken\", \"your-project-token-here\"); // Use this if you are not setting the project token in environment variable\n        // ssConfig.put(\"buildName\", \"First Build\"); // Optional\n        ssConfig.put(\"deviceName\", \"iPhone 15\"); // Required, you can use the variables that you are setting in the cloud capabilities\n\n        ssConfig.put(\"platform\", \"iOS\"); // Optional,you can use the variables that you are setting in the cloud capabilities\n\n        try {\n            // Start SmartUI session\n            SmartUI.start(ssConfig);\n\n            // Your test code here\n// Your test code here - Example of native app interactions\n            driver.findElement(MobileBy.AccessibilityId(\"username-input\")).sendKeys(\"test@example.com\");\n            driver.findElement(MobileBy.AccessibilityId(\"password-input\")).sendKeys(\"password123\");\n\n            // Take screenshot of login form\n            SmartUI.smartuiAppSnapshot(driver, \"Login Form\", ssConfig);\n\n            driver.findElement(MobileBy.AccessibilityId(\"login-button\")).click();\n\n            // Wait for home screen to load\n            WebDriverWait wait = new WebDriverWait(driver, 10);\n            wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId(\"home-screen\")));\n\n            // Take screenshot of home screen\n            SmartUI.smartuiAppSnapshot(driver, \"Home Screen\", ssConfig);\n\n            // More test steps...\n\n        } finally {\n            // Stop SmartUI session\n            SmartUI.stop();\n        }\n    }\n}"
+        "text": "import io.appium.java_client.AppiumBy;\nimport io.appium.java_client.ios.IOSDriver;\nimport io.github.lambdatest.SmartUIAppSnapshot;\nimport java.time.Duration;\nimport java.util.HashMap;\nimport java.util.Map;\nimport org.openqa.selenium.support.ui.ExpectedConditions;\nimport org.openqa.selenium.support.ui.WebDriverWait;\nimport org.testng.annotations.Test;\n\npublic class YourTestClass {\n    private IOSDriver driver; // create this session in your own setup method\n\n    @Test\n    public void testMethod() throws Exception {\n        // Initialize SmartUI\n        SmartUIAppSnapshot SmartUI = new SmartUIAppSnapshot();\n\n        // Configure screenshot settings\n        Map<String, String> ssConfig = new HashMap<>();\n        // Either use environment variable\n        ssConfig.put(\"projectToken\", \"your-project-token-here\"); // Use this if you are not setting the project token in environment variable\n        // ssConfig.put(\"buildName\", \"First Build\"); // Optional\n        ssConfig.put(\"deviceName\", \"iPhone 15\"); // Required, you can use the variables that you are setting in the cloud capabilities\n\n        ssConfig.put(\"platform\", \"iOS\"); // Optional,you can use the variables that you are setting in the cloud capabilities\n\n        try {\n            // Start SmartUI session\n            SmartUI.start(ssConfig);\n\n            // Your test code here\n// Your test code here - Example of native app interactions\n            driver.findElement(AppiumBy.accessibilityId(\"username-input\")).sendKeys(\"test@example.com\");\n            driver.findElement(AppiumBy.accessibilityId(\"password-input\")).sendKeys(\"password123\");\n\n            // Take screenshot of login form\n            SmartUI.smartuiAppSnapshot(driver, \"Login Form\", ssConfig);\n\n            driver.findElement(AppiumBy.accessibilityId(\"login-button\")).click();\n\n            // Wait for home screen to load\n            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\n            wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.accessibilityId(\"home-screen\")));\n\n            // Take screenshot of home screen\n            SmartUI.smartuiAppSnapshot(driver, \"Home Screen\", ssConfig);\n\n            // More test steps...\n\n        } finally {\n            // Stop SmartUI session\n            SmartUI.stop();\n        }\n    }\n}\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -172,14 +172,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "SmartUISnapshot.smartuiSnapshot(driver, \"HomeScreen-Header\");\nSmartUISnapshot.smartuiSnapshot(driver, \"CheckoutScreen-PaymentForm\");"
+        "text": "SmartUI.smartuiAppSnapshot(driver, \"HomeScreen-Header\", ssConfig);\nSmartUI.smartuiAppSnapshot(driver, \"CheckoutScreen-PaymentForm\", ssConfig);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\nwait.until(ExpectedConditions.presenceOfElementLocated(By.id(\"main-content\")));\nSmartUISnapshot.smartuiSnapshot(driver, \"Screen Loaded\");"
+        "text": "WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\nwait.until(ExpectedConditions.presenceOfElementLocated(By.id(\"main-content\")));\nSmartUI.smartuiAppSnapshot(driver, \"Screen Loaded\", ssConfig);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -322,14 +322,14 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+$env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 </TabItem>
@@ -345,10 +345,21 @@ Import the required SmartUI class and add the screenshot capture code where need
 <VerifiedTag value="Verified" />
 
 ```java
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.ios.IOSDriver;
+import io.github.lambdatest.SmartUIAppSnapshot;
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Test;
 
 public class YourTestClass {
+    private IOSDriver driver; // create this session in your own setup method
+
     @Test
-    public void testMethod() {
+    public void testMethod() throws Exception {
         // Initialize SmartUI
         SmartUIAppSnapshot SmartUI = new SmartUIAppSnapshot();
 
@@ -367,17 +378,17 @@ public class YourTestClass {
 
             // Your test code here
 // Your test code here - Example of native app interactions
-            driver.findElement(MobileBy.AccessibilityId("username-input")).sendKeys("test@example.com");
-            driver.findElement(MobileBy.AccessibilityId("password-input")).sendKeys("password123");
+            driver.findElement(AppiumBy.accessibilityId("username-input")).sendKeys("test@example.com");
+            driver.findElement(AppiumBy.accessibilityId("password-input")).sendKeys("password123");
 
             // Take screenshot of login form
             SmartUI.smartuiAppSnapshot(driver, "Login Form", ssConfig);
 
-            driver.findElement(MobileBy.AccessibilityId("login-button")).click();
+            driver.findElement(AppiumBy.accessibilityId("login-button")).click();
 
             // Wait for home screen to load
-            WebDriverWait wait = new WebDriverWait(driver, 10);
-            wait.until(ExpectedConditions.presenceOfElementLocated(MobileBy.AccessibilityId("home-screen")));
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.accessibilityId("home-screen")));
 
             // Take screenshot of home screen
             SmartUI.smartuiAppSnapshot(driver, "Home Screen", ssConfig);
@@ -557,8 +568,8 @@ After test execution, visit your SmartUI project dashboard to:
 
 **Example:**
 ```java
-SmartUISnapshot.smartuiSnapshot(driver, "HomeScreen-Header");
-SmartUISnapshot.smartuiSnapshot(driver, "CheckoutScreen-PaymentForm");
+SmartUI.smartuiAppSnapshot(driver, "HomeScreen-Header", ssConfig);
+SmartUI.smartuiAppSnapshot(driver, "CheckoutScreen-PaymentForm", ssConfig);
 ```
 
 </TabItem>
@@ -574,7 +585,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "CheckoutScreen-PaymentForm");
 ```java
 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 wait.until(ExpectedConditions.presenceOfElementLocated(By.id("main-content")));
-SmartUISnapshot.smartuiSnapshot(driver, "Screen Loaded");
+SmartUI.smartuiAppSnapshot(driver, "Screen Loaded", ssConfig);
 ```
 
 </TabItem>
@@ -727,9 +738,9 @@ SmartUISnapshot.smartuiSnapshot(driver, "Screen Loaded");
 
 **Solutions**:
 1. Check latest version on [Maven Central](https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk)
-2. Clear Maven cache:
+2. Download the dependencies again:
    ```bash
-   mvn clean
+   mvn -U clean compile
    ```
 3. Verify internet connectivity for Maven repository access
 4. Check pom.xml for version conflicts

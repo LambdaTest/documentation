@@ -66,7 +66,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 
 # Accessibility Compliance Guide (ADA / WCAG / EAA / 508)
 
-This page explains how common accessibility compliance frameworks relate to Accessibility Testing outputs.
+WCAG is the technical standard behind ADA, Section 508 and EAA work. Accessibility Testing reports show which WCAG checks passed or failed, so use them as input to your compliance evidence. Automated results alone are not proof of compliance.
 
 Teams working under ADA, WCAG, Section 508, or the EAA still need a practical bridge between legal frameworks and day-to-day testing signals. This guide explains how Accessibility Testing reports, manual verification, and rule-level remediation guidance fit into those broader compliance conversations without standing in for legal certification. Use it when stakeholders ask how the product supports their framework language at a high level.
 

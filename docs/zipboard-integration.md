@@ -80,7 +80,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-ZipBoard is a visual feedback and bug tracking tool designed to streamline collaboration across teams during the web development process. By integrating <BrandName /> with ZipBoard, teams can enhance their testing workflows, enabling seamless communication between developers, testers, and stakeholders.
+Connect zipBoard to <BrandName /> with an API token, then use **Mark as Bug** in a live session to create a zipBoard task with the screenshot attached.
 
 This integration allows you to capture real-time feedback and track issues directly within your test environments on <BrandName />'s cloud platform, ensuring faster bug resolution and better product quality. In this documentation, we'll guide you through the steps to integrate ZipBoard with <BrandName /> and optimize your test management workflow.
 
@@ -98,7 +98,7 @@ This integration allows you to capture real-time feedback and track issues direc
 <source src= {require('../assets/videos/integration/bug-tracking/zipboard/zipboard-integration.mp4').default} type="video/mp4" />
 </video>
 
-:::info Fetch your Bugherd API Token
+:::info Fetch your zipBoard API Token
 - Visit your zipBoard account -> **Edit Profile** tab.
 - Click on the **+** icon to generate your API. Copy your API token to use it for authenticate it with <BrandName /> integration.
 

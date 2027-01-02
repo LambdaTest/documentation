@@ -98,7 +98,7 @@ By using command annotations, you can integrate configurations in your tests tha
 ---
 Use the JavaScriptExecutor to send annotations directly from your test script to the dashboard.
 
-You can send annotations to TestMu AI directly from your test script using the annotate action through the JavaScriptExecutor.
+You can send annotations to TestMu AI directly from your test script with the `stepcontext` action of the JavaScriptExecutor.
 
 Here is an example written in Java:
 

@@ -115,14 +115,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run tests in parallel using parallel steps",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   - wait\n   - parallel:\n       - label: Test Group 1\"\n         commands:\n           - npx smartui exec -- <command>\n       - label: \"Test Group 2\"\n         commands:\n           - npx smartui exec -- <command>"
+        "text": "   steps:\n     - label: \"Test Group 1\"\n       commands:\n         - npx smartui exec -- <command>\n     - label: \"Test Group 2\"\n       commands:\n         - npx smartui exec -- <command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Use specific Node version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   commands:\n     - nvm use 18"
+        "text": "   commands:\n     - nvm use 20"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -136,7 +136,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ensure Node.js is available",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   commands:\n     - nvm use 18"
+        "text": "   commands:\n     - nvm use 20"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -183,7 +183,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Add Environment Variables",
-          "text": "Go to Pipeline Settings > Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+          "text": "In Buildkite, set these in the agent environment hook, so that every job can read them. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-buildkite/#step-3-add-environment-variables"
         },
         {
@@ -227,9 +227,10 @@ Ensure your project is hosted in GitHub, or any supported repository.
 
 ### Step 3: Add Environment Variables
 
-Go to Pipeline Settings > Variables. Add the following variables:
+In Buildkite, set these in the agent `environment` hook, so that every job can read them. Add the following variables:
 - `LT_USERNAME`: Your <BrandName /> username.
 - `LT_ACCESS_KEY`: Your <BrandName /> access key.
+- `PROJECT_TOKEN`: Your SmartUI project token, from the project settings in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects).
 
 ### Step 4: Setup your Workflow
 
@@ -243,6 +244,7 @@ steps:
     env:
       LT_USERNAME: "${LT_USERNAME}"
       LT_ACCESS_KEY: "${LT_ACCESS_KEY}"
+      PROJECT_TOKEN: "${PROJECT_TOKEN}"
     commands:
       - echo "Checking out code"
       - git clone <REPO_URL>
@@ -306,6 +308,8 @@ env:
   BUILD_NAME: "${BUILDKITE_BRANCH}-${BUILDKITE_COMMIT:0:7}"
 ```
 
+SmartUI does not read this variable by itself. Pass it with `--buildName` after `exec`: `npx smartui --config smartui-web.json exec --buildName "$BUILD_NAME" -- <your test command>`.
+
 </TabItem>
 <TabItem value='error-handling' label='Error Handling'>
 
@@ -357,8 +361,8 @@ env:
 - Variable scope issues
 
 **Solutions**:
-1. Verify variables exist in project settings:
-   - Go to Project Settings → Environment Variables
+1. Verify variables exist for the pipeline:
+   - Look in the agent `environment` hook
    - Check `LT_USERNAME`, `LT_ACCESS_KEY`, and `PROJECT_TOKEN` exist
 
 2. Ensure variable names match exactly (case-sensitive)
@@ -440,14 +444,13 @@ env:
 
 2. Run tests in parallel using parallel steps:
    ```yaml
-   - wait
-   - parallel:
-       - label: Test Group 1"
-         commands:
-           - npx smartui exec -- <command>
-       - label: "Test Group 2"
-         commands:
-           - npx smartui exec -- <command>
+   steps:
+     - label: "Test Group 1"
+       commands:
+         - npx smartui exec -- <command>
+     - label: "Test Group 2"
+       commands:
+         - npx smartui exec -- <command>
    ```
 
 3. Optimize test execution
@@ -470,7 +473,7 @@ env:
 1. Use specific Node version:
    ```yaml
    commands:
-     - nvm use 18
+     - nvm use 20
    ```
 
 2. Clear npm cache:
@@ -489,7 +492,7 @@ env:
 
 **Issue: SmartUI CLI Not Found**
 
-**Symptoms**: `npx smartui` command fails with command not found"
+**Symptoms**: `npx smartui` command fails with "command not found"
 
 **Possible Causes**:
 - Node.js not installed
@@ -500,7 +503,7 @@ env:
 1. Ensure Node.js is available:
    ```yaml
    commands:
-     - nvm use 18
+     - nvm use 20
    ```
 
 2. Verify npm is available:

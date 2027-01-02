@@ -87,35 +87,35 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Configure SmartUI Project",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n:::info Configuration File\n\nThe SmartUI configuration file is used to specify project settings. You can also use environment variables or command-line options to override these settings.\n\n:::\n\n---\n\n## Step 3: Configure GitLab CI/CD Pipeline\n\nCreate or update your `.gitlab-ci.yml` file. The key difference with the Exec method is that you use `npx smartui exec --gitURL` to run your tests.\n\n### Complete GitLab CI/CD Configuration\n\n<Tabs className='docs__val' groupId='ci-language'>\n<TabItem value='typescript' label='TypeScript/JavaScript' default>\n\n```yaml title=\".gitlab-ci.yml - TypeScript/JavaScript Example\"\nstages:\n  - test\n\nvariables:\n  NODE_VERSION: \"18\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  PROJECT_TOKEN: $PROJECT_TOKEN\n\nvisual_regression_tests:\n  stage: test\n  image: node:${NODE_VERSION}\n  \n  before_script:\n    - npm ci\n    - npm install -g @lambdatest/smartui-cli\n  \n  script:\n    # Get GitLab project ID and commit SHA\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      # For merge requests, use the merge request commit SHA\n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      # Construct GitLab API URL for status updates\n      GIT_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Project ID: ${PROJECT_ID}\"\n      echo \"Commit SHA: ${COMMIT_SHA}\"\n      echo \"GitLab Status URL: ${GIT_URL}\"\n      \n      # Run tests with SmartUI Exec and GitLab integration\n      npx smartui exec --gitURL \"${GIT_URL}\" -- npm test\n      # Or: npx smartui exec --gitURL \"${GIT_URL}\" -- npx wdio run wdio.conf.ts\n      # Or: npx smartui exec --gitURL \"${GIT_URL}\" -- npm run test:mobile\n      \n  only:\n    - merge_requests\n    - main\n    - develop\n  \n  environment:\n    name: visual-regression/$CI_COMMIT_REF_NAME"
+        "text": "\n:::info Configuration File\n\nThe SmartUI configuration file is used to specify project settings. You can also use environment variables or command-line options to override these settings.\n\n:::\n\n---\n\n## Step 3: Configure GitLab CI/CD Pipeline\n\nCreate or update your `.gitlab-ci.yml` file. The key difference with the Exec method is that you use `npx smartui exec --gitURL` to run your tests.\n\n### Complete GitLab CI/CD Configuration\n\n<Tabs className='docs__val' groupId='ci-language'>\n<TabItem value='typescript' label='TypeScript/JavaScript' default>\n\n```yaml title=\".gitlab-ci.yml - TypeScript/JavaScript Example\"\nstages:\n  - test\n\nvariables:\n  NODE_VERSION: \"20\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  PROJECT_TOKEN: $PROJECT_TOKEN\n\nvisual_regression_tests:\n  stage: test\n  image: node:${NODE_VERSION}\n  \n  before_script:\n    - npm ci\n    - npm install -g @lambdatest/smartui-cli\n  \n  script:\n    # Get GitLab project ID and commit SHA\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      # For merge requests, use the merge request commit SHA\n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      # Construct GitLab API URL for status updates\n      GIT_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Project ID: ${PROJECT_ID}\"\n      echo \"Commit SHA: ${COMMIT_SHA}\"\n      echo \"GitLab Status URL: ${GIT_URL}\"\n      \n      # Run tests with SmartUI Exec and GitLab integration\n      npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- npm test\n      # Or: npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- npx wdio run wdio.conf.ts\n      # Or: npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- npm run test:mobile\n      \n  only:\n    - merge_requests\n    - main\n    - develop\n  \n  environment:\n    name: visual-regression/$CI_COMMIT_REF_NAME"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "environment",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='python' label='Python'>\n\n```yaml title=\".gitlab-ci.yml - Python Example\"\nstages:\n  - test\n\nvariables:\n  PYTHON_VERSION: \"3.9\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  PROJECT_TOKEN: $PROJECT_TOKEN\n\nvisual_regression_tests:\n  stage: test\n  image: python:${PYTHON_VERSION}\n  \n  before_script:\n    - pip install -r requirements.txt\n    - npm install -g @lambdatest/smartui-cli\n  \n  script:\n    # Get GitLab project ID and commit SHA\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      # For merge requests, use the merge request commit SHA\n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      # Construct GitLab API URL for status updates\n      GIT_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Project ID: ${PROJECT_ID}\"\n      echo \"Commit SHA: ${COMMIT_SHA}\"\n      echo \"GitLab Status URL: ${GIT_URL}\"\n      \n      # Run tests with SmartUI Exec and GitLab integration\n      npx smartui exec --gitURL \"${GIT_URL}\" -- pytest\n      # Or: npx smartui exec --gitURL \"${GIT_URL}\" -- python -m unittest discover\n      # Or: npx smartui exec --gitURL \"${GIT_URL}\" -- behave\n      \n  only:\n    - merge_requests\n    - main\n    - develop\n  \n  environment:\n    name: visual-regression/$CI_COMMIT_REF_NAME"
+        "text": "\n</TabItem>\n<TabItem value='python' label='Python'>\n\n```yaml title=\".gitlab-ci.yml - Python Example\"\nstages:\n  - test\n\nvariables:\n  PYTHON_VERSION: \"3.9\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  PROJECT_TOKEN: $PROJECT_TOKEN\n\nvisual_regression_tests:\n  stage: test\n  image: python:${PYTHON_VERSION}\n  \n  before_script:\n    - pip install -r requirements.txt\n    - npm install -g @lambdatest/smartui-cli\n  \n  script:\n    # Get GitLab project ID and commit SHA\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      # For merge requests, use the merge request commit SHA\n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      # Construct GitLab API URL for status updates\n      GIT_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Project ID: ${PROJECT_ID}\"\n      echo \"Commit SHA: ${COMMIT_SHA}\"\n      echo \"GitLab Status URL: ${GIT_URL}\"\n      \n      # Run tests with SmartUI Exec and GitLab integration\n      npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- pytest\n      # Or: npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- python -m unittest discover\n      # Or: npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- behave\n      \n  only:\n    - merge_requests\n    - main\n    - develop\n  \n  environment:\n    name: visual-regression/$CI_COMMIT_REF_NAME"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "environment",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<\/Tabs>\n\n### Key Configuration Points\n\n1. **SmartUI CLI Installation**: Install SmartUI CLI globally or use `npx @lambdatest/smartui-cli`\n2. **GitLab Project ID**: Automatically available as `CI_PROJECT_ID` in GitLab CI/CD\n3. **Commit SHA**: Use `CI_COMMIT_SHA` for regular commits, or `CI_MERGE_REQUEST_SHA` for merge requests\n4. **GitLab API URL**: Construct as `https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId}`\n5. **Exec Command**: Use `npx smartui exec --gitURL \"${GIT_URL}\" -- <your-test-command>`\n\n:::info Understanding the SmartUI Exec Command\n\nThe `npx smartui exec` command wraps your test execution and provides SmartUI integration:\n\n```bash\nnpx smartui exec --gitURL \"<gitlab-url>\" -- <your-test-command>"
+        "text": "\n</TabItem>\n</Tabs>\n\n### Key Configuration Points\n\n1. **SmartUI CLI Installation**: Install SmartUI CLI globally or use `npx @lambdatest/smartui-cli`\n2. **GitLab Project ID**: Automatically available as `CI_PROJECT_ID` in GitLab CI/CD\n3. **Commit SHA**: Use `CI_COMMIT_SHA` for regular commits, or `CI_MERGE_REQUEST_SOURCE_BRANCH_SHA` for merge requests\n4. **GitLab API URL**: Construct as `https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId}`\n5. **Exec Command**: Use `npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- <your-test-command>`\n\n:::info Understanding the SmartUI Exec Command\n\nThe `npx smartui exec` command wraps your test execution and provides SmartUI integration:\n\n```bash\nnpx smartui exec --gitURL \"<gitlab-url>\" -- <your-test-command>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "only",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='java-web-ex' label='Java'>\n\n```yaml title=\".gitlab-ci.yml - Complete Java Web Testing Example\"\nstages:\n  - test\n\nvariables:\n  MAVEN_OPTS: \"-Dmaven.repo.local=.m2/repository\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  PROJECT_TOKEN: $PROJECT_TOKEN\n\nvisual_regression_tests:\n  stage: test\n  image: maven:3.8-openjdk-11\n  \n  cache:\n    paths:\n      - .m2/repository/\n  \n  before_script:\n    - mvn clean install -DskipTests\n    - npm install -g @lambdatest/smartui-cli\n  \n  script:\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      GIT_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Status URL: ${GIT_URL}\"\n      \n      # Run Java tests with SmartUI Exec\n      npx smartui exec --gitURL \"${GIT_URL}\" -- mvn test\n      \n  only:\n    - merge_requests\n    - main"
+        "text": "\n</TabItem>\n<TabItem value='java-web-ex' label='Java'>\n\n```yaml title=\".gitlab-ci.yml - Complete Java Web Testing Example\"\nstages:\n  - test\n\nvariables:\n  MAVEN_OPTS: \"-Dmaven.repo.local=.m2/repository\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  PROJECT_TOKEN: $PROJECT_TOKEN\n\nvisual_regression_tests:\n  stage: test\n  image: maven:3.8-openjdk-11\n  \n  cache:\n    paths:\n      - .m2/repository/\n  \n  before_script:\n    - mvn clean install -DskipTests\n    - npm install -g @lambdatest/smartui-cli\n  \n  script:\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      GIT_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Status URL: ${GIT_URL}\"\n      \n      # Run Java tests with SmartUI Exec\n      npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- mvn test\n      \n  only:\n    - merge_requests\n    - main"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "only",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='java-mobile-ex' label='Java'>\n\n```yaml title=\".gitlab-ci.yml - Complete Java Mobile Testing Example\"\nstages:\n  - test\n\nvariables:\n  MAVEN_OPTS: \"-Dmaven.repo.local=.m2/repository\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  PROJECT_TOKEN: $PROJECT_TOKEN\n\nvisual_regression_tests:\n  stage: test\n  image: maven:3.8-openjdk-11\n  \n  cache:\n    paths:\n      - .m2/repository/\n  \n  before_script:\n    - mvn clean install -DskipTests\n    - npm install -g @lambdatest/smartui-cli\n  \n  script:\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      GIT_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Status URL: ${GIT_URL}\"\n      \n      # Run Java mobile tests with SmartUI Exec\n      npx smartui exec --gitURL \"${GIT_URL}\" -- mvn test -D suite=mobile-tests.xml\n      \n  only:\n    - merge_requests\n    - main"
+        "text": "\n</TabItem>\n<TabItem value='java-mobile-ex' label='Java'>\n\n```yaml title=\".gitlab-ci.yml - Complete Java Mobile Testing Example\"\nstages:\n  - test\n\nvariables:\n  MAVEN_OPTS: \"-Dmaven.repo.local=.m2/repository\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  PROJECT_TOKEN: $PROJECT_TOKEN\n\nvisual_regression_tests:\n  stage: test\n  image: maven:3.8-openjdk-11\n  \n  cache:\n    paths:\n      - .m2/repository/\n  \n  before_script:\n    - mvn clean install -DskipTests\n    - npm install -g @lambdatest/smartui-cli\n  \n  script:\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      GIT_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Status URL: ${GIT_URL}\"\n      \n      # Run Java mobile tests with SmartUI Exec\n      npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- mvn test -D suite=mobile-tests.xml\n      \n  only:\n    - merge_requests\n    - main"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -148,7 +148,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure GitLab CI/CD Pipeline",
-          "text": "Create or update your .gitlab-ci.yml file. The key difference with the Exec method is that you use npx smartui exec --gitURL to run your tests. SmartUI CLI Installation: Install SmartUI CLI globally or use npx @lambdatest/smartui-cli GitLab Project ID: Automatically available as CIPROJECTID in GitLab CI/CD Commit SHA: Use CICOMMITSHA for regular commits, or CIMERGEREQUEST_SHA for merge requests GitLab API URL: Construct as https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId} Exec Command: Use npx smartui exec --gitURL \"${GIT_URL}\" -- The npx smartui exec command wraps your test execution and provides SmartUI integration: --gitURL: GitLab API URL for status updates (legacy name, works with GitLab) --: Separator before your test command `: Your normal test command (e.g., npm test, mvn test, pytest`)",
+          "text": "Create or update your .gitlab-ci.yml file. The key difference with the Exec method is that you use npx smartui exec --gitURL to run your tests. SmartUI CLI Installation: Install SmartUI CLI globally or use npx @lambdatest/smartui-cli GitLab Project ID: Automatically available as CIPROJECTID in GitLab CI/CD Commit SHA: Use CICOMMITSHA for regular commits, or CIMERGEREQUEST_SHA for merge requests GitLab API URL: Construct as https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId} Exec Command: Use npx smartui exec --config .smartui.json --gitURL \"${GIT_URL}\" -- The npx smartui exec command wraps your test execution and provides SmartUI integration: --gitURL: GitLab API URL for status updates (legacy name, works with GitLab) --: Separator before your test command `: Your normal test command (e.g., npm test, mvn test, pytest`)",
           "url": "https://www.testmuai.com/support/docs/smartui-gitlab-pr-checks-exec/#step-3-configure-gitlab-cicd-pipeline"
         },
         {
@@ -241,15 +241,16 @@ Create or update your SmartUI configuration file (`.smartui.json`):
 
 ```json title=".smartui.json"
 {
-  "projectName": "your-smartui-project-name",
-  "buildName": "smartui-build-${CI_PIPELINE_ID}",
-  "baseline": false
+  "web": {
+    "browsers": ["chrome", "firefox"],
+    "viewports": [[1920], [1366]]
+  }
 }
 ```
 
 :::info Configuration File
 
-The SmartUI configuration file is used to specify project settings. You can also use environment variables or command-line options to override these settings.
+This file sets the browsers and screen sizes. The project comes from `PROJECT_TOKEN`. To name the build, add `--buildName "smartui-build-${CI_PIPELINE_ID}"` to the `exec` command.
 
 :::
 
@@ -261,6 +262,10 @@ Create or update your `.gitlab-ci.yml` file. The key difference with the Exec me
 
 ### Complete GitLab CI/CD Configuration
 
+:::note
+The SmartUI CLI needs Node.js v20.3 or above. The official `maven`, `python` and `ruby` Docker images have no Node.js, so `npm` is not found in them. For Java, Python and Ruby, set `image:` to one that has both your language and Node.js, or install Node.js in `before_script` before the `npm install` line.
+:::
+
 <VerifiedTag value="Verified" />
 
 <Tabs className='docs__val' groupId='ci-language'>
@@ -271,7 +276,7 @@ stages:
   - test
 
 variables:
-  NODE_VERSION: "18"
+  NODE_VERSION: "20"
   LT_USERNAME: $LT_USERNAME
   LT_ACCESS_KEY: $LT_ACCESS_KEY
   PROJECT_TOKEN: $PROJECT_TOKEN
@@ -292,7 +297,7 @@ visual_regression_tests:
       
       # For merge requests, use the merge request commit SHA
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       # Construct GitLab API URL for status updates
@@ -303,9 +308,9 @@ visual_regression_tests:
       echo "GitLab Status URL: ${GIT_URL}"
       
       # Run tests with SmartUI Exec and GitLab integration
-      npx smartui exec --gitURL "${GIT_URL}" -- npm test
-      # Or: npx smartui exec --gitURL "${GIT_URL}" -- npx wdio run wdio.conf.ts
-      # Or: npx smartui exec --gitURL "${GIT_URL}" -- npm run test:mobile
+      npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- npm test
+      # Or: npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- npx wdio run wdio.conf.ts
+      # Or: npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- npm run test:mobile
       
   only:
     - merge_requests
@@ -349,7 +354,7 @@ visual_regression_tests:
       
       # For merge requests, use the merge request commit SHA
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       # Construct GitLab API URL for status updates
@@ -360,8 +365,8 @@ visual_regression_tests:
       echo "GitLab Status URL: ${GIT_URL}"
       
       # Run tests with SmartUI Exec and GitLab integration
-      npx smartui exec --gitURL "${GIT_URL}" -- mvn test
-      # Or: npx smartui exec --gitURL "${GIT_URL}" -- ./gradlew test (for Gradle)
+      npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- mvn test
+      # Or: npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- ./gradlew test (for Gradle)
       
   only:
     - merge_requests
@@ -401,7 +406,7 @@ visual_regression_tests:
       
       # For merge requests, use the merge request commit SHA
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       # Construct GitLab API URL for status updates
@@ -412,9 +417,9 @@ visual_regression_tests:
       echo "GitLab Status URL: ${GIT_URL}"
       
       # Run tests with SmartUI Exec and GitLab integration
-      npx smartui exec --gitURL "${GIT_URL}" -- pytest
-      # Or: npx smartui exec --gitURL "${GIT_URL}" -- python -m unittest discover
-      # Or: npx smartui exec --gitURL "${GIT_URL}" -- behave
+      npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- pytest
+      # Or: npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- python -m unittest discover
+      # Or: npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- behave
       
   only:
     - merge_requests
@@ -454,7 +459,7 @@ visual_regression_tests:
       
       # For merge requests, use the merge request commit SHA
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       # Construct GitLab API URL for status updates
@@ -465,8 +470,8 @@ visual_regression_tests:
       echo "GitLab Status URL: ${GIT_URL}"
       
       # Run tests with SmartUI Exec and GitLab integration
-      npx smartui exec --gitURL "${GIT_URL}" -- bundle exec rspec
-      # Or: npx smartui exec --gitURL "${GIT_URL}" -- bundle exec cucumber
+      npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- bundle exec rspec
+      # Or: npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- bundle exec cucumber
       
   only:
     - merge_requests
@@ -484,9 +489,9 @@ visual_regression_tests:
 
 1. **SmartUI CLI Installation**: Install SmartUI CLI globally or use `npx @lambdatest/smartui-cli`
 2. **GitLab Project ID**: Automatically available as `CI_PROJECT_ID` in GitLab CI/CD
-3. **Commit SHA**: Use `CI_COMMIT_SHA` for regular commits, or `CI_MERGE_REQUEST_SHA` for merge requests
+3. **Commit SHA**: Use `CI_COMMIT_SHA` for regular commits, or `CI_MERGE_REQUEST_SOURCE_BRANCH_SHA` for merge requests (set only in merged results pipelines; otherwise use `CI_COMMIT_SHA`)
 4. **GitLab API URL**: Construct as `https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId}`
-5. **Exec Command**: Use `npx smartui exec --gitURL "${GIT_URL}" -- <your-test-command>`
+5. **Exec Command**: Use `npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- <your-test-command>`
 
 :::info Understanding the SmartUI Exec Command
 
@@ -495,9 +500,10 @@ The `npx smartui exec` command wraps your test execution and provides SmartUI in
 <VerifiedTag value="Verified" />
 
 ```bash
-npx smartui exec --gitURL "<gitlab-url>" -- <your-test-command>
+npx smartui exec --config .smartui.json --gitURL "<gitlab-url>" -- <your-test-command>
 ```
 
+- `--config`: The configuration file from Step 2. Without it, the CLI uses its built-in settings
 - `--gitURL`: GitLab API URL for status updates (legacy name, works with GitLab)
 - `--`: Separator before your test command
 - `<your-test-command>`: Your normal test command (e.g., `npm test`, `mvn test`, `pytest`)
@@ -579,7 +585,7 @@ stages:
   - test
 
 variables:
-  NODE_VERSION: "18"
+  NODE_VERSION: "20"
   LT_USERNAME: $LT_USERNAME
   LT_ACCESS_KEY: $LT_ACCESS_KEY
   PROJECT_TOKEN: $PROJECT_TOKEN
@@ -598,7 +604,7 @@ visual_regression_tests:
       COMMIT_SHA=${CI_COMMIT_SHA}
       
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       GIT_URL="https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}"
@@ -606,7 +612,7 @@ visual_regression_tests:
       echo "GitLab Status URL: ${GIT_URL}"
       
       # Run web tests with SmartUI Exec
-      npx smartui exec --gitURL "${GIT_URL}" -- npm test
+      npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- npm test
       
   only:
     - merge_requests
@@ -644,7 +650,7 @@ visual_regression_tests:
       COMMIT_SHA=${CI_COMMIT_SHA}
       
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       GIT_URL="https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}"
@@ -652,7 +658,7 @@ visual_regression_tests:
       echo "GitLab Status URL: ${GIT_URL}"
       
       # Run Java tests with SmartUI Exec
-      npx smartui exec --gitURL "${GIT_URL}" -- mvn test
+      npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- mvn test
       
   only:
     - merge_requests
@@ -673,7 +679,7 @@ stages:
   - test
 
 variables:
-  NODE_VERSION: "18"
+  NODE_VERSION: "20"
   LT_USERNAME: $LT_USERNAME
   LT_ACCESS_KEY: $LT_ACCESS_KEY
   PROJECT_TOKEN: $PROJECT_TOKEN
@@ -692,7 +698,7 @@ visual_regression_tests:
       COMMIT_SHA=${CI_COMMIT_SHA}
       
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       GIT_URL="https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}"
@@ -700,8 +706,8 @@ visual_regression_tests:
       echo "GitLab Status URL: ${GIT_URL}"
       
       # Run mobile tests with SmartUI Exec
-      npx smartui exec --gitURL "${GIT_URL}" -- npm run test:mobile
-      # Or: npx smartui exec --gitURL "${GIT_URL}" -- npx wdio run wdio.conf.ts
+      npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- npm run test:mobile
+      # Or: npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- npx wdio run wdio.conf.ts
       
   only:
     - merge_requests
@@ -739,7 +745,7 @@ visual_regression_tests:
       COMMIT_SHA=${CI_COMMIT_SHA}
       
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       GIT_URL="https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}"
@@ -747,7 +753,7 @@ visual_regression_tests:
       echo "GitLab Status URL: ${GIT_URL}"
       
       # Run Java mobile tests with SmartUI Exec
-      npx smartui exec --gitURL "${GIT_URL}" -- mvn test -D suite=mobile-tests.xml
+      npx smartui exec --config .smartui.json --gitURL "${GIT_URL}" -- mvn test -D suite=mobile-tests.xml
       
   only:
     - merge_requests
@@ -776,7 +782,7 @@ visual_regression_tests:
 2. Check that `--gitURL` parameter is correctly set in the exec command
 3. Verify GitLab API URL format: `https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId}`
 4. Ensure `CI_PROJECT_ID` and `CI_COMMIT_SHA` are correctly set
-5. For merge requests, use `CI_MERGE_REQUEST_SHA` instead of `CI_COMMIT_SHA`
+5. For merge requests, use `CI_MERGE_REQUEST_SOURCE_BRANCH_SHA` instead of `CI_COMMIT_SHA` (set only in merged results pipelines)
 6. Check pipeline logs to ensure tests completed successfully
 7. Verify SmartUI CLI is installed and accessible
 

@@ -120,7 +120,7 @@ Use the following hook to **start** Autoheal at any point in your Selenium test 
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```python
 driver.execute_script('lambdatest_executor:{"action":"lambda-heal-start"}')
 ```
 
@@ -133,7 +133,7 @@ Use the following hook to **stop** Autoheal at any point in your Selenium test s
 
 <VerifiedTag value="Verified" />
 
-```javascript
+```python
 driver.execute_script('lambdatest_executor:{"action":"lambda-heal-stop"}')
 ```
 
@@ -145,6 +145,8 @@ driver.execute_script('lambdatest_executor:{"action":"lambda-heal-stop"}')
 Review the following sample script to see how Autoheal hooks work in practice.
 
 <VerifiedTag value="Verified" />
+
+This sample passes `desired_capabilities`, which needs Selenium 4.9 or older: `pip install "selenium<4.10"`.
 
 ```python title="Test.py"
 import os
@@ -178,10 +180,10 @@ def OneTest(caps, sleepTime):
 
   driver.execute_script('lambdatest_executor:{"action":"lambda-heal-start"}') #start hook for autoheal
 
-  driver.find_element_by_id('td-block-1')
+  driver.find_element('id', 'td-block-1')
   driver.execute_script("document.getElementById(\"td-block-1\").id=\"updatedtd-block-1\";")
-  driver.find_element_by_id('updatedtd-block-1')
-  driver.find_element_by_id("td-block-1")
+  driver.find_element('id', 'updatedtd-block-1')
+  driver.find_element('id', 'td-block-1')
 
   driver.execute_script('lambdatest_executor:{"action":"lambda-heal-stop"}')  #stop hook for autoheal
     

@@ -99,7 +99,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites for SmartUI with App Automation",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_USERNAME\""
+        "text": "set LT_USERNAME=YOUR_USERNAME"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -184,14 +184,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For taking viewport screenshot",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "driver.execute(\"smartui.takeScreenshot=<Your Screenshot Name>\")"
+        "text": "driver.execute_script(\"smartui.takeScreenshot=<Your Screenshot Name>\")"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For taking viewport screenshot",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "driver.Execute(\"smartui.takeScreenshot=<Your Screenshot Name>\");"
+        "text": "driver.ExecuteScript(\"smartui.takeScreenshot=<Your Screenshot Name>\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -219,14 +219,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 19",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "config = {\n  'screenshotName' => '<Your Screenshot Name>',\n  'fullPage': true,\n  'pageCount': 15 # Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)\n}\ndriver.execute(\"smartui.takeScreenshot\", config)"
+        "text": "config = {\n  'screenshotName' => '<Your Screenshot Name>',\n  'fullPage' => true,\n  'pageCount': 15 # Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)\n}\ndriver.execute_script(\"smartui.takeScreenshot\", config)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 20",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "var config = new Dictionary<string, string> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"},\n  {\"fullPage\", true},\n  {\"pageCount\", 15} // Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)\n};\ndriver.Execute(\"smartui.takeScreenshot\", config);"
+        "text": "var config = new Dictionary<string, object> {\n  {\"screenshotName\", \"<Your Screenshot Name>\"},\n  {\"fullPage\", true},\n  {\"pageCount\", 15} // Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)\n};\ndriver.ExecuteScript(\"smartui.takeScreenshot\", config);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -247,7 +247,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const { until, By } = require('selenium-webdriver');\nawait driver.wait(until.elementLocated(By.id('main-content')), 10000);\nawait driver.execute(\"smartui.takeScreenshot=Screen Loaded\");"
+        "text": "const { until, By } = require('selenium-webdriver');\nawait driver.wait(until.elementLocated(By.id('main-content')), 10000);\nawait driver.executeScript(\"smartui.takeScreenshot=Screen Loaded\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -282,7 +282,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Wait for specific elements to be visible",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "   await driver.wait(until.elementIsVisible(By.id('main-content')), 10000);"
+        "text": "   await driver.wait(until.elementIsVisible(driver.findElement(By.id('main-content'))), 10000);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -322,7 +322,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Upload your application",
-          "text": "Upload your iOS application (.ipa file) or android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@\"/Users/macuser/Downloads/proverbialandroid.apk\"\" -F \"name=\"proverbial_app\"\" `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\" `} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample :link: Android app or sample :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - ``lt://APP123456789123456789`` and will be used in the next step.",
+          "text": "Upload your iOS application (.ipa file) or android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"appFile=@/Users/macuser/Downloads/proverbialandroid.apk\" -F \"name=proverbial_app\" `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/realDevice\" -F \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" -F \"name=Proverbial_App\" `} If you do not have any .apk or .ipa file, you can run your sample tests on TestMu AI by using our sample :link: Android app or sample :link: iOS app. Response of above cURL will be a JSON object containing the APP_URL of the format - ``lt://APP123456789123456789`` and will be used in the next step.",
           "url": "https://www.testmuai.com/support/docs/smartui-appium-hooks/#step-2-upload-your-application"
         },
         {
@@ -382,7 +382,7 @@ export LT_USERNAME="YOUR_USERNAME"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
+set LT_USERNAME=YOUR_USERNAME
 ```
 
 </TabItem>
@@ -421,7 +421,7 @@ Upload your **_iOS_** application (.ipa file) or **_android_** application (.apk
 
  <div className='lambdatest__codeblock'>
 <CodeBlock className='language-bash'>
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/Users/macuser/Downloads/proverbial_android.apk"" -F "name="proverbial_app""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/Users/macuser/Downloads/proverbial_android.apk" -F "name=proverbial_app"
 `}
 </CodeBlock>
 </div>
@@ -433,7 +433,7 @@ Upload your **_iOS_** application (.ipa file) or **_android_** application (.apk
 
 <div className='lambdatest__codeblock'>
 <CodeBlock className='language-bash'>
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" -F "name=Proverbial_App"
 `}
 </CodeBlock>
 </div>
@@ -471,7 +471,7 @@ Make sure you have your <BrandName /> credentials with you to run test automatio
 
   <div className='lambdatest__codeblock'>
   <CodeBlock className='language-bash'>
-  {`export LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()} \\
+  {`export LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 export LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </CodeBlock>
 </div>
@@ -484,7 +484,7 @@ export LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 
   <div className='lambdatest__codeblock'>
   <CodeBlock className='language-powershell'>
-  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()} \`
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
 set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
 </CodeBlock>
 </div>
@@ -731,7 +731,7 @@ In a similar way, we can run visual tests for other languages and frameworks usi
 
 ### For taking viewport screenshot
 
-This part of the code needs to be attached below the required segment of selenium script of which we would like to take the screenshot to test on.
+This part of the code needs to be attached below the required segment of appium script of which we would like to take the screenshot to test on.
 
 <VerifiedTag value="Verified" />
 
@@ -752,14 +752,14 @@ driver.execute_script("smartui.takeScreenshot=<Your Screenshot Name>")
 <TabItem value='ruby-1' label='Ruby' default>
 
 ```ruby
-driver.execute("smartui.takeScreenshot=<Your Screenshot Name>")
+driver.execute_script("smartui.takeScreenshot=<Your Screenshot Name>")
 ```
 
 </TabItem>
 <TabItem value="csharp-1" label='C#'>
 
 ```csharp
-driver.Execute("smartui.takeScreenshot=<Your Screenshot Name>");
+driver.ExecuteScript("smartui.takeScreenshot=<Your Screenshot Name>");
 ```
 
 </TabItem>
@@ -809,22 +809,22 @@ driver.execute_script("smartui.takeScreenshot", config)
 ```ruby
 config = {
   'screenshotName' => '<Your Screenshot Name>',
-  'fullPage': true,
+  'fullPage' => true,
   'pageCount': 15 # Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)
 }
-driver.execute("smartui.takeScreenshot", config)
+driver.execute_script("smartui.takeScreenshot", config)
 ```
 
 </TabItem>
 <TabItem value='csharp-2' label='C#' default>
 
 ```csharp
-var config = new Dictionary<string, string> {
+var config = new Dictionary<string, object> {
   {"screenshotName", "<Your Screenshot Name>"},
   {"fullPage", true},
   {"pageCount", 15} // Enter the number of pages for the Full Page screenshot (Minimum 1, Maximum 20)
 };
-driver.Execute("smartui.takeScreenshot", config);
+driver.ExecuteScript("smartui.takeScreenshot", config);
 ```
 
 </TabItem>
@@ -878,7 +878,7 @@ await driver.execute("smartui.takeScreenshot=CheckoutScreen-PaymentForm");
 ```javascript
 const { until, By } = require('selenium-webdriver');
 await driver.wait(until.elementLocated(By.id('main-content')), 10000);
-await driver.execute("smartui.takeScreenshot=Screen Loaded");
+await driver.executeScript("smartui.takeScreenshot=Screen Loaded");
 ```
 
 </TabItem>
@@ -896,7 +896,7 @@ await driver.execute("smartui.takeScreenshot=Screen Loaded");
 **Smart Crop Configuration**
 
 - Enable `cropStatusBar` to focus on core UI elements
-- Enable `cropNavigationBar` for Android devices
+- Enable `cropFooter` to crop the navigation bar
 - Test cropped screenshots to ensure important content isn't removed
 
 </TabItem>
@@ -989,7 +989,7 @@ await driver.execute("smartui.takeScreenshot=Screen Loaded");
 
 2. Wait for specific elements to be visible:
    ```javascript
-   await driver.wait(until.elementIsVisible(By.id('main-content')), 10000);
+   await driver.wait(until.elementIsVisible(driver.findElement(By.id('main-content'))), 10000);
    ```
 
 3. Increase wait time for slow-loading screens

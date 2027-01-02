@@ -96,14 +96,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Step 3: Update Your Test Capabilities",
+        "name": "Step 4: Update Your Test Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const capabilities = {\n  \"LT:Options\": {\n    \"platformName\": \"android\",\n    \"isRealMobile\": true, //if true, test will run on real devices\n    // highlight-next-line\n    \"isPwMobileWebviewTest\": true, //mandatory capability to enable WebView testing\n  },"
+        "text": "const capabilities = {\n  \"LT:Options\": {\n    \"platformName\": \"android\",\n    \"isRealMobile\": true, //if true, test will run on real devices\n    // highlight-next-line\n    \"isPwMobileWebviewTest\": true, //mandatory capability to enable WebView testing\n  },\n};"
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Step 4: Execute Your Test",
+        "name": "Step 5: Execute Your Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "node playwrightwebview.js"
@@ -145,16 +145,16 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         {
           "@type": "HowToStep",
           "position": 4,
-          "name": "Step 3: Update Your Test Capabilities",
+          "name": "Step 4: Update Your Test Capabilities",
           "text": "Include the isPwMobileWebviewTest capability in the capabilities object to enable WebView testing. Use the Playwright capability generator to customize your tests.",
-          "url": "https://www.testmuai.com/support/docs/playwright-webview-test/#step-3-update-your-test-capabilities"
+          "url": "https://www.testmuai.com/support/docs/playwright-webview-test/#step-4-update-your-test-capabilities"
         },
         {
           "@type": "HowToStep",
           "position": 5,
-          "name": "Step 4: Execute Your Test",
+          "name": "Step 5: Execute Your Test",
           "text": "Run node playwrightwebview.js with your test file to execute the WebView test on TestMu AI, then open the Automation Dashboard to check the status of your test execution.",
-          "url": "https://www.testmuai.com/support/docs/playwright-webview-test/#step-4-execute-your-test"
+          "url": "https://www.testmuai.com/support/docs/playwright-webview-test/#step-5-execute-your-test"
         }
       ]
     }
@@ -207,6 +207,8 @@ Update the outdated dependencies before you run the test.
 npm install
 ```
 
+This installs a current Playwright version, which needs Node.js 20 or newer.
+
 ## Step 3: Set Up Your TestMu AI Credentials
 ***
 
@@ -233,15 +235,15 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
 </TabItem>
 </Tabs>
 
-## Step 3: Update Your Test Capabilities
+## Step 4: Update Your Test Capabilities
 ***
 
 Include the following field in the capabilities object to enable WebView testing.
@@ -256,13 +258,14 @@ const capabilities = {
     // highlight-next-line
     "isPwMobileWebviewTest": true, //mandatory capability to enable WebView testing
   },
+};
 ```
 
 :::tip
 Use the [Playwright capability generator](https://www.testmuai.com/capabilities-generator/) to select from a range of options for customizing your tests.
 :::
 
-## Step 4: Execute Your Test
+## Step 5: Execute Your Test
 ***
 
 Run the command below with your test file to execute the WebView test on TestMu AI. Replace `playwrightwebview.js` with your own file name if it differs.

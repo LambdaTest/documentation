@@ -136,7 +136,7 @@ Update the CLI first so the latest run and record commands are available. Instal
 npm install -g lambdatest-cypress-cli
 ```
 
-Confirm the CLI is on the latest version (3.0.50) by checking the installed version:
+Confirm the CLI is on the latest version by checking the installed version:
 
 <VerifiedTag value="Verified" />
 

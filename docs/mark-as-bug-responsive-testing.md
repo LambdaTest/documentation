@@ -100,7 +100,7 @@ You can now avoid the hassle of capturing a screenshot, annotating the same befo
 
 >
 **Did You Know?**<br />
-<BrandName /> offers more than 2000 real browsers and browser versions on every type of testing so you could maximize test coverage of your cross browser testing.
+<BrandName /> offers 3,000+ real browsers and browser versions on every type of testing so you could maximize test coverage of your cross browser testing.
 
 ## How Can I Mark As Bug While Responsive Testing?
 ***
@@ -184,7 +184,7 @@ We are continually adding more integration to our platform. If you use some othe
 
 As you click on the **"Mark as Bug"** button, an integration specific form would open up. Fill in the fields as per your requirement. For instance, if you have installed <BrandName /> + Asana integration, you can fill the below represented fields.
 
-- You can select which workspace the should the task go under.
+- You can select which workspace the task should go under.
 - You can specify which project the task should be placed under.
 - You can select the assignee for that particular task.
 - You can also provide a summary to help you organize & easily identify your tasks.

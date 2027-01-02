@@ -94,14 +94,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "GitLab Integration Capability",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<\/Tabs>\n\n<\/TabItem>\n<TabItem value='mobile' label='Mobile Testing (Appium/WebdriverIO)'>\n\n<Tabs className='docs__val' groupId='mobile-language'>\n<TabItem value='typescript-mobile' label='TypeScript/JavaScript' default>\n\n```typescript title=\"Example: TypeScript/WebdriverIO Mobile Configuration with SmartUI Hooks and GitLab\"\nimport { remote, RemoteOptions } from 'webdriverio';\n\nconst capabilities: RemoteOptions['capabilities'] = {\n  deviceName: \"iPhone 12\",\n  platformName: \"ios\",\n  platformVersion: \"14\",\n  isRealMobile: true,\n  app: \"APP_URL\", // Your uploaded app URL\n  visual: true, // Mandatory for SmartUI\n  name: \"Mobile App Test Session\",\n  build: process.env.CI \n    ? `${process.env.CI_PROJECT_NAME}-${process.env.CI_PIPELINE_ID}`\n    : `smartui-local-build-${new Date().toISOString().split('T')[0]}`,\n  \n  // SmartUI Hooks Configuration\n  \"smartUI.project\": `${process.env.SMARTUI_PROJECT_NAME}-visual`,\n  \"smartUI.build\": process.env.CI \n    ? `${process.env.CI_PROJECT_NAME}-${process.env.CI_PIPELINE_ID}`\n    : `smartui-local-build-${new Date().toISOString().split('T')[0]}`,\n  \"smartUI.baseline\": false,\n  \"smartUI.cropStatusBar\": true,\n  \"smartUI.cropFooter\": true,\n  \n  // GitLab Integration Capability\n  github: {\n    url: process.env.GITHUB_URL // GitLab API URL for status updates\n    // GitLab URL format: https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId}\n  }\n};\n\nconst driver = await remote({\n  hostname: 'mobile-hub.lambdatest.com',\n  port: 443,\n  path: '/wd/hub',\n  protocol: 'https',\n  user: process.env.LT_USERNAME,\n  key: process.env.LT_ACCESS_KEY,\n  capabilities: capabilities as any,\n});"
+        "text": "\n<\/TabItem>\n<\/Tabs>\n\n<\/TabItem>\n<TabItem value='mobile' label='Mobile Testing (Appium/WebdriverIO)'>\n\n<Tabs className='docs__val' groupId='mobile-language'>\n<TabItem value='typescript-mobile' label='TypeScript/JavaScript' default>\n\n```typescript title=\"Example: TypeScript/WebdriverIO Mobile Configuration with SmartUI Hooks and GitLab\"\nimport { remote, RemoteOptions } from 'webdriverio';\n\nconst capabilities: RemoteOptions['capabilities'] = {\n  deviceName: \"iPhone 12\",\n  platformName: \"ios\",\n  platformVersion: \"14\",\n  isRealMobile: true,\n  app: \"APP_URL\", // Your uploaded app URL\n  visual: true, // Mandatory for SmartUI\n  name: \"Mobile App Test Session\",\n  build: process.env.CI \n    ? `${process.env.CI_PROJECT_NAME}-${process.env.CI_PIPELINE_ID}`\n    : `smartui-local-build-${new Date().toISOString().split('T')[0]}`,\n  \n  // SmartUI Hooks Configuration\n  \"smartUI.project\": `${process.env.SMARTUI_PROJECT_NAME}-visual`,\n  \"smartUI.build\": process.env.CI \n    ? `${process.env.CI_PROJECT_NAME}-${process.env.CI_PIPELINE_ID}`\n    : `smartui-local-build-${new Date().toISOString().split('T')[0]}`,\n  \"smartUI.baseline\": false,\n  \"smartUI.cropStatusBar\": true,\n  \"smartUI.cropFooter\": true,\n  \n  // GitLab Integration Capability\n  github: {\n    url: process.env.GIT_URL // GitLab API URL for status updates\n    // GitLab URL format: https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId}\n  }\n};\n\nconst driver = await remote({\n  hostname: 'mobile-hub.lambdatest.com',\n  port: 443,\n  path: '/wd/hub',\n  protocol: 'https',\n  user: process.env.LT_USERNAME,\n  key: process.env.LT_ACCESS_KEY,\n  capabilities: capabilities as any,\n});"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='python-mobile' label='Python'>\n\n```python title=\"Example: Python Appium Configuration with SmartUI Hooks and GitLab\"\nfrom appium import webdriver\nimport os\n\n# Get GitLab URL from environment\ngithub_url = os.getenv(\"GITHUB_URL\")\n\ncapabilities = {\n    \"deviceName\": \"iPhone 12\",\n    \"platformName\": \"ios\",\n    \"platformVersion\": \"14\",\n    \"isRealMobile\": True,\n    \"app\": \"APP_URL\",  # Your uploaded app URL\n    \"visual\": True,  # Mandatory for SmartUI\n    \"name\": \"Mobile App Test Session\",\n    \"build\": f\"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}\" if os.getenv(\"CI\") else \"smartui-local-build\",\n    \n    # SmartUI Hooks Configuration\n    \"smartUI.project\": f\"{os.getenv('SMARTUI_PROJECT_NAME')}-visual\",\n    \"smartUI.build\": f\"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}\" if os.getenv(\"CI\") else \"smartui-local-build\",\n    \"smartUI.baseline\": False,\n    \"smartUI.cropStatusBar\": True,\n    \n    # GitLab Integration Capability\n    \"github\": {\n        \"url\": github_url  # GitLab API URL for status updates\n    }\n}\n\ndriver = webdriver.Remote(\n    command_executor=f\"https://{os.getenv('LT_USERNAME')}:{os.getenv('LT_ACCESS_KEY')}@mobile-hub.lambdatest.com/wd/hub\",\n    desired_capabilities=capabilities\n)"
+        "text": "\n</TabItem>\n<TabItem value='python-mobile' label='Python'>\n\n```python title=\"Example: Python Appium Configuration with SmartUI Hooks and GitLab\"\nfrom appium import webdriver\nimport os\n\n# Get GitLab URL from environment\ngithub_url = os.getenv(\"GIT_URL\")\n\ncapabilities = {\n    \"deviceName\": \"iPhone 12\",\n    \"platformName\": \"ios\",\n    \"platformVersion\": \"14\",\n    \"isRealMobile\": True,\n    \"app\": \"APP_URL\",  # Your uploaded app URL\n    \"visual\": True,  # Mandatory for SmartUI\n    \"name\": \"Mobile App Test Session\",\n    \"build\": f\"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}\" if os.getenv(\"CI\") else \"smartui-local-build\",\n    \n        # SmartUI Hooks Configuration\n    \"smartUI.project\": f\"{os.getenv('SMARTUI_PROJECT_NAME')}-visual\",\n    \"smartUI.build\": f\"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}\" if os.getenv(\"CI\") else \"smartui-local-build\",\n    \"smartUI.baseline\": False,\n    \"smartUI.cropStatusBar\": True,\n    \n    # GitLab Integration Capability\n    \"github\": {\n        \"url\": github_url  # GitLab API URL for status updates\n    }\n}\n\ndriver = webdriver.Remote(\n    command_executor=f\"https://{os.getenv('LT_USERNAME')}:{os.getenv('LT_ACCESS_KEY')}@mobile-hub.lambdatest.com/wd/hub\",\n    desired_capabilities=capabilities\n)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -122,14 +122,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Full page screenshot (if supported)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<\/Tabs>\n\n:::caution Important\n\nThe `visual: true` capability is **mandatory** for SmartUI visual regression testing. Without this capability, screenshots will not be captured and the build status will show as `Error`.\n\n:::\n\n---\n\n## Step 3: Configure GitLab CI/CD Pipeline\n\nCreate or update your `.gitlab-ci.yml` file. Since you're using **Hooks**, you just need to run your tests normally - no SmartUI CLI exec command required.\n\n### Complete GitLab CI/CD Configuration\n\n<Tabs className='docs__val' groupId='ci-language'>\n<TabItem value='typescript' label='TypeScript/JavaScript' default>\n\n```yaml title=\".gitlab-ci.yml - TypeScript/JavaScript Example\"\nstages:\n  - test\n\nvariables:\n  NODE_VERSION: \"18\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  SMARTUI_PROJECT_NAME: $SMARTUI_PROJECT_NAME\n\nvisual_regression_tests:\n  stage: test\n  image: node:${NODE_VERSION}\n  \n  before_script:\n    - npm ci\n  \n  script:\n    # Get GitLab project ID and commit SHA\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      # For merge requests, use the merge request commit SHA\n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      # Construct GitLab API URL for status updates\n      GITHUB_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Project ID: ${PROJECT_ID}\"\n      echo \"Commit SHA: ${COMMIT_SHA}\"\n      echo \"GitLab Status URL: ${GITHUB_URL}\"\n      \n      # Export GITHUB_URL as environment variable for use in test capabilities\n      export GITHUB_URL=\"${GITHUB_URL}\"\n      \n      # Run your tests normally - SmartUI Hooks work automatically through capabilities\n      npm test\n      # Or: npx wdio run wdio.conf.ts\n      # Or: npm run test:mobile\n      \n  only:\n    - merge_requests\n    - main\n    - develop\n  \n  environment:\n    name: visual-regression/$CI_COMMIT_REF_NAME"
+        "text": "\n<\/TabItem>\n<\/Tabs>\n\n:::caution Important\n\nThe `visual: true` capability is **mandatory** for SmartUI visual regression testing. Without this capability, screenshots will not be captured and the build status will show as `Error`.\n\n:::\n\n---\n\n## Step 3: Configure GitLab CI/CD Pipeline\n\nCreate or update your `.gitlab-ci.yml` file. Since you're using **Hooks**, you just need to run your tests normally - no SmartUI CLI exec command required.\n\n### Complete GitLab CI/CD Configuration\n\n<Tabs className='docs__val' groupId='ci-language'>\n<TabItem value='typescript' label='TypeScript/JavaScript' default>\n\n```yaml title=\".gitlab-ci.yml - TypeScript/JavaScript Example\"\nstages:\n  - test\n\nvariables:\n  NODE_VERSION: \"18\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  SMARTUI_PROJECT_NAME: $SMARTUI_PROJECT_NAME\n\nvisual_regression_tests:\n  stage: test\n  image: node:${NODE_VERSION}\n  \n  before_script:\n    - npm ci\n  \n  script:\n    # Get GitLab project ID and commit SHA\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      # For merge requests, use the merge request commit SHA\n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      # Construct GitLab API URL for status updates\n      GITHUB_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Project ID: ${PROJECT_ID}\"\n      echo \"Commit SHA: ${COMMIT_SHA}\"\n      echo \"GitLab Status URL: ${GITHUB_URL}\"\n      \n      # Export GIT_URL as environment variable for use in test capabilities\n      export GITHUB_URL=\"${GITHUB_URL}\"\n      \n      # Run your tests normally - SmartUI Hooks work automatically through capabilities\n      npm test\n      # Or: npx wdio run wdio.conf.ts\n      # Or: npm run test:mobile\n      \n  only:\n    - merge_requests\n    - main\n    - develop\n  \n  environment:\n    name: visual-regression/$CI_COMMIT_REF_NAME"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "environment",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='python' label='Python'>\n\n```yaml title=\".gitlab-ci.yml - Python Example\"\nstages:\n  - test\n\nvariables:\n  PYTHON_VERSION: \"3.9\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  SMARTUI_PROJECT_NAME: $SMARTUI_PROJECT_NAME\n\nvisual_regression_tests:\n  stage: test\n  image: python:${PYTHON_VERSION}\n  \n  before_script:\n    - pip install -r requirements.txt\n  \n  script:\n    # Get GitLab project ID and commit SHA\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      # For merge requests, use the merge request commit SHA\n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      # Construct GitLab API URL for status updates\n      GITHUB_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Project ID: ${PROJECT_ID}\"\n      echo \"Commit SHA: ${COMMIT_SHA}\"\n      echo \"GitLab Status URL: ${GITHUB_URL}\"\n      \n      # Export GITHUB_URL as environment variable for use in test capabilities\n      export GITHUB_URL=\"${GITHUB_URL}\"\n      \n      # Run your tests normally - SmartUI Hooks work automatically through capabilities\n      pytest\n      # Or: python -m unittest discover\n      # Or: behave\n      \n  only:\n    - merge_requests\n    - main\n    - develop\n  \n  environment:\n    name: visual-regression/$CI_COMMIT_REF_NAME"
+        "text": "\n<\/TabItem>\n<TabItem value='python' label='Python'>\n\n```yaml title=\".gitlab-ci.yml - Python Example\"\nstages:\n  - test\n\nvariables:\n  PYTHON_VERSION: \"3.9\"\n  LT_USERNAME: $LT_USERNAME\n  LT_ACCESS_KEY: $LT_ACCESS_KEY\n  SMARTUI_PROJECT_NAME: $SMARTUI_PROJECT_NAME\n\nvisual_regression_tests:\n  stage: test\n  image: python:${PYTHON_VERSION}\n  \n  before_script:\n    - pip install -r requirements.txt\n  \n  script:\n    # Get GitLab project ID and commit SHA\n    - |\n      PROJECT_ID=${CI_PROJECT_ID}\n      COMMIT_SHA=${CI_COMMIT_SHA}\n      \n      # For merge requests, use the merge request commit SHA\n      if [ -n \"$CI_MERGE_REQUEST_IID\" ]; then\n        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}\n      fi\n      \n      # Construct GitLab API URL for status updates\n      GITHUB_URL=\"https://gitlab.com/api/v4/projects/${PROJECT_ID}/statuses/${COMMIT_SHA}\"\n      \n      echo \"GitLab Project ID: ${PROJECT_ID}\"\n      echo \"Commit SHA: ${COMMIT_SHA}\"\n      echo \"GitLab Status URL: ${GITHUB_URL}\"\n      \n      # Export GIT_URL as environment variable for use in test capabilities\n      export GITHUB_URL=\"${GITHUB_URL}\"\n      \n      # Run your tests normally - SmartUI Hooks work automatically through capabilities\n      pytest\n      # Or: python -m unittest discover\n      # Or: behave\n      \n  only:\n    - merge_requests\n    - main\n    - develop\n  \n  environment:\n    name: visual-regression/$CI_COMMIT_REF_NAME"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -283,6 +283,7 @@ const capabilities = {
     accessKey: process.env.LT_ACCESS_KEY,
     project: 'Your Project Name',
     w3c: true,
+    visual: true, // Mandatory for SmartUI
     name: 'Web Test Session',
     build: process.env.CI 
       ? `${process.env.CI_PROJECT_NAME}-${process.env.CI_PIPELINE_ID}`
@@ -326,7 +327,7 @@ import java.util.Map;
 public class BaseClassWebhook {
     
     public RemoteWebDriver driver;
-    public String githubURL = System.getenv("GITHUB_URL"); // GitLab URL from CI/CD
+    public String githubURL = System.getenv("GIT_URL"); // GitLab URL from CI/CD
     
     @BeforeClass
     public void setup() throws MalformedURLException {
@@ -348,6 +349,7 @@ public class BaseClassWebhook {
         ltOptions.put("browserName", "Chrome");
         ltOptions.put("browserVersion", "latest");
         ltOptions.put("platformName", "Windows 10");
+        ltOptions.put("visual", true); // Mandatory for SmartUI
         
         // SmartUI Hooks Configuration
         String projectName = System.getenv("SMARTUI_PROJECT_NAME") != null
@@ -361,15 +363,16 @@ public class BaseClassWebhook {
         ltOptions.put("smartUI.build", buildName);
         ltOptions.put("smartUI.baseline", false);
         
-        browserOptions.setCapability("LT:Options", ltOptions);
-        
+
         // GitLab Integration Capability
         if (githubURL != null) {
             Map<String, String> github = new HashMap<String, String>();
             github.put("url", githubURL);
-            browserOptions.setCapability("github", github);
+            ltOptions.put("github", github);
             System.out.println("GitLab URL received successfully: " + githubURL);
         }
+
+        browserOptions.setCapability("LT:Options", ltOptions);
         
         String remoteUrl = "https://" + username + ":" + authkey + "@hub.lambdatest.com/wd/hub";
         driver = new RemoteWebDriver(new URL(remoteUrl), browserOptions);
@@ -382,11 +385,11 @@ public class BaseClassWebhook {
 
 ```python title="Example: Python Selenium Configuration with SmartUI Hooks and GitLab"
 from selenium import webdriver
-from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
+from selenium.webdriver.chrome.options import Options
 import os
 
 # Get GitLab URL from environment
-github_url = os.getenv("GITHUB_URL")
+github_url = os.getenv("GIT_URL")
 
 capabilities = {
     "browserName": "Chrome",
@@ -397,10 +400,11 @@ capabilities = {
         "accessKey": os.getenv("LT_ACCESS_KEY"),
         "project": "Your Project Name",
         "w3c": True,
+        "visual": True,  # Mandatory for SmartUI
         "name": "Web Test Session",
         "build": f"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}" if os.getenv("CI") else "smartui-local-build",
         
-        # SmartUI Hooks Configuration
+            # SmartUI Hooks Configuration
         "smartUI.project": f"{os.getenv('SMARTUI_PROJECT_NAME')}-visual",
         "smartUI.build": f"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}" if os.getenv("CI") else "smartui-local-build",
         "smartUI.baseline": False,
@@ -412,9 +416,13 @@ capabilities = {
     }
 }
 
+options = Options()
+for key, value in capabilities.items():
+    options.set_capability(key, value)
+
 driver = webdriver.Remote(
     command_executor=f"https://{os.getenv('LT_USERNAME')}:{os.getenv('LT_ACCESS_KEY')}@hub.lambdatest.com/wd/hub",
-    desired_capabilities=capabilities
+    options=options
 )
 ```
 
@@ -455,7 +463,7 @@ const capabilities: RemoteOptions['capabilities'] = {
   
   // GitLab Integration Capability
   github: {
-    url: process.env.GITHUB_URL // GitLab API URL for status updates
+    url: process.env.GIT_URL // GitLab API URL for status updates
     // GitLab URL format: https://gitlab.com/api/v4/projects/{projectId}/statuses/{commitId}
   }
 };
@@ -489,7 +497,7 @@ import java.util.Map;
 public class BaseClassWebhook {
     
     public RemoteWebDriver driver;
-    public String githubURL = System.getenv("GITHUB_URL"); // GitLab URL from CI/CD
+    public String githubURL = System.getenv("GIT_URL"); // GitLab URL from CI/CD
     
     @BeforeClass
     public void setup() throws MalformedURLException {
@@ -528,15 +536,16 @@ public class BaseClassWebhook {
         ltOptions.put("smartUI.baseline", false);
         ltOptions.put("smartUI.cropStatusBar", true);
         
-        browserOptions.setCapability("LT:Options", ltOptions);
-        
+
         // GitLab Integration Capability
         if (githubURL != null) {
             Map<String, String> github = new HashMap<String, String>();
             github.put("url", githubURL);
-            browserOptions.setCapability("github", github);
+            ltOptions.put("github", github);
             System.out.println("GitLab URL received successfully: " + githubURL);
         }
+
+        browserOptions.setCapability("LT:Options", ltOptions);
         
         String remoteUrl = "https://" + username + ":" + authkey + "@mobile-hub.lambdatest.com/wd/hub";
         driver = new RemoteWebDriver(new URL(remoteUrl), browserOptions);
@@ -549,36 +558,40 @@ public class BaseClassWebhook {
 
 ```python title="Example: Python Appium Configuration with SmartUI Hooks and GitLab"
 from appium import webdriver
+from appium.options.common import AppiumOptions
 import os
 
 # Get GitLab URL from environment
-github_url = os.getenv("GITHUB_URL")
+github_url = os.getenv("GIT_URL")
 
 capabilities = {
-    "deviceName": "iPhone 12",
+
     "platformName": "ios",
-    "platformVersion": "14",
-    "isRealMobile": True,
-    "app": "APP_URL",  # Your uploaded app URL
-    "visual": True,  # Mandatory for SmartUI
-    "name": "Mobile App Test Session",
-    "build": f"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}" if os.getenv("CI") else "smartui-local-build",
+    "lt:options": {
+        "deviceName": "iPhone 12",
+        "platformVersion": "14",
+        "isRealMobile": True,
+        "app": "APP_URL",  # Your uploaded app URL
+        "visual": True,  # Mandatory for SmartUI
+        "name": "Mobile App Test Session",
+        "build": f"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}" if os.getenv("CI") else "smartui-local-build",
     
-    # SmartUI Hooks Configuration
+        # SmartUI Hooks Configuration
     "smartUI.project": f"{os.getenv('SMARTUI_PROJECT_NAME')}-visual",
     "smartUI.build": f"{os.getenv('CI_PROJECT_NAME')}-{os.getenv('CI_PIPELINE_ID')}" if os.getenv("CI") else "smartui-local-build",
     "smartUI.baseline": False,
     "smartUI.cropStatusBar": True,
     
-    # GitLab Integration Capability
-    "github": {
-        "url": github_url  # GitLab API URL for status updates
+        # GitLab Integration Capability
+        "github": {
+            "url": github_url  # GitLab API URL for status updates
+        }
     }
 }
 
 driver = webdriver.Remote(
     command_executor=f"https://{os.getenv('LT_USERNAME')}:{os.getenv('LT_ACCESS_KEY')}@mobile-hub.lambdatest.com/wd/hub",
-    desired_capabilities=capabilities
+    options=AppiumOptions().load_capabilities(capabilities)
 )
 ```
 
@@ -733,7 +746,7 @@ visual_regression_tests:
       
       # For merge requests, use the merge request commit SHA
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       # Construct GitLab API URL for status updates
@@ -743,8 +756,8 @@ visual_regression_tests:
       echo "Commit SHA: ${COMMIT_SHA}"
       echo "GitLab Status URL: ${GITHUB_URL}"
       
-      # Export GITHUB_URL as environment variable for use in test capabilities
-      export GITHUB_URL="${GITHUB_URL}"
+      # Export GIT_URL as environment variable for use in test capabilities
+      export GIT_URL="${GITHUB_URL}"
       
       # Run your tests normally - SmartUI Hooks work automatically through capabilities
       npm test
@@ -792,7 +805,7 @@ visual_regression_tests:
       
       # For merge requests, use the merge request commit SHA
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       # Construct GitLab API URL for status updates
@@ -802,8 +815,8 @@ visual_regression_tests:
       echo "Commit SHA: ${COMMIT_SHA}"
       echo "GitLab Status URL: ${GITHUB_URL}"
       
-      # Export GITHUB_URL as environment variable for use in test capabilities
-      export GITHUB_URL="${GITHUB_URL}"
+      # Export GIT_URL as environment variable for use in test capabilities
+      export GIT_URL="${GITHUB_URL}"
       
       # Run your tests normally - SmartUI Hooks work automatically through capabilities
       mvn test
@@ -846,7 +859,7 @@ visual_regression_tests:
       
       # For merge requests, use the merge request commit SHA
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       # Construct GitLab API URL for status updates
@@ -856,8 +869,8 @@ visual_regression_tests:
       echo "Commit SHA: ${COMMIT_SHA}"
       echo "GitLab Status URL: ${GITHUB_URL}"
       
-      # Export GITHUB_URL as environment variable for use in test capabilities
-      export GITHUB_URL="${GITHUB_URL}"
+      # Export GIT_URL as environment variable for use in test capabilities
+      export GIT_URL="${GITHUB_URL}"
       
       # Run your tests normally - SmartUI Hooks work automatically through capabilities
       pytest
@@ -901,7 +914,7 @@ visual_regression_tests:
       
       # For merge requests, use the merge request commit SHA
       if [ -n "$CI_MERGE_REQUEST_IID" ]; then
-        COMMIT_SHA=${CI_MERGE_REQUEST_SHA:-${CI_COMMIT_SHA}}
+        COMMIT_SHA=${CI_MERGE_REQUEST_SOURCE_BRANCH_SHA:-${CI_COMMIT_SHA}}
       fi
       
       # Construct GitLab API URL for status updates
@@ -911,8 +924,8 @@ visual_regression_tests:
       echo "Commit SHA: ${COMMIT_SHA}"
       echo "GitLab Status URL: ${GITHUB_URL}"
       
-      # Export GITHUB_URL as environment variable for use in test capabilities
-      export GITHUB_URL="${GITHUB_URL}"
+      # Export GIT_URL as environment variable for use in test capabilities
+      export GIT_URL="${GITHUB_URL}"
       
       # Run your tests normally - SmartUI Hooks work automatically through capabilities
       bundle exec rspec
@@ -1032,6 +1045,7 @@ describe('Web Visual Regression Tests', () => {
         accessKey: process.env.LT_ACCESS_KEY,
         project: 'Your Project Name',
         w3c: true,
+        visual: true, // Mandatory for SmartUI
         name: 'Web Visual Tests',
       build: process.env.CI 
         ? `${process.env.CI_PROJECT_NAME}-${process.env.CI_PIPELINE_ID}`
@@ -1093,7 +1107,7 @@ import java.util.Map;
 public class BaseClassWebhook {
     
     public RemoteWebDriver driver;
-    public String githubURL = System.getenv("GITHUB_URL"); // GitLab URL from CI/CD
+    public String githubURL = System.getenv("GIT_URL"); // GitLab URL from CI/CD
     
     @BeforeClass
     public void setup() throws MalformedURLException {
@@ -1115,6 +1129,7 @@ public class BaseClassWebhook {
         ltOptions.put("browserName", "Chrome");
         ltOptions.put("browserVersion", "latest");
         ltOptions.put("platformName", "Windows 10");
+        ltOptions.put("visual", true); // Mandatory for SmartUI
         
         // SmartUI Hooks Configuration
         String projectName = System.getenv("SMARTUI_PROJECT_NAME") != null
@@ -1128,15 +1143,16 @@ public class BaseClassWebhook {
         ltOptions.put("smartUI.build", buildName);
         ltOptions.put("smartUI.baseline", false);
         
-        browserOptions.setCapability("LT:Options", ltOptions);
-        
+
         // GitLab Integration Capability
         if (githubURL != null) {
             Map<String, String> github = new HashMap<String, String>();
             github.put("url", githubURL);
-            browserOptions.setCapability("github", github);
+            ltOptions.put("github", github);
             System.out.println("GitLab URL received successfully: " + githubURL);
         }
+
+        browserOptions.setCapability("LT:Options", ltOptions);
         
         String remoteUrl = "https://" + username + ":" + authkey + "@hub.lambdatest.com/wd/hub";
         driver = new RemoteWebDriver(new URL(remoteUrl), browserOptions);
@@ -1204,7 +1220,7 @@ describe('Mobile App Visual Regression Tests', () => {
       "smartUI.cropStatusBar": true,
       // GitLab integration capability
       github: {
-        url: gitlabUrl
+        url: gitUrl
       }
     };
 
@@ -1258,7 +1274,7 @@ import java.util.Map;
 public class BaseClassWebhook {
     
     public RemoteWebDriver driver;
-    public String githubURL = System.getenv("GITHUB_URL"); // GitLab URL from CI/CD
+    public String githubURL = System.getenv("GIT_URL"); // GitLab URL from CI/CD
     
     @BeforeClass
     public void setup() throws MalformedURLException {
@@ -1297,15 +1313,16 @@ public class BaseClassWebhook {
         ltOptions.put("smartUI.baseline", false);
         ltOptions.put("smartUI.cropStatusBar", true);
         
-        browserOptions.setCapability("LT:Options", ltOptions);
-        
+
         // GitLab Integration Capability
         if (githubURL != null) {
             Map<String, String> github = new HashMap<String, String>();
             github.put("url", githubURL);
-            browserOptions.setCapability("github", github);
+            ltOptions.put("github", github);
             System.out.println("GitLab URL received successfully: " + githubURL);
         }
+
+        browserOptions.setCapability("LT:Options", ltOptions);
         
         String remoteUrl = "https://" + username + ":" + authkey + "@mobile-hub.lambdatest.com/wd/hub";
         driver = new RemoteWebDriver(new URL(remoteUrl), browserOptions);

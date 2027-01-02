@@ -72,7 +72,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## HyperExecute Analytics
 
-The HyperExecute Analytics module empowers QA managers to gain comprehensive insights into their HyperExecute testing pipeline. This module provides a centralized view of all the key metrics related to jobs, tasks, and stages executed on the <BrandName /> platform.
+Add the HyperExecute widgets to a dashboard to see how your jobs, tasks and stages are doing over time, split by status. For what each status means, see [HyperExecute statuses](/support/docs/hyperexecute-status/).
 
 ## Job Trends
 

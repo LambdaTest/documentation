@@ -75,9 +75,9 @@ import NewTag from '../src/component/newTag';
 
 ## Introduction to Test Intelligence
 
-With advanced AI algorithms and powerful analysis capabilities, Test Intelligence empowers you to enhance the quality and efficiency of your testing processes.
+Test Intelligence reads the command logs of your automated tests to find flaky tests, sort errors into types and show which errors are growing.
 
-Join the wait list today and be the first to experience the power of Test Intelligence. We will notify you as soon as the platform is ready for use.
+Test Intelligence needs the Test Intelligence subscription plan. If your account does not have it, [ask for access on the Test Intelligence page](https://www.testmuai.com/test-intelligence/). To see it at work, start with [Flaky Test Detection](/support/docs/test-intelligence-flakiness-test-detection/).
 
 ## Features of Test Intelligence
 

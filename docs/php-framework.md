@@ -105,8 +105,8 @@ import ScrollToQueryParam from '@site/src/component/ScrollToQueryParam';
         "@type": "SoftwareSourceCode",
         "name": "Set your browser and OS in the Behat config",
         "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "default:\n  context:\n    parameters:\n      lambdatest:\n        server: \"hub.lambdatest.com\"\n        user: \"YOUR_LAMBDATEST_USERNAME\"\n        key: \"YOUR_LAMBDATEST_ACCESS_KEY\"\n        capabilities:\n          build: \"behat-selenium-sample\"\n          name: \"single-behat-test\"\n        environments:\n          - browserName: chrome\n            version: 71.0\n            platform: Win10"
+        "programmingLanguage": "PHP",
+        "text": "return (new Config())\n    ->withProfile((new Profile('default'))\n        ->withSuite((new Suite('default'))\n            ->addContext('FeatureContext', [\n                'parameters' => [\n                    'server' => 'hub.lambdatest.com',\n                    'user' => 'YOUR_LAMBDATEST_USERNAME',\n                    'key' => 'YOUR_LAMBDATEST_ACCESS_KEY',\n                    'capabilities' => [\n                        'build' => 'behat-selenium-sample',\n                        'name' => 'single-behat-test',\n                    ],\n                    'environments' => [\n                        [\n                            'browserName' => 'chrome',\n                            'browserVersion' => 'latest',\n                            'platformName' => 'Windows10',\n                        ],\n                    ],\n                ],\n            ])));"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -206,7 +206,7 @@ $capabilities = array(
 );
 ```
 
-What changes between frameworks is only how those capabilities are supplied: a YAML config, a suite file, or an inline setup class. That is what each tab covers.
+What changes between frameworks is only how those capabilities are supplied: a PHP config file, a suite file, or an inline setup class. That is what each tab covers.
 
 :::tip
 Use the [Capabilities Generator](https://www.testmuai.com/capabilities-generator/) to build a capabilities block for any browser, version, and OS combination.
@@ -223,7 +223,7 @@ Each tab lists the framework-specific pieces. Clone the matching repo (it contai
 
 <TabItem value="behat" label="Behat" default>
 
-Behat is BDD for PHP: feature files plus step definitions, with the grid config in a Behat YAML file.
+Behat is BDD for PHP: feature files plus step definitions, with the grid config in a PHP file.
 
 1. Clone the [sample GitHub project](https://github.com/LambdaTest/behat-selenium-sample):
 
@@ -234,28 +234,35 @@ git clone https://github.com/LambdaTest/behat-selenium-sample
 cd behat-selenium-sample
 ```
 
-2. Set your browser and OS in the Behat config:
+2. Set your browser and OS in `config/single.conf.php`. The parts to edit are:
 
 <VerifiedTag value="Verified" />
 
-```yaml title="behat.yml"
-default:
-  context:
-    parameters:
-      lambdatest:
-        server: "hub.lambdatest.com"
-        user: "YOUR_LAMBDATEST_USERNAME"
-        key: "YOUR_LAMBDATEST_ACCESS_KEY"
-        capabilities:
-          build: "behat-selenium-sample"
-          name: "single-behat-test"
-        environments:
-          - browserName: chrome
-            version: 71.0
-            platform: Win10
+```php title="config/single.conf.php"
+return (new Config())
+    ->withProfile((new Profile('default'))
+        ->withSuite((new Suite('default'))
+            ->addContext('FeatureContext', [
+                'parameters' => [
+                    'server' => 'hub.lambdatest.com',
+                    'user' => 'YOUR_LAMBDATEST_USERNAME',
+                    'key' => 'YOUR_LAMBDATEST_ACCESS_KEY',
+                    'capabilities' => [
+                        'build' => 'behat-selenium-sample',
+                        'name' => 'single-behat-test',
+                    ],
+                    'environments' => [
+                        [
+                            'browserName' => 'chrome',
+                            'browserVersion' => 'latest',
+                            'platformName' => 'Windows10',
+                        ],
+                    ],
+                ],
+            ])));
 ```
 
-The `user` and `key` values are read from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set in the [Set Your Credentials](#set-your-credentials) section.
+The sample reads `user` and `key` from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables you set in the [Set Your Credentials](#set-your-credentials) section.
 
 3. Install the dependencies:
 
@@ -343,24 +350,23 @@ cd codeception-selenium-sample
 <VerifiedTag value="Verified" />
 
 ```yaml title="acceptance.suite.yml"
-class_name: AcceptanceTester
+actor: AcceptanceTester
 modules:
   enabled:
     - WebDriver:
-        url: 'https://lambdatest.github.io/sample-todo-app/'
-        host: '{username}:{token}@hub.lambdatest.com'
+        url: 'https://www.testmuai.com/'
+        host: '%LT_USERNAME%:%LT_ACCESS_KEY%@hub.lambdatest.com'
         port: 80
-        browser: chrome
+        browser: firefox
         capabilities:
           name: 'Codeception Example'
-          build: '1.0'
-          browserName: 'Chrome'
+          build: 'codeception-sample'
+          browser: 'firefox'
           platform: 'Windows 10'
-          version: '71.0'
-          tunnel: false # set to true to route traffic through your local machine
+          version: 'latest'
 ```
 
-In the `host` value, `{username}` and `{token}` are your `LT_USERNAME` and `LT_ACCESS_KEY` environment variables set in the [Set Your Credentials](#set-your-credentials) section.
+In the `host` value, `%LT_USERNAME%` and `%LT_ACCESS_KEY%` are your `LT_USERNAME` and `LT_ACCESS_KEY` environment variables set in the [Set Your Credentials](#set-your-credentials) section.
 
 3. Install the dependencies:
 
@@ -436,7 +442,7 @@ The test then appears on the [Automation Dashboard](https://www.testmuai.com/log
 ## View Your Results
 ---
 
-Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).
+Your test results, including video and command-by-command execution, appear on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). Set the `network` capability to `true` to add network logs.
 
 **Next steps:** If this is your first run, walk through [running your first Selenium test](/support/docs/testmu-running-your-first-selenium-test/) end to end. From there, explore the full set of [Selenium automation capabilities](/support/docs/selenium-automation-capabilities/) you can pass to the grid, learn how to [debug your Selenium tests](/support/docs/debugging-options/), and organize and [filter your Selenium tests](/support/docs/filter-your-selenium-tests/) as your suite grows.
 

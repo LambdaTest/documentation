@@ -110,14 +110,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "testDiscovery",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n- Dynamically extracts test names based on tags\n- Ensures new tests are automatically included\n- Supports parallel execution and CI/CD pipelines\n  \n### What Happens If We Don\u2019t Use It\n- Missing tests due to inconsistent tagging\n- Manual updates required\n- Increased risk of regressions\n  \n---\n\n## 10. Framework Version Compatibility Handling\n### Edge Case\nDifferent .NET versions require different build steps; incorrect handling causes build failures or runner crashes.\n\n### Solution\nBuilds projects correctly based on target framework, ensuring compatibility with HyperExecute runners.\n\n**`.NET 6`+**: Use dotnet build in pre-steps\n**`.NET <6`**: Build locally and upload DLLs\n\n```yaml title=\"hyperexecute.yaml\"\nC:\\PROGRA~2\\Micros~1\\2019\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe /p:Configuration=Release /p:TargetFramework=net472 /t:restore"
+        "text": "\n- Dynamically extracts test names based on tags\n- Ensures new tests are automatically included\n- Supports parallel execution and CI/CD pipelines\n  \n### What Happens If We Don’t Use It\n- Missing tests due to inconsistent tagging\n- Manual updates required\n- Increased risk of regressions\n  \n---\n\n## 10. Framework Version Compatibility Handling\n### Edge Case\nDifferent .NET versions require different build steps; incorrect handling causes build failures or runner crashes.\n\n### Solution\nBuilds projects correctly based on target framework, ensuring compatibility with HyperExecute runners.\n\n**`.NET 6`+**: Use dotnet build in pre-steps\n**`.NET <6`**: Build locally and upload DLLs\n\n```yaml title=\"hyperexecute.yaml\"\nC:\\PROGRA~2\\Micros~1\\2019\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe -t:build -restore /p:Configuration=Release /p:TargetFramework=net472"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Solution",
         "codeSampleType": "code snippet",
         "programmingLanguage": "XML",
-        "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<configuration> \n  <packageSources>\n    <add key=\"nuget.org\" value=\"https://api.nuget.org/v3/index.json\" protocolVersion=\"3\" />\n    <add key=\"Testplayer\" value=\"http://testplayer.jfrog.io/tcgplayer/api/nuget/nuget\" />\n  <\/packageSources>\n  <packageSourceCredentials>\n    <Testplayer>\n        <add key=\"Username\" value=\"readonlyuser\" />\n        <add key=\"ClearTextPassword\" value=\"R3dD3ckW1ns\" />\n    <\/Testplayer>\n  <\/packageSourceCredentials>\n<\/configuration>"
+        "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<configuration> \n  <packageSources>\n    <add key=\"nuget.org\" value=\"https://api.nuget.org/v3/index.json\" protocolVersion=\"3\" />\n    <add key=\"PrivateFeed\" value=\"https://your-feed.example.com/nuget\" />\n  </packageSources>\n  <packageSourceCredentials>\n    <PrivateFeed>\n        <add key=\"Username\" value=\"YOUR_FEED_USERNAME\" />\n        <add key=\"ClearTextPassword\" value=\"YOUR_FEED_PASSWORD\" />\n    </PrivateFeed>\n  </packageSourceCredentials>\n</configuration>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -145,20 +145,20 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Solution",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### What Happens If We Don\u2019t Use It\n- Missing or inaccurate test reporting \n- Dashboard metrics incomplete\n\n---\n\n## 17. Custom SpecFlow Reporting Configuration\n### Edge Case\nStandard reports may not provide enough detail for complex SpecFlow tests.\n\n### Solution\nGenerates custom reports with metadata and email notifications.\n\n```yaml title=\"hyperexecute.yaml\"\nreport: true\npartialReports:\n  location: GlobalPolaris/Reports\n  type: html\n  frameworkName: specflow-custom\nemail:\n  to: [\"example@lambdatest.com\"]\nmetaInfo: [\"project-name:Global Polaris Regression\",\"project-env:QA\"]"
+        "text": "\n### What Happens If We Don’t Use It\n- Missing or inaccurate test reporting \n- Dashboard metrics incomplete\n\n---\n\n## 17. Custom SpecFlow Reporting Configuration\n### Edge Case\nStandard reports may not provide enough detail for complex SpecFlow tests.\n\n### Solution\nGenerates custom reports with metadata and email notifications.\n\n```yaml title=\"hyperexecute.yaml\"\nreport: true\npartialReports:\n  location: GlobalPolaris/Reports\n  type: html\n  frameworkName: specflow-custom\n  email:\n    to: [\"you@example.com\"]\nmetaInfo: [\"project-name:Global Polaris Regression\",\"project-env:QA\"]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "commands",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### What Happens If We Don\u2019t Use It\n- Tests fail\n- New features not executed\n- Manual DLL verification required\n\n---\n\n## 19. Feature File Level Discovery (Matrix)\n### Edge Case\nAll tests running together reduce parallelism and rerun flexibility.\n\n### Solution\nRun each feature individually to enable parallel execution and selective reruns.\n\n```yaml title=\"hyperexecute.yaml\"\nmatrix:\n  featurefile:\n    - \"Features/Login.feature\"\n    - \"Features/Search.feature\"\n    - \"Features/Checkout.feature\"\n\ntest:\n  commands:\n    - nunit3-console.exe \"bin/Release/net6.0/YourProject.dll\" --where \"cat == '$featurefile'\""
+        "text": "\n### What Happens If We Don’t Use It\n- Tests fail\n- New features not executed\n- Manual DLL verification required\n\n---\n\n## 19. Feature File Level Discovery (Matrix)\n### Edge Case\nAll tests running together reduce parallelism and rerun flexibility.\n\n### Solution\nRun each feature individually to enable parallel execution and selective reruns.\n\n```yaml title=\"hyperexecute.yaml\"\nmatrix:\n  featurefile:\n    - \"Features/Login.feature\"\n    - \"Features/Search.feature\"\n    - \"Features/Checkout.feature\"\n\ntestSuites:\n  - nunit3-console.exe \"bin/Release/net6.0/YourProject.dll\" --where \"cat == '$featurefile'\""
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-This guide provides a complete reference for integrating C# NUnit SpecFlow tests with HyperExecute, covering edge cases, solutions, YAML setup, artifact management, remote test discovery, and reporting.
+Find the setup you need for C# projects with NUnit and SpecFlow on HyperExecute: splitting tests, running a browser and OS matrix, NuGet paths, private dependencies, artifacts, remote discovery and reports.
 
 ## 1. Autosplit
 ### Edge Case
@@ -392,7 +392,7 @@ Builds projects correctly based on target framework, ensuring compatibility with
 <VerifiedTag value="Verified" />
 
 ```yaml title="hyperexecute.yaml"
-C:\PROGRA~2\Micros~1\2019\Community\MSBuild\Current\Bin\MSBuild.exe /p:Configuration=Release /p:TargetFramework=net472 /t:restore
+C:\PROGRA~2\Micros~1\2019\Community\MSBuild\Current\Bin\MSBuild.exe -t:build -restore /p:Configuration=Release /p:TargetFramework=net472
 ```
 
 ### What Happens If We Don’t Use It
@@ -402,7 +402,7 @@ C:\PROGRA~2\Micros~1\2019\Community\MSBuild\Current\Bin\MSBuild.exe /p:Configura
     
 ---
 
-## 11. Private Dependencies (config.nuget)
+## 11. Private Dependencies (nuget.config)
 ### Edge Case
 Projects depending on private NuGet feeds fail restore if credentials or feeds are not configured.
 
@@ -416,13 +416,13 @@ Configures private feeds securely to ensure reliable dependency resolution acros
 <configuration> 
   <packageSources>
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
-    <add key="Testplayer" value="http://testplayer.jfrog.io/tcgplayer/api/nuget/nuget" />
+    <add key="PrivateFeed" value="https://your-feed.example.com/nuget" />
   </packageSources>
   <packageSourceCredentials>
-    <Testplayer>
-        <add key="Username" value="readonlyuser" />
-        <add key="ClearTextPassword" value="R3dD3ckW1ns" />
-    </Testplayer>
+    <PrivateFeed>
+        <add key="Username" value="YOUR_FEED_USERNAME" />
+        <add key="ClearTextPassword" value="YOUR_FEED_PASSWORD" />
+    </PrivateFeed>
   </packageSourceCredentials>
 </configuration>
 ```
@@ -462,7 +462,7 @@ Uses NUnit console to explore feature tests by tags.
 
 <VerifiedTag value="Verified" />
 
-```yaml 
+```powershell
 & "C:\PROGRA~2\NUnit.org\nunit-console\nunit3-console.exe" "<dll_path>" --where="cat==$tag" --explore
 ```
 
@@ -504,7 +504,7 @@ Installs certificates in browser environment for authenticated sessions.
 
 <VerifiedTag value="Verified" />
 
-```yaml title="hyperexecute.yaml"
+```batch
 %HYPEREXECUTE_WORKING_DIR%//Hyperexecute//cert_manager.exe --chrome -i atest089.pfx
 ```
 
@@ -523,7 +523,7 @@ Custom function reports statuses for tracking and dashboards.
 
 <VerifiedTag value="Verified" />
 
-```java title="test.java"
+```csharp title="test.cs"
 public void CleanUp(string[] tagName, ScenarioExecutionStatus scenarioStatus, string scenarioName)
 {
     string STATUS = scenarioStatus.ToString() switch
@@ -558,8 +558,8 @@ partialReports:
   location: GlobalPolaris/Reports
   type: html
   frameworkName: specflow-custom
-email:
-  to: ["example@lambdatest.com"]
+  email:
+    to: ["you@example.com"]
 metaInfo: ["project-name:Global Polaris Regression","project-env:QA"]
 ```
 
@@ -583,13 +583,11 @@ Ensures correct DLL is built and executed on the proper runner.
 runson: win
 
 pre:
-  commands:
-    - dotnet restore
-    - dotnet build YourSolution.sln -c Release
+  - dotnet restore
+  - dotnet build YourSolution.sln -c Release
 
-test:
-  commands:
-    - nunit3-console.exe "bin/Release/net6.0/YourProject.dll"
+testSuites:
+  - nunit3-console.exe "bin/Release/net6.0/YourProject.dll"
 ```
 
 ### What Happens If We Don’t Use It
@@ -615,9 +613,8 @@ matrix:
     - "Features/Search.feature"
     - "Features/Checkout.feature"
 
-test:
-  commands:
-    - nunit3-console.exe "bin/Release/net6.0/YourProject.dll" --where "cat == '$featurefile'"
+testSuites:
+  - nunit3-console.exe "bin/Release/net6.0/YourProject.dll" --where "cat == '$featurefile'"
 ```
 
 ### What Happens If We Don’t Use It
@@ -637,9 +634,8 @@ Properly passing arguments ensures selective execution and saves results for art
 <VerifiedTag value="Verified" />
 
 ```yaml title="hyperexecute.yaml"
-test:
-  commands:
-    - nunit3-console.exe "bin/Release/net6.0/YourProject.dll" --where "cat == 'Regression'" --result="regression-result.xml"
+testSuites:
+  - nunit3-console.exe "bin/Release/net6.0/YourProject.dll" --where "cat == 'Regression'" --result="regression-result.xml"
 ```
 
 ### What Happens If We Don’t Use It

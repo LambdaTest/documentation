@@ -105,49 +105,49 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions."
+        "text": "Server-Timing: db;dur=53, app;dur=47"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions."
+        "text": "Access-Control-Allow-Origin: https://www.example.com\nAccess-Control-Allow-Methods: GET, POST"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 7",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions."
+        "text": "Accept-Language: fr\nX-API-Version: 2"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 8",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions."
+        "text": "X-Test-Traffic: <token your firewall allows>"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 9",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions."
+        "text": "X-Health-Status: ok"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 10",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions."
+        "text": "Link: <https://www.example.com/page>; rel=\"canonical\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 11",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions."
+        "text": "X-Experiment-Variant: B"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -196,7 +196,7 @@ Custom headers serves different purposes for development and network communicati
 
 1. **User Identification and Session Management**: Used to send tokens, session IDs to authenticate and identify users. This helps in managing user sessions, implement stateless authentication mechanisms, track user behavior.
 
-**Example**: The Custom header `X-Session-ID`is used to track user sessions.
+**Example**: The custom header `X-Session-ID` is used to track user sessions.
 
 <VerifiedTag value="Verified" />
 
@@ -233,7 +233,7 @@ X-RateLimit-Reset: 1372700873
 <VerifiedTag value="Verified" />
 
 ```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
+Server-Timing: db;dur=53, app;dur=47
 ```
 
 5. **CORS (Cross-Origin Resource Sharing)**: The CORS standard uses custom headers to allow browsers and servers to interact securely with resources from different origins. This includes headers like "Access-Control-Allow-Origin" and "Access-Control-Allow-Methods".
@@ -242,8 +242,9 @@ X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
 
 <VerifiedTag value="Verified" />
 
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
+```text
+Access-Control-Allow-Origin: https://www.example.com
+Access-Control-Allow-Methods: GET, POST
 ```
 
 6. **Custom Application Logic**: Custom headers can also be used to implement specific application-level logic. For instance, a custom header could be used to determine the language of the response, to enable or disable features, or to specify version numbers for API versioning.
@@ -252,8 +253,9 @@ X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
 
 <VerifiedTag value="Verified" />
 
-```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
+```text
+Accept-Language: fr
+X-API-Version: 2
 ```
 
 7. **Bypassing Firewalls or Proxies**: In some cases, custom headers can be used to bypass certain network restrictions, such as firewalls or proxy servers. This should, however, be done responsibly and in accordance with security policies.
@@ -263,7 +265,7 @@ X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
 <VerifiedTag value="Verified" />
 
 ```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
+X-Test-Traffic: <token your firewall allows>
 ```
 
 8. **Server Health and Status Information**: Some applications use custom headers to provide health and status information about the server or application. This can be used for monitoring and maintaining the health of the system.
@@ -273,7 +275,7 @@ X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
 <VerifiedTag value="Verified" />
 
 ```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
+X-Health-Status: ok
 ```
 
 9. **SEO Optimization**: Custom headers like canonical and pagination headers can be used to guide search engines and optimize SEO.
@@ -283,7 +285,7 @@ X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
 <VerifiedTag value="Verified" />
 
 ```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
+Link: <https://www.example.com/page>; rel="canonical"
 ```
 
 10. **A/B Testing**: Custom headers can be used to control or track A/B testing, where different versions of a service are tested against each other to determine which performs better.
@@ -293,7 +295,7 @@ X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
 <VerifiedTag value="Verified" />
 
 ```java
-X-Session-ID: 1234567890 //custom header X-Session-ID to track user sessions.
+X-Experiment-Variant: B
 ```
 
 

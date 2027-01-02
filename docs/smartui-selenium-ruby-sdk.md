@@ -115,21 +115,21 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "export PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,7 +143,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Code sample 8",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": ":::info Advanced options in SmartUI configuration\n- For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)\n- For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)\n- For more information about SmartUI config global options, please refer to this [documentation](/docs/smartui-sdk-config-options/#3-global-options-optional).\n:::\n\n### **Step 5:** Adding SmartUI function to take screenshot\n\n- You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below:\n\n```ruby\nrequire \"selenium-webdriver\"\nrequire \"lambdatest/selenium/driver\"\n\ndriver = Selenium::WebDriver.for :chrome\ndriver.navigate.to \"https://www.pinterest.com/pin/16958936087791895/\"\n\n# Take a snapshot\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\")\n\ndriver.quit"
+        "text": ":::info Advanced options in SmartUI configuration\n- For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)\n- For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)\n- For more information about SmartUI config global options, please refer to this [documentation](/docs/smartui-sdk-config-options/#3-global-options-optional).\n:::\n\n### **Step 5:** Adding SmartUI function to take screenshot\n\n- You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below:\n\n```ruby\nrequire \"selenium-webdriver\"\nrequire \"lambdatest/selenium/driver\"\n\ndriver = Selenium::WebDriver.for :chrome\ndriver.navigate.to \"https://www.pinterest.com/pin/16958936087791895/\"\n\n# Take a snapshot\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\")\n\ndriver.quit"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -157,56 +157,56 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Handling Dynamic Data in SmartUI SDK ****",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='IgoreClass' label='Ignore Class'>\n\n```rb title=\"This is a sample for your configuration for Ruby to ignore by Class\"\noptions = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+        "text": "\n<\/TabItem>\n<TabItem value='IgoreClass' label='Ignore Class'>\n\n```rb title=\"This is a sample for your configuration for Ruby to ignore by Class\"\noptions = {\n            ignoreDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 11",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='IgnoreSelector' label='Ignore CSS Selector'>\n\n```rb title=\"This is a sample for your configuration for Ruby to ignore by CSS Selector\"\noptions = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+        "text": "\n<\/TabItem>\n\n<TabItem value='IgnoreSelector' label='Ignore CSS Selector'>\n\n```rb title=\"This is a sample for your configuration for Ruby to ignore by CSS Selector\"\noptions = {\n            ignoreDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 12",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='SelectClass' label='Select Class'>\n\n```rb title=\"This is a sample for your configuration for Ruby to select by Class\"\noptions = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+        "text": "\n<\/TabItem>\n<TabItem value='SelectClass' label='Select Class'>\n\n```rb title=\"This is a sample for your configuration for Ruby to select by Class\"\noptions = {\n            selectDOM: {\n                class: [\"Class-1\", \"Class-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 13",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='SelectSelector' label='Select CSS Selector'>\n\n```rb title=\"This is a sample for your webhook configuration for Ruby to select by CSS Selector\"\noptions = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+        "text": "\n<\/TabItem>\n\n<TabItem value='SelectSelector' label='Select CSS Selector'>\n\n```rb title=\"This is a sample for your webhook configuration for Ruby to select by CSS Selector\"\noptions = {\n            selectDOM: {\n                cssSelector: [\"CSS-Selector-1\", \"CSS-Selector-2\"],\n            }\n        }\ndriver.navigate.to 'Required URL'\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For capturing the screenshot of a specific element",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='ElementClass' label='Capture Element by Class'>\n\n```rb title=\"This is a sample for your configuration for Ruby to capture an element by Class\"\noptions = {\n      element: {\n          class: 'Required Class',\n      }\n  }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+        "text": "\n<\/TabItem>\n<TabItem value='ElementClass' label='Capture Element by Class'>\n\n```rb title=\"This is a sample for your configuration for Ruby to capture an element by Class\"\noptions = {\n      element: {\n          class: 'Required Class',\n      }\n  }\ndriver.navigate.to 'Required URL'\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 15",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='ElementSelector' label='Capture Element by Selector'>\n\n```rb title=\"This is a sample for your webhook configuration for Ruby to capture an element by CSS Selector\"\noptions = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  }\ndriver.navigate.to 'Required URL'\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
+        "text": "\n<\/TabItem>\n\n<TabItem value='ElementSelector' label='Capture Element by Selector'>\n\n```rb title=\"This is a sample for your webhook configuration for Ruby to capture an element by CSS Selector\"\noptions = {\n      element: {\n          cssSelector: 'Required CSS Selector',\n      }\n  }\ndriver.navigate.to 'Required URL'\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Screenshot Name\", options)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Now scroll to the top",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n## Best Practices\n\n<Tabs className='docs__val' groupId='best-practices'>\n<TabItem value='screenshot-naming' label='Screenshot Naming' default>\n\n**Screenshot Naming**\n\n- Use descriptive, consistent names for screenshots\n- Include page/component name in screenshot names\n- Avoid special characters that might cause issues\n- Use consistent naming conventions across your test suite\n\n**Example:**\n```ruby\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"HomePage-Header\")\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"ProductPage-MainContent\")"
+        "text": "\n## Best Practices\n\n<Tabs className='docs__val' groupId='best-practices'>\n<TabItem value='screenshot-naming' label='Screenshot Naming' default>\n\n**Screenshot Naming**\n\n- Use descriptive, consistent names for screenshots\n- Include page/component name in screenshot names\n- Avoid special characters that might cause issues\n- Use consistent naming conventions across your test suite\n\n**Example:**\n```ruby\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"HomePage-Header\")\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"ProductPage-MainContent\")"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Ruby",
-        "text": "require 'selenium-webdriver'\n\ndriver.navigate.to 'https://example.com'\nwait = Selenium::WebDriver::Wait.new(timeout: 10)\nwait.until { driver.find_element(id: 'main-content') }\nLambdaTest::Selenium::Driver.smartui_snapshot(driver, \"Page Loaded\")"
+        "text": "require 'selenium-webdriver'\n\ndriver.navigate.to 'https://example.com'\nwait = Selenium::WebDriver::Wait.new(timeout: 10)\nwait.until { driver.find_element(id: 'main-content') }\nLambdatest::Selenium::Driver.smartui_snapshot(driver, \"Page Loaded\")"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -241,7 +241,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Try different port if default is in use",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- <command\">"
+        "text": "   npx smartui exec -P 5000 -- <command>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -324,9 +324,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK.
-
-Integrating seamlessly into your existing Selenium testing suite, SmartUI SDK revolutionizes the way you approach visual regression testing. Our robust solution empowers you to effortlessly capture, compare, and analyze screenshots across a multitude of browsers and resolutions, ensuring comprehensive coverage and accuracy in your visual testing endeavors.
+To check the look of a page from a Selenium Ruby test, take a SmartUI snapshot and start the script through the CLI: `npx smartui exec ruby sdkCloud.rb --config .smartui.json`. SmartUI stores the result as a build you can approve or reject.
 
 ## Prerequisites
 
@@ -389,21 +387,50 @@ Setup your project token shown in the **SmartUI** app after creating your projec
 <TabItem value='MacOS/Linux' label='MacOS/Linux' default>
 
 ```bash
-export PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 </TabItem>
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+$env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+```
+
+</TabItem>
+</Tabs>
+
+The cloud script logs in to the grid, so set your [username and access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security) too:
+
+<Tabs className='docs__val' groupId='language'>
+<TabItem value='MacOS/Linux' label='MacOS/Linux' default>
+
+```bash
+export LT_USERNAME="YOUR_USERNAME"
+export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+```
+
+</TabItem>
+<TabItem value='Windows' label='Windows - CMD'>
+
+```bash
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
+```
+
+</TabItem>
+<TabItem value='PowerShell' label='PowerShell'>
+
+```powershell
+$env:LT_USERNAME="YOUR_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ```
 
 </TabItem>
@@ -460,6 +487,8 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -480,7 +509,7 @@ driver = Selenium::WebDriver.for :chrome
 driver.navigate.to "https://www.pinterest.com/pin/16958936087791895/"
 
 # Take a snapshot
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name")
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name")
 
 driver.quit
 ```
@@ -507,7 +536,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `smartui_snapshot` function
 
 The following are the different options which are currently supported:
 
@@ -533,7 +562,7 @@ options = {
             }
         }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -546,7 +575,7 @@ options = {
             }
         }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -559,7 +588,7 @@ options = {
             }
         }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -573,7 +602,7 @@ options = {
             }
         }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 </TabItem>
 
@@ -584,14 +613,14 @@ LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='SelectID' label='Select ID' default>
 
-```rb title="This is a sample for your configuration for Ruby to select by" ID."
+```rb title="This is a sample for your configuration for Ruby to select by ID"
 options = {
             selectDOM: {
                 id: ["ID-1", "ID-2"],
             }
         }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -604,7 +633,7 @@ options = {
             }
         }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -617,7 +646,7 @@ options = {
             }
         }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -631,7 +660,7 @@ options = {
             }
         }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 </TabItem>
 
@@ -653,7 +682,7 @@ options = {
       }
   }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -666,7 +695,7 @@ options = {
       }
   }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -679,7 +708,7 @@ options = {
       }
   }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 
 </TabItem>
@@ -693,7 +722,7 @@ options = {
       }
   }
 driver.navigate.to 'Required URL'
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name", options)
 ```
 </TabItem>
 
@@ -736,7 +765,7 @@ driver = Selenium::WebDriver.for :chrome
 begin
   driver.get("Required URL")
   quick_scroll_to_bottom(driver, 100) # Use wait time accordingly
-  LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name")
+  Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Screenshot Name")
 ensure
   driver.quit
 end
@@ -759,8 +788,8 @@ end
 
 **Example:**
 ```ruby
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "HomePage-Header")
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "ProductPage-MainContent")
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "HomePage-Header")
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "ProductPage-MainContent")
 ```
 
 </TabItem>
@@ -779,7 +808,7 @@ require 'selenium-webdriver'
 driver.navigate.to 'https://example.com'
 wait = Selenium::WebDriver::Wait.new(timeout: 10)
 wait.until { driver.find_element(id: 'main-content') }
-LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Page Loaded")
+Lambdatest::Selenium::Driver.smartui_snapshot(driver, "Page Loaded")
 ```
 
 </TabItem>
@@ -911,7 +940,7 @@ LambdaTest::Selenium::Driver.smartui_snapshot(driver, "Page Loaded")
 2. Check configuration file syntax
 3. Try different port if default is in use:
    ```bash
-   npx smartui exec -P 5000 -- <command">
+   npx smartui exec -P 5000 -- <command>
    ```
 4. Check file permissions for configuration and project files
 

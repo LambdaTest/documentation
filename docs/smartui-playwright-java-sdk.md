@@ -98,14 +98,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Setup your credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\""
+        "text": "export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 4: Setup your credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -141,56 +141,56 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Handling Dynamic Data in SmartUI SDK ****",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='IgoreClass' label='Ignore Class'>\n\n```java title=\"This is a sample for your configuration for Java to ignore by Class\"\nList<String> cssclass = Arrays.asList(\"<required class>\");\nMap<String, Object> options = new HashMap<>();\nMap<String, List<String>> ignore = new HashMap<>();\nignore.put(\"class\", cssclass);\noptions.put(\"ignoreDOM\", ignore);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n<TabItem value='IgoreClass' label='Ignore Class'>\n\n```java title=\"This is a sample for your configuration for Java to ignore by Class\"\nList<String> cssclass = Arrays.asList(\"<required class>\");\nMap<String, Object> options = new HashMap<>();\nMap<String, List<String>> ignore = new HashMap<>();\nignore.put(\"class\", cssclass);\noptions.put(\"ignoreDOM\", ignore);\n\npage.navigate(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 9",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='IgnoreSelector' label='Ignore CSS Selector'>\n\n```java title=\"This is a sample for your configuration for Java to ignore by CSS Selector\"\nList<String> selector = Arrays.asList(\"<required selector>\");\nMap<String, Object> options = new HashMap<>();\nMap<String, List<String>> ignore = new HashMap<>();\nignore.put(\"cssSelector\", selector);\noptions.put(\"ignoreDOM\", ignore);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n\n<TabItem value='IgnoreSelector' label='Ignore CSS Selector'>\n\n```java title=\"This is a sample for your configuration for Java to ignore by CSS Selector\"\nList<String> selector = Arrays.asList(\"<required selector>\");\nMap<String, Object> options = new HashMap<>();\nMap<String, List<String>> ignore = new HashMap<>();\nignore.put(\"cssSelector\", selector);\noptions.put(\"ignoreDOM\", ignore);\n\npage.navigate(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 10",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='SelectClass' label='Select Class'>\n\n```java title=\"This is a sample for your configuration for Java to select by Class\"\nList<String> cssclass = Arrays.asList(\"<required class>\");\nMap<String, Object> options = new HashMap<>();\nMap<String, List<String>> select = new HashMap<>();\nselect.put(\"class\", cssclass);\noptions.put(\"selectDOM\", select);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n<TabItem value='SelectClass' label='Select Class'>\n\n```java title=\"This is a sample for your configuration for Java to select by Class\"\nList<String> cssclass = Arrays.asList(\"<required class>\");\nMap<String, Object> options = new HashMap<>();\nMap<String, List<String>> select = new HashMap<>();\nselect.put(\"class\", cssclass);\noptions.put(\"selectDOM\", select);\n\npage.navigate(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 11",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='SelectSelector' label='Select CSS Selector'>\n\n```java title=\"This is a sample for your webhook configuration for Java to select by CSS Selector\"\nList<String> selector = Arrays.asList(\"<required selector>\");\nMap<String, Object> options = new HashMap<>();\nMap<String, List<String>> select = new HashMap<>();\nselect.put(\"cssSelector\", selector);\noptions.put(\"selectDOM\", select);\n\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n\n<TabItem value='SelectSelector' label='Select CSS Selector'>\n\n```java title=\"This is a sample for your webhook configuration for Java to select by CSS Selector\"\nList<String> selector = Arrays.asList(\"<required selector>\");\nMap<String, Object> options = new HashMap<>();\nMap<String, List<String>> select = new HashMap<>();\nselect.put(\"cssSelector\", selector);\noptions.put(\"selectDOM\", select);\n\npage.navigate(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For capturing the screenshot of a specific element",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n<TabItem value='ElementClass' label='Capture Element by Class'>\n\n```java title=\"This is a sample for your configuration for Java to capture an element by Class\"\nHashMap<String, Object> options = new HashMap<>();\nHashMap<String, String> locator = new HashMap<>();\noptions.put(\"element\", locator);\nlocator.put(\"class\", \"Required Class\");\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n<TabItem value='ElementClass' label='Capture Element by Class'>\n\n```java title=\"This is a sample for your configuration for Java to capture an element by Class\"\nHashMap<String, Object> options = new HashMap<>();\nHashMap<String, String> locator = new HashMap<>();\noptions.put(\"element\", locator);\nlocator.put(\"class\", \"Required Class\");\npage.navigate(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 13",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value='ElementSelector' label='Capture Element by Selector'>\n\n```java title=\"This is a sample for your configuration for Java to capture an element by CSS Selector\"\nHashMap<String, Object> options = new HashMap<>();\nHashMap<String, String> locator = new HashMap<>();\noptions.put(\"element\", locator);\nlocator.put(\"cssSelector\", \"Required Selector\");\ndriver.get(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(driver, \"Screenshot Name\", options);"
+        "text": "\n</TabItem>\n\n<TabItem value='ElementSelector' label='Capture Element by Selector'>\n\n```java title=\"This is a sample for your configuration for Java to capture an element by CSS Selector\"\nHashMap<String, Object> options = new HashMap<>();\nHashMap<String, String> locator = new HashMap<>();\noptions.put(\"element\", locator);\nlocator.put(\"cssSelector\", \"Required Selector\");\npage.navigate(\"Required URL\");\nSmartUISnapshot.smartuiSnapshot(page, \"Screenshot Name\", options);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 14",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n## Best Practices\n\n<Tabs className='docs__val' groupId='best-practices'>\n<TabItem value='screenshot-naming' label='Screenshot Naming' default>\n\n**Screenshot Naming**\n\n- Use descriptive, consistent names for screenshots\n- Include page/component name in screenshot names\n- Avoid special characters that might cause issues\n- Use consistent naming conventions across your test suite\n\n**Example:**\n```java\nSmartUISnapshot.smartuiSnapshot(driver, \"HomePage-Header\");\nSmartUISnapshot.smartuiSnapshot(driver, \"ProductPage-MainContent\");"
+        "text": "\n## Best Practices\n\n<Tabs className='docs__val' groupId='best-practices'>\n<TabItem value='screenshot-naming' label='Screenshot Naming' default>\n\n**Screenshot Naming**\n\n- Use descriptive, consistent names for screenshots\n- Include page/component name in screenshot names\n- Avoid special characters that might cause issues\n- Use consistent naming conventions across your test suite\n\n**Example:**\n```java\nSmartUISnapshot.smartuiSnapshot(page, \"HomePage-Header\");\nSmartUISnapshot.smartuiSnapshot(page, \"ProductPage-MainContent\");"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "page.navigate(\"https://example.com\");\npage.waitForSelector(\"#main-content\", new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE));\nSmartUISnapshot.smartuiSnapshot(driver, \"Page Loaded\");"
+        "text": "page.navigate(\"https://example.com\");\npage.waitForSelector(\"#main-content\", new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE));\nSmartUISnapshot.smartuiSnapshot(page, \"Page Loaded\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -225,7 +225,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Try different port if default is in use",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- <command\">"
+        "text": "   npx smartui exec -P 5000 -- <command>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -311,6 +311,7 @@ This documentation provides step-by-step instructions for developers and QA engi
 ## Prerequisites
 
 - Basic understanding of Command Line Interface and Playwright is required.
+- Install JDK 11 or later, Maven, and Node.js 20.3 or later. The SmartUI CLI runs on Node.js.
 - Login to [<BrandName /> SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) with your credentials.
 
 ## Steps to run your first test
@@ -366,7 +367,7 @@ export LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
 ```
 
 </TabItem>
@@ -388,7 +389,7 @@ You can now configure your project configurations on using various available opt
 <VerifiedTag value="Verified" />
 
 ```bash
-npx smartui config:create smartui-web.json
+npx smartui config:create .smartui.json
 ```
 
 Once, the configuration file will be created, you will be seeing the default configuration pre-filled in the configuration file:
@@ -430,6 +431,8 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -452,7 +455,7 @@ Execute visual regression tests on SmartUI using the following commands
 <VerifiedTag value="Verified" />
 
 ```bash
-npx smartui exec -- mvn test -D suite="sdk-playwright-local-java.xml
+npx smartui --config .smartui.json exec -- mvn test -D suite="sdk-playwright-local-java.xml"
 ```
 
 :::note
@@ -467,13 +470,13 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `smartuiSnapshot` function
 
 The following are the different options which are currently supported:
 
 | Key                       | Description                                                                                                                                                                                                                                                                                                 |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `driver` (instance)    | The instance of the web driver used in your tests. |
+| `page` (instance)    | The instance of the page used in your tests. |
 | `"Screenshot Name"` (string)    | Specify a name for the screenshot in your tests to match the same screenshot with the name from your baseline. |
 | `options` (object)    | Specify one or a combination of selectors in the `ignoreDOM` or `selectDOM` objects. These selectors can be based on `HTML DOM IDs, CSS classes, CSS selectors, or XPaths` used by your webpage. They define elements that should be excluded from or included in the visual comparison.|
 
@@ -493,8 +496,8 @@ Map<String, List<String>> ignore = new HashMap<>();
 ignore.put("id", cssID);
 options.put("ignoreDOM", ignore);
 
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -507,8 +510,8 @@ Map<String, List<String>> ignore = new HashMap<>();
 ignore.put("class", cssclass);
 options.put("ignoreDOM", ignore);
 
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -521,8 +524,8 @@ Map<String, List<String>> ignore = new HashMap<>();
 ignore.put("xpath", path);
 options.put("ignoreDOM", ignore);
 
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -536,8 +539,8 @@ Map<String, List<String>> ignore = new HashMap<>();
 ignore.put("cssSelector", selector);
 options.put("ignoreDOM", ignore);
 
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 </TabItem>
 
@@ -548,15 +551,15 @@ SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='SelectID' label='Select ID' default>
 
-```java title="This is a sample for your configuration for Java to select by" ID."
+```java title="This is a sample for your configuration for Java to select by ID"
 List<String> cssID = Arrays.asList("<required ID>");
 Map<String, Object> options = new HashMap<>();
 Map<String, List<String>> select = new HashMap<>();
 select.put("id", cssID);
 options.put("selectDOM", select);
 
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -569,8 +572,8 @@ Map<String, List<String>> select = new HashMap<>();
 select.put("class", cssclass);
 options.put("selectDOM", select);
 
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -583,8 +586,8 @@ Map<String, List<String>> select = new HashMap<>();
 select.put("xpath", path);
 options.put("selectDOM", select);
 
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -598,8 +601,8 @@ Map<String, List<String>> select = new HashMap<>();
 select.put("cssSelector", selector);
 options.put("selectDOM", select);
 
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 </TabItem>
 
@@ -614,13 +617,13 @@ You can capture screenshots of targeted elements by leveraging various locator m
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='ElementID' label='Capture Element by ID' default>
 
-```java title="This is a sample for your configuration for Javas to capture an element by" ID."
+```java title="This is a sample for your configuration for Java to capture an element by ID"
 HashMap<String, Object> options = new HashMap<>();
 HashMap<String, String> locator = new HashMap<>();
 options.put("element", locator);
 locator.put("id", "Required ID");
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -631,8 +634,8 @@ HashMap<String, Object> options = new HashMap<>();
 HashMap<String, String> locator = new HashMap<>();
 options.put("element", locator);
 locator.put("class", "Required Class");
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -643,8 +646,8 @@ HashMap<String, Object> options = new HashMap<>();
 HashMap<String, String> locator = new HashMap<>();
 options.put("element", locator);
 locator.put("xpath", "Required Xpath");
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 
 </TabItem>
@@ -656,8 +659,8 @@ HashMap<String, Object> options = new HashMap<>();
 HashMap<String, String> locator = new HashMap<>();
 options.put("element", locator);
 locator.put("cssSelector", "Required Selector");
-driver.get("Required URL");
-SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name", options);
+page.navigate("Required URL");
+SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name", options);
 ```
 </TabItem>
 
@@ -675,34 +678,34 @@ If you encounter difficulties loading interactive elements that appear on scroll
 @Test
 public void basicTest() throws Exception {
     System.out.println("Loading Url");
-    driver.get("Required URL");
+    page.navigate("Required URL");
     quickScrollToBottom();
 
-    SmartUISnapshot.smartuiSnapshot(driver, "Screenshot Name");
+    SmartUISnapshot.smartuiSnapshot(page, "Screenshot Name");
     Thread.sleep(5000); // wait for 5 seconds
     System.out.println("Test Finished");
 }
 
 public void quickScrollToBottom() throws InterruptedException {
-    long lastHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
+    long lastHeight = ((Number) page.evaluate("document.body.scrollHeight")).longValue();
     while (true) {
-        ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
+        page.evaluate("window.scrollTo(0, document.body.scrollHeight)");
         Thread.sleep(2000);
 
-        long newHeight = ((Number) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight")).longValue();
+        long newHeight = ((Number) page.evaluate("document.body.scrollHeight")).longValue();
         if (newHeight == lastHeight) {
             break;
         }
         lastHeight = newHeight;
     }
-    ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, 0);");
+    page.evaluate("window.scrollTo(0, 0)");
     Thread.sleep(1000); // wait for 1 second
 }
 
 @AfterMethod
 public void tearDown() {
-    if (driver != null) {
-        driver.quit();
+    if (browser != null) {
+        browser.close();
     }
 }
 }
@@ -724,8 +727,8 @@ public void tearDown() {
 
 **Example:**
 ```java
-SmartUISnapshot.smartuiSnapshot(driver, "HomePage-Header");
-SmartUISnapshot.smartuiSnapshot(driver, "ProductPage-MainContent");
+SmartUISnapshot.smartuiSnapshot(page, "HomePage-Header");
+SmartUISnapshot.smartuiSnapshot(page, "ProductPage-MainContent");
 ```
 
 </TabItem>
@@ -741,7 +744,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "ProductPage-MainContent");
 ```java
 page.navigate("https://example.com");
 page.waitForSelector("#main-content", new Page.WaitForSelectorOptions().setState(WaitForSelectorState.VISIBLE));
-SmartUISnapshot.smartuiSnapshot(driver, "Page Loaded");
+SmartUISnapshot.smartuiSnapshot(page, "Page Loaded");
 ```
 
 </TabItem>
@@ -872,7 +875,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "Page Loaded");
 2. Check configuration file syntax
 3. Try different port if default is in use:
    ```bash
-   npx smartui exec -P 5000 -- <command">
+   npx smartui exec -P 5000 -- <command>
    ```
 4. Check file permissions for configuration and project files
 
@@ -881,7 +884,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "Page Loaded");
 
 **Issue: Maven Dependencies Not Resolving**
 
-**Symptoms**: Maven cannot find `lambdatest-java-sdk` or dependencies fail
+**Symptoms**: Maven cannot find `lambdatest-java-playwright-sdk` or dependencies fail
 
 **Possible Causes**:
 - Incorrect dependency version
@@ -889,10 +892,10 @@ SmartUISnapshot.smartuiSnapshot(driver, "Page Loaded");
 - Network connectivity problems
 
 **Solutions**:
-1. Check latest version on [Maven Central](https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk)
-2. Clear Maven cache:
+1. Check latest version on [Maven Central](https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-playwright-sdk)
+2. Download the dependencies again:
    ```bash
-   mvn clean
+   mvn -U clean compile
    ```
 3. Verify internet connectivity for Maven repository access
 4. Check pom.xml for version conflicts

@@ -79,36 +79,24 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-HyperExecute, a powerful test automation orchestration platform, boasts seamless compatibility and effortless integration with a wide range of industry-leading testing tools. This document delves into HyperExecute's integration capabilities, highlighting its compatibility with Katalon, ACCELQ, Provar, Tosca, Azure Test Plans, Excel, and other <BrandName /> products.
+HyperExecute can run tests that you build in Katalon, ACCELQ and Tosca, or that drive Microsoft Office apps such as Excel. It also works with Azure Test Plans and with other <BrandName /> products. Pick your tool below to open its setup guide.
 
-## Integrate HyperExecute Effortlessly
+## Tools You Can Connect
 
-- [**Katalon Studio**](/docs/katalon-integration-with-hyperexecute/): HyperExecute directly integrates with Katalon Studio, enabling you to leverage Katalon's robust object repository and keyword-driven testing within your orchestrated test suites. Execute Katalon tests seamlessly alongside other tools for comprehensive test coverage.
+- [**Katalon Studio**](/docs/katalon-integration-with-hyperexecute/): Run your Katalon Studio tests on HyperExecute.
 
-- [**ACCELQ**](/docs/hyperexecute-accelq-integration/): HyperExecute seamlessly integrates with ACCELQ's data-driven testing capabilities. Leverage ACCELQ's data sheets and dynamic test case generation within HyperExecute's orchestration workflows for efficient test execution.
+- [**ACCELQ**](/docs/hyperexecute-accelq-integration/): Run your ACCELQ codeless tests on HyperExecute.
 
-- [**MS Office Suite**](/docs/hyperexecute-winapp-integration/): HyperExecute seamlessly integrates with MS Office tools. Leverage Excel, Notepad and other tools for data-driven testing within HyperExecute's orchestration workflows, using familiar functionalities for efficient test data management.
+- [**MS Office Suite**](/docs/hyperexecute-winapp-integration/): Run tests that drive Microsoft Office apps such as Excel. They use WinAppDriver and TestNG. This is available on request from [support@testmuai.com](mailto:support@testmuai.com).
 
 <!-- - Provar: HyperExecute integrates with Provar's low-code test automation framework. Execute Provar tests alongside other tools within HyperExecute's orchestration, benefiting from Provar's intuitive interface and ease of use. -->
 
-- [**Tosca**](/docs/tosca-integration-with-hyperexecute/): HyperExecute integrates with Tosca's model-based testing capabilities. Execute Tosca tests orchestrated within HyperExecute's workflows, combining the power of model-based testing with flexible orchestration.
+- [**Tosca**](/docs/tosca-integration-with-hyperexecute/): Run your Tricentis Tosca tests on HyperExecute, through Tosca Commander or Tosca DEX.
 
-- [**Azure Test Plans**](/docs/hyperexecute-azure-test-plan/): HyperExecute integrates with Azure Test Plans, enabling you to execute tests defined within Azure Pipelines directly from HyperExecute. Manage and orchestrate your Azure test executions efficiently.
+- [**Azure Test Plans**](/docs/hyperexecute-azure-test-plan/): Link the test cases in your Azure test plan to tests that run on HyperExecute.
 
-- [**<BrandName /> Products**](/docs/he-integration-with-testmu-products/): HyperExecute integrates with various <BrandName /> products, including Smart UI and Real Devices. Execute tests across diverse browsers, devices, and operating systems seamlessly within HyperExecute's orchestration framework.
+- [**<BrandName /> Products**](/docs/he-integration-with-testmu-products/): Use HyperExecute with other <BrandName /> products, such as SmartUI.
 
-## Benefits of Integration
+## Why Connect Them
 
-There are enormous advantages of integrating HyperExecute with the above mentioned tools, some of them are:
-
-- **Unified Test Orchestration:** Manage and execute tests from various tools within a single platform, streamlining your testing process.
-
-- **Improved Efficiency:** Automate repetitive tasks and orchestrate complex test flows across diverse tools, saving time and resources.
-
-- **Enhanced Coverage:** Combine the strengths of different tools to achieve comprehensive test coverage across various testing methodologies.
-
-- **Simplified Management:** Gain centralized control over your testing ecosystem, reducing complexity and improving visibility.
-
-## Conclusion
-
-HyperExecute's seamless compatibility and effortless integration with various testing tools empower you to create robust, efficient, and scalable test automation strategies. Embrace the power of unified test orchestration and experience the value of HyperExecute's integrations firsthand.
+You keep the tests you already have and run them in one place. The logs and reports from each tool's runs are then together on the HyperExecute dashboard.

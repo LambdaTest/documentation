@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Stay Logged In Across Runs with Profiles
 
-Persist and reuse browser state - cookies, auth, and settings - across separate script runs. Profiles auto-save when the browser closes and auto-load when you use the same profile ID.
+Save the cookies of a browser session and reuse them in separate script runs, so your agent stays logged in. Profiles auto-save when the browser closes and auto-load when you use the same profile ID.
 
 
 ## Why You Need This
@@ -127,16 +127,13 @@ within a single script run. But what if your agent runs on a cron schedule, or
 as a serverless function, or is manually triggered days apart? The in-memory
 context is lost between runs.
 
-Profiles solve this by saving your browser's state - cookies, localStorage,
-sessionStorage - to disk. Think of a profile as a saved browser identity: a set
-of credentials, preferences, and session data that your agent can load each
+Profiles solve this by saving your browser's cookies to disk. With the Puppeteer adapter, the file also holds the `localStorage` and `sessionStorage` of the open page, so treat it as sensitive. Think of a profile as a saved browser identity: the login cookies that your agent loads each
 time it runs. Your agent logs in once, the profile saves the auth state to
 disk, and every future run - hours, days, or weeks later - loads the saved
 state and skips login entirely.
 
 You might have a "salesforce-login" profile, a "github-login" profile, or a
-"competitor-research" profile - each maintaining its own authentication state
-and preferences.
+"competitor-research" profile, each with its own cookies.
 
 
 ## How It Works

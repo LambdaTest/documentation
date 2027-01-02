@@ -92,14 +92,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Install the required dependencies",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm i webdriverio\nnpm i selenium-webdriver\nnpm i"
+        "text": "npm install"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Configure Your Test Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "//single.conf.js\nuser= process.env.LT_USERNAME || \"<your username>\",\nkey= process.env.LT_ACCESS_KEY || \"<your accessKey>\",\n\nexports.config = {\n\n  updateJob: false,\n  user,\n  key,\n  specs: [\n    './tests/specs/single_test.js'\n  ],\n  exclude: [],\n\n  capabilities: [{\n    browserName: 'chrome',\n    browserVersion: 'latest',\n    platformName: 'Windows 10',\n    name:\"Test webdriverio\",\n    build:\"build 1\",\n  }],\n  sync: true,\n  logLevel: 'info',\n  coloredLogs: true,\n  screenshotPath: './errorShots/',\n  baseUrl: '',\n  waitforTimeout: 100000,\n  connectionRetryTimeout: 90000,\n  connectionRetryCount: 1,\n  path: '/wd/hub',\n  hostname: 'hub.lambdatest.com',\n  port: 80,\n\n  beforeSession: function (config, capabilities, specs) {\n    capabilities.name=specs[0].split(/(\\\\|\\/)/g).pop() || undefined;\n    },\n    after: function (result, capabilities, specs) {\n      driver.execute(\"lambda-status=\".concat(result==0?\"passed\":\"failed\"),undefined);\n    },\n\n  framework: 'mocha',\n  mochaOpts: {\n      ui: 'bdd'\n  }\n}"
+        "text": "\nexports.config = {\n  user: process.env.LT_USERNAME || \"YOUR LAMBDATEST USERNAME\",\n  key: process.env.LT_ACCESS_KEY || \"YOUR LAMBDATEST ACCESS KEY\",\n\n    updateJob: false,\n    specs: [\"../tests/specs/single_test.js\"],\n    exclude: [],\n\n    capabilities: [\n      {\n        browserName: \"chrome\",\n        browserVersion: \"latest\",\n        platformName: \"Windows 10\",\n        name: \"webdriverIO-single_test\",\n        build: \"webdriverIO-lambdatest\",\n        visual: false,\n        video: true,\n        console: false,\n        network: false,\n        accessibility: false,\n      },\n    ],\n\n    logLevel: \"info\",\n    coloredLogs: true,\n    screenshotPath: \"./errorShots/\",\n    baseUrl: \"\",\n    waitforTimeout: 10000,\n    connectionRetryTimeout: 90000,\n    connectionRetryCount: 3,\n    path: \"/wd/hub\",\n    hostname: \"hub.lambdatest.com\",\n    port: 80,\n\n    framework: \"mocha\",\n    mochaOpts: {\n      ui: \"bdd\",\n      timeout: 20000,\n    },\n  };"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -168,7 +168,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "After running the test, view your results on the TestMu AI Automation Dashboard. The dashboard provides: Video recordings of each test session Screenshots captured at each step Console logs from the browser Network logs for debugging Detailed command logs",
+          "text": "After running the test, view your results on the TestMu AI Automation Dashboard. The dashboard provides: Video recordings of each test session Screenshots of each command, if you set the visual capability to true (it is off by default) Console logs from the browser, if you set the console capability to true Network logs for debugging, if you set the network capability to true Detailed command logs",
           "url": "https://www.testmuai.com/support/docs/webdriverio-with-selenium-running-webdriverio-automation-scripts-on-testmu-selenium-grid/#step-5-view-your-results"
         }
       ]
@@ -193,7 +193,7 @@ All the code used in this guide is available in the sample repository.
 Complete these steps before running WebDriverIO Selenium tests on TestMu AI.
 
 1. Create a [TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://accounts.lambdatest.com/dashboard) and get your username and access key from the dashboard.
-2. Install **NodeJS** v6 or newer from [nodejs.org](https://nodejs.org/en/).
+2. Install a current LTS version of **NodeJS** from [nodejs.org](https://nodejs.org/en/).
 3. Install **npm** from the [official npm website](https://www.npmjs.com/).
 4. Download [Selenium JavaScript bindings](https://www.selenium.dev/downloads/) from the official website.
 
@@ -213,9 +213,7 @@ Install the required dependencies:
 <VerifiedTag value="Verified" />
 
 ```bash
-npm i webdriverio
-npm i selenium-webdriver
-npm i
+npm install
 ```
 
 ## Step 2: Set Your Credentials
@@ -243,8 +241,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -258,51 +256,47 @@ Update the capabilities in `conf/single.conf.js` to define the browser and platf
 <VerifiedTag value="Verified" />
 
 ```js
-//single.conf.js
-user= process.env.LT_USERNAME || "<your username>",
-key= process.env.LT_ACCESS_KEY || "<your accessKey>",
 
 exports.config = {
+  user: process.env.LT_USERNAME || "YOUR LAMBDATEST USERNAME",
+  key: process.env.LT_ACCESS_KEY || "YOUR LAMBDATEST ACCESS KEY",
 
-  updateJob: false,
-  user,
-  key,
-  specs: [
-    './tests/specs/single_test.js'
-  ],
-  exclude: [],
+    updateJob: false,
+    specs: ["../tests/specs/single_test.js"],
+    exclude: [],
 
-  capabilities: [{
-    browserName: 'chrome',
-    browserVersion: 'latest',
-    platformName: 'Windows 10',
-    name:"Test webdriverio",
-    build:"build 1",
-  }],
-  sync: true,
-  logLevel: 'info',
-  coloredLogs: true,
-  screenshotPath: './errorShots/',
-  baseUrl: '',
-  waitforTimeout: 100000,
-  connectionRetryTimeout: 90000,
-  connectionRetryCount: 1,
-  path: '/wd/hub',
-  hostname: 'hub.lambdatest.com',
-  port: 80,
+    capabilities: [
+      {
+        browserName: "chrome",
+        browserVersion: "latest",
+        platformName: "Windows 10",
+        name: "webdriverIO-single_test",
+        build: "webdriverIO-lambdatest",
+        visual: false,
+        video: true,
+        console: false,
+        network: false,
+        accessibility: false,
+      },
+    ],
 
-  beforeSession: function (config, capabilities, specs) {
-    capabilities.name=specs[0].split(/(\\|\/)/g).pop() || undefined;
+    logLevel: "info",
+    coloredLogs: true,
+    screenshotPath: "./errorShots/",
+    baseUrl: "",
+    waitforTimeout: 10000,
+    connectionRetryTimeout: 90000,
+    connectionRetryCount: 3,
+    path: "/wd/hub",
+    hostname: "hub.lambdatest.com",
+    port: 80,
+
+    framework: "mocha",
+    mochaOpts: {
+      ui: "bdd",
+      timeout: 20000,
     },
-    after: function (result, capabilities, specs) {
-      driver.execute("lambda-status=".concat(result==0?"passed":"failed"),undefined);
-    },
-
-  framework: 'mocha',
-  mochaOpts: {
-      ui: 'bdd'
-  }
-}
+  };
 ```
 
 :::tip
@@ -335,9 +329,9 @@ After running the test, view your results on the [TestMu AI Automation Dashboard
 
 The dashboard provides:
 - Video recordings of each test session
-- Screenshots captured at each step
-- Console logs from the browser
-- Network logs for debugging
+- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
+- Console logs from the browser, if you set the `console` capability to `true`
+- Network logs for debugging, if you set the `network` capability to `true`
 - Detailed command logs
 
 ## Run WebDriverIO Tests Using Agent Skills

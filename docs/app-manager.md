@@ -106,7 +106,7 @@ To access the App Manager in <BrandName />:
 
 ## Uploading Apps on App Manager
 
-In the **App Manager** window, users can **upload mobile app** files Either by click **“Click to upload”**  or **drag and drop your file** into the upload box.
+In the **App Manager** window, users can **upload mobile app** files. Click **Click to upload** or **drag and drop your file** into the upload box.
 
 <img loading="lazy" src={require('../assets/images/real-device-app-testing/APP_MANAGER_FILE_UPLOAD.png').default} alt="App Manager upload box for uploading a mobile app file by click or drag and drop" className="doc_img"/>
 

@@ -139,7 +139,7 @@ Upon clicking, a cloud-based virtual machine will fire up, running real browsers
 
 <img loading="lazy" src={require('../assets/images/webex-teams-integration/webex-seven.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
-**Step 4:** After marking the bugs, click on the **Bug icon** in front of <BrandName /> under the integrations section.
+**Step 4:** After marking the bugs, click on the **Bug icon** in front of **Webex Teams** under the integrations section.
 
 <img loading="lazy" src={require('../assets/images/webex-teams-integration/webex-eight.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
