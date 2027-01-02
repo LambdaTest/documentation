@@ -101,7 +101,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 2: Update the Dependencies",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "<ItemGroup>\n    <PackageReference Include=\"LambdaTest.Selenium.Driver\" Version=\"1.0.4\" />\n<\/ItemGroup>"
+        "text": "<ItemGroup>\n    <PackageReference Include=\"LambdaTest.Selenium.Driver\" Version=\"1.0.5\" />\n</ItemGroup>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -129,7 +129,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 4: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -150,7 +150,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Code sample 9",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": ":::info Advanced options in SmartUI configuration\n- For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)\n- For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)\n- For more information about SmartUI config global options, please refer to this [documentation](/docs/smartui-sdk-config-options/#3-global-options-optional).\n:::\n\n### **Step 6:** Adding SmartUI function to take screenshot\n\n- You can incorporate SmartUI into your custom `Selenium` automation test (any platform) script by adding the `smartuiSnapshot` function in the required segment of selenium script of which we would like to take the screenshot, as shown below: \n\n```csharp\nusing System;\nusing System.Threading.Tasks;\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\nusing LambdaTest.Selenium.Driver;\n\nnamespace LambdaTest.Selenium.TestProject\n{\n        public static class LocalTest\n        {\n            using IWebDriver driver = new ChromeDriver();\n            try\n            {   \n                Console.WriteLine(\"Driver started\");\n                driver.Navigate().GoToUrl(\"Required URL\");\n                await SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\"); //utilize this function to take the dom snapshot of your test\n            }\n            catch (Exception ex)\n            {\n                Console.WriteLine(ex);\n            }\n            finally\n            {\n                driver.Quit();\n            }\n        }\n}"
+        "text": "using System;\nusing System.Threading.Tasks;\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\nusing LambdaTest.Selenium.Driver;\n\nnamespace LambdaTest.Selenium.TestProject\n{\n    public static class LocalTest\n    {\n        public static async Task Run()\n        {\n            using IWebDriver driver = new ChromeDriver();\n            try\n            {\n                Console.WriteLine(\"Driver started\");\n                driver.Navigate().GoToUrl(\"Required URL\");\n                await SmartUISnapshot.CaptureSnapshot(driver, \"Screenshot Name\"); // Takes the DOM snapshot of your test\n            }\n            catch (Exception ex)\n            {\n                Console.WriteLine(ex);\n            }\n            finally\n            {\n                driver.Quit();\n            }\n        }\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -164,7 +164,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Additional Functionality: Using sync Option in SmartUI C# SDK",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n    \"snapshotName\": \"Sync-True\",\n    \"snapshotUUID\": \"95226130-72b6-4d45-ad6d-4ad8ddsa1\",\n    \"buildId\": \"8e0c078d-e85a-41ae-a8d5-4a0dsdf8bbd5\",\n    \"snapshotStatus\": \"failed\",\n    \"startedProcessingAt\": \"2025-08-26 09:58:21\",\n    \"finishedProcessingAt\": \"2025-08-26 10:03:12\",\n    \"screenshots\": [\n        {\n            \"captured_image\": \"<URL>\",\n            \"baseline_image\": \"<URL>\",\n            \"browser_name\": \"firefox\",\n            \"viewport\": \"1028\",\n            \"mismatch_percentage\": 89.58,\n            \"status\": \"Changes found\",\n            \"captured_image_timestamp\": \"2025-08-26 10:00:40\",\n            \"compared_image_timestamp\": \"2025-08-26 10:00:58\",\n            \"captured_diff\": \"<URL>\",\n            \"baseline_diff\": \"<URL>\",\n        },\n        // ... more screenshots in the same format\n    ]\n}"
+        "text": "{\n    \"snapshotName\": \"Sync-True\",\n    \"snapshotUUID\": \"95226130-72b6-4d45-ad6d-4ad8ddsa1\",\n    \"buildId\": \"8e0c078d-e85a-41ae-a8d5-4a0dsdf8bbd5\",\n    \"snapshotStatus\": \"failed\",\n    \"startedProcessingAt\": \"2025-08-26 09:58:21\",\n    \"finishedProcessingAt\": \"2025-08-26 10:03:12\",\n    \"screenshots\": [\n        {\n            \"captured_image\": \"<URL>\",\n            \"baseline_image\": \"<URL>\",\n            \"browser_name\": \"firefox\",\n            \"viewport\": \"1028\",\n            \"mismatch_percentage\": 89.58,\n            \"status\": \"Changes found\",\n            \"captured_image_timestamp\": \"2025-08-26 10:00:40\",\n            \"compared_image_timestamp\": \"2025-08-26 10:00:58\",\n            \"captured_diff\": \"<URL>\",\n            \"baseline_diff\": \"<URL>\"\n        },\n        // ... more screenshots in the same format\n    ]\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -227,7 +227,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "using OpenQA.Selenium.Support.UI;\nusing OpenQA.Selenium;\n\ndriver.Navigate().GoToUrl(\"https://example.com\");\nWebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));\nwait.Until(ExpectedConditions.ElementExists(By.Id(\"main-content\")));\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Page Loaded\");"
+        "text": "using OpenQA.Selenium.Support.UI;\nusing OpenQA.Selenium;\n\ndriver.Navigate().GoToUrl(\"https://example.com\");\nWebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));\nwait.Until(d => d.FindElement(By.Id(\"main-content\")));\nawait SmartUISnapshot.CaptureSnapshot(driver, \"Page Loaded\");"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -248,7 +248,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Add explicit waits before screenshots",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "   WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));\n   wait.Until(ExpectedConditions.ElementExists(By.Id(\"content\")));\n   wait.Until(ExpectedConditions.ElementIsVisible(By.CssSelector(\".main-content\")));"
+        "text": "   WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));\n   wait.Until(d => d.FindElement(By.Id(\"content\")));\n   wait.Until(d => d.FindElement(By.CssSelector(\".main-content\")).Displayed);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -338,13 +338,12 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK. 
-
-Integrating seamlessly into your existing Selenium testing suite, SmartUI SDK revolutionizes the way you approach visual regression testing. Our robust solution empowers you to effortlessly capture, compare, and analyze screenshots across a multitude of browsers and resolutions, ensuring comprehensive coverage and accuracy in your visual testing endeavors.
+For Selenium C# projects, install the SmartUI CLI and .NET package, take a snapshot in your test, and start it with `npx smartui --config .smartui.json exec -- dotnet run cloud`. The steps below use a sample repository.
 
 ## Prerequisites
 
 - Basic understanding of Command Line Interface and Selenium is required.
+- Install Node.js 20.3 or later for the SmartUI CLI, and the .NET 9 SDK. The sample project targets .NET 9.
 - Login to [<BrandName /> SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) with your credentials.
 
 The following steps will guide you in running your first Visual Regression test on <BrandName /> platform using SmartUI Selenium SDK integration.
@@ -380,14 +379,14 @@ cd smartui-csharp-sample/LambdaTest.Selenium.Driver.Test
 
 <VerifiedTag value="Verified" />
 
-```cs
+```xml
 <ItemGroup>
-    <PackageReference Include="LambdaTest.Selenium.Driver" Version="1.0.4" />
+    <PackageReference Include="LambdaTest.Selenium.Driver" Version="1.0.5" />
 </ItemGroup>
 ```
 
 :::note
-You can check the latest version of [<BrandName />.Selenium.Driver]( https://www.nuget.org/packages/LambdaTest.Selenium.Driver) and update the latest version accordingly.
+You can check the latest version of [LambdaTest.Selenium.Driver](https://www.nuget.org/packages/LambdaTest.Selenium.Driver) and update the latest version accordingly.
 :::
 ### **Step 3**: Install the Dependencies
 
@@ -426,7 +425,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -490,6 +489,8 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -511,14 +512,16 @@ using LambdaTest.Selenium.Driver;
 
 namespace LambdaTest.Selenium.TestProject
 {
-        public static class LocalTest
+    public static class LocalTest
+    {
+        public static async Task Run()
         {
             using IWebDriver driver = new ChromeDriver();
             try
-            {   
+            {
                 Console.WriteLine("Driver started");
                 driver.Navigate().GoToUrl("Required URL");
-                await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name"); //utilize this function to take the dom snapshot of your test
+                await SmartUISnapshot.CaptureSnapshot(driver, "Screenshot Name"); // Takes the DOM snapshot of your test
             }
             catch (Exception ex)
             {
@@ -529,6 +532,7 @@ namespace LambdaTest.Selenium.TestProject
                 driver.Quit();
             }
         }
+    }
 }
 ```
 
@@ -537,7 +541,7 @@ namespace LambdaTest.Selenium.TestProject
 You can enable synchronous snapshot status response by setting the `sync` option to `true` in the options dictionary. This allows you to wait for the snapshot status and receive the result directly in your test script.
 
 :::info
-- The `sync` functionality is supported only in <BrandName />.Selenium.Driver version **1.0.4 and above**.
+- The `sync` functionality is supported only in LambdaTest.Selenium.Driver version **1.0.4 and above**.
 :::
 
 **Set the sync value in options:**
@@ -586,7 +590,7 @@ You can enable synchronous snapshot status response by setting the `sync` option
             "captured_image_timestamp": "2025-08-26 10:00:40",
             "compared_image_timestamp": "2025-08-26 10:00:58",
             "captured_diff": "<URL>",
-            "baseline_diff": "<URL>",
+            "baseline_diff": "<URL>"
         },
         // ... more screenshots in the same format
     ]
@@ -614,7 +618,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `CaptureSnapshot` function
 
 The following are the different options which are currently supported:
 
@@ -792,7 +796,7 @@ var options = new Dictionary<string, object>
 {
     { "element", new Dictionary<string, object>
         {
-            { "id", new[] { "Required ID"} }
+            { "id", "Required ID" }
         }
     }
 };
@@ -809,7 +813,7 @@ var options = new Dictionary<string, object>
 {
     { "element", new Dictionary<string, object>
         {
-            { "class", new[] { "Required class" } }
+            { "class", "Required class" }
         }
     }
 };
@@ -826,7 +830,7 @@ var options = new Dictionary<string, object>
 {
     { "element", new Dictionary<string, object>
         {
-            { "xpath", new[] { "Required xpath"} }
+            { "xpath", "Required xpath" }
         }
     }
 };
@@ -844,7 +848,7 @@ var options = new Dictionary<string, object>
 {
     { "element", new Dictionary<string, object>
         {
-            { "cssSelector", new[] { "Required cssSelector"} }
+            { "cssSelector", "Required cssSelector" }
         }
     }
 };
@@ -890,7 +894,7 @@ using OpenQA.Selenium;
 
 driver.Navigate().GoToUrl("https://example.com");
 WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
-wait.Until(ExpectedConditions.ElementExists(By.Id("main-content")));
+wait.Until(d => d.FindElement(By.Id("main-content")));
 await SmartUISnapshot.CaptureSnapshot(driver, "Page Loaded");
 ```
 
@@ -990,8 +994,8 @@ await SmartUISnapshot.CaptureSnapshot(driver, "Page Loaded");
 1. Add explicit waits before screenshots:
    ```csharp
    WebDriverWait wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
-   wait.Until(ExpectedConditions.ElementExists(By.Id("content")));
-   wait.Until(ExpectedConditions.ElementIsVisible(By.CssSelector(".main-content")));
+   wait.Until(d => d.FindElement(By.Id("content")));
+   wait.Until(d => d.FindElement(By.CssSelector(".main-content")).Displayed);
    ```
 
 2. Enable JavaScript in configuration:

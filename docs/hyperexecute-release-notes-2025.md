@@ -147,14 +147,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Add the following configurations in your YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "testRunnerCommand: YOUR_RUNNER_COMMAND --outputdir Reports \n\nreport: true\npartialReports:\n  type: json\n  location: Reports\n  frameworkName: robot"
+        "text": "testRunnerCommand: robot --outputdir Reports YOUR_TEST_PATH\n\nreport: true\npartialReports:\n  type: json\n  location: Reports\n  frameworkName: robot"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Parameterising appium flag",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "version: 0.1\n\nrunson: ${matrix.os}\n\nmatrix:\n  os: [mac, linux]\n  appium: [true,false]\n\nexclusionMatrix:\n  - os: [\"mac\"]\n    appium: [true]\n  - os: [\"linux\"]\n    appium: [false]\n    \nappium: ${matrix.appium}"
+        "text": "version: 0.1\n\nrunson: ${matrix.os}\n\nmatrix:\n  os: [mac, linux]\n  appium: [true,false]\n\nexclusionMatrix:\n  - os: [\"mac\"]\n    appium: [false]\n  - os: [\"linux\"]\n    appium: [true]\n\nappium: ${matrix.appium}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -805,7 +805,7 @@ Add the following configurations in your YAML file:
 <VerifiedTag value="Verified" />
 
 ```yaml
-testRunnerCommand: YOUR_RUNNER_COMMAND --outputdir Reports 
+testRunnerCommand: robot --outputdir Reports YOUR_TEST_PATH
 
 report: true
 partialReports:
@@ -836,10 +836,10 @@ matrix:
 
 exclusionMatrix:
   - os: ["mac"]
-    appium: [true]
-  - os: ["linux"]
     appium: [false]
-    
+  - os: ["linux"]
+    appium: [true]
+
 appium: ${matrix.appium}
 ```
 
@@ -916,7 +916,7 @@ This feature improves security by ensuring that only authorized users can access
 
 ### Browser Version Updates
 
-- **Edge Beta** : Released 133.3065.31 2.7.1 and 133.3065.39 2.7.2 for beta testing
+- **Edge Beta** : Released 133.0.3065.31 (2.7.1) and 133.0.3065.39 (2.7.2) for beta testing
 
 ---
 

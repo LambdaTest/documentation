@@ -3,7 +3,7 @@ id: hyperexecute-build-mobile-apps-using-tools
 title: Building Mobile Applications Using Tools
 hide_title: false
 sidebar_label: Building Mobile Applications Using Tools
-description: Building Mobile Applications Using Tools
+description: Build an Android app inside a HyperExecute job with Gradle or Maven, using the Java and Android SDK versions your project needs.
 keywords:
   - TestMu AI HyperExecute
   - gradle
@@ -89,7 +89,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Leveraging DataJsonPaths for Dependency Management",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "[\n  {\n    \"JAVA_VERSION\": \"11\",\n    \"ANDROID_SDK_VERSION\": \"24\",\n    \"GRADLE_VERSION\": \"7.5\"\n  },\n  {\n    \"JAVA_VERSION\": \"178\",\n    \"ANDROID_SDK_VERSION\": \"25\",\n    \"GRADLE_VERSION\": \"8\"\n  },\n  {\n    \"JAVA_VERSION\": \"20\",\n    \"ANDROID_SDK_VERSION\": \"32\",\n    \"GRADLE_VERSION\": \"8.4\"\n  }\n]"
+        "text": "[\n  {\n    \"JAVA_VERSION\": \"11\",\n    \"ANDROID_SDK_VERSION\": \"24\",\n    \"GRADLE_VERSION\": \"7.5\"\n  },\n  {\n    \"JAVA_VERSION\": \"17\",\n    \"ANDROID_SDK_VERSION\": \"25\",\n    \"GRADLE_VERSION\": \"8\"\n  },\n  {\n    \"JAVA_VERSION\": \"20\",\n    \"ANDROID_SDK_VERSION\": \"32\",\n    \"GRADLE_VERSION\": \"8.4\"\n  }\n]"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -135,7 +135,7 @@ To provide multiple versions for each of these dependencies, the DataJson can be
     "GRADLE_VERSION": "7.5"
   },
   {
-    "JAVA_VERSION": "178",
+    "JAVA_VERSION": "17",
     "ANDROID_SDK_VERSION": "25",
     "GRADLE_VERSION": "8"
   },

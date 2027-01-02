@@ -78,6 +78,8 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
+Install the <BrandName /> Accessibility extension from the Chrome Web Store, then open it from the **Accessibility DevTools** panel in Chrome. To learn what it can do, see [Accessibility DevTools](/support/docs/accessibility-devtools/).
+
 **Step 1:** Go to the Accessibility Dashboard and click on the [**Download Plugin**](https://chromewebstore.google.com/detail/lambdatest-accessibility/mmbbmjhbidfflcbiffppojapgonepmab) button.
 
 <img loading="lazy" src={require('../assets/images/accessibility-testing/1.png').default} alt="automation-dashboard" className="doc_img"/>

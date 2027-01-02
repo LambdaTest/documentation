@@ -120,7 +120,7 @@ The default list of Mobile and Desktop browsers for [Automated Screenshot Testin
 | 5      | iOS                     | iOS 12.0     | iPhone XR     |
 | 6      | iOS                     | iOS 12.0     | iPhone XS     |
 | 7      | iOS                     | iOS 12.0     | iPhone XS Max |
-| 8      | Windows 10              | Firefox      | 60            |
+
 
 >For more information, refer to [List of Browsers](https://www.testmuai.com/list-of-browsers).
 

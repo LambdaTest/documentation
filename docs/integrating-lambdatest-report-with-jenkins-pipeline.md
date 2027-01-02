@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Integrating <BrandName /> Report With Jenkins Pipeline
 ---
 
-This documentation provides a comprehensive guide on how to integrate <BrandName /> Report with your Jenkins Pipeline for web and app test automation.
+You can show the <BrandName /> test report on your Jenkins Pipeline build page, for both web and app automation tests.
 
 > **Note**: Before you proceed, make sure to integrate [<BrandName /> Plugin for Jenkins](/docs/jenkins-with-testmu/).
 
@@ -93,11 +93,11 @@ This documentation provides a comprehensive guide on how to integrate <BrandName
 
 It will route you to a Configuration dashboard. 
 
-4. From the left menu, click **Pipeline**.
+3. From the left menu, click **Pipeline**.
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/pipeline.png').default} alt="Image" width="1024" height="483" className="doc_img img_center"/> <br/>
 
-5. In the **Script** field, enter your Jenkins pipeline script and click **Pipeline Syntax**.
+4. In the **Script** field, enter your Jenkins pipeline script and click **Pipeline Syntax**.
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/enter_script.png').default} alt="Image" width="1919" height="900" className="doc_img img_center"/> <br/>
 
@@ -112,31 +112,31 @@ Add a  `post { always { ... } }` block to your pipeline so that the report is ge
 
 :::
 
-6. From the *Sample Step* dropdown, select `lambdaTestReportPublisher:LambdaTest Pipeline Report`.
+5. From the *Sample Step* dropdown, select `lambdaTestReportPublisher:LambdaTest Pipeline Report`.
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/reportdrop.png').default} alt="Image" width="1919" height="900" className="doc_img img_center"/> <br/>
 
-7. Select either of the options: *Automation* or *App Automation* from the **Select Product** dropdown.
+6. Select either of the options: *Automation* or *App Automation* from the **Select Product** dropdown.
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/automation.png').default} alt="Image" width="1919" height="900" className="doc_img img_center"/> <br/>
 
-8. After selecting the product, click **Generate Pipeline Script** and copy the generated pipeline syntax.
+7. After selecting the product, click **Generate Pipeline Script** and copy the generated pipeline syntax.
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/generatedsyntax.png').default} alt="Image" width="1919" height="900" className="doc_img img_center"/> <br/>
 
-9. To initiate the steps for <BrandName /> Report creation, copy and paste the pipeline syntax in the Stage section of your Jenkins pipeline script. After that, click **Save** or **Apply**.
+8. To initiate the steps for <BrandName /> Report creation, copy and paste the pipeline syntax in the Stage section of your Jenkins pipeline script. After that, click **Save** or **Apply**.
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/save.png').default} alt="Image" width="1919" height="900" className="doc_img img_center"/> <br/>
 
-10. To initiate the build process, navigate to the left menu and select **Build Now**. This will start the build process. 
+9. To initiate the build process, navigate to the left menu and select **Build Now**. This will start the build process. 
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/buildnow.png').default} alt="Image" width="1919" height="900" className="doc_img img_center"/> <br/>
 
-11. Upon successful completion of the build process, click on the corresponding build. 
+10. Upon successful completion of the build process, click on the corresponding build. 
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/build.png').default} alt="Image" width="1919" height="900" className="doc_img img_center"/> <br/>
 
-12. To view the test report, click on the **<BrandName /> Pipeline Report**.
+11. To view the test report, click on the **<BrandName /> Pipeline Report**.
 
 <img loading="lazy" src={require('../assets/images/lambdatestreport-jenkins/pipelinereport.png').default} alt="Image" width="1919" height="900" className="doc_img img_center"/> <br/>
 

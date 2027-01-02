@@ -96,7 +96,7 @@ The <BrandName /> Favro Integration allows you to create a task directly to your
 
 <img loading="lazy" src={require('../assets/images/favro-integration/Screenshot-234.webp').default} alt="<BrandName /> Integrations"  width="1366" height="508" className="doc_img"/>
 
-**Step 4:** Once you click on add, you'll redirected to the below screen. This will ask you to enter your e-mail address and API token.
+**Step 4:** Once you click on add, you'll be redirected to the below screen. This will ask you to enter your e-mail address and API token.
 
 <img loading="lazy" src={require('../assets/images/favro-integration/Screenshot-195.webp').default} alt="Installing Favro <BrandName /> integration" width="1162" height="329" className="doc_img"/>
 
@@ -174,7 +174,7 @@ At the bottom of the form you will find a button **'Create Issue'**.
 
 <img loading="lazy" src={require('../assets/images/favro-integration/Capture15.webp').default} alt="Bug Marking" width="347" height="75" className="doc_img"/>
 
-**Step 7:** Visit your dashboard. You will be able to notice the logged issue right away! All the data you provided through TestMu AI would already be presented in it. <BrandName /> automatically includes test environment details and related screenshots in the screenshot as attachments.
+**Step 7:** Visit your dashboard. You will be able to notice the logged issue right away! All the data you provided through TestMu AI would already be presented in it. <BrandName /> automatically includes test environment details and related screenshots as attachments.
 
 <img loading="lazy" src={require('../assets/images/favro-integration/Screenshot-230.webp').default} alt="screenshot testing dashboard" width="1365" height="579" className="doc_img"/>
 

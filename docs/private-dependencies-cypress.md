@@ -121,7 +121,7 @@ Update the CLI first so it supports private dependency installation. Install the
 npm install -g lambdatest-cypress-cli
 ```
 
-The CLI version should be the latest, which is 2.3.0. Check the installed version:
+Check the installed version:
 
 <VerifiedTag value="Verified" />
 

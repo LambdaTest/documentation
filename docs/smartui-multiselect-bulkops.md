@@ -84,7 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 Managing large visual regression builds can be time-consuming. **Multiselect & Bulk Operations** allow you to perform actions on multiple screenshots at once, significantly speeding up the review process.
 
 ## Key Capabilities
-- **Batch Approval**: Select multiple "mismatch" screenshots and approve them as new baselines in one click.
+- **Batch Approval**: Select several screenshots and approve them together.
 - **Batch Rejection**: Quickly reject multiple incorrect screenshots.
 - **Bulk Status Update**: Change the status of multiple tests simultaneously.
 
@@ -100,7 +100,7 @@ For a complete understanding of approval, reject, move, and merge functions acro
 
 1. Sign in to [<BrandName /> SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/).
 2. Open any project → choose a build.
-3. Navigate across tabs (e.g., **New**, **Changes Found**).  
+3. Navigate across tabs (**Changes Found**, **Under Screening**, **Approved**, **Rejected** and **Added To Baseline**).  
 4. Look for the **selection toolbar** above the screenshot grid.
 
 <img loading="lazy" className='doc_img' width="1300" height="776" src={require('../assets/images/smart-visual-testing/multiselect/dashboard.png').default} alt="SmartUI multiselect toolbar on Builds dashboard" />
@@ -123,9 +123,9 @@ Use the checkbox beside each screenshot card or the **Select All** checkbox in t
 
 Ideal when only a subset of diffs are valid.
 
-1. Filter to **Failed** or **Pending** tab.
+1. Open the **Changes Found** or **Under Screening** tab.
 2. Select the screenshots that represent expected UI updates.
-3. Click **Approve**.
+3. Click **Approve**, then confirm with **Approve Selected Screenshots**. To make them the new baseline in the same step, choose **Merge To Baseline** instead.
 
 <img loading="lazy" className='doc_img' width="1300" height="776" src={require('../assets/images/smart-visual-testing/multiselect/approvebulkops.png').default} alt="Approve bulk operation" />
 
@@ -138,7 +138,7 @@ SmartUI will:
 
 Use this when a diff is unexpected, unstable, or blocked by other issues.
 
-1. Select the screenshots within **Failed**/**Pending**.
+1. Select the screenshots in the **Changes Found** or **Under Screening** tab.
 2. Click **Reject**.
 
 <img loading="lazy" className='doc_img' width="1300" height="776" src={require('../assets/images/smart-visual-testing/multiselect/rejectbulkops.png').default} alt="Reject bulk operation" />

@@ -93,7 +93,7 @@ VoiceOver appends the role to every announcement. A button labelled "Submit butt
 
 ## Common failure patterns
 
-- labels that name the widget rather than the action: "Settings icon", "Search button"
+- labels that name the widget rather than the action: "Submit button", "Search button"
 - labels written by copying the design-system component name
 - headers labelled "Section heading: Orders" where the header role is already set
 

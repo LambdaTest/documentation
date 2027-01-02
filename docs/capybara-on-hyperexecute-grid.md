@@ -91,14 +91,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "@caps = {\n  \"browserName\"=>lt_browser,\n  \"version\"=>lt_browser_version,\n  \"platform\"=>lt_os,\n  \"resolution\"=>lt_res,\n  \"build\"=>\"capybara-lambdatest\",\n  \"name\"=>\"single-Test-Jenkins\",\n  \"video\"=>true,\n  \"network\"=>true,\n  \"console\"=>true,\n  \"visual\"=>true \n}  "
+        "text": "capabilities = Selenium::WebDriver::Remote::Capabilities.chrome(\n  \"browserName\"=>\"chrome\",\n  \"version\"=>\"latest\",\n  \"build\"=>\"hyperexecute-capybara-lambdatest\",\n  \"name\"=>\"capybara-lambdatest\",\n  \"video\"=>true,\n  \"network\"=>true,\n  \"console\"=>true,\n  \"visual\"=>true\n)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: \"0.1\"\n\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 5\n\nconcurrency: 2\n\npre:\n  - bundle install --deployment\n\nenv:\n   CONFIG_NAME: \"linux\"\n\ncacheKey: '{{ checksum \"Gemfile.lock\" }}'\ncacheDirectories:\n  - ./vendor/bundle\n\nuploadArtefacts:\n - name: report\n   path:\n     - cucumber_results.html\n\nreport: true\npartialReports:\n location: cucumber_results.html\n type: html\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: snooper --featureFilePaths=features/ --frameWork=java\n  \ntestRunnerCommand: bundle exec cucumber \"$test\" --format html --out cucumber_results.html\n\njobLabel: [selenium-capybara, linux, autosplit]"
+        "text": "---\nversion: \"0.1\"\n\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 5\n\nconcurrency: 2\n\nruntime:\n  language: ruby\n  version: '3.0.2'\n\npre:\n  - gem install bundler:2.5.9\n  - bundle install\n\nenv:\n   CONFIG_NAME: \"linux\"\n\ncacheKey: '{{ checksum \"Gemfile.lock\" }}'\ncacheDirectories:\n  - ./vendor/bundle\n\nuploadArtefacts:\n - name: report\n   path:\n     - cucumber_results.html\n\nreport: true\npartialReports:\n location: cucumber_results.html\n type: html\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: snooper --featureFilePaths=features/ --frameWork=java\n  \ntestRunnerCommand: bundle exec cucumber \"$test\" --format html --out cucumber_results.html\n\njobLabel: [selenium-capybara, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -112,7 +112,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The capybara-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "capybara-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "capybara-skill/\n├── SKILL.md\n└── reference/\n    ├── advanced-patterns.md\n    ├── cloud-integration.md\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -153,7 +153,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
           "url": "https://www.testmuai.com/support/docs/capybara-on-hyperexecute-grid/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -211,7 +211,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Capybara code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/Capybara-HyperExecute-Sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -226,19 +226,17 @@ Configure the desired capabilities based on your test requirements. For example:
 
 <VerifiedTag value="Verified" />
 
-```bash
-@caps = {
-  "browserName"=>lt_browser,
-  "version"=>lt_browser_version,
-  "platform"=>lt_os,
-  "resolution"=>lt_res,
-  "build"=>"capybara-lambdatest",
-  "name"=>"single-Test-Jenkins",
+```ruby
+capabilities = Selenium::WebDriver::Remote::Capabilities.chrome(
+  "browserName"=>"chrome",
+  "version"=>"latest",
+  "build"=>"hyperexecute-capybara-lambdatest",
+  "name"=>"capybara-lambdatest",
   "video"=>true,
   "network"=>true,
   "console"=>true,
-  "visual"=>true 
-}  
+  "visual"=>true
+)
 ```
 
 > You can also use **dev** and **beta** browser versions. To generate capabilities for your test requirements, you can use our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
@@ -289,8 +287,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -305,7 +303,7 @@ In this sample YAML file, we have mentioned:
 - **version** of the YAML file
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
-- **Pre and Post** commands
+- **Pre** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
 
@@ -328,8 +326,13 @@ maxRetries: 5
 
 concurrency: 2
 
+runtime:
+  language: ruby
+  version: '3.0.2'
+
 pre:
-  - bundle install --deployment
+  - gem install bundler:2.5.9
+  - bundle install
 
 env:
    CONFIG_NAME: "linux"
@@ -398,6 +401,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 
 ## 2. Testing Using Gitpod
 
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
+
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 
 Follow the below steps to run Test using Gitpod:
@@ -455,8 +460,9 @@ The capybara-skill package includes:
 capybara-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    ├── cloud-integration.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:

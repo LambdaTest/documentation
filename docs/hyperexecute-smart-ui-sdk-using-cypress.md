@@ -171,7 +171,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using Selenium
+To run Cypress visual tests on HyperExecute, add SmartUI SDK snapshots to your specs, set the project token in your YAML file, and start the job with the HyperExecute CLI.
 
 > **Note :** SmartUI SDK only supports Cypress versions >= 10.0.0
 
@@ -205,14 +205,14 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the Maestro framework from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Cypress code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/hyperexecute-smartui-sdk-cypress" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
 :::
 
 ### Adding SmartUI function to take screenshot
-You can incorporate SmartUI into your custom `Cypress` test script, as shown below: 
+In your own project, install the driver with `npm install @lambdatest/cypress-driver` and add `import '@lambdatest/cypress-driver'` to `cypress/support/e2e.js`. The sample repository already has the import. Then call `cy.smartuiSnapshot` in your `Cypress` test script, as shown below: 
 
 <VerifiedTag value="Verified" />
 
@@ -273,8 +273,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 

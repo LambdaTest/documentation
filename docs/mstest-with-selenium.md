@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure Your Test Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "var browserOptions = new ChromeOptions();\nbrowserOptions.PlatformName = \"Windows 10\";\nbrowserOptions.BrowserVersion = \"latest\";\n\nvar ltOptions = new Dictionary<string, object>\n{\n    { \"build\", \"MSTest Build\" },\n    { \"name\", \"MSTest Test\" },\n    { \"w3c\", true }\n};\nbrowserOptions.AddAdditionalOption(\"LT:Options\", ltOptions);"
+        "text": "[DataTestMethod]\n[DataRow(\"chrome\", \"72.0\", \"Windows 10\")]\n[DataRow(\"MicrosoftEdge\", \"18.0\", \"Windows 10\")]\npublic void LT_ToDo_Test(String browser, String version, String os)\n{\n    capabilities.SetCapability(\"browserName\", browser);\n    capabilities.SetCapability(\"version\", version);\n    capabilities.SetCapability(\"platform\", os);\n    capabilities.SetCapability(\"build\", \"LT ToDoApp using MsTest in Parallel on LambdaTest\");\n    capabilities.SetCapability(\"name\", \"LT ToDoApp using MsTest in Parallel on LambdaTest\");\n    // ... the test steps follow\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -154,7 +154,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Screenshots captured during execution Video recordings of the full test session",
+          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Screenshots of each command, if you set the visual capability to true (it is off by default) Video recordings of the full test session",
           "url": "https://www.testmuai.com/support/docs/mstest-with-selenium-running-mstest-automation-scripts-on-testmu-selenium-grid/#step-5-view-your-results"
         }
       ]
@@ -223,8 +223,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -235,22 +235,23 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 ---
 Define browser, version, and OS settings for your test run.
 
-In the test script, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object.
+Open `src/test/LocalMSTest.cs`. Each `DataRow` holds one browser, browser version and operating system, and the test runs once for each row. The `SetCapability` lines send those values to the TestMu AI grid with your build and test names.
 
 <VerifiedTag value="Verified" />
 
 ```csharp
-var browserOptions = new ChromeOptions();
-browserOptions.PlatformName = "Windows 10";
-browserOptions.BrowserVersion = "latest";
-
-var ltOptions = new Dictionary<string, object>
+[DataTestMethod]
+[DataRow("chrome", "72.0", "Windows 10")]
+[DataRow("MicrosoftEdge", "18.0", "Windows 10")]
+public void LT_ToDo_Test(String browser, String version, String os)
 {
-    { "build", "MSTest Build" },
-    { "name", "MSTest Test" },
-    { "w3c", true }
-};
-browserOptions.AddAdditionalOption("LT:Options", ltOptions);
+    capabilities.SetCapability("browserName", browser);
+    capabilities.SetCapability("version", version);
+    capabilities.SetCapability("platform", os);
+    capabilities.SetCapability("build", "LT ToDoApp using MsTest in Parallel on LambdaTest");
+    capabilities.SetCapability("name", "LT ToDoApp using MsTest in Parallel on LambdaTest");
+    // ... the test steps follow
+}
 ```
 
 :::tip Capabilities Generator
@@ -284,6 +285,8 @@ Execute the MSTest test from Visual Studio or the command line.
 dotnet test MS-Test-Cross-Browser.csproj
 ```
 
+If the build stops at `||` in `src/test/LocalMSTest.cs`, change both to `??`. C# uses `??` to give a fallback for an empty value, and `||` works only with true and false.
+
 ## Step 5: View Your Results
 ---
 Check the test output on the console and the TestMu AI dashboard.
@@ -291,7 +294,7 @@ Check the test output on the console and the TestMu AI dashboard.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/) to view your test results. The dashboard provides:
 
 - Text logs for each test step
-- Screenshots captured during execution
+- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
 - Video recordings of the full test session
 
 ## Run MSTest Tests Using Agent Skills

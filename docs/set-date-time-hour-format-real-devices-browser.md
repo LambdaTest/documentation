@@ -174,7 +174,7 @@ Custom date and time changes aren't available on certain Android models, particu
 - Reproduce scheduled banners, promos, or countdown timers on a website
 - Verify time-sensitive web flows such as booking or checkout windows
 - Confirm 12- and 24-hour formats render correctly
-- Preview how pages look on a future or backdated day
+- Preview how pages look on a day in the coming week
 - Debug calendar widgets and time-based components
 - Confirm behaviour when auto time sync is toggled on or off
 - Cover edge cases like midnight rollover or end-of-month dates

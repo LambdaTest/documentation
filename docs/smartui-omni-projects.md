@@ -168,7 +168,8 @@ Browser-based capture, through any of the supported routes:
 
 - **CLI exec mode**, to wrap an existing automation suite, for example `npx smartui exec -- npx cypress run`
 - **CLI capture mode**, to capture a list of static URLs with `npx smartui capture urls.json`
-- **SDK hooks**, calling `smartui.snapshot()` directly inside your test code
+- **SDK**, calling the SmartUI snapshot function inside your test code, for example `smartuiSnapshot(driver, "Home page")`
+- **Hooks**, calling `smartui.takeScreenshot` through `driver.executeScript`
 - **Web Scanner**, for no-code crawling of a site
 
 </TabItem>

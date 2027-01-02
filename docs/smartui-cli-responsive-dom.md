@@ -77,7 +77,7 @@ Resize your viewport according to your framework and take the screenshot. For ex
                 class: ["required-class"],
               }
         };
-  await driver.manage().window().setSize(768, 1024);
+  await driver.manage().window().setRect({ x: 0, y: 0, width: 768, height: 1024 });
   await smartuiSnapshot(driver, 'Screenshot Name', options);
 
   let mobileOptions=
@@ -94,7 +94,7 @@ Resize your viewport according to your framework and take the screenshot. For ex
                 class: ["nextAvailDate"],
               }
         };
-    await driver.manage().window().setSize(360, 1024);
+    await driver.manage().window().setRect({ x: 0, y: 0, width: 500, height: 1024 });
     await smartuiSnapshot(driver, 'Screenshot Name', mobileOptions);
 ```
 
@@ -174,7 +174,7 @@ Resize your viewport according to your framework and take the screenshot. For ex
         "name": "For example in Selenium NodeJs, you can do it as follows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "\n        let options =\n        {\n            \"web\": {\n                \"browsers\": [\n                    \"chrome\",\n                    \"firefox\",\n                    \"safari\"\n                ],\n                \"viewports\": [[768]], //required resized dom viewport\n            },\n            ignoreDOM: {\n                class: [\"required-class\"],\n              }\n        };\n  await driver.manage().window().setSize(768, 1024);\n  await smartuiSnapshot(driver, 'Screenshot Name', options);\n\n  let mobileOptions=\n        {\n            \"mobile\": {\n                \"devices\": [\n                    \"iPhone 14\",\n                    \"Galaxy S23\"\n                ],\n                \"fullPage\": true,\n                \"orientation\": \"portrait\"\n            },\n            ignoreDOM: {\n                class: [\"nextAvailDate\"],\n              }\n        };\n    await driver.manage().window().setSize(360, 1024);\n    await smartuiSnapshot(driver, 'Screenshot Name', mobileOptions);"
+        "text": "\n        let options =\n        {\n            \"web\": {\n                \"browsers\": [\n                    \"chrome\",\n                    \"firefox\",\n                    \"safari\"\n                ],\n                \"viewports\": [[768]], //required resized dom viewport\n            },\n            ignoreDOM: {\n                class: [\"required-class\"],\n              }\n        };\n  await driver.manage().window().setRect({ x: 0, y: 0, width: 768, height: 1024 });\n  await smartuiSnapshot(driver, 'Screenshot Name', options);\n\n  let mobileOptions=\n        {\n            \"mobile\": {\n                \"devices\": [\n                    \"iPhone 14\",\n                    \"Galaxy S23\"\n                ],\n                \"fullPage\": true,\n                \"orientation\": \"portrait\"\n            },\n            ignoreDOM: {\n                class: [\"nextAvailDate\"],\n              }\n        };\n    await driver.manage().window().setRect({ x: 0, y: 0, width: 500, height: 1024 });\n    await smartuiSnapshot(driver, 'Screenshot Name', mobileOptions);"
       }
     ],
     "dateModified": "2026-02-03T20:41:06+05:30"

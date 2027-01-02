@@ -83,14 +83,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Navigate to the pytest-pyppeteer directory",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "cd pytest-pyppeteer"
+        "text": "git clone https://github.com/LambdaTest/puppeteer-sample.git\ncd puppeteer-sample/pytest-pyppeteer"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Create a virtual environment",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "virtualenv venv"
+        "text": "pip install virtualenv poetry\nvirtualenv venv"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -118,7 +118,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set credentials on Windows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -158,7 +158,8 @@ Before you run your first test, clone the sample project, set up a Python enviro
 <VerifiedTag value="Verified" />
 
 ```bash
-cd pytest-pyppeteer
+git clone https://github.com/LambdaTest/puppeteer-sample.git
+cd puppeteer-sample/pytest-pyppeteer
 ```
 
 2. Create a virtual environment using the following commands.
@@ -166,6 +167,7 @@ cd pytest-pyppeteer
 <VerifiedTag value="Verified" />
 
 ```bash
+pip install virtualenv poetry
 virtualenv venv
 ```
 
@@ -200,8 +202,8 @@ Set the credentials for your operating system.
 <VerifiedTag value="Verified" />
 
 ```sh
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**

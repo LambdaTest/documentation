@@ -82,7 +82,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import NewTag from '../src/component/newTag';
 
 
-<BrandName /> Private desktop Insights provide comprehensive insights into your private desktop testing efforts. These insights help you optimize your testing efforts by providing detailed insights into your desktop device usage insights, and more.
+<BrandName /> Private Desktop Insights shows how your private desktop devices are used: how many devices and tests ran, how long devices were in use, and usage by user, group and [sub-organization](/support/docs/sub-organizations/).
 
 :::note
 The Private desktop Insights is currently in  <NewTag value="BETA" bgColor="#ffec02" color="#000" />. If you have any feedback or suggestions, please feel free to reach out to us at [support@testmuai.com](mailto:support@testmuai.com).
@@ -95,7 +95,7 @@ The Device Usage Insights is a powerful widget that provides a comprehensive ove
 ### How it works?
 
 * The Device Usage Insights widget provides a comprehensive overview of your private desktop testing efforts.
-* The widget helps you optimize your testing efforts by providing detailed insights into your desktop device usage insights.
+* The widget helps you optimize your testing efforts by providing detailed insights into how your desktop devices are used.
 
 ### Value Proposition
 

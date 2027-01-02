@@ -122,7 +122,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-SmartUI allows you to manage and test UI components effectively within a single repository. By organizing multiple projects in a single repository, you can centralize your workflows and streamline collaboration. This guide will walk you through setting up multiple projects in a repository for SmartUI and how you can trigger the same via GitHub Actions pipeline.
+If one repository holds several apps or component libraries, give each its own SmartUI project and token. This page shows the folder layout and how to run each project in CI.
 
 ## Setting Up Multiple Projects in a Repository
 

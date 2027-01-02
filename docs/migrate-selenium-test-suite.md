@@ -220,7 +220,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: View Your Results",
-          "text": "Check the Automation Dashboard to see exactly what happened during your test. Visit the TestMu AI Automation Dashboard to see your results. Each session captures video playback, screenshots, console logs, network logs, and Selenium command logs.",
+          "text": "Check the Automation Dashboard to see exactly what happened during your test. Visit the TestMu AI Automation Dashboard to see your results. Each session has video and Selenium command logs. Set visual, console and network to true in LT:Options to add screenshots, console logs and network logs.",
           "url": "https://www.testmuai.com/support/docs/migrate-selenium-test-suite/#step-4-view-your-results"
         }
       ]
@@ -551,7 +551,7 @@ bundle exec rspec
 
 Check the Automation Dashboard to see exactly what happened during your test.
 
-Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your results. Each session captures video playback, screenshots, console logs, network logs, and Selenium command logs. If a migrated test fails, use these artifacts to debug your Selenium tests and find the cause.
+Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your results. Each session has video and Selenium command logs. Set `visual`, `console` and `network` to `true` in `LT:Options` to add screenshots, console logs and network logs. If a migrated test fails, use these artifacts to debug your Selenium tests and find the cause.
 
 ## What Stays the Same
 ---

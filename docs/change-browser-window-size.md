@@ -83,7 +83,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Java",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n<\/TabItem>\n\n<TabItem value=\"JavaScript\" label=\"JavaScript\" default>\n\n```javascript title=\"resolution-test.js\"\nconst { Builder } = require(\"selenium-webdriver\");\nconst chrome = require(\"selenium-webdriver/chrome\");\n\n(async function resolutionTest() {\n  let options = new chrome.Options();\n  options.setPlatform(\"Windows 11\");\n  options.setBrowserVersion(\"latest\");\n\n  let ltOptions = {\n    username: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n    resolution: \"1920x1080\",\n    project: \"Resolution Test\",\n  };\n\n  const driver = await new Builder()\n    .usingServer(\"https://hub.lambdatest.com/wd/hub\")\n    .withCapabilities({ ...options.toJSON(), \"LT:Options\": ltOptions })\n    .build();\n\n  await driver.get(\"https://example.com\");\n  await driver.quit();\n})();"
+        "text": "\n</TabItem>\n\n<TabItem value=\"JavaScript\" label=\"JavaScript\" default>\n\n```javascript title=\"resolution-test.js\"\nconst { Builder } = require(\"selenium-webdriver\");\nconst chrome = require(\"selenium-webdriver/chrome\");\n\n(async function resolutionTest() {\n  let options = new chrome.Options();\n  options.setPlatform(\"Windows 11\");\n  options.setBrowserVersion(\"latest\");\n\n  let ltOptions = {\n    username: process.env.LT_USERNAME,\n    accessKey: process.env.LT_ACCESS_KEY,\n    resolution: \"1920x1080\",\n    project: \"Resolution Test\",\n  };\n\noptions.set(\"LT:Options\", ltOptions);\n  const driver = await new Builder()\n    .usingServer(\"https://hub.lambdatest.com/wd/hub\")\n    .withCapabilities(options)\n    .build();\n\n  await driver.get(\"https://example.com\");\n  await driver.quit();\n})();"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -165,9 +165,11 @@ const chrome = require("selenium-webdriver/chrome");
     project: "Resolution Test",
   };
 
+  options.set("LT:Options", ltOptions);
+
   const driver = await new Builder()
     .usingServer("https://hub.lambdatest.com/wd/hub")
-    .withCapabilities({ ...options.toJSON(), "LT:Options": ltOptions })
+    .withCapabilities(options)
     .build();
 
   await driver.get("https://example.com");

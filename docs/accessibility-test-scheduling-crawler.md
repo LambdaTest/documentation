@@ -123,7 +123,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## Why <BrandName /> Crawler is Helpful for Accessibility Testing
 
-In accessibility testing, ensuring that all relevant URLs across a website are properly tested is crucial. Manual URL entry can be cumbersome and inefficient, especially for large websites with many pages. This is where <BrandName />’s URL Crawler comes into play, offering an automated and streamlined solution for accessibility testing.
+The URL crawler finds the pages of your site for you, so you do not have to paste every address into an accessibility scan. Give it a start URL, narrow it down with URL patterns if you like, and read the scan report when it ends.
 
 With the <BrandName /> Crawler, you can:
 

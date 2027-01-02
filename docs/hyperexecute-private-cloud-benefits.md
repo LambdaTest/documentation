@@ -76,7 +76,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Benefits of HyperExecute Private Cloud
 
-HyperExecute Private Cloud offers you with a host of features to optimize your testing process, just like our Standard Cloud. However, HyperExecute Private Cloud goes one step further to provide you with the best testing experience. 
+HyperExecute Private Cloud adds data isolation, region-specific deployment, custom test environments and custom retention rules to the standard cloud. It runs on Linux and Windows, not macOS. 
 
 It is designed to meet the needs and wants of an enterprise. The flexibility that you get with HyperExecute Private Cloud is its biggest strength. HyperExecute Private Cloud can be designed to fit your enterprise's testing process, and help you automate it with any changes that you want. 
 
@@ -86,7 +86,7 @@ You can go through the table below to understand exactly why HyperExecute Privat
 | --------| --------------------------- | -------------------------- |
 | Unlimited end to end automation testing over multiple OS | Linux, Windows, and macOS | Linux and Windows |
 | Smart test orchestration features including [Auto-splitting of tests](/support/docs/hyperexecute-auto-split-strategy/), automatic reordering of tests for [Fail Fast](/support/docs/hyperexecute-failfast/), and more. | <p align="center">✅</p> | <p align="center">✅</p> |
-| [YAML driven](/support/docs/deep-dive-into-hyperexecute-yaml/) Test orchestration driven. | <p align="center">✅</p> | <p align="center">✅</p> |
+| [YAML driven](/support/docs/deep-dive-into-hyperexecute-yaml/) test orchestration. | <p align="center">✅</p> | <p align="center">✅</p> |
 | [Powerful CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) to trigger tests. | <p align="center">✅</p> | <p align="center">✅</p> |
 | Real time streaming of Terminal Logs | <p align="center">✅</p> | <p align="center">✅</p> |
 | Comprehensive Test Artifacts management | <p align="center">✅</p> | <p align="center">✅</p> |
