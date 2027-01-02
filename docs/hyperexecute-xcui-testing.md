@@ -88,14 +88,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Configure YAML in your Test Suite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: \"0.2\"\n\nrunson: ios\n\nautosplit: true\n\nconcurrency: 1\n\nretryOnFailure: true\nmaxRetries: 2\n\nframework:\n  name: \"ios/xcui\"\n  args:\n  # highlight-next-line\n    appPath: <RELATIVE_APP_PATH>\n    # highlight-next-line\n    testSuitePath: <RELATIVE_TEST_SUITE_PATH>\n    video: true\n    filters:\n      attributes:\n      - type: className\n        values: [\"LambdaUiKitIOSUITestsLaunchTests\"]\n      - type: testName\n        values: [\"LambdaUiKitIOSUITests/testverifyAppLaunch\"]\n    deviceSelectionStrategy: any\n    devices: [\".*\"]\n    artifacts: true\n\n    shards:\n      mappings:\n      - name: shard1\n        strategy: \"only-testing/skip-testing\"\n        values: [\"<className>/<className/testName>\"]\n     - name: shard2\n       strategy: \"only-testing/skip-testing\"\n       values: [\"<className>/<className/testName>\", \"<className>/<className/testName>\"]\n\njobLabel: ['HyperExecute', 'XCUI', 'Real Device']"
+        "text": "---\nversion: \"0.2\"\n\nrunson: ios\n\nautosplit: true\n\nconcurrency: 1\n\nretryOnFailure: true\nmaxRetries: 2\n\nframework:\n  name: \"ios/xcui\"\n  args:\n  # highlight-next-line\n    # To use the app and test suite you uploaded, replace the two lines below with\n    # appId: <APP_ID> and testSuiteAppId: <TEST_SUITE_ID>\n    appPath: <RELATIVE_APP_PATH>\n    # highlight-next-line\n    testSuitePath: <RELATIVE_TEST_SUITE_PATH>\n    video: true\n    filters:\n      attributes:\n      - type: className\n        values: [\"LambdaUiKitIOSUITestsLaunchTests\"]\n      - type: testName\n        values: [\"LambdaUiKitIOSUITests/testverifyAppLaunch\"]\n    deviceSelectionStrategy: any\n    devices: [\".*\"]\n    artifacts: true\n\n    shards:\n      mappings:\n      - name: shard1\n        strategy: \"only-testing/skip-testing\"\n        values: [\"<className>/<className/testName>\"]\n      - name: shard2\n        strategy: \"only-testing/skip-testing\"\n        values: [\"<className>/<className/testName>\", \"<className>/<className/testName>\"]\n\njobLabel: ['HyperExecute', 'XCUI', 'Real Device']"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "To generate artifacts for your XCUI tests, add the artifacts: true and report: true flag in your YAML file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "report: true\n\nframework:\n  name: \"ios/xcui\"\n  args:\n    artifacts: true\n    ...//"
+        "text": "report: true\n\nframework:\n  name: \"ios/xcui\"\n  args:\n    artifacts: true\n    # ... rest of your framework args"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -135,7 +135,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Upload your Application and Test Suite",
-          "text": "Upload your iOS application (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format ``Username:AccessKey`` in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\\ --form 'appFile=@\"/Users/macuser/Downloads/proverbial.ipa\"' \\\\ --form 'type=\"xcuit-ios\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/uploadFramework\" -F \"appFile=@\"/Users/macuser/Downloads/proverbial.ipa\"\" -F \"type=\"xcuit-ios\"\"} Response of above cURL will be a JSON object containing the App URL of the format - APP123456789123456789 and will be used in the last step as appId. Upload your test suite (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\ --form...",
+          "text": "Upload your iOS application (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format ``Username:AccessKey`` in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\\\ --form 'appFile=@\"/Users/macuser/Downloads/proverbial.ipa\"' \\\\ --form 'type=\"xcuit-ios\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/uploadFramework\" -F \"appFile=@/Users/macuser/Downloads/proverbial.ipa\" -F \"type=xcuit-ios\"} Response of above cURL will be a JSON object containing the App URL of the format - APP123456789123456789 and will be used in the last step as appId. Upload your test suite (.ipa file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' \\ --form...",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-xcui-testing/#step-3-upload-your-application-and-test-suite"
         },
         {
@@ -171,7 +171,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This page outlines how to execute your XCUI tests on HyperExecute with [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/)
+To run XCUI tests on HyperExecute, point a YAML 0.2 file at your app and test suite (by path, or by the IDs you get when you upload them), list the devices you want, and start the job with the CLI.
 
 ## Prerequisites
 
@@ -237,8 +237,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -276,7 +276,7 @@ Here is an example cURL request to upload your app using our REST API:
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@"/Users/macuser/Downloads/proverbial.ipa"" -F "type="xcuit-ios""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/uploadFramework" -F "appFile=@/Users/macuser/Downloads/proverbial.ipa" -F "type=xcuit-ios"`}
   </CodeBlock>
 </div>
 
@@ -350,6 +350,8 @@ framework:
   name: "ios/xcui"
   args:
   # highlight-next-line
+    # To use the app and test suite you uploaded, replace the two lines below with
+    # appId: <APP_ID> and testSuiteAppId: <TEST_SUITE_ID>
     appPath: <RELATIVE_APP_PATH>
     # highlight-next-line
     testSuitePath: <RELATIVE_TEST_SUITE_PATH>
@@ -369,9 +371,9 @@ framework:
       - name: shard1
         strategy: "only-testing/skip-testing"
         values: ["<className>/<className/testName>"]
-     - name: shard2
-       strategy: "only-testing/skip-testing"
-       values: ["<className>/<className/testName>", "<className>/<className/testName>"]
+      - name: shard2
+        strategy: "only-testing/skip-testing"
+        values: ["<className>/<className/testName>", "<className>/<className/testName>"]
 
 jobLabel: ['HyperExecute', 'XCUI', 'Real Device']
 ```
@@ -381,8 +383,8 @@ jobLabel: ['HyperExecute', 'XCUI', 'Real Device']
 If you are using the `deviceSelectionStrategy: all`, then in that case all the mentioned shards will be executed on all the devices.<br/>
 **For example:** There are 2 shards and 2 devices mentioned, then the 2 shards will be executed on 2 devices (2 Shards * 2 Devices).
 
-If you are using the `deviceSelectionStrategy: any`, then in that case all the mentioned shards will be executed on any one device from the list provided.<br/>
-**For example:** There are 2 shards and 2 devices mentioned, then the 2 shards will be executed on any device (2 shards * any device mentioned).
+If you are using the `deviceSelectionStrategy: any`, then each shard runs on one device from the list, not on every device.<br/>
+**For example:** There are 2 shards and 2 devices mentioned, then 2 shards run in total, each on any one of the devices (2 shards * any device mentioned).
 
 :::
 

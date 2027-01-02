@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Lambda Error",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pre:\n  - npx install playwright"
+        "text": "pre:\n  - npx playwright install"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -94,14 +94,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Error in Python",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "There was a problem confirming the ssl certificate:\nHTTPSConnectionPool(host='http://pypi.org ', port=443):\nMax retries exceeded with url: /simple/selenium/\n(Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED]\ncertificate verify failed: self signed certificate in certificate chain\n(_ssl.c:1131)'))) - skipping"
+        "text": "There was a problem confirming the ssl certificate:\nHTTPSConnectionPool(host='pypi.org', port=443):\nMax retries exceeded with url: /simple/selenium/\n(Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED]\ncertificate verify failed: self signed certificate in certificate chain\n(_ssl.c:1131)'))) - skipping"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Error in Python",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pip install -r requirements.txt --cache-dir\npip_cache --trusted-host http://pypi.org  --trusted-host http://pypi.python.org  --trusted-host files.pythonhosted.org\npip setuptools "
+        "text": "pip install -r requirements.txt --cache-dir pip_cache --trusted-host pypi.org  --trusted-host pypi.python.org  --trusted-host files.pythonhosted.org\npip install setuptools"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -152,7 +152,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # How to Debug your Pre Steps Errors
 
-This document will help you debug your failed job if you are facing any errors in the pre-command stage.
+This page helps you debug a HyperExecute job that fails in the pre stage, where dependencies are installed. Find your error below: registry, SSL certificate, Python, Maven, Node.js or Java version.
 
 :::info On-premise deployments
 If your deployment cannot reach public registries such as npm, PyPI or Maven Central, ask your admin for your internal registry, and see [Registry error](#registry-error) and [SSL certificate error](#ssl-certificate-error). See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#troubleshooting).
@@ -168,7 +168,7 @@ To resolve this issue, you need to pass the below mentioned command in the pre s
 
 ```bash
 pre:
-  - npx install playwright
+  - npx playwright install
 ```
 
 ## .Net Build Issue in C#
@@ -181,11 +181,11 @@ If you encounter a similar error while running the command `dotnet build` in pre
 error : MSB4803: The task "ResolveComReference" is not supported on the .NET Core version of MSBuild
 ```
 
-We need to build it by invoking **MSBuild.exe** from the Visual Studio directory inside our VMs. Please target MSBuild.exe of Visual Studio 19. Replace dotnet build with the below command
+We need to build it by invoking **MSBuild.exe** from the Visual Studio directory inside our VMs. Please target MSBuild.exe of Visual Studio 2019. Replace dotnet build with the below command
 
-`C:\PROGRA~2\Micros~1\2019\Community\MSBuild\Current\Bin\MSBuild.exe /p:Configuration=Release /p:TargetFramework=net481 /t:restore`
+`C:\PROGRA~2\Micros~1\2019\Community\MSBuild\Current\Bin\MSBuild.exe -t:build -restore /p:Configuration=Release /p:TargetFramework=net481`
 
-The target Framework can be replaced with dotnet version targeted in the user’s repository. **``/p:TargetFramework=net70302``**
+The target Framework can be replaced with dotnet version targeted in the user’s repository. **``/p:TargetFramework=net481``**
 
 ## SSL Certificate Error
 
@@ -199,7 +199,7 @@ You can encounter a similar error while installing dependencies
 
 ```bash
 There was a problem confirming the ssl certificate:
-HTTPSConnectionPool(host='http://pypi.org ', port=443):
+HTTPSConnectionPool(host='pypi.org', port=443):
 Max retries exceeded with url: /simple/selenium/
 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED]
 certificate verify failed: self signed certificate in certificate chain
@@ -211,9 +211,8 @@ To resolve the above issue, you are required to pass the following command
 <VerifiedTag value="Verified" />
 
 ```bash
-pip install -r requirements.txt --cache-dir
-pip_cache --trusted-host http://pypi.org  --trusted-host http://pypi.python.org  --trusted-host files.pythonhosted.org
-pip setuptools 
+pip install -r requirements.txt --cache-dir pip_cache --trusted-host pypi.org  --trusted-host pypi.python.org  --trusted-host files.pythonhosted.org
+pip install setuptools
 ```
 
 ### Error in Maven
@@ -228,11 +227,11 @@ You can encounter a similar error while running Maven Project as well, Now to re
 
 ## Registry Error
 
-If you incorporate any npm registry related error in the **Pre** stage, then pass the following command in your YAML file in the pre command before npm install:
+If you get an npm registry error in the **Pre** stage, then pass the following command in your YAML file in the pre command before npm install:
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 pre:
   - npm config set registry <artifactory_URL>
 ```
@@ -251,7 +250,7 @@ To resolve this, simply pass the below mentioned command in your YAML file
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 runtime:
   language: node
   version: "15"
@@ -259,7 +258,7 @@ runtime:
 
 ## Java version Conflict
 
-This error incorporates that the version of Java that you are using in your local machine or in pom.xml file is not matching with the one used in the HyperExecute.
+This error means the Java version on your machine or in pom.xml differs from the one HyperExecute uses.
 
 <VerifiedTag value="Verified" />
 
@@ -272,7 +271,7 @@ To rectify this, you need to simply pass the **runtime** flag with the correct j
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 runtime:
   language: java
   version: "11"

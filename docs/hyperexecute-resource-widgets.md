@@ -81,6 +81,6 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## Concurrency Trends
 
-The Concurrency Trends widget allows you to know the tests which are kept in the queue and the tests that are put in a running state. The information can be filtered by clicking on the relevant legends at the bottom of the graph.
+The Concurrency Trends widget shows how many tests are queued and how many are running. Click a legend at the bottom of the graph to show or hide a status. For concurrency across your account, see the [concurrency widget](/support/docs/concurrency-widget/).
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/knowledge-base/widgets/concurrency-trends.png').default} alt="job-trends" className="doc_img"/>

@@ -90,21 +90,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites for running SmartUI with Puppeteer",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export LT_USERNAME=\"YOUR_USERNAME\""
+        "text": "export LT_USERNAME=\"YOUR_USERNAME\"\nexport LT_ACCESS_KEY=\"YOUR_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Prerequisites for running SmartUI with Puppeteer",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_USERNAME\""
+        "text": "set LT_USERNAME=YOUR_USERNAME\nset LT_ACCESS_KEY=YOUR_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Prerequisites for running SmartUI with Puppeteer",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:LT_USERNAME=\"YOUR_USERNAME\""
+        "text": "$env:LT_USERNAME=\"YOUR_USERNAME\"\n$env:LT_ACCESS_KEY=\"YOUR_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -112,7 +112,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "codeRepository": "https://github.com/LambdaTest/puppeteer-sample",
-        "text": "git clone https://github.com/LambdaTest/puppeteer-sample.git"
+        "text": "git clone https://github.com/LambdaTest/puppeteer-sample.git\ncd puppeteer-sample"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -172,11 +172,12 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
-This documentation will act as your step-by-step guide in to perform Puppteer test with SmartUI.
+This guide adds SmartUI screenshots to a Puppeteer test with capabilities and hooks. If you prefer the CLI and a config file, use the [SmartUI Puppeteer SDK](/support/docs/smartui-puppeteer-sdk/).
 
 ## Prerequisites for running SmartUI with Puppeteer
 
 - Basic understanding of Puppeteer is required.
+- Install Node.js 22.12 or later. The sample uses Puppeteer 26, which needs it.
 - Go to [SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) and login along with your credentials.
 - Copy `LT_USERNAME` and `LT_ACCESS_KEY` credentials from `Access Key` button on the top right of the dashboard.
 
@@ -187,13 +188,15 @@ This documentation will act as your step-by-step guide in to perform Puppteer te
 
 ```bash
 export LT_USERNAME="YOUR_USERNAME"
+export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ```
 
 </TabItem>
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
 ```
 
 </TabItem>
@@ -201,6 +204,7 @@ set LT_USERNAME="YOUR_USERNAME"
 
 ```powershell
 $env:LT_USERNAME="YOUR_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ```
 
 </TabItem>
@@ -231,6 +235,7 @@ Once you have created a SmartUI Project, you can generate screenshots by running
 
 ```bash
 git clone https://github.com/LambdaTest/puppeteer-sample.git
+cd puppeteer-sample
 ```
 
 2. Install the node modules using the command:
@@ -248,9 +253,7 @@ npm i
 
 ```javascript title="Add the following code snippet to run SmartUI with Puppeteer in ./navigation.js"
 "use strict";
-const { strict } = require("once");
-const puppeteer = require("puppeteer");
-const expect = require("chai").expect;
+import { connect } from "puppeteer";
 
 (async () => {
   const capabilities = {
@@ -271,7 +274,7 @@ const expect = require("chai").expect;
   };
 
   try {
-    const browser = await puppeteer.connect({
+    const browser = await connect({
       browserWSEndpoint: `wss://cdp.lambdatest.com/puppeteer?capabilities=${encodeURIComponent(
         JSON.stringify(capabilities)
       )}`,
@@ -339,7 +342,7 @@ For additional information about Puppteer framework please explore the documenta
       </a>
     </li>
     <li className='breadcrumbs__item breadcrumbs__item--active'>
-      <span className='breadcrumbs__link'> Getting Started with Selenium Visual Regression  </span>
+      <span className='breadcrumbs__link'> SmartUI Puppeteer Setup </span>
     </li>
   </ul>
 </nav>

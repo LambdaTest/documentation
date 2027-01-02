@@ -78,7 +78,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "2. Update HyperExecute YAML Configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "report: true\npartialReports:\n    type: json\n    location: <location_of_the_emailable-report.html_file>\n    frameworkName: testng-native"
+        "text": "report: true\npartialReports:\n    type: json\n    location: <folder_that_holds_emailable-report.html>\n    frameworkName: testng-native"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -89,9 +89,9 @@ The Native TestNG Reports offer a standardized and easily accessible summary of 
 
 ## Implementation Steps
 
-Follow these steps to enable Extent Native Reports for your HyperExecute job:
+Follow these steps to enable Native TestNG Reports for your HyperExecute job:
 
-### 1. Generate JSON Reports
+### 1. Generate the TestNG HTML Report
 
 You need to ensure that the `emailable-report.html` file should be generated within your test-suite
 
@@ -112,7 +112,7 @@ partialReports:
 - Set `report: true` to enable report generation.
 - Specify the `type` as `json` in the `partialReports` section.
 - Define the `location` where the reports will be stored.
-- Provide a meaningful `frameworkName` for the Native TestNG Reports.
+- Keep `frameworkName` as `testng-native`. This value turns on the Native TestNG Report.
 
 x
 

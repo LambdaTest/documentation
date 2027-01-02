@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Configure your HyperExecute YAML",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nrunson: win\ntestSuiteTimeout: 90\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - $CACHE_DIR\n\nruntime:\n    language: java\n    version: 17\n\npre:\n  # Create the Cache directory\n  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  shell: bash\n  command: grep 'Test_1' testng.xml | awk '{print$4}' | sed 's/name=//g' | sed 's/\\x3e//g' | sed 's/\"//' | sed 's/\"//'\n\ntestRunnerCommand: mvn test `-Dtests=$test"
+        "text": "---\nversion: 0.1\nrunson: win\ntestSuiteTimeout: 90\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - $CACHE_DIR\n\nruntime:\n    language: java\n    version: 17\n\npre:\n  # Create the Cache directory\n  - mvn -Dmaven.repo.local=m2_cache_dir -Dmaven.test.skip=true clean install\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  shell: bash\n  command: grep 'Test_1' testng.xml | awk '{print$4}' | sed 's/name=//g' | sed 's/\\x3e//g' | sed 's/\"//' | sed 's/\"//'\n\ntestRunnerCommand: mvn test `-Dmaven.repo.local=m2_cache_dir `-Dtests=$test"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -148,7 +148,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-Sikuli is an open-source tool that empowers you to automate tasks on your computer screen. It utilizes a unique approach called "visual image match" to interact with graphical user interfaces (GUIs).
+SikuliX finds buttons and fields by how they look on the screen, so it can test desktop apps that Selenium cannot. This page shows how to run a SikuliX project on HyperExecute.
 
 This documentation guides you on how to integrate Sikuli seamlessly with HyperExecute to leverage the power of image recognition.
 
@@ -192,7 +192,7 @@ runtime:
 
 pre:
   # Create the Cache directory
-  - mvn -Dmaven.repo.local=./.m2 -Dmaven.test.skip=true clean install
+  - mvn -Dmaven.repo.local=m2_cache_dir -Dmaven.test.skip=true clean install
 
 testDiscovery:
   type: raw
@@ -200,7 +200,7 @@ testDiscovery:
   shell: bash
   command: grep 'Test_1' testng.xml | awk '{print$4}' | sed 's/name=//g' | sed 's/\x3e//g' | sed 's/"//' | sed 's/"//'
 
-testRunnerCommand: mvn test `-Dtests=$test
+testRunnerCommand: mvn test `-Dmaven.repo.local=m2_cache_dir `-Dtests=$test
 ```
 
 ## Step 3: Setup your Authentication / Environment Variables
@@ -246,8 +246,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 

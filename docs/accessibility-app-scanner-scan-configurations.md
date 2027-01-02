@@ -91,7 +91,7 @@ Use Scan Configurations when users want to scope a manual scan to only the relev
 1. **Start a mobile app accessibility scan** through the Manual flow.
 2. **Open the scan configuration panel.** It loads the **rules catalog** for the selected platform, grouped by category. The first time it is opened, it shows the **system defaults**. After that, it shows the user's **last-used settings**.
 3. **Choose the WCAG version and level** (for example, WCAG 2.1 AA). The rule list automatically narrows to the rules included by that selection.
-4. **Toggle the required rule groups** Best Practice, Beta, AI Detection 
+4. **Toggle the required rule groups**: Best Practice, Beta, AI Detection 
 5. **Fine-tune individual rules.** Within each category, switch specific rules on or off. Anything left on is **Enabled**; anything switched off is **Disabled**. To switch a whole category off or on in one click, use the checkbox on the category header (see [Rule and Category Exclusion](/support/docs/accessibility-mobile-rule-exclusion/#manual-app-scanner)).
 6. **Run the scan.** Only the selected rules are evaluated on the device, and the report contains results for exactly those rules.
 

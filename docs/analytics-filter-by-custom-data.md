@@ -114,6 +114,7 @@ You can use the `customData` capability to send custom data to the <BrandName />
 
 ```
 
+With a Selenium 4 client, use `browserVersion` and `platformName`, and put `customData` in an `LT:Options` object. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 ## How To Access Custom Filters?
 

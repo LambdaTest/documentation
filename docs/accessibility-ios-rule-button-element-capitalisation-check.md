@@ -83,12 +83,12 @@ VoiceOver may spell out all-uppercase labels letter by letter (e.g., "S-U-B-M-I-
 - button titles set to "DELETE" or "CANCEL" in all caps
 - labels that use lowercase for stylistic reasons ("learn more")
 - inconsistent capitalisation within the same screen ("Submit" on one button, "SAVE" on another)
-- uppercase applied through code (`uppercased()`) rather than styling
+- text turned uppercase in code (`uppercased()`) with no separate accessibility label
 
 ## Remediation guidance
 
 - use title case or sentence case for button labels ("Submit Order", "Learn more")
-- if visual uppercase is desired, apply it through `UIButton.Configuration` text transform or CSS `text-transform` rather than changing the actual text string
+- if you want the button to look uppercase, keep a normally written `accessibilityLabel` on it (for example, title "SUBMIT", label "Submit")
 - ensure the accessibility label uses natural capitalisation even if the visual display is uppercase
 - test with VoiceOver to confirm buttons are spoken as words, not spelled out
 

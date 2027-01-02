@@ -87,7 +87,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Integrating Buildkite with TestMu AI via UI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "steps:\n  - command: 'yarn && yarn LT test'\n    plugins:\n      - lambdatest/lambdatest~"
+        "text": "steps:\n  - command: 'yarn && yarn LT test'\n    plugins:\n      - lambdatest/lambdatest:\n          tunnelName: \"my_tunnel\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -155,7 +155,8 @@ To add a plugin to a `command` step, use the `plugins` attribute. The `plugins` 
 steps:
   - command: 'yarn && yarn LT test'
     plugins:
-      - lambdatest/lambdatest~
+      - lambdatest/lambdatest:
+          tunnelName: "my_tunnel"
 ```
 
 **Step 5:** Add steps for execution

@@ -94,7 +94,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "1. Install the Cypress CLI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n- if you are not passing npm dependency in **<BrandName />-config.json** you can run\n\n```bash\nnpm i lambdatest-cypress-cli   "
+        "text": "\n- if you are not passing npm dependency in **lambdatest-config.json** you can run\n\n```bash\nnpm i lambdatest-cypress-cli   "
       },
       {
         "@type": "SoftwareSourceCode",
@@ -141,7 +141,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Update the Necessary Capabilities and Configurations in your project",
-          "text": "If you are passing npm dependencies through package.json, then add the below mentioned line there: If you are using TestMu AI-config.json to pass the dependency, then pass the given line there: if you are not passing npm dependency in TestMu AI-config.json you can run Add this import statement in your index.js file to import the acceessibility scanner dependency Add this template in your index.js file. To enable the accessibility testing within your automated test suite, set the accessibility: true in your configuration file. You can also define other settings capabilities as described below.",
+          "text": "If you are passing npm dependencies through package.json, then add the below mentioned line there: If you are using lambdatest-config.json to pass the dependency, then pass the given line there: if you are not passing npm dependency in lambdatest-config.json you can run Add this import statement in your index.js file to import the acceessibility scanner dependency Add this template in your index.js file. To enable the accessibility testing within your automated test suite, set the accessibility: true in your configuration file. You can also define other settings capabilities as described below.",
           "url": "https://www.testmuai.com/support/docs/cypress-v9-accessibility-test/#step-3-update-the-necessary-capabilities-and-configurations-in-your-project"
         },
         {
@@ -156,7 +156,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This document walks you through the step by step guide for executing the automation tests of your website with <BrandName />'s Accessibility Tool using Cypress v9 and below.
+This page adds accessibility scans to Cypress version 9 and earlier. If you use version 10 or later, follow the [Cypress v10 guide](/support/docs/cypress-v10-accessibility-test/).
 
 > **NOTE:** This documentation is applicable for **Cypress v9** and **previous versions**.
 
@@ -212,8 +212,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -237,7 +237,7 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 },
 ```
 
-- If you are using **<BrandName />-config.json** to pass the dependency, then pass the given line there:
+- If you are using **lambdatest-config.json** to pass the dependency, then pass the given line there:
 
 <VerifiedTag value="Verified" />
 
@@ -245,14 +245,14 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 "run_settings": {
   //...
   "npm_dependencies": {
-     "cypress": "10.0.0",
+     "cypress": "9.6.1",
      "lambdatest-cypress-cli": "^3.0.30"
   },
   //...
 }
 ```
 
-- if you are not passing npm dependency in **<BrandName />-config.json** you can run
+- if you are not passing npm dependency in **lambdatest-config.json** you can run
 
 <VerifiedTag value="Verified" />
 

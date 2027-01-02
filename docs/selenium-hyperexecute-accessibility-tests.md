@@ -95,7 +95,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # HyperExecute integration: Selenium accessibility automation
 
-This page is the **HyperExecute** integration guide for **Accessibility Automation** when your tests use **Selenium**. It assumes you already run Selenium jobs on HyperExecute (YAML + CLI) and need the same **accessibility** session capabilities and reporting behavior on the grid, not a generic Selenium-only tutorial. For framework setup on local or other grids, start with **[Accessibility Automation](/support/docs/accessibility-automation/)** and the **[Selenium](/support/docs/accessibility-automation-test/)** setup doc.
+To run accessibility checks in Selenium tests on **HyperExecute**, set the accessibility capabilities in your test code and keep running the job with your `hyperexecute.yaml` file and CLI. You need Selenium jobs that already run on HyperExecute. For framework setup on local or other grids, start with **[Accessibility Automation](/support/docs/accessibility-automation/)** and the **[Selenium](/support/docs/accessibility-automation-test/)** setup doc.
 
 :::note
 **Scope:** Selenium test code + `hyperexecute.yaml` orchestration on HyperExecute. If the Accessibility tab never appears on sessions, confirm `accessibility: true` (and related caps) in the process HyperExecute actually runs, and that Accessibility is enabled for your organization. Contact support if needed.

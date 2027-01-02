@@ -81,14 +81,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "    $ export LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`\n    \n    $ export LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`"
+        "text": "    export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n    \n    export LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "    $ set LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`\n    \n    $ set LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`"
+        "text": "    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\n    \n    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Create two pipelines with the following commands",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "#Downloading tunnel binary\n<!--For Linux-->\nwget http://downloads.lambdatest.com/tunnel/linux/64bit/LT_Linux.zip \n<!--For MacOS-->\nwget http://downloads.lambdatest.com/tunnel/mac/64bit/LT_Mac.zip         \n<!--For Windows-->\nwget http://downloads.lambdatest.com/tunnel/windows/64bit/LT_Windows.zip\n#Extracting tunnel binary\nsudo apt-get install unzip\nunzip LT_Linux.zip\n#Executing tunnel binary\n./LT -user <username> -key <AccessKey>"
+        "text": "# Download the tunnel binary\nwget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\n# Extract it\nsudo apt-get install -y unzip\nunzip -o LT_Linux.zip\n# Start the tunnel\n./LT --user <username> --key <AccessKey>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -130,7 +130,11 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   }) }}
 />
 
-# Selenium Testing With Concourse CI And <BrandName />
+# Selenium Testing With Codeship and <BrandName />
+
+:::note
+CloudBees ended support for Codeship in January 2026. See the [Codeship retirement FAQ](https://docs.cloudbees.com/docs/cloudbees-codeship/latest/r4-finalization/faq). For a new pipeline, pick another tool from [CI/CD integrations](/support/docs/integrations-with-ci-cd-tools/).
+:::
 * * *
 Codeship is a scalable, cloud-based platform for continuous integration that offers GitHub, Bitbucket, and GitLab projects support. There are two versions of Codeship, Codeship Basic and Codeship Pro. Codeship Basic instantly provides robust VMs along with technology stacks being preinstalled to help run your CI/CD pipeline faster. Keep in mind, though, the primary purpose of Codeship Basic is to develop applications with general workflows by UI. It doesn’t offer support for dockers.
 
@@ -148,9 +152,9 @@ Codeship is a scalable, cloud-based platform for continuous integration that off
     <VerifiedTag value="Verified" />
 
     ```
-    $ export LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
     
-    $ export LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
     ```
 
     * **For Windows:**
@@ -158,9 +162,9 @@ Codeship is a scalable, cloud-based platform for continuous integration that off
     <VerifiedTag value="Verified" />
 
     ```
-    $ set LT_USERNAME= `{YOUR_LAMBDATEST_USERNAME}`
+    set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
     
-    $ set LT_ACCESS_KEY= `{YOUR_LAMBDATEST_ACCESS_KEY}`
+    set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
     ```
 
     
@@ -232,19 +236,14 @@ Create two pipelines with the following commands:
 
 <VerifiedTag value="Verified" />
 
-```
-#Downloading tunnel binary
-<!--For Linux-->
-wget http://downloads.lambdatest.com/tunnel/linux/64bit/LT_Linux.zip 
-<!--For MacOS-->
-wget http://downloads.lambdatest.com/tunnel/mac/64bit/LT_Mac.zip         
-<!--For Windows-->
-wget http://downloads.lambdatest.com/tunnel/windows/64bit/LT_Windows.zip
-#Extracting tunnel binary
-sudo apt-get install unzip
-unzip LT_Linux.zip
-#Executing tunnel binary
-./LT -user <username> -key <AccessKey>
+```bash
+# Download the tunnel binary
+wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip
+# Extract it
+sudo apt-get install -y unzip
+unzip -o LT_Linux.zip
+# Start the tunnel
+./LT --user <username> --key <AccessKey>
 ```
 
 **Pipeline 2**

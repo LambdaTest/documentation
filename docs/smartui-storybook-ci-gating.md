@@ -93,7 +93,7 @@ These options work for both a static build directory and a Storybook URL. If you
 
 ## Prerequisites
 
-- `@lambdatest/smartui-storybook` version `1.3.0` or later. Run `smartui --version` to check.
+- `@lambdatest/smartui-storybook` version `1.3.0` or later. Run `smartui --version` to check, and `npm install -g @lambdatest/smartui-storybook@latest` to install or upgrade it.
 - A SmartUI project and its `PROJECT_TOKEN`.
 - For a Storybook URL, your `LT_USERNAME` and `LT_ACCESS_KEY`.
 

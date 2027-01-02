@@ -106,7 +106,7 @@ Platform provides two solutions: **Localhost Bypass** and **Port Forwarding**.
 
 ## Option 1: Localhost Bypass
 
-Works when network is set to `true` and application uses standard HTTP libraries.Localhost network calls will not be captured.
+Works when network is set to `true` and application uses standard HTTP libraries. Localhost network calls are not captured.
 
 <VerifiedTag value="Verified" />
 
@@ -137,7 +137,8 @@ Works when network is set to `true` and application uses standard HTTP libraries
 :::note Requirements
 - `network: true` is required for `localhost: true` to work.
 - `localhost` capability cannot be used together with `portForwarding`.
-- Supported only on real android devices right now.
+- Supported only on real Android devices right now.
+:::
 
 ## Option 2: Port Forwarding
 

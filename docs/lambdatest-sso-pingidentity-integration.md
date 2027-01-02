@@ -133,7 +133,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     }
   ]) }}
 />
-<BrandName /> provides seamless integration with Ping Identity through SAML (Security Assertion Markup Language) to enable Single Sign-On (SSO) for your organization. By integrating Ping Identity with your <BrandName /> organization, you can streamline user authentication and enhance security.
+To let your team sign in to <BrandName /> through Ping Identity, add a SAML application in Ping, map the user attributes, and upload its metadata to <BrandName />.
 
 ## Key Features of Ping Identity Integration:
 - **SP-Initiated SSO :** Single Sign-On initiated from the <BrandName /> platform.

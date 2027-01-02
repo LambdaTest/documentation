@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For Java-based projects using Maven, add the ALM Octane SDK dependency",
         "codeSampleType": "code snippet",
         "programmingLanguage": "XML",
-        "text": "<dependency>\n    <groupId>com.microfocus.adm.almoctane.sdk<\/groupId>\n    <artifactId>sdk-src<\/artifactId>\n    <version>16.1.100<\/version>\n<\/dependency>"
+        "text": "<dependency>\n    <groupId>com.hpe.adm.octane.ciplugins</groupId>\n    <artifactId>integrations-sdk</artifactId>\n    <version>YOUR_SDK_VERSION</version>\n</dependency>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -185,9 +185,9 @@ For Java-based projects using Maven, add the ALM Octane SDK dependency:
 
 ```xml
 <dependency>
-    <groupId>com.microfocus.adm.almoctane.sdk</groupId>
-    <artifactId>sdk-src</artifactId>
-    <version>16.1.100</version>
+    <groupId>com.hpe.adm.octane.ciplugins</groupId>
+    <artifactId>integrations-sdk</artifactId>
+    <version>YOUR_SDK_VERSION</version>
 </dependency>
 ```
 
@@ -243,6 +243,8 @@ WebDriver driver = new RemoteWebDriver(
 // Your test code here
 // ALM Octane reporting happens automatically based on your script configuration
 ```
+
+With Selenium 4.9 or later, use `browserVersion` and `platformName` instead of `version` and `platform`, and put names such as `build` and `name` in an `LT:Options` map. The Java client rejects names without a colon that are not standard W3C names. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 **Using HyperExecute:**
 

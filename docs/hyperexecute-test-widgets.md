@@ -82,7 +82,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## Test Trends
 
-The Test Trends Widgets enable you to analyze the trends of the tests executed on the platforms over a period of time. You can compare the current trends with the previous trends on the platform by clicking on the legends at the bottom of the graph.
+The Test Trends widget shows how many tests ran over time. Click a legend at the bottom of the graph to compare the current period with the previous one. For job, stage and task widgets, see [HyperExecute analytics](/support/docs/analytics-modules-hyperexecute/).
 
 Use Cases of Test Trends Widgets:
 

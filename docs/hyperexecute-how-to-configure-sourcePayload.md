@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Example given below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nsourcePayload:\n  platform: git\n  link: https://bitbucket.org/<username>/junit-selenium-hyperexecute-sample.git,\n  ref: main\n  accessToken: ${{ .secrets.BITBUCKET_SERVER_REPO_CLONE_SECRET_KEY }}\n  verifySSL: false\n  gitProvider: bitbucket"
+        "text": "---\nsourcePayload:\n  platform: git\n  link: https://bitbucket.org/<username>/junit-selenium-hyperexecute-sample.git\n  ref: main\n  accessToken: ${{ .secrets.BITBUCKET_SERVER_REPO_CLONE_SECRET_KEY }}\n  verifySSL: false\n  gitProvider: bitbucket"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -102,7 +102,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # How to configure sourcePayload
 
-When you run your tests on HyperExecute, the test scripts are zipped, encrypted and uploaded to our secure servers temporarily for execution through the [HyperExecute CLI binary](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/). However, to make this process seamlessly fit in your pipeline you can use the `sourcePayload` Yaml parameter.
+To let HyperExecute pull your test code straight from Git, set `sourcePayload` in the YAML. Without it, the [CLI](/support/docs/hyperexecute-cli-run-tests-on-hyperexecute-grid/) zips, encrypts and uploads the code from your machine or CI runner.
 
 Once you set `sourcePayload`, your test scripts are directly sourced from your Git provider with the help of secure access tokens and only your HyperExecute YAML file is encrypted and sent through the HyperExecute CLI. Learn more detailed documentation below.
 
@@ -114,7 +114,7 @@ You can start by configuring the `sourcePayload` key in the [HyperExecute YAML](
 
 <VerifiedTag value="Verified" />
 
-```bash
+```yaml
 sourcePayload:
   platform: git
   link: https://--------
@@ -133,7 +133,7 @@ sourcePayload:
 
 > **Note**: You don’t need to use a Personal Access Token if your repository is public. 
 
-5. **commit**: If you want to run a specific commit file other than the **HEAD** commit, then you need to define here the specific commit ID.
+5. **commit**: If you want to run a specific commit other than the **HEAD** commit, then you need to define here the specific commit ID.
 
 > As a best practice, you should not use your PAT directly in the YAML file. Instead of that, you can make use of our [vault](/support/docs/hyperexecute-how-to-save-and-manage-secrets/) feature and add the PAT to your secrets. To use the vault feature in the HyperExecute YAML file, you can refer the example given below.
 
@@ -277,7 +277,7 @@ In order for HyperExecute to be able to fetch tests from **bitbucket**, **bitbuc
 ---
 sourcePayload:
   platform: git
-  link: https://bitbucket.org/<username>/junit-selenium-hyperexecute-sample.git,
+  link: https://bitbucket.org/<username>/junit-selenium-hyperexecute-sample.git
   ref: main
   accessToken: ${{ .secrets.BITBUCKET_SERVER_REPO_CLONE_SECRET_KEY }}
   verifySSL: false

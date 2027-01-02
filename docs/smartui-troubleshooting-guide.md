@@ -109,7 +109,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "If empty, set it",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "   set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -179,7 +179,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 14",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   set LT_USERNAME=\"your_username\"\n   set LT_ACCESS_KEY=\"your_access_key\""
+        "text": "   set LT_USERNAME=your_username\n   set LT_ACCESS_KEY=your_access_key"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -333,7 +333,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Check Port Availability",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   # Check if port 5000 is in use\n   lsof -i :5000"
+        "text": "   # Check if port 49152, the default, is in use\n   lsof -i :49152"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -389,7 +389,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Maven",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   mvn clean"
+        "text": "   mvn -U clean compile"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -612,7 +612,7 @@ Before diving into specific issues, run through this quick checklist:
    ```
    If empty, set it:
    ```bash
-   set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+   set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
    ```
    </TabItem>
    <TabItem value='powershell' label='PowerShell'>
@@ -737,8 +737,8 @@ Before diving into specific issues, run through this quick checklist:
    </TabItem>
    <TabItem value="windows-cmd-2" label='Windows CMD'>
    ```bash
-   set LT_USERNAME="your_username"
-   set LT_ACCESS_KEY="your_access_key"
+   set LT_USERNAME=your_username
+   set LT_ACCESS_KEY=your_access_key
    ```
    </TabItem>
    <TabItem value='powershell-2' label='PowerShell'>
@@ -1065,8 +1065,8 @@ Before diving into specific issues, run through this quick checklist:
 
 3. **Check Port Availability**:
    ```bash
-   # Check if port 5000 is in use
-   lsof -i :5000
+   # Check if port 49152, the default, is in use
+   lsof -i :49152
    ```
    Use different port:
    ```bash
@@ -1126,7 +1126,7 @@ Before diving into specific issues, run through this quick checklist:
    ```
    **Maven**:
    ```bash
-   mvn clean
+   mvn -U clean compile
    ```
    **pip**:
    ```bash
@@ -1534,9 +1534,7 @@ Before diving into specific issues, run through this quick checklist:
    export NO_PROXY="localhost,127.0.0.1"
    ```
 2. **For Authenticated Proxy**:
-   - Currently, SmartUI CLI may not support proxy authentication
-   - Use proxy without authentication if possible
-   - Contact support for proxy authentication support
+   - Put the username and password in the `SMARTUI_API_PROXY` URL, for example `http://<username>:<password>@proxy.example.com:8080`
 
 3. **Verify Proxy Settings**:
    ```bash

@@ -91,7 +91,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: \"0.1\"\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: true\nmaxRetries: 1\nconcurrency: 2\n\npre:\n  - bundle install --deployment\n\ncacheKey: '{{ checksum \"Gemfile.lock\" }}'\ncacheDirectories:\n  - /vendor\n\nenv:\n   CONFIG_NAME: \"linux\"\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -nri -E 'it \".*.\" do' spec/*.rb | awk '{print$1}' | sed 's/\\(.*\\):/\\1 /'\n\ntestRunnerCommand: bundle exec rspec \"$test\" --format html --out rspec_results.html\n\nmergeArtifacts: true\nuploadArtefacts:\n - name: report\n   path:\n     - rspec_results.html\n\nreport: true\npartialReports:\n location: rspec_results.html\n type: html\n\njobLabel: [selenium-Rspec, linux, autosplit]"
+        "text": "---\nversion: \"0.1\"\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: true\nmaxRetries: 1\nconcurrency: 2\n\nruntime:\n  language: ruby\n  version: 3.1.2\n\npre:\n  - bundle config set --local deployment 'true'\n  - bundle install\n\ncacheKey: '{{ checksum \"Gemfile.lock\" }}'\ncacheDirectories:\n  - /vendor\n\nenv:\n   CONFIG_NAME: \"linux\"\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -nri -E 'it \".*.\" do' spec/*.rb | awk '{print$1}' | sed 's/\\(.*\\):/\\1 /'\n\ntestRunnerCommand: bundle exec rspec \"$test\" --format html --out rspec_results.html\n\nmergeArtifacts: true\nuploadArtefacts:\n - name: report\n   path:\n     - rspec_results.html\n\nreport: true\npartialReports:\n location: rspec_results.html\n type: html\n\njobLabel: [selenium-Rspec, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -131,7 +131,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
           "url": "https://www.testmuai.com/support/docs/ruby-on-hyperexecute-grid/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -189,7 +189,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Ruby code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/Ruby-HyperExecute-Sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -251,8 +251,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -268,7 +268,7 @@ In this sample YAML file, we have mentioned:
 - **version** of the YAML file
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
-- **Pre and Post** commands
+- **Pre** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
 
@@ -288,8 +288,13 @@ retryOnFailure: true
 maxRetries: 1
 concurrency: 2
 
+runtime:
+  language: ruby
+  version: 3.1.2
+
 pre:
-  - bundle install --deployment
+  - bundle config set --local deployment 'true'
+  - bundle install
 
 cacheKey: '{{ checksum "Gemfile.lock" }}'
 cacheDirectories:
@@ -359,6 +364,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/testng_autosplit_2.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 

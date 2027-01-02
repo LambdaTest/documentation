@@ -143,7 +143,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -351,9 +351,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     }
   ]) }}
 />
-Welcome to the world of simplified visual testing with the SmartUI SDK. 
-
-Integrating seamlessly into your existing Selenium testing suite, SmartUI SDK revolutionizes the way you approach visual regression testing. Our robust solution empowers you to effortlessly capture, compare, and analyze screenshots across a multitude of browsers and resolutions, ensuring comprehensive coverage and accuracy in your visual testing endeavors.
+This page adds visual checks to Selenium tests in Python. The CLI comes from npm and the SDK from pip; the sample runs with `npx smartui exec python SmartUI_SDK_LT_hub.py --config .smartui.json`.
 
 ## Prerequisites
 
@@ -447,7 +445,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -460,7 +458,36 @@ $env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 </TabItem>
 </Tabs>
 
-<img loading="lazy" src={require('../assets/images/smart-visual-testing/project-token-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
+The sample script logs in to the grid, so set your [username and access key](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/security) too:
+
+<Tabs className='docs__val' groupId='language'>
+<TabItem value='MacOS/Linux' label='MacOS/Linux' default>
+
+```bash
+export LT_USERNAME="YOUR_USERNAME"
+export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+```
+
+</TabItem>
+<TabItem value='Windows' label='Windows - CMD'>
+
+```bash
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
+```
+
+</TabItem>
+<TabItem value='PowerShell' label='PowerShell'>
+
+```powershell
+$env:LT_USERNAME="YOUR_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+```
+
+</TabItem>
+</Tabs>
+
+<img loading="lazy" src={require('../assets/images/smart-visual-testing/project-token-primer.webp').default} alt="SmartUI project token setup" width="768" height="373" className='doc_img'/>
 
 ### **Step 4:** Create and Configure SmartUI Config
 
@@ -511,6 +538,8 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -559,7 +588,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `smartui_snapshot` function
 
 The following are the different options which are currently supported:
 
@@ -760,6 +789,7 @@ If you encounter difficulties loading interactive elements that appear on scroll
 ```py Example for scrolling to bottom for lazy elements
 from selenium import webdriver
 from lambdatest_selenium_driver import smartui_snapshot
+import time
 
 def quick_scroll_to_bottom(driver, last_page_wait):
     try:
@@ -770,7 +800,7 @@ def quick_scroll_to_bottom(driver, last_page_wait):
 
         for i in range(1, no_of_loop + 1):
             driver.execute_script(f"window.scrollTo({(i - 1) * size}, {i * size})")
-            driver.implicitly_wait(1)
+            time.sleep(1)
             if i == no_of_loop:
                 driver.execute_script(f"window.scrollTo({i * size}, {height_of_page})")
                 driver.implicitly_wait(last_page_wait / 1000.0)

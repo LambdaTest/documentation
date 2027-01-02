@@ -81,7 +81,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "2. Import via CSV File",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Csv",
-        "text": "[https://example.com](https://example.com)\n[https://example.com/pricing](https://example.com/pricing)\n[https://example.com/contact](https://example.com/contact)"
+        "text": "https://example.com\nhttps://example.com/pricing\nhttps://example.com/contact"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -117,9 +117,9 @@ One URL per line (no header).
 <VerifiedTag value="Verified" />
 
 ```csv
-[https://example.com](https://example.com)
-[https://example.com/pricing](https://example.com/pricing)
-[https://example.com/contact](https://example.com/contact)
+https://example.com
+https://example.com/pricing
+https://example.com/contact
 ```
 
 **Instructions**:

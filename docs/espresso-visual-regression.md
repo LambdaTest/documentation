@@ -167,7 +167,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Upload your Application",
-          "text": "To begin testing, upload your Android application (.apk file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). {curl -u \"${YOURLAMBDATESTUSERNAME}:${YOURLAMBDATESTACCESS_KEY}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"espresso-android\"'} {curl -u \"${YOURLAMBDATESTUSERNAME}:${YOURLAMBDATESTACCESS_KEY}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\"\"\" --form \"type=\\\"espresso-android\\\"\"} Provide the path of your android application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
+          "text": "To begin testing, upload your Android application (.apk file) to TestMu AI's servers. You'll use our REST API for this process. Authentication : You'll need your TestMu AI Username and AccessKey. Combine them in the format Username:AccessKey. Uploading the App : Use cURL command to send a request to our API. The request should include the path to your application file (appFile). {curl -u \"${YOURLAMBDATESTUSERNAME}:${YOURLAMBDATESTACCESS_KEY}\" --location --request POST 'https://manual-api.lambdatest.com/app/uploadFramework' --form 'appFile=@\"\"' --form 'type=\"espresso-android\"'} {curl -u \"${YOURLAMBDATESTUSERNAME}:${YOURLAMBDATESTACCESS_KEY}\" --location --request POST \"https://manual-api.lambdatest.com/app/uploadFramework\" --form \"appFile=@\" --form \"type=\\\"espresso-android\\\"\"} Provide the path of your android application in the above URL in place of `` Response of above cURL will be a JSON object containing the App URL of the format - lt://APP123456789123456789 and will be used in the last step.",
           "url": "https://www.testmuai.com/support/docs/espresso-visual-regression/#step-4-upload-your-application"
         },
         {
@@ -243,8 +243,8 @@ export LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`set LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-set LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"`}
+{`set LT_USERNAME=${YOUR_LAMBDATEST_USERNAME}
+set LT_ACCESS_KEY=${YOUR_LAMBDATEST_ACCESS_KEY}`}
   </CodeBlock>
 </div>
 
@@ -309,7 +309,7 @@ To begin testing, upload your Android application (.apk file) to <BrandName />'s
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${YOUR_LAMBDATEST_USERNAME}:${YOUR_LAMBDATEST_ACCESS_KEY}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_ANDROID_APP>"" --form "type=\"espresso-android\""`}
+{`curl -u "${YOUR_LAMBDATEST_USERNAME}:${YOUR_LAMBDATEST_ACCESS_KEY}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@<PATH_OF_YOUR_ANDROID_APP>" --form "type=\"espresso-android\""`}
   </CodeBlock>
 </div>
 
@@ -347,7 +347,7 @@ The following sample cURL command shows how to upload a test suite:
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-{`curl -u "${YOUR_LAMBDATEST_USERNAME}:${YOUR_LAMBDATEST_ACCESS_KEY}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@"<PATH_OF_YOUR_TEST_SUITE_APP>"" --form "type=\"espresso-android\""`}
+{`curl -u "${YOUR_LAMBDATEST_USERNAME}:${YOUR_LAMBDATEST_ACCESS_KEY}" --location --request POST "https://manual-api.lambdatest.com/app/uploadFramework" --form "appFile=@<PATH_OF_YOUR_TEST_SUITE_APP>" --form "type=\"espresso-android\""`}
   </CodeBlock>
 </div>
 
@@ -355,7 +355,7 @@ The following sample cURL command shows how to upload a test suite:
 </Tabs>
 
 :::info
-- Provide the path of your android application in the above URL in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
+- Provide the path of your Espresso test suite in the above command in place of `<PATH_OF_YOUR_TEST_SUITE_APP>`
 - Response of above cURL will be a **JSON** object containing the `App URL` of the format - `lt://APP123456789123456789` and will be used in the last step.
 :::
 
@@ -384,15 +384,15 @@ curl --location 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' 
 --header 'Authorization: Basic BASIC_AUTH_TOKEN' \
 --header 'Content-Type: application/json' \
 --data '{
-    "app": "APP_ID", //enter your app-id
-    "testSuite": "TEST_SUITE_ID", //enter your test-suite id
+    "app": "APP_ID",
+    "testSuite": "TEST_SUITE_ID",
     "device": [
         "Galaxy.*"
     ],
     "smartUI.project": "Espresso-SmartUI-Project", 
-    "smartUI.build": "Espresso-SmartUI-Build", // Optional
-    "smartUI.cropNavigationBar" : true, // Optional (By default false)
-    "smartUI.cropStatusBar" : true, // Optional (By default true)
+    "smartUI.build": "Espresso-SmartUI-Build",
+    "smartUI.cropNavigationBar": true,
+    "smartUI.cropStatusBar": true,
     "queueTimeout": 300,
     "IdleTimeout": 30,
     "deviceLog": true,
@@ -402,6 +402,8 @@ curl --location 'https://mobile-api.lambdatest.com/framework/v1/espresso/build' 
     "singleRunnerInvocation": false
 }'
 ```
+
+`smartUI.build`, `smartUI.cropNavigationBar` (default `false`) and `smartUI.cropStatusBar` (default `true`) are optional.
 
 > You can check the executed builds over at [<BrandName /> SmartUI](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/).
 
@@ -414,7 +416,7 @@ Refer to the sample `.yaml` file here
 
 <VerifiedTag value="Verified" />
 
-```bash title="SampleYamlFile.yaml"
+```yaml title="SampleYamlFile.yaml"
 version: "0.2"
 concurrency: 2
 runson: android
@@ -450,19 +452,19 @@ framework:
 
     shards:
       mappings:
-     - name: shard1
+      - name: shard1
         strategy: "class"
         values: ["com.lambdatest.proverbial.BrowserTest"]
     # The strategy for this shard is based on "class".
     # This shard will run all tests from the class com.lambdatest.proverbial.BrowserTest.
-     - name: shard2
-       strategy: "package"
-       values: ["com.lambdatest.proverbial"]
+      - name: shard2
+        strategy: "package"
+        values: ["com.lambdatest.proverbial"]
     # The strategy for this shard is based on "package". 
     # This shard will run all tests that belong to the package com.lambdatest.proverbial.l.
-     - name: shard3
-       strategy: "skipClass"
-       values: ["com.lambdatest.proverbial.BrowserTest"]
+      - name: shard3
+        strategy: "skipClass"
+        values: ["com.lambdatest.proverbial.BrowserTest"]
     # The strategy for this shard is to skip a specific class. 
     # This shard will avoid running tests from the class com.lambdatest.proverbial.BrowserTest.
 ```
@@ -487,7 +489,7 @@ Refer to the sample `.yaml` file here
 
 <VerifiedTag value="Verified" />
 
-```bash title="SampleYamlFile.yaml"
+```yaml title="SampleYamlFile.yaml"
 version: "0.2"
 concurrency: 2
 runson: android
@@ -765,7 +767,7 @@ If you encounter issues not covered here:
       </a>
     </li>
     <li className="breadcrumbs__item breadcrumbs__item--active">
-      <span className="breadcrumbs__link"> Getting Started with appium Visual Regression  </span>
+      <span className="breadcrumbs__link"> Espresso Visual Regression  </span>
     </li>
   </ul>
 </nav>

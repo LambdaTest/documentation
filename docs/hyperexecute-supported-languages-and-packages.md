@@ -79,7 +79,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-This document provides a comprehensive list of all the supported versions of programming languages across different operating systems on our platform.
+These are the language, tool and package versions HyperExecute supports on Windows, Linux and macOS. To pick a language version for a job, use the [`runtime`](/support/docs/deep-dive-into-hyperexecute-yaml/#runtime) section of your YAML file.
 
 <Tabs className="docs__val">
 

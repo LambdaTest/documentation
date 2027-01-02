@@ -93,14 +93,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "env_vars:\n  - name: BUILD_NAME\n    value: \"${SEMAPHORE_GIT_BRANCH}-${SEMAPHORE_GIT_SHA}\""
+        "text": "prologue:\n  commands:\n    - export BUILD_NAME=\"${SEMAPHORE_GIT_BRANCH}-${SEMAPHORE_GIT_SHA}\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Pass secret to job",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   env_vars:\n     - name: PROJECT_TOKEN\n       value: ${PROJECT_TOKEN}"
+        "text": "   secrets:\n     - name: <your-secret-name>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -121,7 +121,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use specific Node version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   prologue:\n     commands:\n       - nvm use 18"
+        "text": "   prologue:\n     commands:\n       - nvm use 20"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -135,7 +135,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ensure Node.js is available",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   prologue:\n     commands:\n       - nvm use 18"
+        "text": "   prologue:\n     commands:\n       - nvm use 20"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -269,10 +269,12 @@ auto_cancel:
 
 **Example:**
 ```yaml
-env_vars:
-  - name: BUILD_NAME
-    value: "${SEMAPHORE_GIT_BRANCH}-${SEMAPHORE_GIT_SHA}"
+prologue:
+  commands:
+    - export BUILD_NAME="${SEMAPHORE_GIT_BRANCH}-${SEMAPHORE_GIT_SHA}"
 ```
+
+SmartUI does not read this variable by itself. Pass it with `--buildName` after `exec`: `npx smartui --config smartui-web.json exec --buildName "$BUILD_NAME" -- <your test command>`.
 
 </TabItem>
 <TabItem value='error-handling' label='Error Handling'>
@@ -352,9 +354,8 @@ env_vars:
 
 2. Pass secret to job:
    ```yaml
-   env_vars:
-     - name: PROJECT_TOKEN
-       value: ${PROJECT_TOKEN}
+   secrets:
+     - name: <your-secret-name>
    ```
 
 3. Check secret is accessible to the pipeline
@@ -444,7 +445,7 @@ env_vars:
    ```yaml
    prologue:
      commands:
-       - nvm use 18
+       - nvm use 20
    ```
 
 2. Clear npm cache:
@@ -463,7 +464,7 @@ env_vars:
 
 **Issue: SmartUI CLI Not Found**
 
-**Symptoms**: `npx smartui` command fails with command not found"
+**Symptoms**: `npx smartui` command fails with "command not found"
 
 **Possible Causes**:
 - Node.js not installed
@@ -475,7 +476,7 @@ env_vars:
    ```yaml
    prologue:
      commands:
-       - nvm use 18
+       - nvm use 20
    ```
 
 2. Verify npm is available:
