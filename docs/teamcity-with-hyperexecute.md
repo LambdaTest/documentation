@@ -206,7 +206,7 @@ chmod +x hyperexecute
 > Since my default agent is mac I am using darwin CLI in the **cURL** command. Kindly change it according to your system default agent. <br /> 
   - **Mac** -> darwin <br />
   - **Linux** -> linux <br />
-  - **Windows**-> windows
+  - **Windows**-> windows/hyperexecute.exe (the file has the `.exe` ending)
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/teamcity/Step6.webp').default} alt="Image"  className="doc_img"/>
 

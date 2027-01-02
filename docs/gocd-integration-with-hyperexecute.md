@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Workflow File",
         "codeSampleType": "code snippet",
         "programmingLanguage": "XML",
-        "text": "<pipeline name=\"Download-and-Run-Hyperexecute\">\n  <stage name=\"Download\">\n    <job name=\"Download-Hyperexecute\">\n      <run on=\"ubuntu\" />  # Adjust for macOS if needed\n      <tasks>\n        <exec command=\"wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\" />\n        <exec command=\"chmod u+x hyperexecute\" />\n      <\/tasks>\n    <\/job>\n  <\/stage>\n  <stage name=\"Run-Tests\">\n    <job name=\"Run-Hyperexecute-Tests\">\n      <run on=\"ubuntu\" />  # Adjust for macOS if needed\n      <tasks>\n        <exec command=\"./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_path>\" />\n      <\/tasks>\n    <\/job>\n  <\/stage>\n<\/pipeline>"
+        "text": "<pipeline name=\"hyperexecute-tests\">\n  <materials>\n    <git url=\"<your_repository_url>\" branch=\"main\" />\n  </materials>\n  <stage name=\"Run-Tests\">\n    <jobs>\n      <job name=\"Run-HyperExecute-Tests\">\n        <tasks>\n          <exec command=\"/bin/sh\">\n            <arg>-c</arg>\n            <arg>curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute</arg>\n          </exec>\n          <exec command=\"chmod\">\n            <arg>+x</arg>\n            <arg>hyperexecute</arg>\n          </exec>\n          <exec command=\"/bin/sh\">\n            <arg>-c</arg>\n            <arg>./hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config your_yaml_file.yaml</arg>\n          </exec>\n        </tasks>\n      </job>\n    </jobs>\n  </stage>\n</pipeline>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -140,7 +140,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # GoCD Integration With HyperExecute
 ***
 
-GoCD, short for "Go Continuous Delivery," is an open-source continuous integration and continuous delivery (CI/CD) server that helps automate and streamline the software development and release process. It is designed to facilitate the efficient and reliable delivery of software from development to production.
+You can start a HyperExecute job from a GoCD pipeline by downloading the CLI and running it as a pipeline task.
 
 This document will show you how to integrate GoCD with HyperExecute to greatly shorten your test cycles.
 
@@ -160,7 +160,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
 
 ### Step 1: Start the GoCD Server
 
-- Go to the gocd/bin folder and run the following commands:
+- Go to the unzipped GoCD folder and run the following commands:
 
   - To start the Server
 
@@ -177,7 +177,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
   ```bash
   ./bin/go-agent start
   ```
-- Now type ``http://localhost:8153/`` go in your browser to open the GoCD GUI.
+- Now open ``http://localhost:8153/go`` in your browser to open the GoCD GUI.
 
 - Click on the New Pipeline Button.
 
@@ -223,10 +223,10 @@ chmod +x hyperexecute
 ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_name>
 ```
 
-> Since my default agent is mac I am using darwin CLI in the cURL command. Kindly change it according to your system default agent. <br />
+> The command downloads the macOS CLI. Change the word `darwin` in it to match your agent. <br />
 - **Mac** -> darwin <br />
 - **Linux** -> linux <br />
-- **Windows**-> windows
+- **Windows** -> windows, and the file name is `hyperexecute.exe`
 
 - Click on **Save + Run This Pipeline** button.
 
@@ -257,23 +257,31 @@ After the build is successful, go to your HyperExecute Dashboard and check the o
 <VerifiedTag value="Verified" />
 
 ```xml
-<pipeline name="Download-and-Run-Hyperexecute">
-  <stage name="Download">
-    <job name="Download-Hyperexecute">
-      <run on="ubuntu" />  # Adjust for macOS if needed
-      <tasks>
-        <exec command="wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute" />
-        <exec command="chmod u+x hyperexecute" />
-      </tasks>
-    </job>
-  </stage>
+<pipeline name="hyperexecute-tests">
+  <materials>
+    <git url="<your_repository_url>" branch="main" />
+  </materials>
   <stage name="Run-Tests">
-    <job name="Run-Hyperexecute-Tests">
-      <run on="ubuntu" />  # Adjust for macOS if needed
-      <tasks>
-        <exec command="./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_path>" />
-      </tasks>
-    </job>
+    <jobs>
+      <job name="Run-HyperExecute-Tests">
+        <tasks>
+          <exec command="/bin/sh">
+            <arg>-c</arg>
+            <arg>curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute</arg>
+          </exec>
+          <exec command="chmod">
+            <arg>+x</arg>
+            <arg>hyperexecute</arg>
+          </exec>
+          <exec command="/bin/sh">
+            <arg>-c</arg>
+            <arg>./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config your_yaml_file.yaml</arg>
+          </exec>
+        </tasks>
+      </job>
+    </jobs>
   </stage>
 </pipeline>
 ```
+
+GoCD must know `LT_USERNAME` and `LT_ACCESS_KEY`. Add both under **Environment Variables** in the pipeline settings, and save the access key as a secure variable.

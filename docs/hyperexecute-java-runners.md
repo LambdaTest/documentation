@@ -50,7 +50,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 * * *
 
-This page covers the **Java** runners of the HyperExecute YAML [Version 0.2](/support/docs/hyperexecute-yaml-version0.2/) `framework` field — the Maven and Gradle families. It documents which runners exist, where their discovery runs (local vs remote), which `discoveryType` values each supports, the Gradle-specific constraints, and complete sample configurations.
+To run a Java test suite with HyperExecute YAML [version 0.2](/support/docs/hyperexecute-yaml-version0.2/), set the `framework` field to a Maven or Gradle runner, such as `maven/testng`. Below you can see which runners exist, where their discovery runs (local vs remote), which `discoveryType` values each supports, the Gradle-specific constraints, and complete sample configurations.
 
 Shared v0.2 concepts and the full `framework` field reference live on the [YAML Version 0.2](/support/docs/hyperexecute-yaml-version0.2/) page.
 
@@ -311,7 +311,7 @@ Maven:
 ```yaml
 cacheKey: '{{ checksum "pom.xml" }}'
 cacheDirectories:
-  - .m2
+  - ~/.m2
 ```
 
 Gradle:
@@ -325,6 +325,8 @@ cacheDirectories:
 ## Group-Based Test Discovery in TestNG
 
 ```java
+import org.testng.annotations.*;
+
 public class GroupIntegrationTest {
 
     @BeforeGroups("database")

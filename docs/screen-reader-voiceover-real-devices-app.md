@@ -81,7 +81,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-Manual accessibility testing ensures that your app or website is fully accessible and compliant with Web Content Accessibility Guidelines (WCAG). With iOS VoiceOver feature on <BrandName />, you can test the accessibility of your website on supported real iOS devices. 
+Manual accessibility testing ensures that your app or website is fully accessible and compliant with Web Content Accessibility Guidelines (WCAG). With iOS VoiceOver feature on <BrandName />, you can test the accessibility of your app on supported real iOS devices. 
 
 Ensuring accessibility with VoiceOver is essential for creating inclusive digital experiences that accommodate users with visual impairments. VoiceOver provides spoken feedback, allowing users to navigate, interact, and understand UI elements without relying on visual cues.
 
@@ -160,7 +160,7 @@ Below is a list of VoiceOver keyboard shortcuts, using `Control+Option` on macOS
 | Swipe up or down                                     | Control+Option+Up Arrow / Control+Option+Down Arrow | Ctrl+Alt+Up Arrow / Ctrl+Alt+Down Arrow             |
 | Turn the rotor left or right                         | Control+Option+Command+Left Arrow / Right Arrow     | Ctrl+Alt+Left Arrow / Right Arrow           |
 | Adjust the setting specified by the rotor            | Control+Option+Command+Up Arrow / Down Arrow        | Ctrl+Alt+Up Arrow / Down Arrow              |
-| Return to the previous screen                        | Option+Esc                                          | Windows+Esc+EscEsc                                  |
+| Return to the previous screen                        | Option+Esc                                          | Windows+Esc                                         |
 
 By incorporating **VoiceOver** keyboard navigation into your accessibility testing workflow, you can identify usability barriers early, ensuring compliance with WCAG standards and delivering an **inclusive digital experience for all users**.
 

@@ -113,17 +113,10 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Set up Behat automation for your OS using composer",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "Shell",
-        "text": "php composer.phar require behat/behat"
-      },
-      {
-        "@type": "SoftwareSourceCode",
         "name": "Step 3: Configure Your Test Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PHP",
-        "text": "default:\n   paths:\n       features: '../features/single'\n       bootstrap:  '../features/bootstrap'\n   context:\n       parameters:\n           lambdatest:\n               server: \"hub.lambdatest.com\"\n               user: \"YOUR_LAMBDATEST_USERNAME\"\n               key: \"YOUR_LAMBDATEST_ACCESS_KEY\"\n \n               capabilities:\n                   build: \"behat-selenium-sample\"\n                   name: \"single-behat-test\"\n                   video: true\n                   visual: true\n                   network: true\n                   console: true\n \n \n               environments:\n                   -\n                       browserName: chrome\n                       version: 71.0\n                       platform: Win10"
+        "text": "return (new Config())\n    ->withProfile((new Profile('default', ['autoload' => ['' => '%paths.base%/../features/bootstrap']]))\n        ->withSuite((new Suite('default'))\n            ->addContext('FeatureContext', [\n                'parameters' => [\n                    'server' => 'hub.lambdatest.com',\n                    'user' => 'YOUR_LAMBDATEST_USERNAME',\n                    'key' => 'YOUR_LAMBDATEST_ACCESS_KEY',\n                    'capabilities' => [\n                        'build' => 'behat-selenium-sample',\n                        'name' => 'single-behat-test',\n                    ],\n                    'environments' => [\n                        [\n                            'browserName' => 'chrome',\n                            'browserVersion' => 'latest',\n                            'platformName' => 'Windows 10',\n                        ],\n                    ],\n                ],\n            ])->withPaths('%paths.base%/../features')));"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -164,7 +157,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Clone the Sample Project",
-          "text": "Clone the repository and install dependencies. Install the composer dependencies: Set up Behat automation for your OS using composer:",
+          "text": "Clone the repository and install dependencies. Install the composer dependencies:",
           "url": "https://www.testmuai.com/support/docs/behat-with-selenium-running-behat-automation-scripts-on-testmu-selenium-grid/#step-1-clone-the-sample-project"
         },
         {
@@ -178,7 +171,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure Your Test Capabilities",
-          "text": "Define browser, version, and OS settings for your test run. In the test script, update your test capabilities to validate your TestMu AI credentials and select OS, browser, browser version, and other settings. Use the TestMu AI Capabilities Generator to auto-generate the capabilities class for your test requirements.",
+          "text": "Define browser, version, and OS settings for your test run. Open config/single.conf.php and choose the browser, its version and the operating system. For parallel runs, edit config/parallel.conf.php. The sample reads your username and access key from the environment variables you set in Step 2. Use the TestMu AI Capabilities Generator to auto-generate the capabilities class for your test requirements.",
           "url": "https://www.testmuai.com/support/docs/behat-with-selenium-running-behat-automation-scripts-on-testmu-selenium-grid/#step-3-configure-your-test-capabilities"
         },
         {
@@ -192,7 +185,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Screenshots captured during execution Video recordings of the full test session",
+          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Step-by-step screenshots, if you set the visual capability to true Video recordings of the full test session",
           "url": "https://www.testmuai.com/support/docs/behat-with-selenium-running-behat-automation-scripts-on-testmu-selenium-grid/#step-5-view-your-results"
         }
       ]
@@ -257,13 +250,6 @@ Install the composer dependencies:
 composer install
 ```
 
-Set up **Behat** automation for your OS using composer:
-
-<VerifiedTag value="Verified" />
-
-```bash
-php composer.phar require behat/behat
-```
 
 ## Step 2: Set Your Credentials
 ---
@@ -292,8 +278,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -304,36 +290,32 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 ---
 Define browser, version, and OS settings for your test run.
 
-In the test script, update your test capabilities to validate your TestMu AI credentials and select OS, browser, browser version, and other settings.
+Open `config/single.conf.php` and choose the browser, its version and the operating system. For parallel runs, edit `config/parallel.conf.php`. The sample reads your username and access key from the environment variables you set in Step 2.
 
 <VerifiedTag value="Verified" />
 
-```php
-default:
-   paths:
-       features: '../features/single'
-       bootstrap:  '../features/bootstrap'
-   context:
-       parameters:
-           lambdatest:
-               server: "hub.lambdatest.com"
-               user: "YOUR_LAMBDATEST_USERNAME"
-               key: "YOUR_LAMBDATEST_ACCESS_KEY"
- 
-               capabilities:
-                   build: "behat-selenium-sample"
-                   name: "single-behat-test"
-                   video: true
-                   visual: true
-                   network: true
-                   console: true
- 
- 
-               environments:
-                   -
-                       browserName: chrome
-                       version: 71.0
-                       platform: Win10
+```php title="config/single.conf.php"
+return (new Config())
+    ->withProfile((new Profile('default', ['autoload' => ['' => '%paths.base%/../features/bootstrap']]))
+        ->withSuite((new Suite('default'))
+            ->addContext('FeatureContext', [
+                'parameters' => [
+                    'server' => 'hub.lambdatest.com',
+                    'user' => 'YOUR_LAMBDATEST_USERNAME',
+                    'key' => 'YOUR_LAMBDATEST_ACCESS_KEY',
+                    'capabilities' => [
+                        'build' => 'behat-selenium-sample',
+                        'name' => 'single-behat-test',
+                    ],
+                    'environments' => [
+                        [
+                            'browserName' => 'chrome',
+                            'browserVersion' => 'latest',
+                            'platformName' => 'Windows 10',
+                        ],
+                    ],
+                ],
+            ])->withPaths('%paths.base%/../features')));
 ```
 
 :::tip Capabilities Generator
@@ -365,7 +347,7 @@ Check the test output on the console and the TestMu AI dashboard.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to view your test results. The dashboard provides:
 
 - Text logs for each test step
-- Screenshots captured during execution
+- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
 - Video recordings of the full test session
 
 ## Run Behat Tests Using Agent Skills

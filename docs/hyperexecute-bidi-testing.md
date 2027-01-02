@@ -189,7 +189,7 @@ Download the HyperExecute CLI and copy it into the root folder of the downloaded
 
 <VerifiedTag value="Verified" />
 
-```javascript title="wdio.lambdatest.config.js"
+```javascript title="wdio.lambdatest.conf.js"
 
 capabilities: [{
     "LT:Options": {

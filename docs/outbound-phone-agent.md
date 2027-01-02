@@ -193,4 +193,4 @@ For what each metric measures, how it is produced, and its default targets and r
 
 - See how to [test an inbound phone agent](/support/docs/inbound-phone-agent/) for the shared features, and the [full list of phone agent metrics](/support/docs/phone-agent/#metrics).
 - See the [phone agent testing overview](/support/docs/phone-agent/) for both testing modes.
-- See how to [run these tests from the terminal](/support/docs/agent-testing-cli/) with the A2A CLI.
+- See how to [run these tests from the terminal](/support/docs/agent-testing-cli/) with the Agent Testing CLI.

@@ -225,7 +225,7 @@ You have to generate the `build.xml` file using the Provar GUI. You can follow t
 
 <VerifiedTag value="Verified" />
 
-```bash
+```xml
 <property name="provar.home" value="../ProvarHome"/>
 ```
 
@@ -233,7 +233,7 @@ You have to generate the `build.xml` file using the Provar GUI. You can follow t
 
 <VerifiedTag value="Verified" />
 
-```bash
+```xml
 <property name="license.path" value="../licenseHyperexeute"/>
 <property name="unit.test" value="*.testcase" />
 ```
@@ -242,7 +242,7 @@ You have to generate the `build.xml` file using the Provar GUI. You can follow t
 
 <VerifiedTag value="Verified" />
 
-```bash
+```xml
 <fileset id="testcases" file="../${unit.test}" ></fileset>
 ```
 
@@ -296,8 +296,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -366,7 +366,7 @@ OR use this command if you have not exported your username and access key in the
   </CodeBlock>
 </div>
 
-## Step 5: Monitor Your Tests
+## Step 7: Monitor Your Tests
 
 - Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) and check your Job status. 
 

@@ -97,14 +97,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Configure YAML in your Test Suite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: win\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  PROJECT_TOKEN: \"YOUR_PROJECT_TOKEN\" #Enter your project token here\n\npre:\n  - npm install @lambdatest/smartui-cli @lambdatest/puppeteer-driver puppeteer\n  - npx smartui config:create smartui-web.json\n\npost:\n  - cat hyperexecute-smartui-sdk.yaml\n\ntestDiscovery:\n  type: raw\n  mode: static\n  command: ls sdk/puppeteerCloud.js\n\ntestRunnerCommand: npx smartui exec node sdk/puppeteerCloud.js --config smartui-web.json\n\njobLabel: [\"smart-ui-sdk\", \"hyperexecute\", \"puppeteer\"]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: win\n\nautosplit: true\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  PROJECT_TOKEN: \"YOUR_PROJECT_TOKEN\" #Enter your project token here\n\npre:\n  - npm install @lambdatest/smartui-cli @lambdatest/puppeteer-driver puppeteer@21\n  - npx smartui config:create smartui-web.json\n\npost:\n  - cat hyperexecute-smartui-sdk.yaml\n\ntestDiscovery:\n  type: raw\n  mode: static\n  command: ls sdk/puppeteerCloud.js\n\ntestRunnerCommand: npx smartui exec node sdk/puppeteerCloud.js --config smartui-web.json\n\njobLabel: [\"smart-ui-sdk\", \"hyperexecute\", \"puppeteer\"]"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "pre:\n  - npm install @lambdatest/smartui-cli @lambdatest/puppeteer-driver puppeteer\n  - npx smartui config:create smartui-web.json"
+        "text": "pre:\n  - npm install @lambdatest/smartui-cli @lambdatest/puppeteer-driver puppeteer@21\n  - npx smartui config:create smartui-web.json"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -172,7 +172,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using **Puppeteer**
+Puppeteer scripts can take SmartUI SDK snapshots while they run on HyperExecute. This page sets up the sample project, the project token and the YAML file, then starts the job from the CLI.
 
 ## Prerequisites
 
@@ -210,7 +210,7 @@ Download or Clone the code sample for the Puppeteer framework from the <BrandNam
 
 ### Configure Your Test Suite
 
-In the `sdkCloud.js` file, update the following capabilities
+In the `sdk/puppeteerCloud.js` file, update the following capabilities
 
 <VerifiedTag value="Verified" />
 
@@ -266,8 +266,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -300,7 +300,7 @@ env:
   PROJECT_TOKEN: "YOUR_PROJECT_TOKEN" #Enter your project token here
 
 pre:
-  - npm install @lambdatest/smartui-cli @lambdatest/puppeteer-driver puppeteer
+  - npm install @lambdatest/smartui-cli @lambdatest/puppeteer-driver puppeteer@21
   - npx smartui config:create smartui-web.json
 
 post:
@@ -323,14 +323,14 @@ It is mandatory to mention these commands in the pre flag to download all the ne
 
 ```bash
 pre:
-  - npm install @lambdatest/smartui-cli @lambdatest/puppeteer-driver puppeteer
+  - npm install @lambdatest/smartui-cli @lambdatest/puppeteer-driver puppeteer@21
   - npx smartui config:create smartui-web.json
 ```
 :::
 
 ## Step 5: Execute your Test Suite
 
-> **NOTE:** On macOS, you can grant permission by running **`chmod u+x./hyperexecute`** if you receive a permission denied warning when using the CLI. If a security pop-up appears, click the Allow button on the **System Preferences** → **.Security and Privacy** → **.General tab**.
+> **NOTE:** On macOS, you can grant permission by running **`chmod u+x ./hyperexecute`** if you receive a permission denied warning when using the CLI. If a security pop-up appears, click the Allow button on the **System Preferences** → **Security & Privacy** → **General tab**.
 
 Run the below command in your terminal at the root folder of the project:
 

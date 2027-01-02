@@ -100,7 +100,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Configure Your Test Capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "capabilities = {\n    build: 'protractor-LambdaTest-Single',\n    browserName: 'chrome',\n    browserVersion: 'latest',\n    platformName: 'Windows 10',\n},"
+        "text": "'capabilities': {\n  'build': 'protractor-LambdaTest-Single',\n  'browserName': 'chrome',\n  'version': 'latest',\n  'platform': 'Windows 10',\n},\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -169,7 +169,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "After running the test, view your results on the TestMu AI Automation Dashboard. The dashboard provides: Video recordings of each test session Screenshots captured at each step Console logs from the browser Network logs for debugging Detailed command logs",
+          "text": "After running the test, view your results on the TestMu AI Automation Dashboard. The dashboard provides: Video recordings of each test session Screenshots of each command, if you set the visual capability to true (it is off by default) Console logs from the browser, if you set the console capability to true Network logs for debugging, if you set the network capability to true Detailed command logs",
           "url": "https://www.testmuai.com/support/docs/protractor-with-selenium-running-protractor-automation-scripts-on-testmu-selenium-grid/#step-5-view-your-results"
         }
       ]
@@ -198,7 +198,7 @@ All the code used in this guide is available in the sample repository.
 Complete these steps before running Protractor Selenium tests on TestMu AI.
 
 1. Create a [TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://accounts.lambdatest.com/dashboard) and get your username and access key from the dashboard.
-2. Install **NodeJS** v6 or newer from [nodejs.org](https://nodejs.org/en/).
+2. Install a current LTS version of **NodeJS** from [nodejs.org](https://nodejs.org/en/).
 3. Install **npm** from the [official npm website](https://www.npmjs.com/).
 4. Download [Selenium JavaScript bindings](https://www.selenium.dev/downloads/) from the official website.
 
@@ -246,8 +246,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -256,16 +256,16 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 ## Step 3: Configure Your Test Capabilities
 ---
-Update the capabilities object to define the browser and platform settings.
+Update the capabilities in `conf/single.conf.js` to define the browser and platform settings.
 
 <VerifiedTag value="Verified" />
 
 ```js
-capabilities = {
-    build: 'protractor-LambdaTest-Single',
-    browserName: 'chrome',
-    browserVersion: 'latest',
-    platformName: 'Windows 10',
+'capabilities': {
+  'build': 'protractor-LambdaTest-Single',
+  'browserName': 'chrome',
+  'version': 'latest',
+  'platform': 'Windows 10',
 },
 ```
 
@@ -299,9 +299,9 @@ After running the test, view your results on the [TestMu AI Automation Dashboard
 
 The dashboard provides:
 - Video recordings of each test session
-- Screenshots captured at each step
-- Console logs from the browser
-- Network logs for debugging
+- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
+- Console logs from the browser, if you set the `console` capability to `true`
+- Network logs for debugging, if you set the `network` capability to `true`
 - Detailed command logs
 
 ## Run Protractor Tests Using Agent Skills

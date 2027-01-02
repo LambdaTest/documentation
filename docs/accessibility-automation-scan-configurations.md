@@ -89,21 +89,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Example: setting capabilities (Java)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "MutableCapabilities caps = new MutableCapabilities();\ncaps.setCapability(\"accessibility\", true);\ncaps.setCapability(\"accessibility.wcagVersion\", \"wcag21aa\");\ncaps.setCapability(\"accessibility.bestPractice\", true);\ncaps.setCapability(\"accessibility.betaRules\", true);\ncaps.setCapability(\"accessibility.aiEnabled\", false);"
+        "text": "HashMap<String, Object> ltOptions = new HashMap<>();\nltOptions.put(\"accessibility\", true);\nltOptions.put(\"accessibility.wcagVersion\", \"wcag21aa\");\nltOptions.put(\"accessibility.bestPractice\", true);\nltOptions.put(\"accessibility.betaRules\", true);\nltOptions.put(\"accessibility.aiEnabled\", false);\nbrowserOptions.setCapability(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Python",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "caps = {\n    \"accessibility\": True,\n    \"accessibility.wcagVersion\": \"wcag21aa\",\n    \"accessibility.bestPractice\": True,\n    \"accessibility.betaRules\": True,\n    \"accessibility.aiEnabled\": False,\n}"
+        "text": "caps = {\n    \"LT:Options\": {\n        \"accessibility\": True,\n        \"accessibility.wcagVersion\": \"wcag21aa\",\n        \"accessibility.bestPractice\": True,\n        \"accessibility.betaRules\": True,\n        \"accessibility.aiEnabled\": False,\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "JavaScript",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const capabilities = {\n  \"accessibility\": true,\n  \"accessibility.wcagVersion\": \"wcag21aa\",\n  \"accessibility.bestPractice\": true,\n  \"accessibility.betaRules\": true,\n  \"accessibility.aiEnabled\": false,\n};"
+        "text": "const capabilities = {\n  'LT:Options': {\n    \"accessibility\": true,\n    \"accessibility.wcagVersion\": \"wcag21aa\",\n    \"accessibility.bestPractice\": true,\n    \"accessibility.betaRules\": true,\n    \"accessibility.aiEnabled\": false,\n  },\n};"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -172,7 +172,7 @@ The rule set for a test is derived from the WCAG version and the group toggles, 
 
 ## Example: setting capabilities
 
-Enable accessibility, target WCAG 2.1 AA, keep Best Practice and Beta rules on, and leave AI rules off.
+Enable accessibility, target WCAG 2.1 AA, keep Best Practice and Beta rules on, and leave AI rules off. Put these keys inside `LT:Options`.
 
 <VerifiedTag value="Verified" />
 
@@ -193,12 +193,13 @@ Enable accessibility, target WCAG 2.1 AA, keep Best Practice and Beta rules on, 
 <TabItem value="java" label="Java">
 
 ```java
-MutableCapabilities caps = new MutableCapabilities();
-caps.setCapability("accessibility", true);
-caps.setCapability("accessibility.wcagVersion", "wcag21aa");
-caps.setCapability("accessibility.bestPractice", true);
-caps.setCapability("accessibility.betaRules", true);
-caps.setCapability("accessibility.aiEnabled", false);
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.wcagVersion", "wcag21aa");
+ltOptions.put("accessibility.bestPractice", true);
+ltOptions.put("accessibility.betaRules", true);
+ltOptions.put("accessibility.aiEnabled", false);
+browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
 </TabItem>
@@ -206,11 +207,13 @@ caps.setCapability("accessibility.aiEnabled", false);
 
 ```python
 caps = {
-    "accessibility": True,
-    "accessibility.wcagVersion": "wcag21aa",
-    "accessibility.bestPractice": True,
-    "accessibility.betaRules": True,
-    "accessibility.aiEnabled": False,
+    "LT:Options": {
+        "accessibility": True,
+        "accessibility.wcagVersion": "wcag21aa",
+        "accessibility.bestPractice": True,
+        "accessibility.betaRules": True,
+        "accessibility.aiEnabled": False,
+    }
 }
 ```
 
@@ -219,11 +222,13 @@ caps = {
 
 ```javascript
 const capabilities = {
-  "accessibility": true,
-  "accessibility.wcagVersion": "wcag21aa",
-  "accessibility.bestPractice": true,
-  "accessibility.betaRules": true,
-  "accessibility.aiEnabled": false,
+  'LT:Options': {
+    "accessibility": true,
+    "accessibility.wcagVersion": "wcag21aa",
+    "accessibility.bestPractice": true,
+    "accessibility.betaRules": true,
+    "accessibility.aiEnabled": false,
+  },
 };
 ```
 

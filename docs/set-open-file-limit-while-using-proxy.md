@@ -119,11 +119,11 @@ You can increase the open file limit either temporarily or permanently for your 
 
 * * *
 
-**Step 1**: You would have to edit the profile settings and set the file limit in the your `.profile` or `.bashrc` file. Add the below command in your `.profile` or `.bashrc` file.
+**Step 1**: You would have to edit the profile settings and set the file limit in your `.profile` or `.bashrc` file. Add the below command in your `.profile` or `.bashrc` file.
 
 `ulimit -SHn 2000`
 
-**Step 2**: Execute `source ~/.bash_profile` or `.bashrc` or the profile you're using.
+**Step 2**: Run `source ~/.profile` or `source ~/.bashrc`, for the file you edited.
 
 **Step 3**: Run the command `ulimit -n` to verify if the setting are modified.
 

@@ -136,7 +136,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Receive Job Reports and Artifacts via Email
 
-Downloading Job Reports and Artifacts manually from the HyperExecute UI can be a time-consuming and repetitive task. To address this pain point, HyperExecute now provides the convenience of receiving Job Reports and Artifacts directly to your specified email addresses. This eliminates the need for manual downloads, allowing you to access critical job information instantly and effortlessly. Embrace the efficiency of automated delivery and spend less time navigating the UI and more time focusing on your development tasks.
+HyperExecute can email a job's report and artifacts when the job ends. Add the addresses to your YAML file, as fixed values or as variables you pass from the command line.
 
 :::info On-premise deployments
 On-prem, email reports work only if your deployment is set up to send email. Ask your admin. See the [On-Premise User Guide](/support/docs/hyperexecute-on-premise-user-guide/#step-8-review-results-and-rerun-failures).

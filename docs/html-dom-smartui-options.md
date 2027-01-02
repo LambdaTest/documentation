@@ -324,8 +324,8 @@ The following are the different options which are currently supported:
 | `screenshotName` (string) | Specify a name for the screenshot in your tests to match the same screenshot with the name from your baseline             | 
 | `ignoreDOM` (object)      | Specify a selector based on the HTML DOM ID, CSS class or CSS selector used by your webpage that should be excluded from the comparison | 
 | `selectDOM` (object)      | Specify a selector based on the HTML DOM ID, CSS class or CSS selector used by your webpage that should be included in the comparison |
-| `ignoreXPath` (object)      |  Specify a selector based on theXPath of the element that should be  excluded from the comparison | 
-| `selectXPath` (object)      | Specify a selector based on theXPath of the element that should be included in the comparison |
+| `ignoreXPath` (object)      |  Specify a selector based on the XPath of the element that should be  excluded from the comparison | 
+| `selectXPath` (object)      | Specify a selector based on the XPath of the element that should be included in the comparison |
 
 
 <VerifiedTag value="Verified" />
@@ -414,8 +414,8 @@ The following are the different options which are currently supported:
 | `screenshotName` (string) | Specify a name for the screenshot in your tests to match the same screenshot with the name from your baseline             |
 | `ignoreDOM` (object)      | Specify a selector based on the HTML DOM ID, CSS class or CSS selector used by your webpage that should be excluded from the comparison | 
 | `selectDOM` (object)      | Specify a selector based on the HTML DOM ID, CSS class or CSS selector used by your webpage that should be included in the comparison | 
-| `ignoreXPath` (object)      |  Specify a selector based on theXPath of the element that should be  excluded from the comparison |
-| `selectXPath` (object)      | Specify a selector based on theXPath of the element that should be included in the comparison |
+| `ignoreXPath` (object)      |  Specify a selector based on the XPath of the element that should be  excluded from the comparison |
+| `selectXPath` (object)      | Specify a selector based on the XPath of the element that should be included in the comparison |
 
 
 <VerifiedTag value="Verified" />

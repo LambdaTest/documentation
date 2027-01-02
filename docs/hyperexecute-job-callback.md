@@ -65,7 +65,7 @@ globalTimeout: 15
 testSuiteTimeout: 10
 testDiscovery:
   type: raw
-  mode: dynamic
+  mode: remote
   command: echo "test1"
 testRunnerCommand: echo "Running $test"
 callbackURL: https://your-server.example.com/hyperexecute/callback

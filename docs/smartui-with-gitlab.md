@@ -87,7 +87,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Create a New Workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n:::tip\nYou can also store your *LT_USERNAME*, *LT_ACCESS_KEY* and *PROJECT_TOKEN* as secrets in your GitLab project repository.\n:::\n\n### Step 3: Check the output\n\n- After triggering the workflow, check your results in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects)\n\n<img loading=\"lazy\" src={require('../assets/images/smart-visual-testing/ci-cd-integration/gitlab/3.png').default} alt=\"Create New Project\" width=\"\" height=\"\"/>\n\n## Best Practices\n\n<Tabs className='docs__val' groupId='best-practices'>\n<TabItem value='secret-management' label='Secret Management' default>\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use GitLab CI/CD Variables for all sensitive data\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n<TabItem value='pipeline-optimization' label='Pipeline Optimization'>\n\n**Pipeline Optimization**\n\n- Use parallel jobs for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nonly:\n  - main\n  - develop\n  - merge_requests"
+        "text": "\n:::tip\nStore your LT_USERNAME, LT_ACCESS_KEY and PROJECT_TOKEN under Settings > CI/CD > Variables, and remove the export lines from the sample file.\n:::\n\n### Step 3: Check the output\n\n- After triggering the workflow, check your results in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects)\n\n<img loading=\"lazy\" src={require('../assets/images/smart-visual-testing/ci-cd-integration/gitlab/3.png').default} alt=\"Create New Project\" width=\"\" height=\"\"/>\n\n## Best Practices\n\n<Tabs className='docs__val' groupId='best-practices'>\n<TabItem value='secret-management' label='Secret Management' default>\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use GitLab CI/CD Variables for all sensitive data\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n</TabItem>\n<TabItem value='pipeline-optimization' label='Pipeline Optimization'>\n\n**Pipeline Optimization**\n\n- Use parallel jobs for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nonly:\n  - main\n  - develop\n  - merge_requests"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -95,13 +95,6 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
         "text": "variables:\n  BUILD_NAME: \"MR-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Pass variable to job",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   variables:\n     PROJECT_TOKEN: $PROJECT_TOKEN"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -129,7 +122,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use specific Node version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   image: node:18"
+        "text": "   image: node:20"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,7 +136,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ensure Node.js is available",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   image: node:18"
+        "text": "   image: node:20"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -231,7 +224,9 @@ https://github.com/amanchopra1905/smartui-ci-cd-integrations/blob/gitlab/.gitlab
 ```
 
 :::tip
-You can also store your *LT_USERNAME*, *LT_ACCESS_KEY* and *PROJECT_TOKEN* as secrets in your GitLab project repository.
+Store your *LT_USERNAME*, *LT_ACCESS_KEY* and *PROJECT_TOKEN* under **Settings** > **CI/CD** > **Variables**, and remove the `export` lines from the sample file.
+
+The Docker image must have Node.js v20.3 or above for the SmartUI CLI, and Java and Maven for the sample test command. The `node` image in the sample file has no Maven, so use an image that has both.
 :::
 
 ### Step 3: Check the output
@@ -286,6 +281,8 @@ only:
 variables:
   BUILD_NAME: "MR-$CI_MERGE_REQUEST_IID-$CI_COMMIT_SHORT_SHA"
 ```
+
+SmartUI does not read this variable by itself. Pass it with `--buildName` after `exec`: `npx smartui --config smartui-web.json exec --buildName "$BUILD_NAME" -- <your test command>`.
 
 </TabItem>
 <TabItem value='error-handling' label='Error Handling'>
@@ -345,7 +342,7 @@ variables:
 
 3. Check variable scope (project, group, or instance level)
 
-4. Verify variables are not protected if needed for protected branches
+4. If a variable is **Protected**, only pipelines on protected branches and tags can read it
 
 </TabItem>
 <TabItem value='project_token-not-available' label='PROJECT_TOKEN Not Available'>
@@ -362,11 +359,7 @@ variables:
 **Solutions**:
 1. Add PROJECT_TOKEN as GitLab CI/CD Variable
 
-2. Pass variable to job:
-   ```yaml
-   variables:
-     PROJECT_TOKEN: $PROJECT_TOKEN
-   ```
+2. Do not repeat it under `variables:` in `.gitlab-ci.yml`. GitLab gives project variables to every job.
 
 3. Check variable is not masked if you need to see it in logs
 
@@ -446,7 +439,7 @@ variables:
 **Solutions**:
 1. Use specific Node version:
    ```yaml
-   image: node:18
+   image: node:20
    ```
 
 2. Clear npm cache:
@@ -464,7 +457,7 @@ variables:
 
 **Issue: SmartUI CLI Not Found**
 
-**Symptoms**: `npx smartui` command fails with command not found"
+**Symptoms**: `npx smartui` command fails with "command not found"
 
 **Possible Causes**:
 - Node.js not available in image
@@ -474,7 +467,7 @@ variables:
 **Solutions**:
 1. Ensure Node.js is available:
    ```yaml
-   image: node:18
+   image: node:20
    ```
 
 2. Verify npm is available:

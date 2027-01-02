@@ -88,7 +88,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here's the recommended structure",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "smartui-capture-project/\n\u251c\u2500\u2500 config.json              # SmartUI configuration\n\u251c\u2500\u2500 urlTest.json             # Test environment URLs\n\u251c\u2500\u2500 urlProd.json             # Production environment URLs\n\u251c\u2500\u2500 test/                    # Optional: Split test URLs\n\u2502   \u251c\u2500\u2500 urls_test_1.json\n\u2502   \u251c\u2500\u2500 urls_test_2.json\n\u2502   \u2514\u2500\u2500 ...\n\u251c\u2500\u2500 prod/                    # Optional: Split production URLs\n\u2502   \u251c\u2500\u2500 urls_prod_1.json\n\u2502   \u251c\u2500\u2500 urls_prod_2.json\n\u2502   \u2514\u2500\u2500 ...\n\u251c\u2500\u2500 hyperexecute.yaml        # HyperExecute configuration\n\u2514\u2500\u2500 package.json             # Node.js dependencies"
+        "text": "smartui-capture-project/\n├── config.json              # SmartUI configuration\n├── urlTest.json             # Test environment URLs\n├── urlProd.json             # Production environment URLs\n├── test/                    # Optional: Split test URLs\n│   ├── urls_test_1.json\n│   ├── urls_test_2.json\n│   └── ...\n├── prod/                    # Optional: Split production URLs\n│   ├── urls_prod_1.json\n│   ├── urls_prod_2.json\n│   └── ...\n├── hyperexecute.yaml        # HyperExecute configuration\n└── package.json             # Node.js dependencies"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -102,7 +102,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Global Installation (Recommended)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "npm install -g @lambdatest/smartui-cli@4.1.54-beta.0"
+        "text": "npm install -g @lambdatest/smartui-cli"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -131,7 +131,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -145,21 +145,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Set HyperExecute Credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\nexport LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\""
+        "text": "export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nexport LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Set HyperExecute Credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\nset LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Set HyperExecute Credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\n$env:LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\""
+        "text": "$env:LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n$env:LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -187,7 +187,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 15",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n### Configuration Options Explained\n\n#### Web Configuration\n\n- **browsers**: Array of browser names (`\"chrome\"`, `\"firefox\"`, `\"safari\"`, `\"edge\"`)\n- **viewports**: Array of viewport sizes\n  - `[1367]` - Full page screenshot at 1367px width\n  - `[1920, 1080]` - Viewport screenshot at 1920x1080\n\n#### Mobile Configuration\n\n- **devices**: Array of device names (e.g., `\"iPhone 14\"`, `\"Galaxy S24\"`, `\"Pixel 8\"`)\n- **orientation**: `\"portrait\"` or `\"landscape\"`\n- **fullPage**: `true` by default for mobile\n\n#### Lazy Loading Configuration\n\n- **enabled**: Enable lazy loading detection\n- **jumpBackToTop**: Scroll back to top after capturing\n- **scrollDelay**: Delay between scroll steps (milliseconds)\n- **scrollStep**: Pixels to scroll per step\n\n:::info Advanced Configuration\nFor more configuration options, refer to the [SmartUI SDK Config Options](/support/docs/smartui-sdk-config-options/) documentation.\n:::\n\n## Step 7: Create HyperExecute YAML Configuration\n\nCreate a `hyperexecute.yaml` file to configure HyperExecute execution settings.\n\n### Basic HyperExecute YAML\n\n```yaml title=\"hyperexecute.yaml\"\n---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  CACHE_DIR: node_modules_cache\n  PROJECT_TOKEN: ${PROJECT_TOKEN}\n\n# Dependency caching\ncacheKey: '{{ checksum \"package.json\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\npre:\n  # Install SmartUI CLI and dependencies\n  - npm install @lambdatest/smartui-cli@4.1.54-beta.0\n  - npm install playwright@1.57.0\n  - npx playwright install\n\ntestSuites:\n  - npx smartui capture urlTest.json --config config.json --buildName \"Test-Release-v1.0\"\n\njobLabel: ['HYP', 'SmartUI', 'Capture']"
+        "text": "\n### Configuration Options Explained\n\n#### Web Configuration\n\n- **browsers**: Array of browser names (`\"chrome\"`, `\"firefox\"`, `\"safari\"`, `\"edge\"`)\n- **viewports**: Array of viewport sizes\n  - `[1367]` - Full page screenshot at 1367px width\n  - `[1920, 1080]` - Viewport screenshot at 1920x1080\n\n#### Mobile Configuration\n\n- **devices**: Array of device names (e.g., `\"iPhone 14\"`, `\"Galaxy S24\"`, `\"Pixel 8\"`)\n- **orientation**: `\"portrait\"` or `\"landscape\"`\n- **fullPage**: `true` by default for mobile\n\n#### Lazy Loading Configuration\n\n- **enabled**: Enable lazy loading detection\n- **jumpBackToTop**: Scroll back to the top after scrolling to the bottom\n- **scrollDelay**: Delay between scroll steps (milliseconds)\n- **scrollStep**: Pixels to scroll per step\n\n:::info Advanced Configuration\nFor more configuration options, refer to the [SmartUI SDK Config Options](/support/docs/smartui-sdk-config-options/) documentation.\n:::\n\n## Step 7: Create HyperExecute YAML Configuration\n\nCreate a `hyperexecute.yaml` file to configure HyperExecute execution settings.\n\n### Basic HyperExecute YAML\n\n```yaml title=\"hyperexecute.yaml\"\n---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  CACHE_DIR: node_modules_cache\n  PROJECT_TOKEN: ${PROJECT_TOKEN}\n\n# Dependency caching\ncacheKey: '{{ checksum \"package.json\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\npre:\n  # Install SmartUI CLI and dependencies\n  - npm install @lambdatest/smartui-cli@4.1.54-beta.0\n  - npm install playwright@1.57.0\n  - npx playwright install\n\ntestSuites:\n  - npx smartui capture urlTest.json --config config.json --buildName \"Test-Release-v1.0\"\n\njobLabel: ['HYP', 'SmartUI', 'Capture']"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -208,7 +208,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Or with explicit credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "./hyperexecute --user ${YOUR_LAMBDATEST_USERNAME} --key ${YOUR_LAMBDATEST_ACCESS_KEY} --config hyperexecute.yaml"
+        "text": "./hyperexecute --user YOUR_LAMBDATEST_USERNAME --key YOUR_LAMBDATEST_ACCESS_KEY --config hyperexecute.yaml"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -243,7 +243,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For projects with many URLs, split them into multiple files",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "test/\n  \u251c\u2500\u2500 urls_test_1.json  (10 URLs)\n  \u251c\u2500\u2500 urls_test_2.json  (10 URLs)\n  \u2514\u2500\u2500 urls_test_3.json  (10 URLs)"
+        "text": "test/\n  ├── urls_test_1.json  (10 URLs)\n  ├── urls_test_2.json  (10 URLs)\n  └── urls_test_3.json  (10 URLs)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -306,7 +306,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Start with minimal timeouts and increase only when needed",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"waitForTimeout\": 2000  // Start low, increase if needed\n}"
+        "text": "{\n  \"waitForTimeout\": 2000\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -327,7 +327,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Cache node_modules to speed up subsequent runs",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "cacheKey: '{{ checksum \"package.json\" }}'\ncacheDirectories:\n  - node_modules_cache"
+        "text": "cacheKey: '{{ checksum \"package.json\" }}'\ncacheDirectories:\n  - node_modules"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -465,7 +465,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 6,
           "name": "Step 6: Create SmartUI Configuration",
-          "text": "Create a config.json file to configure browsers, viewports, and other SmartUI settings. Create config.json with your desired settings: browsers: Array of browser names (\"chrome\", \"firefox\", \"safari\", \"edge\") viewports: Array of viewport sizes [1367] - Full page screenshot at 1367px width [1920, 1080] - Viewport screenshot at 1920x1080 devices: Array of device names (e.g., \"iPhone 14\", \"Galaxy S24\", \"Pixel 8\") orientation: \"portrait\" or \"landscape\" fullPage: true by default for mobile enabled: Enable lazy loading detection jumpBackToTop: Scroll back to top after capturing scrollDelay: Delay between scroll steps (milliseconds) scrollStep: Pixels to scroll per step For more configuration options, refer to the SmartUI SDK Config Options documentation.",
+          "text": "Create a config.json file to configure browsers, viewports, and other SmartUI settings. Create config.json with your desired settings: browsers: Array of browser names (\"chrome\", \"firefox\", \"safari\", \"edge\") viewports: Array of viewport sizes [1367] - Full page screenshot at 1367px width [1920, 1080] - Viewport screenshot at 1920x1080 devices: Array of device names (e.g., \"iPhone 14\", \"Galaxy S24\", \"Pixel 8\") orientation: \"portrait\" or \"landscape\" fullPage: true by default for mobile enabled: Enable lazy loading detection jumpBackToTop: Scroll back to the top after scrolling to the bottom scrollDelay: Delay between scroll steps (milliseconds) scrollStep: Pixels to scroll per step For more configuration options, refer to the SmartUI SDK Config Options documentation.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-capture-onboarding/#step-6-create-smartui-configuration"
         },
         {
@@ -523,7 +523,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This comprehensive guide will walk you through setting up and running SmartUI Capture tests on HyperExecute. SmartUI Capture allows you to perform visual regression testing by capturing screenshots of static URLs across multiple browsers and devices, all orchestrated through HyperExecute's powerful test execution platform.
+SmartUI Capture takes screenshots of a list of URLs in several browsers and viewports, with no test code. To run it on HyperExecute you need the URL list, a browser config, one YAML file and one command. This page sets up each of them and ends with your first comparison.
 
 ## Prerequisites
 
@@ -617,7 +617,7 @@ Install the required SmartUI CLI package. You can install it globally or locally
 <VerifiedTag value="Verified" />
 
 ```bash
-npm install -g @lambdatest/smartui-cli@4.1.54-beta.0
+npm install -g @lambdatest/smartui-cli
 ```
 
 ### Local Installation
@@ -662,7 +662,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -685,24 +685,24 @@ For HyperExecute, you'll need your <BrandName /> username and access key.
 <TabItem value='MacOS/Linux-1' label='MacOS/Linux' default>
 
 ```bash
-export LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-export LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
 </TabItem>
 <TabItem value="Windows-1" label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-set LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 </TabItem>
 <TabItem value="PowerShell-1" label='PowerShell'>
 
 ```powershell
-$env:LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-$env:LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+$env:LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+$env:LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 ```
 
 </TabItem>
@@ -857,7 +857,7 @@ Create `config.json` with your desired settings:
 #### Lazy Loading Configuration
 
 - **enabled**: Enable lazy loading detection
-- **jumpBackToTop**: Scroll back to top after capturing
+- **jumpBackToTop**: Scroll back to the top after scrolling to the bottom
 - **scrollDelay**: Delay between scroll steps (milliseconds)
 - **scrollStep**: Pixels to scroll per step
 
@@ -868,6 +868,8 @@ For more configuration options, refer to the [SmartUI SDK Config Options](/suppo
 ## Step 7: Create HyperExecute YAML Configuration
 
 Create a `hyperexecute.yaml` file to configure HyperExecute execution settings.
+
+The YAML files on this page read the project token from a HyperExecute secret, because the variable you set in your own terminal does not reach the test machines. [Create a secret](/support/docs/hyperexecute-how-to-save-and-manage-secrets/#create-a-new-secret) named `PROJECT_TOKEN` first.
 
 ### Basic HyperExecute YAML
 
@@ -881,6 +883,9 @@ testSuiteTimeout: 150
 testSuiteStep: 150
 
 runson: win
+runtime:
+  language: node
+  version: 20
 
 retryOnFailure: true
 maxRetries: 1
@@ -888,13 +893,12 @@ maxRetries: 1
 concurrency: 1
 
 env:
-  CACHE_DIR: node_modules_cache
-  PROJECT_TOKEN: ${PROJECT_TOKEN}
+  PROJECT_TOKEN: ${{ .secrets.PROJECT_TOKEN }}
 
 # Dependency caching
 cacheKey: '{{ checksum "package.json" }}'
 cacheDirectories:
-  - ${CACHE_DIR}
+  - node_modules
 
 pre:
   # Install SmartUI CLI and dependencies
@@ -929,12 +933,11 @@ maxRetries: 1
 concurrency: 3
 
 env:
-  CACHE_DIR: node_modules_cache
-  PROJECT_TOKEN: ${PROJECT_TOKEN}
+  PROJECT_TOKEN: ${{ .secrets.PROJECT_TOKEN }}
 
 cacheKey: '{{ checksum "package.json" }}'
 cacheDirectories:
-  - ${CACHE_DIR}
+  - node_modules
 
 pre:
   - npm install @lambdatest/smartui-cli@4.1.54-beta.0
@@ -945,7 +948,7 @@ matrix:
   urlFile: ["urlTest.json", "urlProd.json"]
 
 testSuites:
-  - npx smartui capture ${urlFile} --config config.json --buildName "Build-${urlFile}"
+  - npx smartui capture $urlFile --config config.json --buildName "Build-$urlFile"
 
 jobLabel: ['HYP', 'SmartUI', 'Capture', 'Parallel']
 ```
@@ -1004,7 +1007,7 @@ Or with explicit credentials:
 <VerifiedTag value="Verified" />
 
 ```bash
-./hyperexecute --user ${YOUR_LAMBDATEST_USERNAME} --key ${YOUR_LAMBDATEST_ACCESS_KEY} --config hyperexecute.yaml
+./hyperexecute --user YOUR_LAMBDATEST_USERNAME --key YOUR_LAMBDATEST_ACCESS_KEY --config hyperexecute.yaml
 ```
 
 ### Capture Command Options
@@ -1207,18 +1210,24 @@ testSuiteTimeout: 150
 runson: win
 concurrency: 5
 
+runtime:
+  language: node
+  version: 20
+
 env:
-  PROJECT_TOKEN: ${PROJECT_TOKEN}
+  PROJECT_TOKEN: ${{ .secrets.PROJECT_TOKEN }}
   SMART_GIT: true  # Enable Smart Git for branch management
 
 pre:
-  - npm install @lambdatest/smartui-cli@4.1.54-beta.0
+  - npm install @lambdatest/smartui-cli
+  - npm install playwright@1.57.0
+  - npx playwright install
 
 matrix:
-  section: ["section1_category_a", "section2_category_b", "section3_category_c", "section4_category_d", "section5_category_e"]
+  section: ["section1_category_a.json", "section2_category_b.json", "section3_category_c.json", "section4_category_d.json", "section5_category_e.json"]
 
 testSuites:
-  - npx smartui capture sections/${section}.json --config config.json --buildName "${section}-Build"
+  - npx smartui capture sections/$section --config config.json --buildName "Build-$section"
 ```
 
 **Step 3: Use Branching for Organization**
@@ -1303,7 +1312,7 @@ project/
 
 **Step 3: Configure Each Project Separately**
 
-Each project has its own configuration and HyperExecute YAML:
+Each project has its own configuration and HyperExecute YAML. Save each token as its own HyperExecute secret, for example `PROJECT_TOKEN_CATEGORY_A`:
 
 ```yaml title="category_a/hyperexecute_category_a.yaml"
 ---
@@ -1315,10 +1324,12 @@ runson: win
 concurrency: 2
 
 env:
-  PROJECT_TOKEN: ${PROJECT_TOKEN_CATEGORY_A}  # Unique token per project
+  PROJECT_TOKEN: ${{ .secrets.PROJECT_TOKEN_CATEGORY_A }}  # Unique token per project
 
 pre:
-  - npm install @lambdatest/smartui-cli@4.1.54-beta.0
+  - npm install @lambdatest/smartui-cli
+  - npm install playwright@1.57.0
+  - npx playwright install
 
 testSuites:
   - npx smartui capture urls_category_a.json --config config.json --buildName "CategoryA-Build"
@@ -1329,15 +1340,14 @@ testSuites:
 Run each project separately or in parallel:
 
 ```bash
+# The HyperExecute CLI is in the project root
 # Execute category A project
 cd category_a
-export PROJECT_TOKEN="${PROJECT_TOKEN_CATEGORY_A}"
-./hyperexecute --config hyperexecute_category_a.yaml
+../hyperexecute --config hyperexecute_category_a.yaml
 
 # Execute category B project
 cd ../category_b
-export PROJECT_TOKEN="${PROJECT_TOKEN_CATEGORY_B}"
-./hyperexecute --config hyperexecute_category_b.yaml
+../hyperexecute --config hyperexecute_category_b.yaml
 ```
 
 #### Use Cases
@@ -1450,6 +1460,8 @@ Test realistic viewport sizes:
 }
 ```
 
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
+
 Focus on viewports your users actually use.
 
 </TabItem>
@@ -1462,11 +1474,11 @@ Start with minimal timeouts and increase only when needed:
 
 ```json
 {
-  "waitForTimeout": 2000  // Start low, increase if needed
+  "waitForTimeout": 2000
 }
 ```
 
-Higher timeouts increase execution time.
+Start low and increase it if needed. Higher timeouts increase execution time.
 
 </TabItem>
 </Tabs>
@@ -1514,7 +1526,7 @@ Cache node_modules to speed up subsequent runs:
 ```yaml
 cacheKey: '{{ checksum "package.json" }}'
 cacheDirectories:
-  - node_modules_cache
+  - node_modules
 ```
 
 This significantly reduces setup time.
@@ -1705,7 +1717,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Install Dependencies
         run: |
@@ -1715,11 +1727,7 @@ jobs:
 
       - name: Run SmartUI Capture
         run: |
-          npx smartui capture urlTest.json --config config.json --buildName "PR-${{ github.event.pull_request.number }}"
-
-      - name: Fetch Results
-        run: |
-          npx smartui capture urlTest.json --config config.json --fetch-results results.json
+          npx smartui capture urlTest.json --config config.json --buildName "PR-${{ github.event.pull_request.number }}" --fetch-results results.json
 ```
 
 ### Scheduled Test Runs
@@ -1734,7 +1742,7 @@ npx smartui capture urlProd.json --config config.json --scheduled "schedule-123"
 
 ### Custom Build Names with Variables
 
-Use environment variables in build names:
+Use a variable in the build name, and give it a value when you start the job, for example `--vars "BUILD_NUMBER=42"`:
 
 <VerifiedTag value="Verified" />
 

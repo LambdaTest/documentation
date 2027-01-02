@@ -153,7 +153,7 @@ In a few seconds, after you execute the command, a TCP with TLS 1.2 secure conne
 
 <img loading="lazy" src={require('../assets/images/local-testing-for-macos/real-time-testing-lambdatest.webp').default} alt="Image"  className="doc_img"/>
 
->**Important Note:** Some Safari browsers, on both Mac machines and iOS browsers, doesn’t support automatic resolution of URL string "localhost". Therefore if you test on URLs like "`http://localhost/`" or "`http://localhost:8080`" etc, you would get an error in these browsers. A possible solution is to replace the string "`localhost`" with machine IP address. For example if you wanted to test "`http://localhost/dashboard`" or "`http://localhost/dashboard:8080`", and your machine IP is 192.168.2.6 you can instead test on "`http://192.168.2.6/dashboard`" or "`http://192.168.2.6/dashboard:8080`".
+>**Important Note:** Some Safari browsers, on both Mac machines and iOS browsers, doesn’t support automatic resolution of URL string "localhost". Therefore if you test on URLs like "`http://localhost/`" or "`http://localhost:8080`" etc, you would get an error in these browsers. A possible solution is to replace the string "`localhost`" with machine IP address. For example if you wanted to test "`http://localhost/dashboard`" or "`http://localhost:8080/dashboard`", and your machine IP is 192.168.2.6 you can instead test on "`http://192.168.2.6/dashboard`" or "`http://192.168.2.6:8080/dashboard`".
 
 ## Testing Local Folder Files Using <BrandName /> tunnel
 
@@ -169,7 +169,7 @@ Sample format:
 
 **Example:** Let us consider your user login email to be "example@lambdatest.com" with your user key as ‘123asd123’ and you want to test files in the ‘Downloads’ folder, then the command would be:
 
-`LT --user example@lambdatest.com --key 123asd123 --dir "/home/lambda/Downloads"`
+`LT --user example@lambdatest.com --key 123asd123 --dir "/Users/lambda/Downloads"`
 
 **Step 2**: After you establish a TCP with TLS 1.2 secure connection, go to <BrandName /> and navigate to Real Time test. Enter "local-folder.lambdatest.com" in URL bar. The list of all files/folders present under the selected directory will be displayed in the browser. Select the test configuration(OS, Browser and screen resolution) of your choice.
 
@@ -208,11 +208,11 @@ Use the following arguments in your command line.
 
 | ARGUMENTS | EXAMPLES | DESCRIPTION |
 |---------|-------|-------------|
-| –proxy-host | abc.wonderproxy.com | Full hostname for the proxy you’d like to use. |
+| --proxy-host | abc.wonderproxy.com | Full hostname for the proxy you’d like to use. |
 | –key | 123asd123 | Helps <BrandName /> to map a TCP with TLS 1.2 secure connection with the right user. |
-| –proxy-port | 12345 | The port declared by you for fetching the proxy. |
-| –proxy-pass | hijklmnop | WonderProxy password of the user. |
-| –proxy-user | abcdefg | WonderProxy username of the user. |
+| --proxy-port | 12345 | The port declared by you for fetching the proxy. |
+| --proxy-pass | hijklmnop | WonderProxy password of the user. |
+| --proxy-user | abcdefg | WonderProxy username of the user. |
 
 Here is how the format of full command would look like:
 
@@ -227,7 +227,7 @@ Example of full command:
 
 **1. SERPs** – Search Engine Result Pages: For a website that is targeting audience from different parts of globes. It is always recommended to have a constant check on SERPs to address you website according to the respective trends of different geographies. This is extremely necessary for clothing brands. Traditional wearing differs from one country to another.
 
-**2. GDPR compliance** – General Data Protection Rule Compliance: Payment Gateways may differ from one geography to another due to different GDPR compliance for different geographies.
+**2. GDPR compliance** – General Data Protection Regulation Compliance: Payment Gateways may differ from one geography to another due to different GDPR compliance for different geographies.
 
 **3. Billing:** Your billing page should support currency conversion with respect to the IP. So if a user from US would show up at your website then he/she should be billed in USD, similarly if one is visiting from France then the bill should be presented in Euros.
 
@@ -240,7 +240,7 @@ Example of full command:
 
 This is where a VPN comes to rescue! VPN – Virtual Private Network – It helps in expanding a private network through a public network. Initially VPNs were introduced and used among large enterprises, defense organization, banking companies etc. to keep their data secure. A VPN created a pathway through which people working in large organizations could access the data they want, remotely, in a secured manner. The data is securely transmitted through the process of Cryptography. In Cryptography, the data is encrypted from the sender’s end and then it gets decrypted with the help of a unique key on the receivers end.
 
-Time have changed and with it the popularity of VPN too! These days VPNs are so widely available that they are used by almost everyone of us. Some use it to surf the internet without worrying about the restrictions applied for their GeoIP. Some use it for the purpose of maintaining anonymity. Some use it without even realizing the meaning of a VPN.
+VPNs are common now. These days VPNs are so widely available that they are used by almost everyone of us. Some use it to surf the internet without worrying about the restrictions applied for their GeoIP. Some use it for the purpose of maintaining anonymity. Some use it without even realizing the meaning of a VPN.
 
 Remember though, not all VPNs will work in the same manner. Few may provide you considerably more geolocations to choose from as compared to others. Few may provide less number of geolocations but more number of dynamic GeoIPs with respect to others. There are many more parameters related to comparison.
 
@@ -254,10 +254,10 @@ Following is the list of command arguments which can be used as modifiers while 
 | –key | User access key for the user. |
 | –tunnelName | (optional) Name of the tunnel. |
 | –port | 	(optional) Local port to connect tunnel. |
-| –proxy-host | Full hostname for the proxy you’d like to use. |
-| –proxy-port | The port declared by you for fetching the proxy. |
-| –proxy-user | WonderProxy username of the user. |
-| –proxy-pass | WonderProxy username of the user. |
+| --proxy-host | Full hostname for the proxy you’d like to use. |
+| --proxy-port | The port declared by you for fetching the proxy. |
+| --proxy-user | WonderProxy username of the user. |
+| --proxy-pass | WonderProxy password of the user. |
 
 ## Changing Your Access Key
 

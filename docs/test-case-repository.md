@@ -87,7 +87,7 @@ A test case repository serves as a centralized location for all test cases withi
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/status-repository.webp').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 
-3. The **Creator** option allows you to select test cases based on assignee. 
+3. The **Creator** option filters test cases by the person who created them. 
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/creation-repository.webp').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 

@@ -90,14 +90,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "DesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.SetCapability(CapabilityType.BrowserName, \"Chrome\");\ncapabilities.SetCapability(CapabilityType.Version, \"96\");\ncapabilities.SetCapability(CapabilityType.Platform, \"Windows 10\");"
+        "text": "var ltOptions = new Dictionary<string, object>()\n{\n    { \"build\", \"[Selenium 4] ReqNRoll demo on LambdaTest\" },\n    { \"project\", \"Reqnroll_Selenium4_Demo\" },\n    { \"w3c\", true },\n    { \"sessionName\", scenarioName },\n    { \"platformName\", \"Windows 11\" }\n};\n\nvar options = new ChromeOptions();\noptions.BrowserVersion = \"latest\";\noptions.AddAdditionalOption(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 4\n\nenv:\n  NUGET_PACKAGES: '/home/ltuser/.nuget/packages/'\n  NUGET_HTTP_CACHE_PATH: '/home/ltuser/.local/share/NuGet/v3-cache'\n  NUGET_PLUGINS_CACHE_PATH: '/home/ltuser/.local/share/NuGet/plugins-cache'\n\npre:\n - dotnet restore\n - dotnet list reqnroll.cloud.csproj package > packages.txt\n - dotnet build -c Release\n\ncacheKey: '{{ checksum \"packages.txt\" }}'\n\npost:\n  - cat yaml/linux/reqnroll_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Execution_Report\n   path:\n    - Report/**\n    - Reports/**\n - name: Execution_Screenshots\n   path:\n    - Screenshots/**/**\n    - Reports/**/Screenshots/**\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -rni 'Features' -e '@' --include=\\*.feature | sed 's/.*@//'\n\ntestRunnerCommand: dotnet test --logger \"console;verbosity=detailed\" --filter \"(Category=$test)\"\n\njobLabel: [selenium-reqnroll, linux, autosplit]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\n\nruntime:\n  language: dotnet\n  version: 8\n\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 4\n\nenv:\n  NUGET_PACKAGES: '/home/ltuser/.nuget/packages/'\n  NUGET_HTTP_CACHE_PATH: '/home/ltuser/.local/share/NuGet/v3-cache'\n  NUGET_PLUGINS_CACHE_PATH: '/home/ltuser/.local/share/NuGet/plugins-cache'\n\npre:\n - dotnet restore\n - dotnet list reqnroll.cloud.csproj package > packages.txt\n - dotnet build -c Release\n\ncacheKey: '{{ checksum \"packages.txt\" }}'\n\npost:\n  - cat yaml/linux/reqnroll_hyperexecute_autosplit_sample.yaml\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: Execution_Report\n   path:\n    - Report/**\n    - Reports/**\n - name: Execution_Screenshots\n   path:\n    - Screenshots/**/**\n    - Reports/**/Screenshots/**\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -rni 'Features' -e '@' --include=\\*.feature | sed 's/.*@//'\n\ntestRunnerCommand: dotnet test --logger \"console;verbosity=detailed\" --filter \"(Category=$test)\"\n\njobLabel: [selenium-reqnroll, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -173,10 +173,7 @@ Reqnroll is an open-source behavior-driven development (BDD) framework for .NET,
 
 HyperExecute is an AI Native Test Orchestration Cloud Platform that empowers you to run **end-to-end** tests **quickly** and **efficiently**. It provides Just-in-Time (JIT) testing infrastructure with fast execution **speeds**, **smart orchestration**, and **detailed logs**.
 
-This guide details how to execute your **Reqnroll** framework tests on **HyperExecute** via two different methods:
-
-- [**Using Local System**](/support/docs/reqnroll-on-hyperexecute-grid/#testing-using-local-system) - You can use your own local machine to execute tests.
-- [**Using Gitpod Platform**](/support/docs/reqnroll-on-hyperexecute-grid/#2-testing-using-gitpod) -  Execute tests using GitPod. (Requires a [Gitpod](https://gitpod.io/login/) account)
+This guide shows how to run your **Reqnroll** tests on **HyperExecute** from your local machine.
 
 ## Testing Using Local System
 
@@ -197,7 +194,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the Reqnroll from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Reqnroll sample from the <BrandName /> GitHub repository. The Selenium 4 project is in its `selenium_4` folder.
 
 <a href="https://github.com/LambdaTest/reqnroll-selenium-hyperexecute-sample" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -207,15 +204,23 @@ If you are using your own project, make sure you update the **Hub endpoint** in 
 
 By setting up the Hub endpoint, you establish the communication channel between your tests and the browser nodes, enabling effective test distribution and execution.
 
-Configure the desired capabilities based on your test requirements. For example:
+Work in the `selenium_4` folder of the sample. It sets the capabilities in `Support/DriverFactory.cs`:
 
 <VerifiedTag value="Verified" />
 
-```bash
-DesiredCapabilities capabilities = new DesiredCapabilities();
-capabilities.SetCapability(CapabilityType.BrowserName, "Chrome");
-capabilities.SetCapability(CapabilityType.Version, "96");
-capabilities.SetCapability(CapabilityType.Platform, "Windows 10");
+```csharp
+var ltOptions = new Dictionary<string, object>()
+{
+    { "build", "[Selenium 4] ReqNRoll demo on LambdaTest" },
+    { "project", "Reqnroll_Selenium4_Demo" },
+    { "w3c", true },
+    { "sessionName", scenarioName },
+    { "platformName", "Windows 11" }
+};
+
+var options = new ChromeOptions();
+options.BrowserVersion = "latest";
+options.AddAdditionalOption("LT:Options", ltOptions);
 ```
 
 > You can also use **dev** and **beta** browser versions. To generate capabilities for your test requirements, you can use our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
@@ -266,8 +271,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -278,7 +283,7 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 Configure your YAML file as per your use cases using **key value** pairs.
 
-In this sample YAML file, we have mentioned:
+Save the example below as a `.yaml` file in the `selenium_4` folder. It sets:
 
 - **version** of the YAML file
 - **Timeouts** for executing your project
@@ -297,6 +302,10 @@ testSuiteTimeout: 90
 testSuiteStep: 90
 
 runson: linux
+
+runtime:
+  language: dotnet
+  version: 8
 
 autosplit: true
 retryOnFailure: true
@@ -345,7 +354,7 @@ jobLabel: [selenium-reqnroll, linux, autosplit]
 
 > **NOTE :** In case of MacOS, if you get a permission denied warning while executing CLI, simply run **`chmod u+x ./hyperexecute`** to allow permission. In case you get a security popup, allow it from your **System Preferences** → **Security & Privacy** → **General tab**.
 
-Run the below command in your terminal at the root folder of the project:
+Run this command in the `selenium_4` folder:
 
 <VerifiedTag value="Verified" />
 

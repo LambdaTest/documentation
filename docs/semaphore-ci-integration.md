@@ -97,28 +97,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "    $ export LT_USERNAME=<YOUR_LAMBDATEST_USERNAME>\n    $ export LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>"
+        "text": "    export LT_USERNAME=\"<YOUR_LAMBDATEST_USERNAME>\"\n    export LT_ACCESS_KEY=\"<YOUR_LAMBDATEST_ACCESS_KEY>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Integrating TestMu AI With Semaphore CI",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "version: v1.0\nname: Run Protractor Test In LambdaTest\nagent:\n  machine:\n    type: e1-standard-2\n    os_image: ubuntu1804\nexecution_time_limit:\n  hours: 3\n\nblocks:\n  - name: Set Env Variables\n    task:\n      jobs:\n      - name: NODE_ENV\n        commands:\n          - echo 'export LT_USERNAME=\"{your_lambdatest_username}\"' >> ~/.bashrc\n          - echo 'export LT_ACCESS_KEY=\"{your_lambda_access_key}\"' >> ~/.bashrc\n  \n  - name: Run Tests\n    task:\n      jobs:\n      - name: Run Protractor\n        commands:\n          - checkout\n          - cd /home/semaphore/protractor-selenium-semaphore-sample\n          - npm install\n          - node node_modules/protractor/bin/protractor single.conf.js"
+        "text": "version: v1.0\nname: Run Protractor Test In LambdaTest\nagent:\n  machine:\n    type: e1-standard-2\n    os_image: ubuntu2204\nexecution_time_limit:\n  hours: 3\n\nblocks:\n\n  - name: Run Tests\n    task:\n      secrets:\n        - name: <your-secret-name> # Holds LT_USERNAME and LT_ACCESS_KEY\n      jobs:\n      - name: Run Protractor\n        commands:\n          - checkout\n\n          - npm install\n          - node node_modules/protractor/bin/protractor single.conf.js"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Then Capabilities Generator at TestMu AI will provide you with the below program",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "var capabilities = {\n    \"build\" : \"your build name\", //You can edit this and assign a build name\n    \"name\" : \"your test name\", // Assign a name to your Test\n    \"platform\" : \"Windows 8.1\", // The operating system on which you want to test your website\n    \"browserName\" : \"Firefox\", // The browser on which you want to test\n    \"version\" : \"62.0\", // The browser version which you've selected to perform the test upon\n    \"resolution\" : \"1280x1024\", // The resolution in which you want to run the test as per your operating system\n    \"selenium_version\" : \"3.11.0\", //The version of Selenium on which the test will run\n    \"visual\" : true,\n    \"firefox.driver\" : v0.21.0\n}"
+        "text": "var capabilities = {\n    \"build\" : \"your build name\", //You can edit this and assign a build name\n    \"name\" : \"your test name\", // Assign a name to your Test\n    \"platform\" : \"Windows 8.1\", // The operating system on which you want to test your website\n    \"browserName\" : \"Firefox\", // The browser on which you want to test\n    \"version\" : \"62.0\", // The browser version which you've selected to perform the test upon\n    \"resolution\" : \"1280x1024\", // The resolution in which you want to run the test as per your operating system\n    \"selenium_version\" : \"3.11.0\", //The version of Selenium on which the test will run\n    \"visual\" : true,\n    \"firefox.driver\" : \"v0.21.0\"\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Testing Locally Hosted or Privately Hosted Projects",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "//Example of .semaphore/semaphore.yml for Lambda Tunnel\nversion: v1.0\nname: Run Protractor Test In LambdaTest\nagent:\n  machine:\n    type: e1-standard-2\n    os_image: ubuntu1804\nexecution_time_limit:\n  hours: 3\n\nblocks:\n  - name: Set Env Variables\n    task:\n      jobs:\n      - name: NODE_ENV\n        commands:\n          - ls -al\n          - echo 'export LT_USERNAME=\"<YOUR_LAMBDATEST_USERNAME>\"' >> .bashrc\n          - echo 'export LT_ACCESS_KEY=\"<YOUR_LAMBDATEST_ACCESS_KEY>\"' >> .bashrc\n          \n  - name: Set Tunnel\n    task:\n      jobs:\n      - name: Download and install tunnel\n        commands:\n          - checkout\n          - cd /home/semaphore/protractor-selenium-semaphore-sample\n          - wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\n          #Extracting tunnel binary\n          - sudo apt-get install unzip\n          - unzip LT_Linux.zip\n          #Executing tunnel library\n          - ./LT -user ${LAMBDATEST_EMAIL} -key ${LAMBDATEST_KEY} & sleep 30\n\n  - name: Run Tests\n    task:\n      jobs:\n      - name: Run Protractor\n        commands:\n          - checkout\n          - cd /home/semaphore/protractor-selenium-semaphore-sample\n          - npm install\n          - node node_modules/protractor/bin/protractor single.conf.js"
+        "text": "# Example of .semaphore/semaphore.yml for Lambda Tunnel\nversion: v1.0\nname: Run Protractor Test In LambdaTest\nagent:\n  machine:\n    type: e1-standard-2\n    os_image: ubuntu2204\nexecution_time_limit:\n  hours: 3\n\nblocks:\n\n  - name: Run Tests\n    task:\n      secrets:\n        - name: <your-secret-name> # Holds LT_USERNAME and LT_ACCESS_KEY\n      jobs:\n      - name: Run Protractor through the tunnel\n        commands:\n          - checkout\n          - wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\n          - sudo apt-get install -y unzip\n          - unzip -o LT_Linux.zip\n          - ./LT --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" &\n          - sleep 30\n          - npm install\n          - node node_modules/protractor/bin/protractor single.conf.js"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -134,8 +134,8 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # Semaphore CI Integration With <BrandName />
 * * *
-Semaphore is a hosted continuous integration and deployment service used to test and deploy software projects hosted on GitHub and BitBucket. While open-source projects can use Semaphore for free in its full capacity, free use for private projects is limited to 100 builds per month.
-<BrandName /> now integrates with Semaphore CI to boost your go-to-market delivery. Perform automated cross browser testing hand in hand with your CI/CD pipeline and ensure your web-app renders seamlessly on more than 2000 real browsers and browser versions. Using <BrandName /> Selenium Grid, you can fully automate your continuous testing process and trim down your test cycles significantly.
+Semaphore is a hosted continuous integration and deployment service used to test and deploy software projects hosted on GitHub and BitBucket. See Semaphore's pricing page for what the free plan includes.
+<BrandName /> now integrates with Semaphore CI to boost your go-to-market delivery. Perform automated cross browser testing hand in hand with your CI/CD pipeline and ensure your web-app renders seamlessly on 3,000+ real browsers and browser versions. Using <BrandName /> Selenium Grid, you can fully automate your continuous testing process and trim down your test cycles significantly.
 
 ## Prerequisites
 ***
@@ -167,8 +167,8 @@ We will be performing a demonstration by using the Protractor framework
     <VerifiedTag value="Verified" />
 
     ```
-    $ export LT_USERNAME=<YOUR_LAMBDATEST_USERNAME>
-    $ export LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>
+    export LT_USERNAME="<YOUR_LAMBDATEST_USERNAME>"
+    export LT_ACCESS_KEY="<YOUR_LAMBDATEST_ACCESS_KEY>"
     ```
 
 ## Integrating <BrandName /> With Semaphore CI
@@ -185,26 +185,21 @@ name: Run Protractor Test In LambdaTest
 agent:
   machine:
     type: e1-standard-2
-    os_image: ubuntu1804
+    os_image: ubuntu2204
 execution_time_limit:
   hours: 3
 
 blocks:
-  - name: Set Env Variables
-    task:
-      jobs:
-      - name: NODE_ENV
-        commands:
-          - echo 'export LT_USERNAME="{your_lambdatest_username}"' >> ~/.bashrc
-          - echo 'export LT_ACCESS_KEY="{your_lambda_access_key}"' >> ~/.bashrc
-  
+
   - name: Run Tests
     task:
+      secrets:
+        - name: <your-secret-name> # Holds LT_USERNAME and LT_ACCESS_KEY
       jobs:
       - name: Run Protractor
         commands:
           - checkout
-          - cd /home/semaphore/protractor-selenium-semaphore-sample
+
           - npm install
           - node node_modules/protractor/bin/protractor single.conf.js
 ```
@@ -224,7 +219,7 @@ Then Capabilities Generator at <BrandName /> will provide you with the below pro
 
 <VerifiedTag value="Verified" />
 
-```
+```javascript
 var capabilities = {
     "build" : "your build name", //You can edit this and assign a build name
     "name" : "your test name", // Assign a name to your Test
@@ -234,9 +229,11 @@ var capabilities = {
     "resolution" : "1280x1024", // The resolution in which you want to run the test as per your operating system
     "selenium_version" : "3.11.0", //The version of Selenium on which the test will run
     "visual" : true,
-    "firefox.driver" : v0.21.0
+    "firefox.driver" : "v0.21.0"
 }
 ```
+
+This sample is written for a Selenium 3 client. With a Selenium 4 client, use `browserVersion` and `platformName`, and put the other settings in an `LT:Options` object. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
 
 >For more information, refer to our documentation on [Selenium Automation Capabilities](/docs/selenium-automation-capabilities/).
 
@@ -261,47 +258,31 @@ Now, let us take an example of Semaphore.yml for Lambda Tunnel.
 <VerifiedTag value="Verified" />
 
 ```js
-//Example of .semaphore/semaphore.yml for Lambda Tunnel
+# Example of .semaphore/semaphore.yml for Lambda Tunnel
 version: v1.0
 name: Run Protractor Test In LambdaTest
 agent:
   machine:
     type: e1-standard-2
-    os_image: ubuntu1804
+    os_image: ubuntu2204
 execution_time_limit:
   hours: 3
 
 blocks:
-  - name: Set Env Variables
-    task:
-      jobs:
-      - name: NODE_ENV
-        commands:
-          - ls -al
-          - echo 'export LT_USERNAME="<YOUR_LAMBDATEST_USERNAME>"' >> .bashrc
-          - echo 'export LT_ACCESS_KEY="<YOUR_LAMBDATEST_ACCESS_KEY>"' >> .bashrc
-          
-  - name: Set Tunnel
-    task:
-      jobs:
-      - name: Download and install tunnel
-        commands:
-          - checkout
-          - cd /home/semaphore/protractor-selenium-semaphore-sample
-          - wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip
-          #Extracting tunnel binary
-          - sudo apt-get install unzip
-          - unzip LT_Linux.zip
-          #Executing tunnel library
-          - ./LT -user ${LAMBDATEST_EMAIL} -key ${LAMBDATEST_KEY} & sleep 30
 
   - name: Run Tests
     task:
+      secrets:
+        - name: <your-secret-name> # Holds LT_USERNAME and LT_ACCESS_KEY
       jobs:
-      - name: Run Protractor
+      - name: Run Protractor through the tunnel
         commands:
           - checkout
-          - cd /home/semaphore/protractor-selenium-semaphore-sample
+          - wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip
+          - sudo apt-get install -y unzip
+          - unzip -o LT_Linux.zip
+          - ./LT --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" &
+          - sleep 30
           - npm install
           - node node_modules/protractor/bin/protractor single.conf.js
 ```

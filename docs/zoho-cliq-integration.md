@@ -87,7 +87,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 # Zoho Cliq Integration
 ***
 
-Zoho Cliq is a team communication and collaboration platform designed to enhance productivity and streamline communication within organizations. It offers a range of features to facilitate real-time messaging, audio and video calls, file sharing, and integrations with other business applications.
+Connect Zoho Cliq to <BrandName /> to post a bug, with its screenshot, to a Cliq channel from a live test session. You sign in to Zoho once and pick the channel.
 
 
 Integrating <BrandName /> with Zoho Cliq, users can create detailed test cards in Zoho Cliq Channels for logged bugs in <BrandName />. This will notify you and your team members every time a new bug is pushed while performing [cross browser testing](https://www.testmuai.com) of your website from the <BrandName /> platform to your Zoho Cliq instance.
@@ -141,11 +141,11 @@ Upon clicking, a cloud-based virtual machine will fire up, running real browsers
 
 <img loading="lazy" src={require('../assets/images/webex-teams-integration/webex-seven.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
-**Step 4:** After marking the bugs, click on the **Bug icon** in front of <BrandName /> under the integrations section.
+**Step 4:** After marking the bugs, click on the **Bug icon** in front of Zoho Cliq under the integrations section.
 
 <img loading="lazy" src={require('../assets/images/webex-teams-integration/webex-eight.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
-**Step 5:** In the Zoho Cliq ticket, fill the bug details like **Assignee, Issue Type, Priority, Summary,** and **Description** and check the **Send to Zoho Cliq** option. Then click **Mark As Bug** to log the bugs in Webex Teams.
+**Step 5:** In the Zoho Cliq ticket, fill the bug details like **Assignee, Issue Type, Priority, Summary,** and **Description** and check the **Send to Zoho Cliq** option. Then click **Mark As Bug** to log the bugs in Zoho Cliq.
 
 <img loading="lazy" src={require('../assets/images/zoho-cliq-integration/mark-as-bug.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 

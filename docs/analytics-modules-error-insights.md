@@ -68,7 +68,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-The `Error Insights` module enables the users to get all the insights into the test errors on <BrandName /> in one place. The user can easily find information about the count, and type of the test errors through the highly customizable widgets.
+The `Error Insights` module shows the number and type of test errors on <BrandName /> in one place. For what a timeout error means and how to fix it, see [timeout issues](/support/docs/timeouts-issues-and-resolutions/).
 
 ## Error Stats
 

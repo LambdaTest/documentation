@@ -69,7 +69,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "1. Set capabilities in wdio.conf.ts (or .js)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "TypeScript",
-        "text": "export const config = {\n  capabilities: [{\n    platformName: 'Android',\n    'appium:deviceName': 'Pixel.*',\n    'appium:app': 'lt://APP_ID',\n    'accessibility': true,\n  }],\n  // host/user/key per your standard WDIO LambdaTest preset\n};"
+        "text": "export const config = {\n  capabilities: [{\n    platformName: 'Android',\n    'appium:deviceName': 'Pixel.*',\n    'appium:app': 'lt://APP_ID',\n    'LT:Options': {\n      accessibility: true,\n    },\n  }],\n  // host/user/key per your standard WDIO LambdaTest preset\n};"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -112,14 +112,16 @@ export const config = {
     platformName: 'Android',
     'appium:deviceName': 'Pixel.*',
     'appium:app': 'lt://APP_ID',
-    'accessibility': true,
-    // 'accessibility.autoscan': true,
+    'LT:Options': {
+      accessibility: true,
+      // 'accessibility.autoscan': true,
+    },
   }],
   // host/user/key per your standard WDIO LambdaTest preset
 };
 ```
 
-Match keys to your Appium server version (`appium:` prefix for W3C caps).
+Give the Appium capabilities the `appium:` prefix and put the TestMu AI ones in `LT:Options`. WebdriverIO stops with an "Invalid or unsupported WebDriver capabilities" error when it finds a key without a prefix next to keys that have one.
 
 :::note
 To scan every screen your test reaches without a hook call at each one, set `accessibility.autoScan` to `true` on the session. See [AutoScan for Mobile App Accessibility](/support/docs/accessibility-mobile-autoscan/). Keep the hook where you need a scan at an exact moment.
@@ -152,7 +154,7 @@ Same dashboard path as other mobile automation ([overview](/support/docs/accessi
 | Symptom | What to check |
 |--------|----------------|
 | `execute` undefined | Ensure the session is still active and you are not using a mocked driver in unit tests. |
-| No report | Missing `accessibility: true` or hook never awaited. |
+| No report | Missing `accessibility: true` in `LT:Options`, or hook never awaited. |
 
 ## Related docs
 

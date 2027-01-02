@@ -84,7 +84,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Add the accessibility.captureScreenshot: true capability to your test configuration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "'LT:Options': {\n    \"accessibility\": true,\n    \"accessibility.wcagversion\": \"wcag21aa\",\n    \"accessibility.bestPractice\": true,\n    \"accessibility.needsReview\": false,\n    \"accessibility.captureScreenshot\": true,\n    \"accessibility.passedTestCases\": false\n}"
+        "text": "'LT:Options': {\n    \"accessibility\": true,\n    \"accessibility.wcagVersion\": \"wcag21aa\",\n    \"accessibility.bestPractice\": true,\n    \"accessibility.needsReview\": false,\n    \"accessibility.captureScreenshot\": true,\n    \"accessibility.passedTestCases\": false\n}"
       }
     ],
     "dateModified": "2026-04-24T12:22:27+05:30"
@@ -118,7 +118,7 @@ Add the `accessibility.captureScreenshot: true` capability to your test configur
 ```javascript
 'LT:Options': {
     "accessibility": true,
-    "accessibility.wcagversion": "wcag21aa",
+    "accessibility.wcagVersion": "wcag21aa",
     "accessibility.bestPractice": true,
     "accessibility.needsReview": false,
     "accessibility.captureScreenshot": true,

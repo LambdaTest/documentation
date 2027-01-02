@@ -48,7 +48,7 @@ import TabItem from '@theme/TabItem';
       "kane cli remote browser"
     ],
     "proficiencyLevel": "Intermediate",
-    "dependencies": "Kane CLI installed; Node.js 18+; npm install @testmuai/browser-cloud; LT_USERNAME and LT_ACCESS_KEY set.",
+    "dependencies": "Kane CLI installed; Node.js 22.12+; npm install @testmuai/browser-cloud; LT_USERNAME and LT_ACCESS_KEY set.",
     "author": {
       "@type": "Organization",
       "@id": "https://www.testmuai.com/#organization",
@@ -104,7 +104,7 @@ This guide is written against Kane CLI 0.10.8 and `@testmuai/browser-cloud` 1.0.
 ## Requirements for Running Kane CLI on Browser Cloud
 
 - **Kane CLI** installed as described in [Installing Kane CLI](https://www.testmuai.com/docs/kane-cli-installation).
-- **Node.js 18 or later** for the helper script that creates the session URL.
+- **Node.js 22.12 or later** for the helper script that creates the session URL.
 - **Your TestMu AI username and access key** in `LT_USERNAME` and `LT_ACCESS_KEY`. The same pair signs Kane CLI in through `--username` and `--access-key`. [Kane CLI Authentication](https://www.testmuai.com/docs/kane-cli-authentication) shows where to find your access key.
 
 ## Step 1: Install the Browser Cloud SDK Next to Your Kane CLI Tests

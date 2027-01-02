@@ -109,7 +109,7 @@ profiles, files, extensions, and tunnels directly from your Node.js application.
 ### What you need to get started
 ***
 
-- **Node.js 16+** installed on your machine
+- **Node.js 22.12 or later** installed on your machine
 - Install the SDK:
 
 <VerifiedTag value="Verified" />

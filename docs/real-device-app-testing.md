@@ -92,11 +92,11 @@ Real devices are not part of the free plan or the Virtual Live plan. Manual app 
 
 **Step 3**: You can upload an application directly from your files or by entering a URL. To select an app, simply scroll through the uploaded files or use the search bar to find a specific application. The uploading time may vary depending on the size of the application.
 
-In the case of **Android**, you can install from Play Store or App Center. 
+On **Android**, you can also install from the Play Store.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/real-devices-for-android.webp').default} alt="Native Mobile App Testing"  className="doc_img" width="1366" height="629"/>
 
-In the case of **iOS**, you can install from the App Store, install from Test Flight or from App Center. 
+On **iOS**, you can also install from the App Store or TestFlight. Microsoft [retired App Center](https://learn.microsoft.com/en-us/appcenter/retirement) on March 31, 2025, so use one of these options instead.
 
 <img loading="lazy" src={require('../assets/images/mobile-app-testing/real-devices-for-ios.webp').default} alt="Real "  className="doc_img" width="1366" height="629"/>
 

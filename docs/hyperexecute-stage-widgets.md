@@ -84,7 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 The `Stage Trends` widget enables the user to track the total Stages being run on the platform grouped by their status including **Completed**, **Skipped**, **Failed**, **Aborted**, etc.
 
-You can use this widget when you want to get a total of the Stages being executed on the platform for a specific environment or status. With the Stage Summary widget you can see the total count of the desired use cases.
+Use it to see how the number of Stages changes over time for one environment or status.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/knowledge-base/widgets/stage-trends.png').default} alt="job-trends" className="doc_img"/>
 
@@ -94,6 +94,6 @@ You can use this widget when you want to get a total of the Stages being execute
 
 The `Stage Summary` widget enables the user to track the total Stages being run on the platform grouped by their status including **Completed**, **Skipped**, **Failed**, **Aborted**, etc.
 
-If you wants to get a total of the Stages being executed on the platform for a specific environment or status. With the Stage Summary widget you can see the total count of the desired use cases.
+Use it to get the total number of Stages for one environment or status.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/knowledge-base/widgets/stage-summary.png').default} alt="job-trends" className="doc_img"/>

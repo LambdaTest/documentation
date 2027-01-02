@@ -216,7 +216,7 @@ Open a terminal, navigate to the folder with the binary, and start the tunnel wi
 
 <div className="lambdatest__codeblock">
     <CodeBlock className="language-bash">
-  {`LT --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
+  {`./LT --user ${ YOUR_LAMBDATEST_USERNAME()} --key ${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
