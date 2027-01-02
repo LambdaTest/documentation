@@ -184,7 +184,7 @@ You'll be routed to the Notion dashboard where you can find your marked issues a
 
 1. Login to your <BrandName /> account and visit Integrations from the left menu.
 
-2. Navigate to 'My Integrations'and click on **'REMOVE'** under the Notion block.
+2. Navigate to 'My Integrations' and click on **'REMOVE'** under the Notion block.
 
 <img loading="lazy" src={require('../assets/images/notion-integration/remove-notion.webp').default} alt="Image" width="1353" height="622"  className="doc_img"/>
 

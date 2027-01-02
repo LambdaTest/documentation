@@ -86,7 +86,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-With <BrandName /> Real Devices, you can interact with the built-in Contacts app on our real devices to test your app's functionality. To support diverse testing, we've included sample contact data for you to use.
+You can use the built-in Contacts app on <BrandName /> real devices to test how your app works with contacts. The devices come with sample contacts. To add your own, see [upload contacts](/support/docs/upload-contacts/).
 
 ## Supported Devices
 <BrandName /> supports access to the dummy Contacts on the following devices:

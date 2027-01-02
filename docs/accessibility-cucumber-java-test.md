@@ -79,7 +79,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "1. Create the driver with Accessibility in @Before",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "@Before(order = 0)\npublic void setUp() {\n    MutableCapabilities caps = new MutableCapabilities();\n    caps.setCapability(\"browserName\", \"chrome\");\n    caps.setCapability(\"accessibility\", true);\n    // caps.setCapability(\"accessibility.autoscan\", true); // optional\n    driver = new RemoteWebDriver(new URL(HUB_URL), caps);\n    // inject driver into step defs\n}"
+        "text": "@Before(order = 0)\npublic void setUp() throws MalformedURLException {\n    ChromeOptions browserOptions = new ChromeOptions();\n\n    HashMap<String, Object> ltOptions = new HashMap<>();\n    ltOptions.put(\"accessibility\", true);\n    // ltOptions.put(\"accessibility.autoscan\", true); // optional\n    browserOptions.setCapability(\"LT:Options\", ltOptions);\n\n    driver = new RemoteWebDriver(new URL(HUB_URL), browserOptions);\n    // inject driver into step defs\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -120,12 +120,15 @@ Cucumber scenarios still execute **ordinary Selenium** code under the hood. Enab
 
 ```java
 @Before(order = 0)
-public void setUp() {
-    MutableCapabilities caps = new MutableCapabilities();
-    caps.setCapability("browserName", "chrome");
-    caps.setCapability("accessibility", true);
-    // caps.setCapability("accessibility.autoscan", true); // optional
-    driver = new RemoteWebDriver(new URL(HUB_URL), caps);
+public void setUp() throws MalformedURLException {
+    ChromeOptions browserOptions = new ChromeOptions();
+
+    HashMap<String, Object> ltOptions = new HashMap<>();
+    ltOptions.put("accessibility", true);
+    // ltOptions.put("accessibility.autoscan", true); // optional
+    browserOptions.setCapability("LT:Options", ltOptions);
+
+    driver = new RemoteWebDriver(new URL(HUB_URL), browserOptions);
     // inject driver into step defs
 }
 ```

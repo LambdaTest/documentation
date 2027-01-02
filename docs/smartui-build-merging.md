@@ -181,7 +181,7 @@ npx smartui merge build --source feature-build-789 --target main-build-101
 
 ```bash
 # 1. Create hotfix build
-npx smartui capture --name hotfix-build-202
+npx smartui capture urls.json --buildName hotfix-build-202
 
 # 2. Merge into production build
 npx smartui merge build --source hotfix-build-202 --target prod-build-456

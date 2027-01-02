@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Update the config.json file with your desired capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "{\n  \"server\": \"hub.lambdatest.com\",\n  \"user\": \"LT_USERNAME\",\n  \"key\": \"LT_ACCESS_KEY\",\n\n  \"capabilities\": {\n    \"lt:options\": {\n      \"buildName\": \"xunit build\",\n      \"sessionName\": \"lambdatest xunit sample test\",\n      \"visual\": \"true\",\n      \"plugin\": \"xunit:sample\"\n    }\n  },\n\n  \"environments\": [\n    {\n      \"browserName\": \"chrome\"\n    },\n    {\n      \"browserName\": \"firefox\"\n    },\n    {\n      \"browserName\": \"safari\"\n    }\n  ],\n\n  \"TunnelOptions\": {\n    \"tunnel\": false\n  }\n}"
+        "text": "{\n  \"server\": \"hub.lambdatest.com\",\n  \"user\": \"LT_USERNAME\",\n  \"key\": \"LT_ACCESS_KEY\",\n\n  \"capabilities\": {\n    \"lt:options\": {\n      \"buildName\": \"xunit build\",\n      \"sessionName\": \"lambdatest xunit sample test\",\n      \"visual\": \"true\",\n      \"plugin\": \"xunit:sample\",\n      \"tunnel\": \"false\"\n    }\n  },\n\n  \"environments\": [\n    {\n      \"browserName\": \"chrome\"\n    },\n    {\n      \"browserName\": \"firefox\"\n    },\n    {\n      \"browserName\": \"safari\"\n    }\n  ]\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -162,7 +162,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "Check the Automation Dashboard to see exactly what happened during your test. Visit the TestMu AI Automation Dashboard to see your test results. Each session includes: Video recording of the full test execution Screenshots captured at each step Console logs from the browser Network logs for every request and response Selenium command logs showing each driver action",
+          "text": "Check the Automation Dashboard to see exactly what happened during your test. Visit the TestMu AI Automation Dashboard to see your test results. Each session includes: Video recording of the full test execution Screenshots of each command, if you set the visual capability to true (it is off by default) Console logs from the browser, if you set the console capability to true Network logs for every request and response, if you set the network capability to true Selenium command logs showing each driver action",
           "url": "https://www.testmuai.com/support/docs/selenium-with-xunit/#step-5-view-your-results"
         }
       ]
@@ -189,7 +189,7 @@ Make sure you have the following set up before you start.
 
 1. [Create a TestMu AI account](https://www.testmuai.com/register/) if you don't have one.
 2. Get your **Username** and **Access Key** from the [TestMu AI Dashboard](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/dashboard).
-3. Install [.NET Core SDK](https://dotnet.microsoft.com/download) 8.0 or later.
+3. Install the [.NET SDK](https://dotnet.microsoft.com/download) 8. A later SDK can build it too, but the tests still need the .NET 8 runtime.
 4. Download [Selenium WebDriver](https://www.selenium.dev/downloads/) Language Binding for C#.
 
 ## Step 1: Clone the Sample Project
@@ -232,8 +232,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -245,7 +245,7 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 Define the browser, version, and OS for your test run.
 
-Update the `config.json` file with your desired capabilities:
+Update the `XUnit-LambdaTest/config.json` file with your desired capabilities:
 
 <VerifiedTag value="Verified" />
 
@@ -260,7 +260,8 @@ Update the `config.json` file with your desired capabilities:
       "buildName": "xunit build",
       "sessionName": "lambdatest xunit sample test",
       "visual": "true",
-      "plugin": "xunit:sample"
+      "plugin": "xunit:sample",
+      "tunnel": "false"
     }
   },
 
@@ -274,11 +275,7 @@ Update the `config.json` file with your desired capabilities:
     {
       "browserName": "safari"
     }
-  ],
-
-  "TunnelOptions": {
-    "tunnel": false
-  }
+  ]
 }
 ```
 
@@ -318,9 +315,9 @@ Check the Automation Dashboard to see exactly what happened during your test.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to see your test results. Each session includes:
 
 - **Video recording** of the full test execution
-- **Screenshots** captured at each step
-- **Console logs** from the browser
-- **Network logs** for every request and response
+- **Screenshots** of each command, if you set the `visual` capability to `true` (it is off by default)
+- **Console logs** from the browser, if you set the `console` capability to `true`
+- **Network logs** for every request and response, if you set the `network` capability to `true`
 - **Selenium command logs** showing each driver action
 
 ## Run xUnit Tests Using Agent Skills

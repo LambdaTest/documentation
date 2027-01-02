@@ -80,7 +80,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Python & Selenium Automation Script",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\"\"\"\nLambdaTest Selenium automation sample example\nConfiguration\n----------\nusername: Username can be found at automation dashboard\naccessToken:  AccessToken can be generated from automation dashboard or profile section\n \nResult\n-------\nExecute Python Automation Tests on LambdaTest Distributed Selenium Grid\n\"\"\"\nimport unittest\nimport time\nfrom selenium import webdriver\nfrom selenium.webdriver.common.keys import Keys\n \nclass LTAutomate(unittest.TestCase):\n \n    \"\"\"\n    Setup remote driver\n    Params\n    ----------\n    platform : Supported platform - (Windows 10, Windows 8.1, Windows 8, Windows 7,  macOS High Sierra, macOS Sierra, OS X El Capitan, OS X Yosemite, OS X Mavericks)\n    browserName : Supported platform - (chrome, firefox, Internet Explorer, MicrosoftEdge)\n    version :  Supported list of version can be found at https://www.testmuai.com/capabilities-generator/\n \n    Result\n    -------\n    \"\"\"\n    def setUp(self):\n        # username: Username can be found at automation dashboard\n        username=\"{YOUR_LAMBDATEST_USERNAME}\" \n        # accessToken:  AccessToken can be generated from automation dashboard or profile section\n        accessToken=\"{YOUR_LAMBDATEST_ACCESS_KEY}\"\n        # gridUrl: gridUrl can be found at automation dashboard\n        gridUrl = \"hub.lambdatest.com/wd/hub\"\n         \n        desired_cap = {\n            'platform' : \"win10\",\n            'browserName' : \"chrome\",\n            'version' :  \"67.0\",\n            # Resolution of machine\n            \"resolution\": \"1024x768\",\n            \"name\": \"LambdaTest python google search test \",\n            \"build\": \"LambdaTest python google search build\",\n            \"network\": True,\n            \"video\": True,\n            \"visual\": True,\n            \"console\": True,\n        }\n \n        # URL: https://{username}:{accessToken}@hub.lambdatest.com/wd/hub\n        url = \"https://\"+username+\":\"+accessToken+\"@\"+gridUrl\n         \n        print(\"Initiating remote driver on platform: \"+desired_cap[\"platform\"]+\" browser: \"+desired_cap[\"browserName\"]+\" version: \"+desired_cap[\"version\"])\n        self.driver = webdriver.Remote(\n            desired_capabilities=desired_cap,\n            command_executor= url\n        )\n \n    \"\"\"\n    Setup remote driver\n    Params\n    ----------\n    Execute test:  navigate google.com search LambdaTest\n    Result\n    -------\n    print title\n    \"\"\"\n    def test_search_in_google(self):\n        driver = self.driver\n        print(\"Driver initiated successfully.  Navigate url\")\n        driver.get(\"https://www.google.com/ncr\")\n \n        print(\"Searching lambdatest on google.com \")\n        time.sleep(8)\n        elem = driver.find_element_by_name(\"q\")\n        elem.send_keys(\"lambdatest.com\")\n        elem.submit()\n \n        print(\"Printing title of current page :\"+driver.title)\n        driver.execute_script(\"lambda-status=passed\")\n        print(\"Requesting to mark test : pass\")\n \n    \"\"\"\n    Quit selenium driver\n    \"\"\"\n    def tearDown(self):\n        self.driver.quit()\n \nif __name__ == \"__main__\":\n    unittest.main()\n"
+        "text": "\"\"\"\nLambdaTest Selenium automation sample example\nConfiguration\n----------\nusername: Username can be found at automation dashboard\naccessToken:  AccessToken can be generated from automation dashboard or profile section\n \nResult\n-------\nExecute Python Automation Tests on LambdaTest Distributed Selenium Grid\n\"\"\"\nimport unittest\nimport time\nfrom selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom selenium.webdriver.common.keys import Keys\n \nclass LTAutomate(unittest.TestCase):\n \n    \"\"\"\n    Setup remote driver\n    Params\n    ----------\n    platform : Supported platform - (Windows 10, Windows 8.1, Windows 8, Windows 7,  macOS High Sierra, macOS Sierra, OS X El Capitan, OS X Yosemite, OS X Mavericks)\n    browserName : Supported platform - (chrome, firefox, Internet Explorer, MicrosoftEdge)\n    version :  Supported list of version can be found at https://www.testmuai.com/capabilities-generator/\n \n    Result\n    -------\n    \"\"\"\n    def setUp(self):\n        # username: Username can be found at automation dashboard\n        username=\"{YOUR_LAMBDATEST_USERNAME}\" \n        # accessToken:  AccessToken can be generated from automation dashboard or profile section\n        accessToken=\"{YOUR_LAMBDATEST_ACCESS_KEY}\"\n        # gridUrl: gridUrl can be found at automation dashboard\n        gridUrl = \"hub.lambdatest.com/wd/hub\"\n         \n        desired_cap = {\n            'platform' : \"win10\",\n            'browserName' : \"chrome\",\n            'version' :  \"67.0\",\n            # Resolution of machine\n            \"resolution\": \"1024x768\",\n            \"name\": \"LambdaTest python google search test \",\n            \"build\": \"LambdaTest python google search build\",\n            \"network\": True,\n            \"video\": True,\n            \"visual\": True,\n            \"console\": True,\n        }\n \n        # URL: https://{username}:{accessToken}@hub.lambdatest.com/wd/hub\n        url = \"https://\"+username+\":\"+accessToken+\"@\"+gridUrl\n         \n        print(\"Initiating remote driver on platform: \"+desired_cap[\"platform\"]+\" browser: \"+desired_cap[\"browserName\"]+\" version: \"+desired_cap[\"version\"])\n        self.driver = webdriver.Remote(\n            desired_capabilities=desired_cap,\n            command_executor= url\n        )\n \n    \"\"\"\n    Setup remote driver\n    Params\n    ----------\n    Execute test:  navigate google.com search LambdaTest\n    Result\n    -------\n    print title\n    \"\"\"\n    def test_search_in_google(self):\n        driver = self.driver\n        print(\"Driver initiated successfully.  Navigate url\")\n        driver.get(\"https://www.google.com/ncr\")\n \n        print(\"Searching lambdatest on google.com \")\n        time.sleep(8)\n        elem = driver.find_element(By.NAME, \"q\")\n        elem.send_keys(\"lambdatest.com\")\n        elem.submit()\n \n        print(\"Printing title of current page :\"+driver.title)\n        driver.execute_script(\"lambda-status=passed\")\n        print(\"Requesting to mark test : pass\")\n \n    \"\"\"\n    Quit selenium driver\n    \"\"\"\n    def tearDown(self):\n        self.driver.quit()\n \nif __name__ == \"__main__\":\n    unittest.main()"
       }
     ],
     "dateModified": "2026-08-12T15:40:32+05:30"
@@ -106,8 +106,10 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 Make sure that you have installed Selenium dependencies before executing your tests. You can use pip to install Selenium using following command:
 
-    pip install selenium
-    export PYTHONWARNINGS="ignore:Unverified HTTPS request"   //Disable SSL warning
+```bash
+pip install "selenium<4.10"
+export PYTHONWARNINGS="ignore:Unverified HTTPS request"   # hide the SSL warning
+```
 
 ## Sample Python & Selenium Test To Get You started
 ***
@@ -134,6 +136,7 @@ Execute Python Automation Tests on LambdaTest Distributed Selenium Grid
 import unittest
 import time
 from selenium import webdriver
+from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
  
 class LTAutomate(unittest.TestCase):
@@ -196,7 +199,7 @@ class LTAutomate(unittest.TestCase):
  
         print("Searching lambdatest on google.com ")
         time.sleep(8)
-        elem = driver.find_element_by_name("q")
+        elem = driver.find_element(By.NAME, "q")
         elem.send_keys("lambdatest.com")
         elem.submit()
  
@@ -215,11 +218,11 @@ if __name__ == "__main__":
 
 ```
 
-You can execute the test from your terminal through this command.
+Save the code as `google-search-lambdatest.py`, then run it from your terminal:
 
     python google-search-lambdatest.py
 
-The first thing to note here, is the use of remote WebDriver. Also checkout how the test passed on the enthronement configuration via desired_cap class.
+The first thing to note here, is the use of remote WebDriver. Also checkout how the test passes the environment settings through desired_cap.
 
 To use your choice of environment for the test you can leverage our Capability Generator tool.
 

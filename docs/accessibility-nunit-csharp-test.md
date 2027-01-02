@@ -79,7 +79,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Typical pattern in [SetUp] or a one-time fixture",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "var options = new ChromeOptions();\noptions.BrowserVersion = \"latest\";\noptions.AddAdditionalOption(\"accessibility\", true);\noptions.AddAdditionalOption(\"accessibility.wcagVersion\", \"wcag21aa\"); // optional\n// options.AddAdditionalOption(\"accessibility.autoscan\", true);   // optional\nvar driver = new RemoteWebDriver(new Uri(\"https://hub.lambdatest.com/wd/hub\"), options.ToCapabilities());"
+        "text": "var options = new ChromeOptions();\noptions.BrowserVersion = \"latest\";\nvar ltOptions = new Dictionary<string, object>\n{\n    { \"username\", Environment.GetEnvironmentVariable(\"LT_USERNAME\") },\n    { \"accessKey\", Environment.GetEnvironmentVariable(\"LT_ACCESS_KEY\") },\n    { \"accessibility\", true },\n    { \"accessibility.wcagVersion\", \"wcag21aa\" }, // optional\n    // { \"accessibility.autoscan\", true }       // optional\n};\noptions.AddAdditionalOption(\"LT:Options\", ltOptions);\nvar driver = new RemoteWebDriver(new Uri(\"https://hub.lambdatest.com/wd/hub\"), options.ToCapabilities());"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -123,9 +123,15 @@ Typical pattern in `[SetUp]` or a one-time fixture:
 ```csharp
 var options = new ChromeOptions();
 options.BrowserVersion = "latest";
-options.AddAdditionalOption("accessibility", true);
-options.AddAdditionalOption("accessibility.wcagVersion", "wcag21aa"); // optional
-// options.AddAdditionalOption("accessibility.autoscan", true);   // optional
+var ltOptions = new Dictionary<string, object>
+{
+    { "username", Environment.GetEnvironmentVariable("LT_USERNAME") },
+    { "accessKey", Environment.GetEnvironmentVariable("LT_ACCESS_KEY") },
+    { "accessibility", true },
+    { "accessibility.wcagVersion", "wcag21aa" }, // optional
+    // { "accessibility.autoscan", true }       // optional
+};
+options.AddAdditionalOption("LT:Options", ltOptions);
 var driver = new RemoteWebDriver(new Uri("https://hub.lambdatest.com/wd/hub"), options.ToCapabilities());
 ```
 
@@ -161,7 +167,7 @@ Automation Dashboard → build → **Accessibility** tab (same as [Selenium guid
 
 | Symptom | What to check |
 |--------|----------------|
-| Capability ignored | Selenium 4 requires `AddAdditionalOption` on `ChromeOptions` (or equivalent) for vendor-specific keys. Verify spelling. |
+| Capability ignored | Selenium 4 for .NET drops capability names that have no colon, without an error. Put the `accessibility` keys inside `LT:Options`, as in step 1, and check the spelling. |
 | No report | Confirm hook or autoscan as above. |
 
 ## Related docs

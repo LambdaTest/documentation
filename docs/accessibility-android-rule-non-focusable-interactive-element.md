@@ -89,7 +89,7 @@ Users navigating with an external keyboard, D-pad, or switch access move focus b
 Every clickable element must also be focusable.
 
 - add `android:focusable="true"` or `view.isFocusable = true` on custom clickable views, or use native controls (`Button`, `EditText`, `CheckBox`, `Switch`), which are focusable by default
-- in Compose, use `Modifier.clickable {}` inside a `Button`, or add `.focusable()` to custom clickable containers
+- in Compose, use `Button` or `Modifier.clickable {}`, which take focus by default, and add `.focusable()` to views that handle touch in another way
 - where a container handles its children's click (e.g., a list row), make the container both focusable and clickable so keyboard users can reach the action
 
 ## Related docs

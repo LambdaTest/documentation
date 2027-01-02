@@ -79,14 +79,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ---
 
-You can leverage these environment variables to define your proxy settings. If these proxy environment variables are set then the tunnel will automatically detect them. You can switch command-line flags through an environment variable or <b>.lt.yaml</b>==$0 file with the <BrandName /> tunnel.
+You can leverage these environment variables to define your proxy settings. If these proxy environment variables are set then the tunnel will automatically detect them. Instead of command-line flags, you can use environment variables or the <b>.lt.yaml</b> file with the <BrandName /> tunnel.
 To configure the <b>.lt.yaml</b>, you can refer to the section [Leverage .lt.yaml file](/docs/advanced-tunnel-features/#leverage-ltyaml-file) of the documentation [Advanced <BrandName /> Tunnel Features](/docs/advanced-tunnel-features/).
 
 ## What are Environment Variables?
 
 ---
 
-Environment variables can be used in place of command-line flags. Each operating system has its compatibility in terms of environment variables. Command-line flags restrict environment variables from being bypassed. When available, the command-line flags always take priority.
+Environment variables can be used in place of command-line flags. If you set both, the command-line flag wins.
 
 Below is the following list of environment variables used by the <BrandName /> Tunnel
 

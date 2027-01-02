@@ -96,31 +96,24 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "For better security, you can use environment variables for your authentication credentials",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "JSON",
-        "text": "{\n  \"basicAuthorization\": {\n    \"username\": \"${AUTH_USERNAME}\",\n    \"password\": \"${AUTH_PASSWORD}\"\n  }\n}"
-      },
-      {
-        "@type": "SoftwareSourceCode",
         "name": "Then set your environment variables",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export AUTH_USERNAME=\"your-username\""
+        "text": "export BASIC_AUTH_USERNAME=\"your-username\"\nexport BASIC_AUTH_PASSWORD=\"your-password\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Using Environment Variables",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set AUTH_USERNAME=\"your-username\""
+        "text": "set BASIC_AUTH_USERNAME=your-username\nset BASIC_AUTH_PASSWORD=your-password"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:AUTH_USERNAME=\"your-username\""
+        "text": "$env:BASIC_AUTH_USERNAME=\"your-username\"\n$env:BASIC_AUTH_PASSWORD=\"your-password\""
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -181,20 +174,7 @@ Here's a complete example of a SmartUI configuration file with basic authenticat
 
 ## Using Environment Variables
 
-For better security, you can use environment variables for your authentication credentials:
-
-<VerifiedTag value="Verified" />
-
-```json
-{
-  "basicAuthorization": {
-    "username": "${AUTH_USERNAME}",
-    "password": "${AUTH_PASSWORD}"
-  }
-}
-```
-
-Then set your environment variables:
+To keep the login out of the file, leave `basicAuthorization` out of `.smartui.json` and set `BASIC_AUTH_USERNAME` and `BASIC_AUTH_PASSWORD`. If the file also has a login, the CLI uses the one in the file. It does not replace `${...}` inside the file.
 
 <VerifiedTag value="Verified" />
 
@@ -202,21 +182,24 @@ Then set your environment variables:
 <TabItem value='MacOS/Linux' label='MacOS/Linux' default>
 
 ```bash
-export AUTH_USERNAME="your-username"
+export BASIC_AUTH_USERNAME="your-username"
+export BASIC_AUTH_PASSWORD="your-password"
 ```
 
 </TabItem>
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set AUTH_USERNAME="your-username"
+set BASIC_AUTH_USERNAME=your-username
+set BASIC_AUTH_PASSWORD=your-password
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:AUTH_USERNAME="your-username"
+$env:BASIC_AUTH_USERNAME="your-username"
+$env:BASIC_AUTH_PASSWORD="your-password"
 ```
 
 </TabItem>

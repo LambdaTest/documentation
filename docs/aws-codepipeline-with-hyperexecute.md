@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Create a buildspec.yml file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "version: 0.2\n\nphases:\n  install:\n    commands:\n      # Download Hyperexecute CLI for macOS (adjust for other OS)\n      - name: Download Hyperexecute CLI\n        command: wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\n      # Grant execute permission to the downloaded binary\n      - name: Make HyperExecute executable\n        command: chmod u+x hyperexecute\n  build:\n    commands:\n      # Run Hyperexecute with user credentials and configuration file\n      - name: Trigger HyperExecute tests\n        command: ./hyperexecute --user <your_user_name> --key <your_access_key> --config <your_yaml_file>"
+        "text": "version: 0.2\n\nphases:\n  install:\n    commands:\n      # Download the Linux HyperExecute CLI and make it executable\n      - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute\n      - chmod +x hyperexecute\n  build:\n    commands:\n      # Set LT_USERNAME and LT_ACCESS_KEY as environment variables of the build project\n      - ./hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config <your_yaml_file>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -171,7 +171,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
 
 - Add a Build action to the pipeline. Select the **CodeBuild** as the build provider.
 - Click on **Create a Project** button.
-- For the demo we are selecting OS as Amazon Linux 2, Runtime as standard, Image - amazonlinux2-x86_64_standard:4.0, and Runtime Environment as Linux.
+- For the demo we are selecting OS as Amazon Linux 2, Runtime as standard, Image - amazonlinux2-x86_64_standard:4.0, and Runtime Environment as Linux. The image list changes over time, so if this one is not offered, pick the newest standard image for Amazon Linux.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/aws/STEP3.webp').default} alt="Image"  className="doc_img"/>
 
@@ -189,17 +189,13 @@ version: 0.2
 phases:
   install:
     commands:
-      # Download Hyperexecute CLI for macOS (adjust for other OS)
-      - name: Download Hyperexecute CLI
-        command: wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
-      # Grant execute permission to the downloaded binary
-      - name: Make HyperExecute executable
-        command: chmod u+x hyperexecute
+      # Download the Linux HyperExecute CLI and make it executable
+      - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+      - chmod +x hyperexecute
   build:
     commands:
-      # Run Hyperexecute with user credentials and configuration file
-      - name: Trigger HyperExecute tests
-        command: ./hyperexecute --user <your_user_name> --key <your_access_key> --config <your_yaml_file>
+      # Set LT_USERNAME and LT_ACCESS_KEY as environment variables of the build project
+      - ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config <your_yaml_file>
 ```
 
 - In the **buildspec** specification, choose the first option - **"Use a buildspec file"**.

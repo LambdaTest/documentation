@@ -118,10 +118,10 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Navigate to the tests directory and run",
+        "name": "Run the tests from the root of the sample",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "cd tests //navigate to tests directory\npython lt_sample_todo.py"
+        "text": "paver run"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -162,21 +162,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure Your Test Capabilities",
-          "text": "Define browser, version, and OS settings for your test run. In the config.json file, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object. Use the TestMu AI Capabilities Generator to auto-generate the capabilities class for your test requirements.",
+          "text": "Define browser, version, and OS settings for your test run. In the config/config.json file, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object. Use the TestMu AI Capabilities Generator to auto-generate the capabilities class for your test requirements.",
           "url": "https://www.testmuai.com/support/docs/automation-testing-selenium-with-lettuce/#step-3-configure-your-test-capabilities"
         },
         {
           "@type": "HowToStep",
           "position": 4,
           "name": "Step 4: Run the Test",
-          "text": "Execute the Lettuce test from the command line. Navigate to the tests directory and run:",
+          "text": "Execute the Lettuce test from the command line. Run the tests from the root of the sample:",
           "url": "https://www.testmuai.com/support/docs/automation-testing-selenium-with-lettuce/#step-4-run-the-test"
         },
         {
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Screenshots captured during execution Video recordings of the full test session",
+          "text": "Check the test output on the console and the TestMu AI dashboard. Visit the TestMu AI Automation Dashboard to view your test results. The dashboard provides: Text logs for each test step Step-by-step screenshots, if you set the visual capability to true Video recordings of the full test session",
           "url": "https://www.testmuai.com/support/docs/automation-testing-selenium-with-lettuce/#step-5-view-your-results"
         }
       ]
@@ -204,7 +204,7 @@ All the code used in this guide is available in the sample repository.
 ---
 Complete these steps before running your first Lettuce Selenium test.
 
-1. Install the latest Python build from the [official website](https://www.python.org/downloads/).
+1. Install Python 2.7 from the [official website](https://www.python.org/downloads/). Lettuce does not run on Python 3.
 2. Verify that **pip** is installed in your system. Install **pip** from [pip documentation](https://pip.pypa.io/en/stable/installation/).
 3. Download the latest **Selenium Client** and its **WebDriver bindings** from the [official website](https://www.selenium.dev/downloads/).
 4. Install **virtualenv** to isolate the build from other setups and ensure tests run with the specified module versions.
@@ -270,8 +270,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -282,7 +282,7 @@ set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 ---
 Define browser, version, and OS settings for your test run.
 
-In the `config.json` file, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object.
+In the `config/config.json` file, update your test capabilities. This code passes browser, browser version, and operating system information, along with TestMu AI Selenium grid capabilities via the capabilities object.
 
 <VerifiedTag value="Verified" />
 
@@ -303,13 +303,12 @@ Use the TestMu AI [Capabilities Generator](https://www.testmuai.com/capabilities
 ---
 Execute the Lettuce test from the command line.
 
-Navigate to the `tests` directory and run:
+Run the tests from the root of the sample:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-cd tests //navigate to tests directory
-python lt_sample_todo.py
+paver run
 ```
 
 ## Step 5: View Your Results
@@ -319,7 +318,7 @@ Check the test output on the console and the TestMu AI dashboard.
 Visit the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build) to view your test results. The dashboard provides:
 
 - Text logs for each test step
-- Screenshots captured during execution
+- Step-by-step screenshots, if you set the `visual` capability to `true`
 - Video recordings of the full test session
 
 ## Run Lettuce Tests Using Agent Skills

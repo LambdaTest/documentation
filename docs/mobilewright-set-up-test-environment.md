@@ -25,7 +25,7 @@ import {YOUR_LAMBDATEST_USERNAME, YOUR_LAMBDATEST_ACCESS_KEY} from "@site/src/co
 
 <RealDeviceTag value="Real Device" />
 
-This page explains how the <BrandName /> driver for Mobilewright finds your credentials, which app it installs, and which device it requests. Configure these once in `mobilewright.config.ts` and every test in the suite uses them.
+The <BrandName /> driver for Mobilewright needs three things: your credentials, an app to install, and a device to request. Configure these once in `mobilewright.config.ts` and every test in the suite uses them.
 
 :::info Currently in BETA
 Mobilewright testing on <BrandName /> is currently in **Beta**. To share feedback or report an issue, contact our <span className="doc__lt" onClick={() => window.openLTChatWidget()}>support team</span>.
@@ -111,7 +111,7 @@ To get an `lt://` app ID before the run, upload your app with the <BrandName /> 
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@"/path/to/app.apk"" -F "name="sample_app""`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" -F "appFile=@/path/to/app.apk" -F "name=sample_app"`}
 </CodeBlock>
 </div>
 

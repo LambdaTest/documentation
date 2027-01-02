@@ -85,14 +85,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-HyperExecute provides seamless integration with Katalon Studio, enabling you to generate and view detailed execution reports directly from your test runs. These reports include details such as:
+HyperExecute can create a report for your Katalon Studio runs. Each report includes:
 
 - Test case execution status (Pass/Fail/Skipped)
 - Execution time and duration
 - Environment and browser details
 - Stack traces for failed tests
 
-> Ensure your project is configured with the [Katalon framework]( https://www.testmuai.com/support/docs/katalon-integration-with-hyperexecute/) and all test scripts are in place.
+> Ensure your project is configured with the [Katalon framework](https://www.testmuai.com/support/docs/katalon-integration-with-hyperexecute/) and all test scripts are in place.
 
 ## Steps to Generate Katalon Reports on HyperExecute
 

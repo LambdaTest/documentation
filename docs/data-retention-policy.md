@@ -81,7 +81,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 # Data Retention Policy
 * * *
 
-This page provides a comprehensive overview of how long your data is retained across all <BrandName /> products. Unless stated otherwise, the default retention period is **30 days** from the date of creation.
+<BrandName /> keeps most test data for 30 days from the day it is created. The tables below list each product, because some data types differ.
 
 :::info Enterprise Retention
 Enterprise customers can request extended retention periods for most data types. Contact your account manager or [support@testmuai.com](mailto:support@testmuai.com) for details.

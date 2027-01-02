@@ -90,7 +90,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Response",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"media_url\": \"lt://MEDIAvcf_abc123def456\",\n  \"name\": \"contacts.vcf\",\n  \"status\": \"success\",\n  \"custom_id\": \"my-contacts\",\n  \"contact_count\": 12\n}"
+        "text": "{\n  \"media_url\": \"lt://MEDIAvcf_abc123def456\",\n  \"name\": \"contacts.vcf\",\n  \"status\": \"success\",\n  \"custom_id\": \"SampleContacts\",\n  \"contact_count\": 12\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -116,7 +116,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload a VCF File",
-          "text": "Upload your .vcf file using the Upload Media API. {curl --user \"${YOURLAMBDATESTUSERNAME()}:${YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://api.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@\"/path/to/contacts.vcf\"\" -F \"type=contact\" -F \"custom_id=SampleContacts\" } Request Parameters media_file: The .vcf contact file to upload from your local system. type: Set to contact for vCard files (Optional) custom_id: A custom identifier for the uploaded file. Use the media_url from the response in the next step.",
+          "text": "Upload your .vcf file using the Upload Media API. {curl --user \"${YOURLAMBDATESTUSERNAME()}:${YOURLAMBDATESTACCESSKEY()}\" -X POST \"https://api.lambdatest.com/mfs/v1.0/media/upload\" -F \"media_file=@/path/to/contacts.vcf\" -F \"type=contact\" -F \"custom_id=SampleContacts\" } Request Parameters media_file: The .vcf contact file to upload from your local system. type: Set to contact for vCard files (Optional) custom_id: A custom identifier for the uploaded file. Use the media_url from the response in the next step.",
           "url": "https://www.testmuai.com/support/docs/upload-contacts/#step-1-upload-a-vcf-file"
         },
         {
@@ -165,7 +165,7 @@ Upload your `.vcf` file using the Upload Media API.
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-bash">
-{`curl --user "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://api.lambdatest.com/mfs/v1.0/media/upload" -F "media_file=@"/path/to/contacts.vcf"" -F "type=contact" -F "custom_id=SampleContacts"`
+{`curl --user "${YOUR_LAMBDATEST_USERNAME()}:${YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://api.lambdatest.com/mfs/v1.0/media/upload" -F "media_file=@/path/to/contacts.vcf" -F "type=contact" -F "custom_id=SampleContacts"`
 }
 </CodeBlock>
 </div>
@@ -184,7 +184,7 @@ Upload your `.vcf` file using the Upload Media API.
   "media_url": "lt://MEDIAvcf_abc123def456",
   "name": "contacts.vcf",
   "status": "success",
-  "custom_id": "my-contacts",
+  "custom_id": "SampleContacts",
   "contact_count": 12
 }
 ```

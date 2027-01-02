@@ -99,14 +99,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "const capabilities = {\n  'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platform': process.env.HYPEREXECUTE_PLATFORM,\n    'build': 'Playwright SmartUI Build',\n    'name': 'Playwright SmartUI Test',\n    'user': process.env.LT_USERNAME,\n    'accessKey': process.env.LT_ACCESS_KEY,\n    'network': true,\n    'video': true,\n    'console': true,\n    'smartUIProjectName': process.env.SMARTUI_PROJECT || 'SmartUI-PW',\n    'smartUIBaseline': true\n  }\n}"
+        "text": "const capabilities = {\n  'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platform': 'Windows 10',\n    'build': 'Playwright SmartUI Build',\n    'name': 'Playwright SmartUI Test',\n    'user': process.env.LT_USERNAME,\n    'accessKey': process.env.LT_ACCESS_KEY,\n    'network': true,\n    'video': true,\n    'console': true,\n    'smartUIProjectName': process.env.SMARTUI_PROJECT || 'SmartUI-PW',\n    'smartUIBaseline': true\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\n# Dependency caching for Windows\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\nmatrix:\n  classname: [\"pw-smartui.js\"]\n\npre:\n  # install playwright version to be used.\n  - npm install playwright@1.42.0 --save-exact\n\ntestSuites:\n  - node hooks/pw-smartui.js\n\njobLabel: ['HYP', 'Playwright' 'SmartUI']\n"
+        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\n\nretryOnFailure: true\nmaxRetries: 1\n\nconcurrency: 1\n\ncacheKey: '{{ checksum \"package-lock.json\" }}'\ncacheDirectories:\n  - node_modules\n\nmatrix:\n  classname: [\"pw-smartui.js\"]\n\npre:\n  # install playwright version to be used.\n  - npm install playwright@1.42.0 --save-exact\n\ntestSuites:\n  - node pw-smartui.js\n\njobLabel: ['HYP', 'Playwright', 'SmartUI']"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -168,7 +168,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using Playwright.
+Playwright tests on HyperExecute can send screenshots to a SmartUI project for comparison. You set the SmartUI project in the test's capabilities, write the YAML file, and trigger the job from the CLI.
 
 ## Prerequisites
 
@@ -211,7 +211,7 @@ const capabilities = {
   'browserName': 'Chrome', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
   'browserVersion': 'latest',
   'LT:Options': {
-    'platform': process.env.HYPEREXECUTE_PLATFORM,
+    'platform': 'Windows 10',
     'build': 'Playwright SmartUI Build',
     'name': 'Playwright SmartUI Test',
     'user': process.env.LT_USERNAME,
@@ -271,8 +271,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -306,13 +306,9 @@ maxRetries: 1
 
 concurrency: 1
 
-env:
-  CACHE_DIR: m2_cache_dir
-
-# Dependency caching for Windows
-cacheKey: '{{ checksum "pom.xml" }}'
+cacheKey: '{{ checksum "package-lock.json" }}'
 cacheDirectories:
-  - ${CACHE_DIR}
+  - node_modules
 
 matrix:
   classname: ["pw-smartui.js"]
@@ -322,9 +318,9 @@ pre:
   - npm install playwright@1.42.0 --save-exact
 
 testSuites:
-  - node hooks/pw-smartui.js
+  - node pw-smartui.js
 
-jobLabel: ['HYP', 'Playwright' 'SmartUI']
+jobLabel: ['HYP', 'Playwright', 'SmartUI']
 
 ```
 
@@ -356,7 +352,7 @@ OR use this command if you have not exported your username and access key in the
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/lt-products/smart-ui/playwright/1.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
-- This will redirect you the SmartUI dashboard where you can see all the images you have pushed for the testing.
+- This will redirect you to the SmartUI dashboard where you can see all the images you have pushed for the testing.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/lt-products/smart-ui/playwright/2.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 

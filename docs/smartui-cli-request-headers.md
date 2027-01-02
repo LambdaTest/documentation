@@ -92,7 +92,7 @@ By including these headers in the SmartUI CLI configuration, you can seamlessly 
 1.  **Locate Your Configuration File**: Open your `smartui.json` file, which should be in the root directory of your project.
 2.  **Add the `requestHeaders` Array**: If the array does not already exist, add it to the JSON structure.
 3.  **Define Your Headers**: Inside the `requestHeaders` array, add a new object for each header you need to send. Each object must contain a single key-value pair representing the header's name and its value.
-4.  **Save the File**: Once you save the changes, the SmartUI CLI will use this configuration for the next test run.
+4.  **Save the File and Pass It to the CLI**: The CLI reads the file only when you name it, for example `npx smartui --config smartui.json exec -- npm test`.
 
 ## Configuration in `smartui.json`
 
@@ -106,9 +106,9 @@ Below is an example of how to configure custom headers in your `smartui.json` fi
 
 ```json title="smartui.json"
 {
-  "smartUI": {
-    "project": "Your Project Name",
-    "build": "Build Name"
+  "web": {
+    "browsers": ["chrome"],
+    "viewports": [[1920]]
   },
   "requestHeaders": [
     {

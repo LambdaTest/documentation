@@ -117,7 +117,7 @@ To deploy the CloudFormation template on AWS, follow these steps:
 
 **Step 2:** Navigate to the AWS CloudFormation console and choose **Create Stack** .
 
-**Step 3:** On the **Create Stack** page, select the option **Template is ready** and click on the **Upload a template file" option**.
+**Step 3:** On the **Create Stack** page, select the option **Template is ready** and click on the **"Upload a template file" option**.
 
 **Step 4:** Browse for the main template file **hyperexecute_deployment.yaml** and click **Next**.
 
@@ -183,7 +183,7 @@ In the Other Configuration, provide the following details as required:
 
 | Parameter          | Description                                                                                                   |
 |--------------------|---------------------------------------------------------------------------------------------------------------|
-| RedisClusterNodeType | The ElasticCache node type. Default value: cache.t3.small                                                      |
+| RedisClusterNodeType | The ElastiCache node type. Default value: cache.t3.small                                                      |
 | DebugMode          | Enable debug mode for your environment to run preview images in your EKS cluster. Default Value: No           |
 | WindowsJumpHost    | Enable a Windows jump host for accessing your Windows machines in your Auto Scaling Group. Default Value: No   |
 

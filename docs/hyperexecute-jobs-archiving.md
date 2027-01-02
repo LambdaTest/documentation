@@ -74,7 +74,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-09-09T19:10:37+05:30"
   }) }}
 />
-HyperExecute's job archiving feature lets you seamlessly organize your workspace by tucking away irrelevant jobs, enhancing your team's efficiency. By archiving jobs, you ensure that only the most relevant and significant jobs occupy your workspace, enabling your team to stay focused and productive.
+Archive a job to take it out of the default jobs list without deleting it. You can still find it with a filter and bring it back.
 
 > Archived jobs are not deleted, they are just removed from the default view on this page.
 

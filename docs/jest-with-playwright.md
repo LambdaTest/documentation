@@ -100,7 +100,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run your Playwright tests with Jest",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "const cp = require('child_process');\nconst playwrightClientVersion = cp.execSync('npx playwright --version').toString().trim().split(' ')[1];\n\nconst caps_chromium = {\n  'browserName': 'pw-chromium', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platform': 'Windows 10',\n    'build': 'Playwright-Jest Build',\n    'name': 'Playwright-Jest Test on Chromium',\n    'user': process.env.LT_USERNAME,\n    'accessKey': process.env.LT_ACCESS_KEY,\n    'network': true,\n    'video': true,\n    'console': true,\n    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage\n    'tunnelName': '', // Optional\n    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/\n    'playwrightClientVersion': playwrightClientVersion\n  }\n};\n\nconst caps_firefox = {\n  'browserName': 'pw-firefox', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platform': 'Windows 10',\n    'build': 'Playwright-Jest Build ',\n    'name': 'Playwright-Jest Test on Firefox',\n    'user': process.env.LT_USERNAME,\n    'accessKey': process.env.LT_ACCESS_KEY,\n    'network': true,\n    'video': true,\n    'console': true,\n    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage\n    'tunnelName': '', // Optional\n    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/\n  }\n};\n\nconst caps_webkit = {\n  'browserName': 'pw-webkit', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platform': 'Windows 10',\n    'build': 'Playwright-Jest Build',\n    'name': 'Playwright-Jest Test on WebKit',\n    'user': process.env.LT_USERNAME,\n    'accessKey': process.env.LT_ACCESS_KEY,\n    'network': true,\n    'video': true,\n    'console': true,\n    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage\n    'tunnelName': '', // Optional\n    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/\n  }\n};\n\nmodule.exports = {\n    connectOptions: {\n        chromium: {\n          wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_chromium))}`\n        },\n        firefox: {\n          wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_firefox))}`\n        },\n        webkit: {\n            wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_webkit))}`\n        }\n      },\n      browsers: ['chromium', 'firefox', 'webkit'],\n}"
+        "text": "import { execSync } from 'node:child_process';\n\nconst playwrightClientVersion = execSync('npx playwright --version').toString().trim().split(' ')[1];\n\nconst caps_chromium = {\n  'browserName': 'pw-chromium', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platform': 'Windows 10',\n    'build': 'Playwright-Jest Build',\n    'name': 'Playwright-Jest Test on Chromium',\n    'user': process.env.LT_USERNAME,\n    'accessKey': process.env.LT_ACCESS_KEY,\n    'network': true,\n    'video': true,\n    'console': true,\n    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage\n    'tunnelName': '', // Optional\n    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/\n    'playwrightClientVersion': playwrightClientVersion\n  }\n};\n\nconst caps_firefox = {\n  'browserName': 'pw-firefox', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platform': 'Windows 10',\n    'build': 'Playwright-Jest Build ',\n    'name': 'Playwright-Jest Test on Firefox',\n    'user': process.env.LT_USERNAME,\n    'accessKey': process.env.LT_ACCESS_KEY,\n    'network': true,\n    'video': true,\n    'console': true,\n    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage\n    'tunnelName': '', // Optional\n    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/\n  }\n};\n\nconst caps_webkit = {\n  'browserName': 'pw-webkit', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`\n  'browserVersion': 'latest',\n  'LT:Options': {\n    'platform': 'Windows 10',\n    'build': 'Playwright-Jest Build',\n    'name': 'Playwright-Jest Test on WebKit',\n    'user': process.env.LT_USERNAME,\n    'accessKey': process.env.LT_ACCESS_KEY,\n    'network': true,\n    'video': true,\n    'console': true,\n    'tunnel': false, // Add tunnel configuration if testing locally hosted webpage\n    'tunnelName': '', // Optional\n    'geoLocation': '', // country code can be fetched from https://www.lambdatest.com/capabilities-generator/\n  }\n};\n\nexport default {\n    connectOptions: {\n        chromium: {\n          wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_chromium))}`\n        },\n        firefox: {\n          wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_firefox))}`\n        },\n        webkit: {\n            wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_webkit))}`\n        }\n      },\n      browsers: ['chromium', 'firefox', 'webkit'],\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The jest-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "jest-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "jest-skill/\n├── SKILL.md\n└── reference/\n    ├── playbook.md\n    └── advanced-patterns.md"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -161,6 +161,8 @@ cd playwright-jest-js
 npm install
 ```
 
+This installs a current Playwright version, which needs Node.js 20 or newer.
+
 3. A <BrandName /> Username and Access key. You can get it from your <BrandName /> Profile section. Don't have an account, <a href="https://www.testmuai.com/register/" onClick={CookieTrackingSignup}>sign up for free</a>.
 
 <img loading="lazy" src={require('../assets/images/auth_lt.png').default} alt="Image" width="1444" height="703"  className="doc_img"/>
@@ -171,13 +173,14 @@ npm install
 ## Run your Playwright tests with Jest
 ---
 
-Navigate to the `jest-playwright.config.js` file in the `playwright-jest-js` directory and provide your <BrandName /> Username and Access key.
+Navigate to the `jest-playwright.config.mjs` file in the `playwright-jest-js` directory and provide your <BrandName /> Username and Access key.
 
 <VerifiedTag value="Verified" />
 
 ```js
-const cp = require('child_process');
-const playwrightClientVersion = cp.execSync('npx playwright --version').toString().trim().split(' ')[1];
+import { execSync } from 'node:child_process';
+
+const playwrightClientVersion = execSync('npx playwright --version').toString().trim().split(' ')[1];
 
 const caps_chromium = {
   'browserName': 'pw-chromium', // Browsers allowed: `Chrome`, `MicrosoftEdge`, `pw-chromium`, `pw-firefox` and `pw-webkit`
@@ -234,7 +237,7 @@ const caps_webkit = {
   }
 };
 
-module.exports = {
+export default {
     connectOptions: {
         chromium: {
           wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(caps_chromium))}`

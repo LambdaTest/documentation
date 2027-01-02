@@ -143,7 +143,7 @@ This pattern will match strings like:
 
 **Scenario**: You want to filter all builds with a date and time prefix or suffix.
 
-**Regex Pattern**: `^\d{4}-\d{2}-\d{2}_\d{2}:\d{2}:\d{2}$|\d{2}:\d{2}:\d{2}_\d{4}-\d{2}-\d{2}$`
+**Regex Pattern**: `^\d{4}-\d{2}-\d{2}_\d{2}:\d{2}:\d{2}|\d{2}:\d{2}:\d{2}_\d{4}-\d{2}-\d{2}$`
 
 This pattern will match strings like:
 - 2022-01-01_12:00:00

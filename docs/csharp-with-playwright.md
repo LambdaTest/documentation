@@ -102,7 +102,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
         "name": "Run the test with C# (PlaywrightTestSingle.cs)",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "using Microsoft.Playwright;\nusing System.Threading.Tasks;\nusing System;\nusing System.Collections.Generic;\nusing Newtonsoft.Json;\n\nclass PlaywrightTestSingle\n{\n    public static async Task main(string[] args)\n    {\n        using var playwright = await Playwright.CreateAsync();\n        string user = Environment.GetEnvironmentVariable(\"LT_USERNAME\");\n        string accessKey = Environment.GetEnvironmentVariable(\"LT_ACCESS_KEY\");\n\n        Dictionary<string, object> capabilities = new Dictionary<string, object>();\n        Dictionary<string, string> ltOptions = new Dictionary<string, string>();\n        ltOptions.Add(\"name\", \"Playwright Test\");\n        ltOptions.Add(\"build\", \"Playwright C-Sharp tests\");\n        ltOptions.Add(\"platform\", \"Windows 10\");\n        ltOptions.Add(\"user\", user);\n        ltOptions.Add(\"accessKey\", accessKey);\n        capabilities.Add(\"browserName\", \"Chrome\");\n        capabilities.Add(\"browserVersion\", \"latest\");\n        capabilities.Add(\"LT:Options\", ltOptions);\n\n        string capabilitiesJson = JsonConvert.SerializeObject(capabilities);\n        string cdpUrl = \"wss://cdp.lambdatest.com/playwright?capabilities=\" + Uri.EscapeDataString(capabilitiesJson);\n        await using var browser = await playwright.Chromium.ConnectAsync(cdpUrl);\n        var page = await browser.NewPageAsync();\n        await page.GotoAsync(\"https://www.bing.com\");\n        await page.FillAsync(\"[aria-label='Enter your search term']\", \"LambdaTest\");\n        await page.Keyboard.PressAsync(\"Enter\");\n        await browser.CloseAsync();\n    }\n}"
+        "text": "using Microsoft.Playwright;\nusing System.Threading.Tasks;\nusing System;\nusing System.Collections.Generic;\nusing Newtonsoft.Json;\n\nclass PlaywrightTestSingle\n{\n    public static async Task main(string[] args)\n    {\n        using var playwright = await Playwright.CreateAsync();\n\n        string user, accessKey;\n        user = Environment.GetEnvironmentVariable(\"LT_USERNAME\");\n        accessKey = Environment.GetEnvironmentVariable(\"LT_ACCESS_KEY\");\n\n        Dictionary<string, object> capabilities = new Dictionary<string, object>();\n        Dictionary<string, string> ltOptions = new Dictionary<string, string>();\n\n        ltOptions.Add(\"name\", \"Playwright Test\");\n        ltOptions.Add(\"build\", \"Playwright C-Sharp tests\");\n        ltOptions.Add(\"platform\", \"Windows 10\");\n        ltOptions.Add(\"user\", user);\n        ltOptions.Add(\"accessKey\", accessKey);\n\n        capabilities.Add(\"browserName\", \"Chrome\");\n        capabilities.Add(\"browserVersion\", \"latest\");\n        capabilities.Add(\"LT:Options\", ltOptions);\n\n        string capabilitiesJson = JsonConvert.SerializeObject(capabilities);\n\n        string cdpUrl = \"wss://cdp.lambdatest.com/playwright?capabilities=\" + Uri.EscapeDataString(capabilitiesJson);\n\n        await using var browser = await playwright.Chromium.ConnectAsync(cdpUrl);\n        var page = await browser.NewPageAsync();\n        try {\n          await page.GotoAsync(\"https://duckduckgo.com\", new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });\n          await page.WaitForSelectorAsync(\"[name='q']\");\n          await page.Locator(\"[name='q']\").ClickAsync();\n          await page.FillAsync(\"[name='q']\", \"LambdaTest\");\n          await page.Keyboard.PressAsync(\"Enter\");\n          await page.WaitForURLAsync(url => url.Contains(\"q=LambdaTest\"), new PageWaitForURLOptions { Timeout = 10000 });\n          var title = await page.TitleAsync();\n\n          if (title.Contains(\"LambdaTest at DuckDuckGo\"))\n          {\n            // Use the following code to mark the test status.\n            await SetTestStatus(\"passed\", \"Title matched\", page);\n          }\n          else {\n            await SetTestStatus(\"failed\", \"Title not matched\", page);\n          }\n        }\n        catch (Exception err) {\n          await SetTestStatus(\"failed\", err.Message, page);\n        }\n        await browser.CloseAsync();\n    }\n\n    public static async Task SetTestStatus(string status, string remark, IPage page) {\n        await page.EvaluateAsync(\"_ => {}\", \"lambdatest_action: {\\\"action\\\": \\\"setTestStatus\\\", \\\"arguments\\\": {\\\"status\\\":\\\"\" + status + \"\\\", \\\"remark\\\": \\\"\" + remark + \"\\\"}}\");\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -135,7 +135,7 @@ Complete these before running the test below.
 
 1. A TestMu AI **Username** and **Access Key**. Get them from your TestMu AI Profile. Don't have an account? <a href="https://www.testmuai.com/register/?redirectTo=https://automation.lambdatest.com/build" onClick={CookieTrackingSignup}>Sign up for free</a>.
 
-2. The [.NET SDK](https://dotnet.microsoft.com/en-us/download) installed. The sample project uses the built-in Playwright tooling for .NET, so `dotnet restore` resolves the dependencies when you build.
+2. The [.NET SDK](https://dotnet.microsoft.com/en-us/download) 8 or later installed. The sample project uses the built-in Playwright tooling for .NET, so `dotnet restore` resolves the dependencies when you build.
 3. Clone the sample repository and move into the C# subdirectory.
 
 :::tip Sample repo
@@ -237,13 +237,15 @@ class PlaywrightTestSingle
         await using var browser = await playwright.Chromium.ConnectAsync(cdpUrl);
         var page = await browser.NewPageAsync();
         try {
-          await page.GotoAsync("https://www.bing.com");
-          await page.Locator("[aria-label='Enter your search term']").ClickAsync();
-          await page.FillAsync("[aria-label='Enter your search term']", "LambdaTest");
+          await page.GotoAsync("https://duckduckgo.com", new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
+          await page.WaitForSelectorAsync("[name='q']");
+          await page.Locator("[name='q']").ClickAsync();
+          await page.FillAsync("[name='q']", "LambdaTest");
           await page.Keyboard.PressAsync("Enter");
+          await page.WaitForURLAsync(url => url.Contains("q=LambdaTest"), new PageWaitForURLOptions { Timeout = 10000 });
           var title = await page.TitleAsync();
 
-          if (title.Contains("LambdaTest"))
+          if (title.Contains("LambdaTest at DuckDuckGo"))
           {
             // Use the following code to mark the test status.
             await SetTestStatus("passed", "Title matched", page);
@@ -294,7 +296,7 @@ To run sessions on custom devices with emulation, run `dotnet run iphonetest` or
 ## View Your Results
 ***
 
-Your test results, including video, network logs, and command-by-command execution, appear on the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). A green status confirms the test passed.
+Your test results, including video and command-by-command execution, appear on the [TestMu AI Web Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build). Set the `network` capability to `true` to add network logs. A green status confirms the test passed.
 
 ## Related Playwright Guides
 ***

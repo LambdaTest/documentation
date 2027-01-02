@@ -91,14 +91,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# nightwatch.conf.js\n\nmodule.exports = (function(settings) {\n  console.log(settings[\"test_settings\"][\"default\"][\"username\"])\n  if (process.env.LT_USERNAME) {\n    settings[\"test_settings\"][\"default\"][\"username\"] = process.env.LT_USERNAME;\n  }\n  if (process.env.LT_ACCESS_KEY) {\n    settings[\"test_settings\"][\"default\"][\"access_key\"] = process.env.LT_ACCESS_KEY;\n  }\n  if (process.env.SELENIUM_HOST) {\n    settings.selenium.host = process.env.SELENIUM_HOST;\n  }\n  if (process.env.SELENIUM_PORT) {\n    settings.selenium.host = process.env.SELENIUM_PORT;\n  }\n  return settings;\n})(require('./nightwatch.json'));"
+        "text": "// nightwatch.conf.js (shortened)\n\nmodule.exports = {\n  src_folders: ['tests'],\n  test_settings: {\n    remote: {\n      selenium: {\n        start_process: false,\n        host: process.env.SELENIUM_HOST || 'hub.lambdatest.com',\n        port: process.env.SELENIUM_PORT || 443\n      },\n      username: process.env.LT_USERNAME || '',\n      access_key: process.env.LT_ACCESS_KEY || '',\n      webdriver: { ssl: true, keep_alive: true, start_process: false },\n      desiredCapabilities: {\n        'LT:Options': { build: 'Nightwatch-Selenium-Sample-Hypertest', w3c: true }\n      }\n    },\n    chrome: {\n      extends: 'remote',\n      desiredCapabilities: { browserName: 'chrome', browserVersion: 'latest' }\n    }\n  }\n};"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "In this sample YAML file, we have mentioned",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 3\nparallelism: 1\n  \ncacheKey: '{{ checksum \"package-lock.json\" }}'\ncacheDirectories:\n  - node_modules\n\npre:\n  - npm install\n\nmergeArtifacts: true\nuploadArtifacts:\n  - name: Reports\n    path:\n      - reports/\n\nreport: true\npartialReports:\n    type: json\n    location: reports/\n    frameworkName: extent\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: grep -B1 'desiredCapabilities' nightwatch.json | sed 's/-//g' | grep -vE 'desiredCapabilities' | grep -vE 'skip_testcases_on_fail' | awk '{print$1}' | sed 's/://g' | sed 's/\"//g'\n\ntestRunnerCommand: ./node_modules/.bin/nightwatch -e $test\n\njobLabel: [selenium-Nightwatch, linux, autosplit]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 90\ntestSuiteTimeout: 90\ntestSuiteStep: 90\n\nrunson: linux\nautosplit: true\nretryOnFailure: true\n\nmaxRetries: 1\nconcurrency: 3\nparallelism: 1\n  \ncacheKey: '{{ checksum \"package-lock.json\" }}'\ncacheDirectories:\n  - node_modules\n\npre:\n  - npm install\n\nmergeArtifacts: true\nuploadArtifacts:\n  - name: Reports\n    path:\n      - reports/\n\nreport: true\npartialReports:\n    type: json\n    location: reports/\n    frameworkName: extent\n\ntestDiscovery:\n  type: raw\n  mode: remote\n  command: node -e \"const c = require('./nightwatch.conf.js'); console.log(Object.keys(c.test_settings).filter(k => ['chrome','firefox','edge'].includes(k)).join('\\n'))\"\n\ntestRunnerCommand: ./node_modules/.bin/nightwatch -e $test\n\njobLabel: [selenium-Nightwatch, linux, autosplit]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -112,7 +112,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "The nightwatchjs-skill package includes",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "nightwatchjs-skill/\n\u251c\u2500\u2500 SKILL.md\n\u2514\u2500\u2500 reference/\n    \u251c\u2500\u2500 playbook.md\n    \u2514\u2500\u2500 advanced-patterns.md"
+        "text": "nightwatchjs-skill/\n├── SKILL.md\n└── reference/\n    ├── advanced-patterns.md\n    ├── cloud-integration.md\n    └── playbook.md\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -153,7 +153,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
           "url": "https://www.testmuai.com/support/docs/nightwatch-on-hyperexecute-grid/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -211,7 +211,7 @@ You can use your own project to configure and test it. For demo purposes, we are
 
 :::tip Sample repo
 
-Download or Clone the code sample for the JUnit from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
+Download or clone the Nightwatch code sample from the <BrandName /> GitHub repository to run the tests on HyperExecute.
 
 <a href="https://github.com/LambdaTest/Hyperexecute-Nightwatch-Sample.git" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
 
@@ -226,25 +226,31 @@ Configure the desired capabilities based on your test requirements. For example:
 
 <VerifiedTag value="Verified" />
 
-```bash
-# nightwatch.conf.js
+```javascript
+// nightwatch.conf.js (shortened)
 
-module.exports = (function(settings) {
-  console.log(settings["test_settings"]["default"]["username"])
-  if (process.env.LT_USERNAME) {
-    settings["test_settings"]["default"]["username"] = process.env.LT_USERNAME;
+module.exports = {
+  src_folders: ['tests'],
+  test_settings: {
+    remote: {
+      selenium: {
+        start_process: false,
+        host: process.env.SELENIUM_HOST || 'hub.lambdatest.com',
+        port: process.env.SELENIUM_PORT || 443
+      },
+      username: process.env.LT_USERNAME || '',
+      access_key: process.env.LT_ACCESS_KEY || '',
+      webdriver: { ssl: true, keep_alive: true, start_process: false },
+      desiredCapabilities: {
+        'LT:Options': { build: 'Nightwatch-Selenium-Sample-Hypertest', w3c: true }
+      }
+    },
+    chrome: {
+      extends: 'remote',
+      desiredCapabilities: { browserName: 'chrome', browserVersion: 'latest' }
+    }
   }
-  if (process.env.LT_ACCESS_KEY) {
-    settings["test_settings"]["default"]["access_key"] = process.env.LT_ACCESS_KEY;
-  }
-  if (process.env.SELENIUM_HOST) {
-    settings.selenium.host = process.env.SELENIUM_HOST;
-  }
-  if (process.env.SELENIUM_PORT) {
-    settings.selenium.host = process.env.SELENIUM_PORT;
-  }
-  return settings;
-})(require('./nightwatch.json'));
+};
 ```
 
 
@@ -297,8 +303,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -314,7 +320,7 @@ In this sample YAML file, we have mentioned:
 - **version** of the YAML file
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
-- **Pre and Post** commands
+- **Pre** commands
 - **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
 
@@ -357,7 +363,7 @@ partialReports:
 testDiscovery:
   type: raw
   mode: remote
-  command: grep -B1 'desiredCapabilities' nightwatch.json | sed 's/-//g' | grep -vE 'desiredCapabilities' | grep -vE 'skip_testcases_on_fail' | awk '{print$1}' | sed 's/://g' | sed 's/"//g'
+  command: node -e "const c = require('./nightwatch.conf.js'); console.log(Object.keys(c.test_settings).filter(k => ['chrome','firefox','edge'].includes(k)).join('\n'))"
 
 testRunnerCommand: ./node_modules/.bin/nightwatch -e $test
 
@@ -403,6 +409,8 @@ HyperExecute also facilitates the provision to download the [Artifacts](/support
 <img loading="lazy" src={require('../assets/images/hyperexecute/frameworks/selenium/testng/testng_autosplit_2.png').default} alt="automation-dashboard"  width="1920" height="868" className="doc_img"/>
 
 ## 2. Testing Using Gitpod
+
+> Gitpod Classic closed for pay-as-you-go accounts on 15 October 2025, and its successor is [Ona](https://ona.com/stories/gitpod-classic-payg-sunset). If the button does not open a workspace for you, run the tests from your local system instead.
 
 You can also use the Gitpod platform to execute our sample repository. It will fetch all the sample codebases and trigger the CLI to execute the tests.
 
@@ -461,8 +469,9 @@ The nightwatchjs-skill package includes:
 nightwatchjs-skill/
 ├── SKILL.md
 └── reference/
-    ├── playbook.md
-    └── advanced-patterns.md
+    ├── advanced-patterns.md
+    ├── cloud-integration.md
+    └── playbook.md
 ```
 
 It provides structured guidance for:

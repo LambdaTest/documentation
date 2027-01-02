@@ -107,7 +107,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "from lambdatest import smartui_snapshot\n\noptions = {\n    \"ignoreDOM\": {\n        \"id\": [\"timestamp\", \"user-id\", \"session-token\"]\n    }\n}\nsmartui_snapshot(driver, \"Home Page\", options)"
+        "text": "from lambdatest_selenium_driver import smartui_snapshot\n\noptions = {\n    \"ignoreDOM\": {\n        \"id\": [\"timestamp\", \"user-id\", \"session-token\"]\n    }\n}\nsmartui_snapshot(driver, \"Home Page\", options)"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -395,7 +395,7 @@ SmartUISnapshot.smartuiSnapshot(driver, "Home Page", options);
 
 **Python (Selenium)**
 ```python
-from lambdatest import smartui_snapshot
+from lambdatest_selenium_driver import smartui_snapshot
 
 options = {
     "ignoreDOM": {

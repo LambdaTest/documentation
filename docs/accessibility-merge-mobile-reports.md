@@ -81,7 +81,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Merge Reports for Mobile Accessibility
 
-Combine the results of multiple mobile accessibility test runs into a single report. Instead of opening twenty reports one by one to assess a release, merge them and review everything — violations, insights, and an overall score — in one place.
+Combine the results of multiple mobile accessibility test runs into a single report. Instead of opening ten reports one by one to assess a release, merge them and review everything — violations, insights, and an overall score — in one place.
 
 Merge Reports works for both **[App Automation](/support/docs/accessibility-native-app-automation-test/)** and **manual ([App Live](/support/docs/accessibility-app-scanner/))** accessibility reports, on real devices, for Android and iOS — including both platforms together in one merged report.
 

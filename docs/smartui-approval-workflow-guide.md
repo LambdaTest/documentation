@@ -98,7 +98,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "CLI Workflows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# 1. Run tests (no baseline change)\nnpx smartui exec -- npm test\n\n# 2. Approve screenshots (marks as accepted, no baseline change)\n# Manual dashboard action required\n\n# 3. EXPLICIT: Move to baseline (updates global baseline)\nnpx smartui move-to-baseline --build current-build"
+        "text": "# 1. Run tests (no baseline change)\nnpx smartui exec -- npm test\n\n# 2. Approve screenshots (marks as accepted, no baseline change)\n# Manual dashboard action required\n\n# 3. EXPLICIT: Move to baseline (updates global baseline)\n# In the dashboard, use \"Move to Baseline\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -119,7 +119,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Solution",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# After approving in B1\nnpx smartui move-to-baseline --build B1\n\n# Or use the dashboard \"Move to Baseline\" function"
+        "text": "# After approving in B1, open B1 in the dashboard\n# and use \"Move to Baseline\" on its screenshots"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -133,14 +133,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For CLI Workflows",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# 1. Run initial build to establish baseline\nnpx smartui exec -- npm test\n\n# 2. Make necessary UI changes\n\n# 3. Run comparison build\nnpx smartui exec -- npm test\n\n# 4. Review and approve valid changes in dashboard\n\n# 5. CRITICAL: Move approved changes to baseline\n# Use dashboard \"Move to Baseline\" or CLI equivalent\n\n# 6. Future builds will now use updated baseline"
+        "text": "# 1. Run initial build to establish baseline\nnpx smartui exec -- npm test\n\n# 2. Make necessary UI changes\n\n# 3. Run comparison build\nnpx smartui exec -- npm test\n\n# 4. Review and approve valid changes in dashboard\n\n# 5. CRITICAL: Move approved changes to baseline\n# Use \"Move to Baseline\" in the dashboard\n\n# 6. Future builds will now use updated baseline"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "For SDK Integration",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "// Set capability explicitly for baseline marking\nDesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"smartUI.baseline\", true);\n\n// Or use individual screenshot approval\nSmartUI.takeScreenshot(\"screenshot-name\");\n// Then manually move to baseline via dashboard"
+        "text": "// Set capability explicitly for baseline marking\nDesiredCapabilities capabilities = new DesiredCapabilities();\ncapabilities.setCapability(\"smartUI.baseline\", true);\n\n// Or use individual screenshot approval\n((JavascriptExecutor) driver).executeScript(\"smartui.takeScreenshot=screenshot-name\");\n// Then manually move to baseline via dashboard"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -161,7 +161,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Baseline Rollback",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "# Rollback to previous baseline\nnpx smartui --baselineBuild \"previous-stable-build\" exec -- npm test\n\n# Mark old build as baseline again\nnpx smartui --markBaseline --baselineBuild \"rollback-target\""
+        "text": "# Rollback to previous baseline\nnpx smartui --baselineBuild \"previous-stable-build\" exec -- npm test\n\n# Mark old build as baseline again\n# Open that build in the dashboard and click \"Mark as Baseline\""
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -376,7 +376,7 @@ npx smartui exec -- npm test
 # Manual dashboard action required
 
 # 3. EXPLICIT: Move to baseline (updates global baseline)
-npx smartui move-to-baseline --build current-build
+# In the dashboard, use "Move to Baseline"
 ```
 
 **SDK with Capabilities**:
@@ -410,10 +410,8 @@ export BASELINE_BRANCH="main" # User must configure
 <VerifiedTag value="Verified" />
 
 ```bash
-# After approving in B1
-npx smartui move-to-baseline --build B1
-
-# Or use the dashboard "Move to Baseline" function
+# After approving in B1, open B1 in the dashboard
+# and use "Move to Baseline" on its screenshots
 ```
 
 ### Scenario 2: "I approved and moved SS3 from B3 and SS4 from B4 to B2, but B5 shows SS1 as new"
@@ -463,7 +461,7 @@ npx smartui exec -- npm test
 # 4. Review and approve valid changes in dashboard
 
 # 5. CRITICAL: Move approved changes to baseline
-# Use dashboard "Move to Baseline" or CLI equivalent
+# Use "Move to Baseline" in the dashboard
 
 # 6. Future builds will now use updated baseline
 ```
@@ -478,7 +476,7 @@ DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability("smartUI.baseline", true);
 
 // Or use individual screenshot approval
-SmartUI.takeScreenshot("screenshot-name");
+((JavascriptExecutor) driver).executeScript("smartui.takeScreenshot=screenshot-name");
 // Then manually move to baseline via dashboard
 ```
 
@@ -517,7 +515,7 @@ npx smartui --baselineBuild "v2.1.0" exec -- npm test
 npx smartui --baselineBuild "previous-stable-build" exec -- npm test
 
 # Mark old build as baseline again
-npx smartui --markBaseline --baselineBuild "rollback-target"
+# Open that build in the dashboard and click "Mark as Baseline"
 ```
 ## Best Practices
 

@@ -20,14 +20,14 @@ canonical: https://www.testmuai.com/support/docs/embody-store-screenshots/
 
 # How to Capture App Store Screenshots With TestMu Embody
 
-Ask a TestMu Embody agent to install your build on an iOS Simulator or Android emulator. It opens each screen in each language and saves full-size PNG screenshots. This takes about 15 minutes, or 23 credits, on the Free plan and up.
+Ask a TestMu Embody agent to install your build on an iOS Simulator or Android emulator. It opens each screen in each language and saves full-size PNG screenshots. This takes about 15 minutes, or 15 credits, on the Free plan and up.
 
 For other tasks you can hand to an agent, see the [TestMu Embody use cases](/support/docs/embody-use-cases/). For an introduction to the product, see [TestMu Embody overview](/support/docs/embody-overview/).
 
 | Item | Value |
 | --- | --- |
 | Machine | iOS Simulator (`ios-simulator`) or Android emulator (`android-emulator`) |
-| Example cost | 15 minutes = 23 credits |
+| Example cost | 15 minutes = 15 credits |
 | Plan | Free and up |
 
 :::note

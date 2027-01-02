@@ -156,7 +156,7 @@ To select the OS-device-browser combination for running the test, use <BrandName
 
 As the sample test script is only available in Java, we recommend using it to run your first Selenium 4 test on <BrandName />. The offered test script uses the updated Action class features and the relative locators of Selenium 4. 
 
-**Relative Locators** helps users locate any complex UI elements, elements that might be relevant to a critical UI element, in fewer lines of code. Selenium 4 has the following relative locators: `above`, `below`, `toLeftOf`, `toRightOf`, and `near`. For the sake of this test, the script uses the `toLeftof` locator to locate the Google Search button on the Google home page. 
+**Relative Locators** helps users locate any complex UI elements, elements that might be relevant to a critical UI element, in fewer lines of code. Selenium 4 has the following relative locators: `above`, `below`, `toLeftOf`, `toRightOf`, and `near`. For the sake of this test, the script uses the `toLeftOf` locator to locate the Google Search button on the Google home page. 
 
 Some other use cases for Relative Locators are:
 
