@@ -80,7 +80,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 <BrandName /> allows you to integrate an external user directory with your <BrandName /> Organization through an IDP so your team could leverage the Single Sign-on setup. This document will help you integrate your <BrandName /> organization with your Azure AD directory to configure SSO(Single sign-on). After you integrate your Azure AD instance with your <BrandName /> for Single Sign-on, you can benefit from the following features:
 
-*   Monitor who access to <BrandName />
+*   Monitor who has access to <BrandName />
 *   Manage your account in Azure Active Directory.
 *   Sign-in directly to the <BrandName /> with Azure AD credentials.
 

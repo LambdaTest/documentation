@@ -105,7 +105,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
         "codeRepository": "https://github.com/LambdaTest/agent-skills",
-        "text": "\n## Step 5: View Your Results\n---\nAfter running the test, view your results on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).\n\nThe dashboard provides:\n- Video recordings of each test session\n- Screenshots captured at each step\n- Console logs from the browser\n- Network logs for debugging\n- Detailed command logs\n\n## Run NemoJS Tests Using Agent Skills\n---\n\nUse AI coding assistants to generate and run NemoJS tests with the TestMu AI Agent Skill.\n\nThe [nemojs-skill](https://github.com/LambdaTest/agent-skills/tree/main/nemojs-skill) is part of [TestMu AI Agent Skills](https://github.com/LambdaTest/agent-skills/) - structured packages that teach AI coding assistants how to write production-grade test automation.\n\nInstall the skill:\n\n```bash\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/nemojs-skill .claude/skills/\n\n# For Cursor / Copilot\ncp -r agent-skills/nemojs-skill .cursor/skills/"
+        "text": "\n## Step 5: View Your Results\n---\nAfter running the test, view your results on the [TestMu AI Automation Dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/build).\n\nThe dashboard provides:\n- Video recordings of each test session\n- Screenshots of each command, if you set the visual capability to true (it is off by default)\n- Console logs from the browser, if you set the console capability to true\n- Network logs for debugging, if you set the network capability to true\n- Detailed command logs\n\n## Run NemoJS Tests Using Agent Skills\n---\n\nUse AI coding assistants to generate and run NemoJS tests with the TestMu AI Agent Skill.\n\nThe [nemojs-skill](https://github.com/LambdaTest/agent-skills/tree/main/nemojs-skill) is part of [TestMu AI Agent Skills](https://github.com/LambdaTest/agent-skills/) - structured packages that teach AI coding assistants how to write production-grade test automation.\n\nInstall the skill:\n\n```bash\ngit clone https://github.com/LambdaTest/agent-skills.git\ncp -r agent-skills/nemojs-skill .claude/skills/\n\n# For Cursor / Copilot\ncp -r agent-skills/nemojs-skill .cursor/skills/"
       }
     ],
     "dateModified": "2026-09-09T19:13:32+05:30"
@@ -131,7 +131,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Set Your Credentials",
-          "text": "Set your TestMu AI username and access key as environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} Set the environment variables in the nemo.config.js file with your TestMu AI Username and Access Key.",
+          "text": "Set your TestMu AI username and access key as environment variables. {`export LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" export LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} {`set LTUSERNAME=\"${ YOURLAMBDATEST_USERNAME()}\" set LTACCESSKEY=\"${ YOURLAMBDATESTACCESS_KEY()}\"`} The nemo.config.js file reads both values from these environment variables, so you do not need to edit it.",
           "url": "https://www.testmuai.com/support/docs/selenium-tests-with-nemojs/#step-2-set-your-credentials"
         },
         {
@@ -152,7 +152,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 5,
           "name": "Step 5: View Your Results",
-          "text": "After running the test, view your results on the TestMu AI Automation Dashboard. The dashboard provides: Video recordings of each test session Screenshots captured at each step Console logs from the browser Network logs for debugging Detailed command logs",
+          "text": "After running the test, view your results on the TestMu AI Automation Dashboard. The dashboard provides: Video recordings of each test session Screenshots of each command, if you set the visual capability to true (it is off by default) Console logs from the browser, if you set the console capability to true Network logs for debugging, if you set the network capability to true Detailed command logs",
           "url": "https://www.testmuai.com/support/docs/selenium-tests-with-nemojs/#step-5-view-your-results"
         }
       ]
@@ -178,7 +178,7 @@ Complete these steps before running NemoJS Selenium tests on TestMu AI.
 
 1. Create a [TestMu AI account](https://www.testmuai.com/register/?redirectTo=https://accounts.lambdatest.com/dashboard) and get your username and access key from the dashboard.
 2. Install **NodeJS** from [nodejs.org](https://nodejs.org/en/).
-3. Install **npm**: `npm init`
+3. Create a `package.json` file: `npm init`
 4. Install **NemoJS**: `npm install --save-dev nemo`
 
 ## Step 1: Clone the Sample Project
@@ -225,15 +225,15 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
 </TabItem>
 </Tabs>
 
-Set the environment variables in the `nemo.config.js` file with your TestMu AI Username and Access Key.
+The `nemo.config.js` file reads both values from these environment variables, so you do not need to edit it.
 
 ## Step 3: Configure Your Test Capabilities
 ---
@@ -245,9 +245,9 @@ Update the capabilities in `nemo.config.js` to define the browser and platform s
 "withCapabilities": [{
     "build": "LT Nemo Sample Tests",
     "name": "LT Nemo sample test",
-    "platformName" : "Windows 10",
+    "platform" : "Windows 10",
     "browserName" : "Chrome",
-    "browserVersion" : "latest",
+    "version" : "latest",
     "user": "env:LT_USERNAME",
     "accessKey": "env:LT_ACCESS_KEY"
 }]
@@ -283,9 +283,9 @@ After running the test, view your results on the [TestMu AI Automation Dashboard
 
 The dashboard provides:
 - Video recordings of each test session
-- Screenshots captured at each step
-- Console logs from the browser
-- Network logs for debugging
+- Screenshots of each command, if you set the `visual` capability to `true` (it is off by default)
+- Console logs from the browser, if you set the `console` capability to `true`
+- Network logs for debugging, if you set the `network` capability to `true`
 - Detailed command logs
 
 ## Run NemoJS Tests Using Agent Skills

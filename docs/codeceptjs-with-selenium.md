@@ -100,7 +100,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -187,8 +187,8 @@ npm install
 <VerifiedTag value="Verified" />
 
 ```bash
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**

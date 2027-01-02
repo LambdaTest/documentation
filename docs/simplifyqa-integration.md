@@ -117,7 +117,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     }
   ]) }}
 />
-SimplifyQA is a test automation platform designed to leverage AI for creating, executing, and managing automated tests with ease. The platform's codeless approach democratizes test automation, allowing QA teams to achieve broader test coverage and faster release cycles without the need for extensive programming skills. SimplifyQA aims to streamline the entire QA workflow with its comprehensive suite of features supporting web, mobile, and API testing.
+SimplifyQA is a codeless test automation tool. To run its mobile tests on <BrandName /> devices, add your <BrandName /> credentials in SimplifyQA, upload the app, and start the test from there.
 
 This document will guide you step-by-step method to integrate the SimplifyQA with <BrandName />'s Real Device.
 

@@ -83,7 +83,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here is the sample YAML file for your reference",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\nconcurrency: 2\n\nenv:\n  CACHE_DIR: m2_cache_dir\n\ncacheKey: '{{ checksum \"pom.xml\" }}'\ncacheDirectories:\n  - ${CACHE_DIR}\n\nmatrix:\n  tests: [\"48\",\"70\"]\n  activationKeys: [\"agent1_activationkey\",\"agent2_activationkey\"]\nexclusionMatrix:\n  - tests: [\"48\"]\n    activationKeys: [\"agent1_activationkey\"]\n  - tests: [\"70\"]\n    activationKeys: [\"agent2_activationkey\"]\n\npre:\n  - npm install -g npm@10.4.0\n  - npm i axios\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: ExecutionSnapshots\n   path:\n    - target/surefire-reports/html/**\n\nreport: true\npartialReports:\n  location: target/surefire-reports/html\n  type: html\n  frameworkName: extent\n\ntestSuites:\n  - Sleep 100\n  - node script.js $tests; Sleep 45\n\npost: \n  - stop-agent.bat\n\ncaptureScreenRecordingForScenarios: true\n\nbackground:\n  - start-agent.bat $activationKeys\n\njobLabel: [testsigma]"
+        "text": "---\nversion: 0.1\nglobalTimeout: 150\ntestSuiteTimeout: 150\ntestSuiteStep: 150\n\nrunson: win\nconcurrency: 2\n\n\nmatrix:\n  tests: [\"48\",\"70\"]\n  activationKeys: [\"agent1_activationkey\",\"agent2_activationkey\"]\nexclusionMatrix:\n  - tests: [\"48\"]\n    activationKeys: [\"agent1_activationkey\"]\n  - tests: [\"70\"]\n    activationKeys: [\"agent2_activationkey\"]\n\npre:\n  - npm install -g npm@10.4.0\n  - npm i axios\n\nmergeArtifacts: true\n\nuploadArtefacts:\n - name: ExecutionSnapshots\n   path:\n    - target/surefire-reports/html/**\n\nreport: true\npartialReports:\n  location: target/surefire-reports/html\n  type: html\n  frameworkName: extent\n\ntestSuites:\n  - Sleep 100\n  - node script.js $tests; Sleep 45\n\npost: \n  - stop-agent.bat\n\ncaptureScreenRecordingForScenarios: true\n\nbackground:\n  - start-agent.bat $activationKeys\n\njobLabel: [testsigma]"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -97,7 +97,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Setup the Test Execution Files",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "@echo off\n\nREM Step 1: Change the directory to TestsigmaAgent\ncd TestsigmaAgent\n\nREM Step 2: Run start.bat with the provided activation key\nstop.bat"
+        "text": "@echo off\n\nREM Step 1: Change the directory to TestsigmaAgent\ncd TestsigmaAgent\n\nREM Step 2: Run stop.bat to stop the agent\nstop.bat"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -210,12 +210,6 @@ testSuiteStep: 150
 runson: win
 concurrency: 2
 
-env:
-  CACHE_DIR: m2_cache_dir
-
-cacheKey: '{{ checksum "pom.xml" }}'
-cacheDirectories:
-  - ${CACHE_DIR}
 
 matrix:
   tests: ["48","70"]
@@ -371,8 +365,8 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
   <div className="lambdatest__codeblock">
     <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 

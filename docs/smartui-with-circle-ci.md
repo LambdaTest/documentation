@@ -94,14 +94,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "environment:\n  BUILD_NAME: \"${CIRCLE_BRANCH}-${CIRCLE_SHA1:0:7}\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Pass variable to job",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   environment:\n     PROJECT_TOKEN: $PROJECT_TOKEN"
+        "text": "- run: echo 'export BUILD_NAME=\"${CIRCLE_BRANCH}-${CIRCLE_SHA1:0:7}\"' >> \"$BASH_ENV\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -122,14 +115,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run tests in parallel using matrix",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   jobs:\n     smartui_test:\n       matrix:\n         parameters:\n           test_group: [1, 2, 3]"
+        "text": "   workflows:\n     smartui_pipeline:\n       jobs:\n         - smartui_test:\n             matrix:\n               parameters:\n                 test_group: [1, 2, 3]\n   jobs:\n     smartui_test:\n       parameters:\n         test_group:\n           type: integer"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Use specific Node version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   docker:\n     - image: circleci/node:18"
+        "text": "   docker:\n     - image: cimg/node:20.19"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,7 +136,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ensure Node.js is available in Docker image",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   docker:\n     - image: circleci/node:18"
+        "text": "   docker:\n     - image: cimg/node:20.19"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -157,7 +150,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Install SmartUI CLI explicitly",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   - run:\n       name: Install SmartUI CLI\n       command: npm install -g @lambdatest/smartui-cli"
+        "text": "   - run:\n       name: Install SmartUI CLI\n       command: sudo npm install -g @lambdatest/smartui-cli"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -190,7 +183,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Add Environment Variables",
-          "text": "Go to Pipeline Settings > Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+          "text": "In CircleCI, open your project and go to Project Settings > Environment Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-circle-ci/#step-3-add-environment-variables"
         },
         {
@@ -211,7 +204,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-CircleCI is a popular CI/CD tool known for its speed, flexibility, and seamless integration with version control systems like GitHub and Bitbucket. It is cloud-native and also offers an on-premises solution.
+You can run SmartUI visual tests in a CircleCI job. Add your project token as an environment variable and call the SmartUI CLI in `config.yml`.
 
 This guide explains how to integrate your project with the CircleCI CI/CD pipeline to trigger visual regression testing with <BrandName /> SmartUI whenever changes are made to your repository.
 
@@ -234,9 +227,10 @@ Ensure your project is hosted in GitHub, or any supported repository.
 
 ### Step 3: Add Environment Variables
 
-Go to Pipeline Settings > Variables. Add the following variables:
+In CircleCI, open your project and go to **Project Settings** > **Environment Variables**. Add the following variables:
 - `LT_USERNAME`: Your <BrandName /> username.
 - `LT_ACCESS_KEY`: Your <BrandName /> access key.
+- `PROJECT_TOKEN`: Your SmartUI project token, from the project settings in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects).
 
 ### Step 4: Setup your Workflow
 
@@ -247,10 +241,7 @@ version: 2.1
 jobs:
   smartui_test:
     docker:
-      - image: circleci/node:16
-    environment:
-      LT_USERNAME: $LT_USERNAME
-      LT_ACCESS_KEY: $LT_ACCESS_KEY
+      - image: cimg/openjdk:17.0-node # Java, Maven and Node.js
     steps:
       - checkout
       - run:
@@ -326,9 +317,10 @@ workflows:
 
 **Example:**
 ```yaml
-environment:
-  BUILD_NAME: "${CIRCLE_BRANCH}-${CIRCLE_SHA1:0:7}"
+- run: echo 'export BUILD_NAME="${CIRCLE_BRANCH}-${CIRCLE_SHA1:0:7}"' >> "$BASH_ENV"
 ```
+
+SmartUI does not read this variable by itself. Pass it with `--buildName` after `exec`: `npx smartui --config smartui-web.json exec --buildName "$BUILD_NAME" -- <your test command>`.
 
 </TabItem>
 <TabItem value='error-handling' label='Error Handling'>
@@ -406,11 +398,7 @@ environment:
 **Solutions**:
 1. Add PROJECT_TOKEN as CircleCI Environment Variable
 
-2. Pass variable to job:
-   ```yaml
-   environment:
-     PROJECT_TOKEN: $PROJECT_TOKEN
-   ```
+2. Do not repeat it under `environment:` in the config file. CircleCI passes project variables to every job, and it does not expand `$PROJECT_TOKEN` there.
 
 3. Check variable is accessible to the job
 
@@ -470,11 +458,21 @@ environment:
 
 2. Run tests in parallel using matrix:
    ```yaml
+   workflows:
+     smartui_pipeline:
+       jobs:
+         - smartui_test:
+             matrix:
+               parameters:
+                 test_group: [1, 2, 3]
+   ```
+   The job must declare `test_group` under its own `parameters`:
+   ```yaml
    jobs:
      smartui_test:
-       matrix:
-         parameters:
-           test_group: [1, 2, 3]
+       parameters:
+         test_group:
+           type: integer
    ```
 
 3. Optimize test execution
@@ -497,7 +495,7 @@ environment:
 1. Use specific Node version:
    ```yaml
    docker:
-     - image: circleci/node:18
+     - image: cimg/node:20.19
    ```
 
 2. Clear npm cache:
@@ -518,7 +516,7 @@ environment:
 
 **Issue: SmartUI CLI Not Found**
 
-**Symptoms**: `npx smartui` command fails with command not found"
+**Symptoms**: `npx smartui` command fails with "command not found"
 
 **Possible Causes**:
 - Node.js not installed
@@ -529,7 +527,7 @@ environment:
 1. Ensure Node.js is available in Docker image:
    ```yaml
    docker:
-     - image: circleci/node:18
+     - image: cimg/node:20.19
    ```
 
 2. Verify npm is available:
@@ -543,7 +541,7 @@ environment:
    ```yaml
    - run:
        name: Install SmartUI CLI
-       command: npm install -g @lambdatest/smartui-cli
+       command: sudo npm install -g @lambdatest/smartui-cli
    ```
 
 **Getting Help**

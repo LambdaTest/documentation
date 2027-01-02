@@ -89,7 +89,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites For Integrating GitHub CI With HyperExecute",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "npm install npm@latest \u2013g"
+        "text": "npm install npm@latest -g"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -103,14 +103,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 4",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "$ export LT_USERNAME=<YOUR_LAMBDATEST_USERNAME> \n$ export LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>"
+        "text": "export LT_USERNAME=\"<YOUR_LAMBDATEST_USERNAME>\" \nexport LT_ACCESS_KEY=\"<YOUR_LAMBDATEST_ACCESS_KEY>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 5",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "$ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>\n$ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>"
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -146,7 +146,7 @@ $ brew install node
 <VerifiedTag value="Verified" />
 
 ```
-npm install npm@latest –g
+npm install npm@latest -g
 ```
 
 * Install WebdriverIO with the npm command below.
@@ -166,8 +166,8 @@ Keep your <BrandName /> login, access key, and HubURL handy for authentication p
 <VerifiedTag value="Verified" />
 
 ```
-$ export LT_USERNAME=<YOUR_LAMBDATEST_USERNAME> 
-$ export LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>
+export LT_USERNAME="<YOUR_LAMBDATEST_USERNAME>" 
+export LT_ACCESS_KEY="<YOUR_LAMBDATEST_ACCESS_KEY>"
 ```
 
 * **For Windows**
@@ -175,8 +175,8 @@ $ export LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>
 <VerifiedTag value="Verified" />
 
 ```
-$ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>
-$ set LT_ACCESS_KEY=<YOUR_LAMBDATEST_ACCESS_KEY>
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 ## Integrating HyperExecute With GitHub CI

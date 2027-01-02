@@ -66,8 +66,8 @@ import { BRAND_URL } from '@site/src/component/BrandName';
 The accessible name of a control must contain the text visibly rendered on it, so Voice Control users can activate it by speaking what they see.
 
 :::info WCAG Reference
-**Maps to:** WCAG 2.5.3 Label in Name | **Applies to:** WCAG 2.0, WCAG 2.1, WCAG 2.2
-**Introduced in:** WCAG 2.0 | **Level:** A | [Read the official specification →](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html)
+**Maps to:** WCAG 2.5.3 Label in Name | **Applies to:** WCAG 2.1, WCAG 2.2
+**Introduced in:** WCAG 2.1 | **Level:** A | [Read the official specification →](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html)
 :::
 
 ## What this rule checks

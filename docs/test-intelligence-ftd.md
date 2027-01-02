@@ -219,7 +219,7 @@ Go to the `Test Intelligence` section in `Org Product Preferences` under `Organi
 
     <VerifiedTag value="Verified" />
 
-    ```
+    ```javascript
     const capability = {
       "browserName": "Chrome",
       "browserVersion": "118.0",

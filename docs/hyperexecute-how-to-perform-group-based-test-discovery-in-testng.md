@@ -77,7 +77,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "For example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "public class GroupIntegrationTest {\n\n    @BeforeGroups(\"database\")\n    public void setupDB() {\n        System.out.println(\"setupDB()\");\n    }\n\n    @AfterGroups(\"database\")\n    public void cleanDB() {\n        System.out.println(\"cleanDB()\");\n    }\n\n    @Test(groups = \"selenium-test\")\n    public void runSelenium() {\n        System.out.println(\"runSelenium()\");\n    }\n\n    @Test(groups = \"selenium-test\")\n    public void runSelenium1() {\n        System.out.println(\"runSelenium()1\");\n    }\n\n    @Test(groups = \"database\")\n    public void testConnectOracle() {\n        System.out.println(\"testConnectOracle()\");\n    }\n\n    @Test(groups = \"database\")\n    public void testConnectMsSQL() {\n        System.out.println(\"testConnectMsSQL\");\n    }\n\n}"
+        "text": "import org.testng.annotations.*;\n\npublic class GroupIntegrationTest {\n\n    @BeforeGroups(\"database\")\n    public void setupDB() {\n        System.out.println(\"setupDB()\");\n    }\n\n    @AfterGroups(\"database\")\n    public void cleanDB() {\n        System.out.println(\"cleanDB()\");\n    }\n\n    @Test(groups = \"selenium-test\")\n    public void runSelenium() {\n        System.out.println(\"runSelenium()\");\n    }\n\n    @Test(groups = \"selenium-test\")\n    public void runSelenium1() {\n        System.out.println(\"runSelenium()1\");\n    }\n\n    @Test(groups = \"database\")\n    public void testConnectOracle() {\n        System.out.println(\"testConnectOracle()\");\n    }\n\n    @Test(groups = \"database\")\n    public void testConnectMsSQL() {\n        System.out.println(\"testConnectMsSQL\");\n    }\n\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -114,6 +114,8 @@ For example:
 <VerifiedTag value="Verified" />
 
 ```java
+import org.testng.annotations.*;
+
 public class GroupIntegrationTest {
 
     @BeforeGroups("database")

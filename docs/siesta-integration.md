@@ -79,7 +79,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "set LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nset LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -93,14 +93,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Running Single Test With Siesta",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "C:\\xampp\\htdocs\\siesta\\bin\\webdriver http://localhost/siesta/examples/browser/index.html --filter basic --lambdatest LT_USERNAME, LT_ACCESS_KEY --cap browserName=firefox --cap platform=windows"
+        "text": "C:\\xampp\\htdocs\\siesta\\bin\\webdriver http://localhost/siesta/examples/browser/index.html --filter basic --lambdatest %LT_USERNAME%,%LT_ACCESS_KEY% --cap browserName=firefox --cap platform=windows"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Parallel Testing With Siesta",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "C:\\xampp\\htdocs\\siesta\\bin\\webdriver http://localhost/siesta/examples/browser/index.html --filter basic --lambdatest LT_USERNAME, LT_ACCESS_KEY --cap browserName=firefox --cap platform=windows --max-workers"
+        "text": "C:\\xampp\\htdocs\\siesta\\bin\\webdriver http://localhost/siesta/examples/browser/index.html --filter basic --lambdatest %LT_USERNAME%,%LT_ACCESS_KEY% --cap browserName=firefox --cap platform=windows --max-workers 5"
       }
     ],
     "dateModified": "2026-08-14T19:24:28+05:30"
@@ -131,8 +131,8 @@ Siesta is a JavaScript and UI testing tool for web pages and Node.js processes. 
 <VerifiedTag value="Verified" />
 
 ```js
-set LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
-set LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
 ```
 
 **macOS/Linux**
@@ -163,7 +163,7 @@ To generate desired capabilities for your test script, head over to our [Desired
 ## Parallel Testing With Siesta
 ***
 
-<BrandName /> lets you to perform parallel testing with Siesta across 3000+ browsers and OS. You can run one test case across multiple browsers, or you can run multiple test case scenarios in the same browser with different browser versions.
+<BrandName /> lets you perform parallel testing with Siesta across 10,000+ browser and OS combinations. You can run one test case across multiple browsers, or you can run multiple test case scenarios in the same browser with different browser versions.
 
 
 To run your tests in parallel, pass the below command in the CMD terminal-
@@ -171,7 +171,7 @@ To run your tests in parallel, pass the below command in the CMD terminal-
 <VerifiedTag value="Verified" />
 
 ```js
-C:\xampp\htdocs\siesta\bin\webdriver http://localhost/siesta/examples/browser/index.html --filter basic --lambdatest LT_USERNAME, LT_ACCESS_KEY --cap browserName=firefox --cap platform=windows --max-workers
+C:\xampp\htdocs\siesta\bin\webdriver http://localhost/siesta/examples/browser/index.html --filter basic --lambdatest %LT_USERNAME%,%LT_ACCESS_KEY% --cap browserName=firefox --cap platform=windows --max-workers 5
 ```
 ---
 

@@ -115,14 +115,14 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************\""
+        "text": "$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -199,7 +199,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Best Practices",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "\nfixture `Page Test`\n    .page `https://example.com`;\n\ntest('Take screenshot after page loads', async t => {\n    await t.expect(Selector('#main-content').exists).ok();\n    await t.wait(1000); // Wait for animations\n    await smartuiSnapshot(t, 'Page Loaded');\n});"
+        "text": "\nimport { Selector } from 'testcafe';\nimport { smartuiSnapshot } from '@lambdatest/testcafe-driver';\n\nfixture `Page Test`\n    .page `https://example.com`;\n\ntest('Take screenshot after page loads', async t => {\n    await t.expect(Selector('#main-content').exists).ok();\n    await t.wait(1000); // Wait for animations\n    await smartuiSnapshot(t, 'Page Loaded');\n});"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -234,7 +234,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Try different port if default is in use",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   npx smartui exec -P 5000 -- <command\">"
+        "text": "   npx smartui exec -P 5000 -- <command>"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -310,9 +310,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-Welcome to the world of simplified visual testing with the SmartUI SDK.
-
-Integrating seamlessly into your existing Testcafe testing suite, SmartUI SDK revolutionizes the way you approach visual regression testing. Our robust solution empowers you to effortlessly capture, compare, and analyze screenshots across a multitude of browsers and resolutions, ensuring comprehensive coverage and accuracy in your visual testing endeavors.
+TestCafe users can take a SmartUI snapshot inside a test and run it with `npx smartui exec testcafe chrome <test file> --config .smartui.json`. Below are the package to install, the project token and the config file.
 
 ## Prerequisites
 
@@ -376,14 +374,14 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
 <TabItem value='PowerShell' label='PowerShell'>
 
 ```powershell
-$env:PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
+$env:PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
 </TabItem>
@@ -440,6 +438,8 @@ Once, the configuration file will be created, you will be seeing the default con
   "allowedHostnames": [] //Additional hostnames to capture assets from
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 :::info Advanced options in SmartUI configuration
 - For capturing fullpage or viewport screenshots, please refer to this [documentation](/docs/smartui-sdk-config-options/#12-viewports)
 - For the list of available mobile viewports, please refer to this [documentation](/docs/smartui-sdk-config-options/#list-of-supported-device-viewports)
@@ -453,11 +453,12 @@ Once, the configuration file will be created, you will be seeing the default con
 <VerifiedTag value="Verified" />
 
 ```js
+import { smartuiSnapshot } from '@lambdatest/testcafe-driver';
 
-fixture('Amazon Test')
+fixture('TestMu AI Home Page')
   .page('https://www.testmuai.com');
 
-test('Take Amazon Homepage Screenshot', async (t) => {
+test('Take home page screenshot', async (t) => {
   // Take a screenshot using LambdaTest's TestCafe driver
   await smartuiSnapshot(t, 'LT-Homepage');
 });
@@ -486,7 +487,7 @@ You can see the SmartUI dashboard to view the results. This will help you identi
 
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/smartui-sdk-results-primer.webp').default} alt="cmd" width="768" height="373" className='doc_img'/>
 
-## Arguments supported in the `smartUISnapshot` function
+## Arguments supported in the `smartuiSnapshot` function
 
 The following are the different options which are currently supported:
 
@@ -559,7 +560,7 @@ let options = {
 <Tabs className='docs__val' groupId='framework'>
 <TabItem value='SelectID' label='Select ID' default>
 
-```js title="This is a sample for your configuration for Testcafe to select by" ID."
+```js title="This is a sample for your configuration for Testcafe to select by ID"
 let options = {
             selectDOM: {
                 id: ["ID-1", "ID-2"],
@@ -673,25 +674,27 @@ If you encounter difficulties loading interactive elements that appear on scroll
 <VerifiedTag value="Verified" />
 
 ```js Example for scrolling to bottom for lazy elements
+import { ClientFunction } from 'testcafe';
+import { smartuiSnapshot } from '@lambdatest/testcafe-driver';
 
 // Function to scroll through the page and then back to the top
 async function scrollToBottomAndTop(t, lastPageWait = 100) {
-    const getScrollHeight = Selector(() => document.body.scrollHeight);
+    const getScrollHeight = ClientFunction(() => document.body.scrollHeight);
     const heightOfPage = await getScrollHeight();
     let size = 200;
     let noOfLoop = Math.floor(heightOfPage / size);
 
     for (let i = 1; i <= noOfLoop; i++) {
-        await t.scrollBy({ x: 0, y: size });
+        await t.scrollBy(0, size);
         await t.wait(1000);
         if (i === noOfLoop) {
-            await t.scrollTo({ x: 0, y: heightOfPage });
+            await t.scroll(0, heightOfPage);
             await t.wait(lastPageWait);
         }
     }
 
     // Scroll to the top
-    await t.scrollTo({ x: 0, y: 0 });
+    await t.scroll(0, 0);
     await t.wait(10000);
     console.log("Scroll Completed");
 }
@@ -737,6 +740,9 @@ await smartuiSnapshot(t, 'ProductPage-MainContent');
 
 **Example:**
 ```javascript
+
+import { Selector } from 'testcafe';
+import { smartuiSnapshot } from '@lambdatest/testcafe-driver';
 
 fixture `Page Test`
     .page `https://example.com`;
@@ -877,7 +883,7 @@ test('Take screenshot after page loads', async t ="> {
 2. Check configuration file syntax
 3. Try different port if default is in use:
    ```bash
-   npx smartui exec -P 5000 -- <command">
+   npx smartui exec -P 5000 -- <command>
    ```
 4. Check file permissions for configuration and project files
 

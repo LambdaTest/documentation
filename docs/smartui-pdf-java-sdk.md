@@ -115,35 +115,35 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 3: Set up your credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\nexport LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\"\nexport PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nexport LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\"\nexport PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Set up your credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\nset LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\"\nset PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY\nset PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Set up your credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\n$env:LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\"\n$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "$env:LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n$env:LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\"\n$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Upload pre-existing PDFs from your local machine",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "\npublic class SmartuiPdfLocalTest {\n    public void uploadLocalPdf() throws Exception {\n        String projectToken = System.getenv(\"PROJECT_TOKEN\");\n\n        SmartUIConfig config = new SmartUIConfig()\n            .withProjectToken(projectToken)\n            .withFetchResult(true);\n\n        SmartUIPdf pdfUploader = new SmartUIPdf(config);\n\n        // Upload PDF file\n        String pdfPath = \"path/to/your/document.pdf\";\n        FormattedResults result = pdfUploader.uploadPDF(pdfPath);\n\n        System.out.println(\"Upload result: \" + result);\n    }\n}"
+        "text": "\npublic class SmartuiPdfLocalTest {\n    @Test\n    public void uploadLocalPdf() throws Exception {\n        String projectToken = System.getenv(\"PROJECT_TOKEN\");\n\n        SmartUIConfig config = new SmartUIConfig()\n            .withProjectToken(projectToken)\n            .withFetchResult(true);\n\n        SmartUIPdf pdfUploader = new SmartUIPdf(config);\n\n        // Upload PDF file\n        String pdfPath = \"path/to/your/document.pdf\";\n        FormattedResults result = pdfUploader.uploadPDF(pdfPath);\n\n        System.out.println(\"Upload result: \" + result);\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Upload PDFs downloaded during TestMu AI cloud test execution",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "\npublic class SmartuiPdfCloudTest {\n    public void uploadCloudPdf(WebDriver driver) throws Exception {\n        String projectToken = System.getenv(\"PROJECT_TOKEN\");\n\n        // Download PDF from cloud session\n        String base64Content = (String) ((JavascriptExecutor) driver)\n            .executeAsyncScript(\"lambda-file-content=LambdaTest.pdf\");\n\n        // Convert base64 to PDF file\n        byte[] pdfBytes = Base64.getDecoder().decode(base64Content);\n        File pdfFile = new File(\"downloaded.pdf\");\n        try (FileOutputStream fos = new FileOutputStream(pdfFile)) {\n            fos.write(pdfBytes);\n        }\n\n        // Upload to SmartUI\n        SmartUIConfig config = new SmartUIConfig()\n            .withProjectToken(projectToken)\n            .withFetchResult(true);\n\n        SmartUIPdf pdfUploader = new SmartUIPdf(config);\n        FormattedResults result = pdfUploader.uploadPDF(pdfFile.getAbsolutePath());\n\n        System.out.println(\"Upload result: \" + result);\n    }\n}"
+        "text": "\npublic class SmartuiPdfCloudTest {\n    // Call this from your test, before you quit the driver\n    public void uploadCloudPdf(WebDriver driver) throws Exception {\n        String projectToken = System.getenv(\"PROJECT_TOKEN\");\n\n        // Download PDF from cloud session\n        String base64Content = (String) ((JavascriptExecutor) driver)\n            .executeAsyncScript(\"lambda-file-content=LambdaTest.pdf\");\n\n        // Convert base64 to PDF file\n        byte[] pdfBytes = Base64.getDecoder().decode(base64Content);\n        File pdfFile = new File(\"downloaded.pdf\");\n        try (FileOutputStream fos = new FileOutputStream(pdfFile)) {\n            fos.write(pdfBytes);\n        }\n\n        // Upload to SmartUI\n        SmartUIConfig config = new SmartUIConfig()\n            .withProjectToken(projectToken)\n            .withFetchResult(true);\n\n        SmartUIPdf pdfUploader = new SmartUIPdf(config);\n        FormattedResults result = pdfUploader.uploadPDF(pdfFile.getAbsolutePath());\n\n        System.out.println(\"Upload result: \" + result);\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -157,14 +157,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Batch Upload Example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "public class SmartuiPdfBatchTest {\n    public void uploadMultiplePdfs() throws Exception {\n        String projectToken = System.getenv(\"PROJECT_TOKEN\");\n\n        SmartUIConfig config = new SmartUIConfig()\n            .withProjectToken(projectToken)\n            .withFetchResult(true)\n            .withBuildName(\"Batch-Upload-v1.0\");\n\n        SmartUIPdf pdfUploader = new SmartUIPdf(config);\n\n        String[] pdfPaths = {\n            \"documents/report1.pdf\",\n            \"documents/report2.pdf\",\n            \"documents/specification.pdf\"\n        };\n\n        for (String pdfPath : pdfPaths) {\n            FormattedResults result = pdfUploader.uploadPDF(pdfPath);\n            System.out.println(\"Uploaded \" + pdfPath + \": \" + result);\n        }\n    }\n}"
+        "text": "import io.github.lambdatest.SmartUIConfig;\nimport io.github.lambdatest.SmartUIPdf;\nimport io.github.lambdatest.models.FormattedResults;\nimport org.junit.Test;\n\npublic class SmartuiPdfBatchTest {\n    public void uploadMultiplePdfs() throws Exception {\n        String projectToken = System.getenv(\"PROJECT_TOKEN\");\n\n        SmartUIConfig config = new SmartUIConfig()\n            .withProjectToken(projectToken)\n            .withFetchResult(true)\n            .withBuildName(\"Batch-Upload-v1.0\");\n\n        SmartUIPdf pdfUploader = new SmartUIPdf(config);\n\n        String[] pdfPaths = {\n            \"documents/report1.pdf\",\n            \"documents/report2.pdf\",\n            \"documents/specification.pdf\"\n        };\n\n        for (String pdfPath : pdfPaths) {\n            FormattedResults result = pdfUploader.uploadPDF(pdfPath);\n            System.out.println(\"Uploaded \" + pdfPath + \": \" + result);\n        }\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Error Handling",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "public class SmartuiPdfErrorHandling {\n    public void uploadWithErrorHandling() {\n        try {\n            String projectToken = System.getenv(\"PROJECT_TOKEN\");\n\n            SmartUIConfig config = new SmartUIConfig()\n                .withProjectToken(projectToken)\n                .withFetchResult(true);\n\n            SmartUIPdf pdfUploader = new SmartUIPdf(config);\n            FormattedResults result = pdfUploader.uploadPDF(\"document.pdf\");\n\n            System.out.println(\"Upload successful: \" + result);\n\n        } catch (Exception e) {\n            System.err.println(\"Upload failed: \" + e.getMessage());\n            e.printStackTrace();\n        }\n    }\n}"
+        "text": "import io.github.lambdatest.SmartUIConfig;\nimport io.github.lambdatest.SmartUIPdf;\nimport io.github.lambdatest.models.FormattedResults;\nimport org.junit.Test;\n\npublic class SmartuiPdfErrorHandlingTest {\n    @Test\n    public void uploadWithErrorHandling() {\n        try {\n            String projectToken = System.getenv(\"PROJECT_TOKEN\");\n\n            SmartUIConfig config = new SmartUIConfig()\n                .withProjectToken(projectToken)\n                .withFetchResult(true);\n\n            SmartUIPdf pdfUploader = new SmartUIPdf(config);\n            FormattedResults result = pdfUploader.uploadPDF(\"document.pdf\");\n\n            System.out.println(\"Upload successful: \" + result);\n\n        } catch (Exception e) {\n            System.err.println(\"Upload failed: \" + e.getMessage());\n            e.printStackTrace();\n        }\n    }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -220,7 +220,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Clear Maven cache",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "   mvn clean"
+        "text": "   mvn -U clean compile"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -302,7 +302,7 @@ This functionality is exclusive to our enterprise plan subscribers on SmartUI. F
 
 ## Prerequisites for Using SmartUI
 
-- Java 8 or higher installed on your system
+- Java 11 or higher installed on your system. The sample uses Selenium 4.54, which needs it
 - Maven or Gradle build tool
 - Familiarity with Java development
 - Visit the [`TestMu AI SmartUI`](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/) page and log in with your credentials.
@@ -367,8 +367,8 @@ mvn clean compile
 <TabItem value='MacOS/Linux' label='MacOS/Linux' default>
 
 ```bash
-export LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-export LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
@@ -376,9 +376,9 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-set LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -410,6 +410,7 @@ Upload pre-existing PDFs from your local machine:
 ```java
 
 public class SmartuiPdfLocalTest {
+    @Test
     public void uploadLocalPdf() throws Exception {
         String projectToken = System.getenv(PROJECT_TOKEN");
 
@@ -439,6 +440,7 @@ Upload PDFs downloaded during <BrandName /> cloud test execution:
 ```java
 
 public class SmartuiPdfCloudTest {
+    // Call this from your test, before you quit the driver
     public void uploadCloudPdf(WebDriver driver) throws Exception {
         String projectToken = System.getenv(PROJECT_TOKEN");
 
@@ -486,6 +488,8 @@ public class SmartuiPdfCloudTest {
 mvn test
 ```
 
+In the sample repository, `mvn test -P smartuiPdfLocal` runs only the local mode class and `mvn test -P smartuiPdfCloud` runs only the cloud mode class.
+
 ## Advanced Java SDK Usage
 
 ### Batch Upload Example
@@ -493,6 +497,11 @@ mvn test
 <VerifiedTag value="Verified" />
 
 ```java
+import io.github.lambdatest.SmartUIConfig;
+import io.github.lambdatest.SmartUIPdf;
+import io.github.lambdatest.models.FormattedResults;
+import org.junit.Test;
+
 public class SmartuiPdfBatchTest {
     public void uploadMultiplePdfs() throws Exception {
         String projectToken = System.getenv("PROJECT_TOKEN");
@@ -523,7 +532,13 @@ public class SmartuiPdfBatchTest {
 <VerifiedTag value="Verified" />
 
 ```java
-public class SmartuiPdfErrorHandling {
+import io.github.lambdatest.SmartUIConfig;
+import io.github.lambdatest.SmartUIPdf;
+import io.github.lambdatest.models.FormattedResults;
+import org.junit.Test;
+
+public class SmartuiPdfErrorHandlingTest {
+    @Test
     public void uploadWithErrorHandling() {
         try {
             String projectToken = System.getenv("PROJECT_TOKEN");
@@ -734,9 +749,9 @@ config.withBuildName(PDF-Comparison-v1.0-" + LocalDate.now());
 
 **Solutions**:
 1. Check latest version on [Maven Central](https://mvnrepository.com/artifact/io.github.lambdatest/lambdatest-java-sdk)
-2. Clear Maven cache:
+2. Download the dependencies again:
    ```bash
-   mvn clean
+   mvn -U clean compile
    ```
 3. Verify internet connectivity for Maven repository access
 4. Check pom.xml for version conflicts

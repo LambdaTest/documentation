@@ -101,11 +101,14 @@ Enable accessibility, target WCAG 2.1 AA, skip two specific rules, and skip the 
 <TabItem value="java" label="Java">
 
 ```java
+Map<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.wcagVersion", "wcag21aa");
+ltOptions.put("accessibility.excludeRules", Arrays.asList("UndersizedTouchTarget", "DuplicateAccessibilityCheck"));
+ltOptions.put("accessibility.excludeRuleCategories", "color-contrast");
+
 MutableCapabilities caps = new MutableCapabilities();
-caps.setCapability("accessibility", true);
-caps.setCapability("accessibility.wcagVersion", "wcag21aa");
-caps.setCapability("accessibility.excludeRules", Arrays.asList("UndersizedTouchTarget", "DuplicateAccessibilityCheck"));
-caps.setCapability("accessibility.excludeRuleCategories", "color-contrast");
+caps.setCapability("LT:Options", ltOptions);
 ```
 
 </TabItem>
@@ -113,10 +116,12 @@ caps.setCapability("accessibility.excludeRuleCategories", "color-contrast");
 
 ```python
 caps = {
-    "accessibility": True,
-    "accessibility.wcagVersion": "wcag21aa",
-    "accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
-    "accessibility.excludeRuleCategories": "color-contrast",
+    "LT:Options": {
+        "accessibility": True,
+        "accessibility.wcagVersion": "wcag21aa",
+        "accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
+        "accessibility.excludeRuleCategories": "color-contrast",
+    }
 }
 ```
 
@@ -125,10 +130,12 @@ caps = {
 
 ```javascript
 const capabilities = {
-  "accessibility": true,
-  "accessibility.wcagVersion": "wcag21aa",
-  "accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
-  "accessibility.excludeRuleCategories": "color-contrast",
+  "LT:Options": {
+    "accessibility": true,
+    "accessibility.wcagVersion": "wcag21aa",
+    "accessibility.excludeRules": ["UndersizedTouchTarget", "DuplicateAccessibilityCheck"],
+    "accessibility.excludeRuleCategories": "color-contrast",
+  },
 };
 ```
 

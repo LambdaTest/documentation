@@ -98,13 +98,6 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Pass variable to build",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   env:\n     global:\n       - PROJECT_TOKEN=$PROJECT_TOKEN"
-      },
-      {
-        "@type": "SoftwareSourceCode",
         "name": "Check build logs for errors",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
@@ -115,14 +108,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Run tests in parallel using matrix",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   matrix:\n     include:\n       - env: TEST_GROUP=1\n       - env: TEST_GROUP=2"
+        "text": "   jobs:\n     include:\n       - env: TEST_GROUP=1\n       - env: TEST_GROUP=2"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Use specific Node version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   node_js:\n     - \"18\""
+        "text": "   node_js:\n     - \"20\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -136,7 +129,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ensure Node.js is specified",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   node_js:\n     - \"18\""
+        "text": "   node_js:\n     - \"20\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -176,14 +169,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Create a New Pipeline:",
-          "text": "Navigate to Pipelines in your TravisCI project. Select New Pipeline and connect your repository.",
+          "text": "Sign in to Travis CI and connect your Git provider. Activate the repository you want to test. Travis CI builds it when it finds a .travis.yml file.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-travis-ci/#step-2-create-a-new-pipeline"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Add Environment Variables",
-          "text": "Go to Pipeline Settings > Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+          "text": "In Travis CI, open your repository and go to More options > Settings > Environment Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-travis-ci/#step-3-add-environment-variables"
         },
         {
@@ -222,14 +215,15 @@ Ensure your project is hosted in GitHub, or any supported repository.
 
 ### Step 2: Create a New Pipeline:
 
-- Navigate to Pipelines in your TravisCI project.
-- Select New Pipeline and connect your repository.
+- Sign in to Travis CI and connect your Git provider.
+- Activate the repository you want to test. Travis CI builds it when it finds a `.travis.yml` file.
 
 ### Step 3: Add Environment Variables
 
-Go to Pipeline Settings > Variables. Add the following variables:
+In Travis CI, open your repository and go to **More options** > **Settings** > **Environment Variables**. Add the following variables:
 - `LT_USERNAME`: Your <BrandName /> username.
 - `LT_ACCESS_KEY`: Your <BrandName /> access key.
+- `PROJECT_TOKEN`: Your SmartUI project token, from the project settings in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects).
 
 ### Step 4: Setup your Workflow
 
@@ -238,12 +232,7 @@ Go to Pipeline Settings > Variables. Add the following variables:
 ```yaml title=".travis.yml"
 language: node_js
 node_js:
-  - "16"
-
-env:
-  global:
-    - LT_USERNAME=${LT_USERNAME}
-    - LT_ACCESS_KEY=${LT_ACCESS_KEY}
+  - "20"
 
 script:
   - echo "Installing SmartUI CLI"
@@ -308,6 +297,8 @@ env:
   global:
     - BUILD_NAME="${TRAVIS_BRANCH}-${TRAVIS_COMMIT:0:7}"
 ```
+
+SmartUI does not read this variable by itself. Pass it with `--buildName` after `exec`: `npx smartui --config smartui-web.json exec --buildName "$BUILD_NAME" -- <your test command>`.
 
 </TabItem>
 <TabItem value='error-handling' label='Error Handling'>
@@ -385,12 +376,7 @@ env:
 **Solutions**:
 1. Add PROJECT_TOKEN as Travis CI Environment Variable
 
-2. Pass variable to build:
-   ```yaml
-   env:
-     global:
-       - PROJECT_TOKEN=$PROJECT_TOKEN
-   ```
+2. Do not repeat it under `env:` in `.travis.yml`. Travis CI passes repository variables to every build.
 
 3. Check variable is accessible to the build
 
@@ -442,7 +428,7 @@ env:
 
 2. Run tests in parallel using matrix:
    ```yaml
-   matrix:
+   jobs:
      include:
        - env: TEST_GROUP=1
        - env: TEST_GROUP=2
@@ -468,7 +454,7 @@ env:
 1. Use specific Node version:
    ```yaml
    node_js:
-     - "18"
+     - "20"
    ```
 
 2. Clear npm cache:
@@ -486,7 +472,7 @@ env:
 
 **Issue: SmartUI CLI Not Found**
 
-**Symptoms**: `npx smartui` command fails with command not found"
+**Symptoms**: `npx smartui` command fails with "command not found"
 
 **Possible Causes**:
 - Node.js not installed
@@ -497,7 +483,7 @@ env:
 1. Ensure Node.js is specified:
    ```yaml
    node_js:
-     - "18"
+     - "20"
    ```
 
 2. Verify npm is available:

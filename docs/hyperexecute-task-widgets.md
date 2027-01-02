@@ -84,7 +84,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 The `Task Trends` widget allows you to analyze the trends of the Task for each Job executed on the platform categorized into **Completed**, **Failed**, **Aborted**, **Lambda Error**, and **Cancelled**, which can be filtered by a specific date and time.
 
-If you want to know the status distribution of the Tasks in the Jobs executed by the team to understand the performance of their application. You can identify if any particular Task in the Job is failing and get the information about it.
+Use it to see how the Tasks in your team’s Jobs ended. You can identify if any particular Task in the Job is failing and get the information about it.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/knowledge-base/widgets/task-trends.png').default} alt="job-trends" className="doc_img"/>
 
@@ -94,7 +94,7 @@ If you want to know the status distribution of the Tasks in the Jobs executed by
 
 The `Task Summary` widget enables the user to track the total Tasks being run on the platform grouped by their status including **Completed**, **Skipped**, **Failed**, **Aborted**, etc.
 
-If you wants to get a total of the Tasks being executed on the platform for a specific environment or status. With the Task Summary widget you can see the total count of the desired use cases.
+Use it to get the total number of Tasks for one environment or status.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/knowledge-base/widgets/task-summary.png').default} alt="job-trends" className="doc_img"/>
 

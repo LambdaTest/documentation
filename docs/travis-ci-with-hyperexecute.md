@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Below is a sample of Travis CI YAML created for your reference",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "language: node\n\nservices:\n  hyperexecute:\n    api_key: YOUR_API_KEY  ## add your hyperexecute access key\n\nbefore_script:\n  - npm install -g cypress\n  - npm install\n\nscript:\n  - ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_name>"
+        "text": "language: node_js\nnode_js:\n  - \"18\"\n\nbefore_script:\n\n  - npm install\n  - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute\n  - chmod +x hyperexecute\n\nscript:\n  - ./hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config <your_yaml_file_path>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -127,7 +127,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 * * *
 
 Travis CI is a continuous integration (CI) service that allows to automate the process of testing and deploying their code. It is widely used for projects hosted on GitHub and other version control platforms like Bitbucket, and GitLab.
-Using Travis CI, you can automate your entire testing suite for new commits, reducing the possibility of human error, while also automating deploys with orbs.
+Using Travis CI, you can automate your entire testing suite for new commits, reducing the possibility of human error.
 
 This document will show you how to integrate Travis CI Pipeline with HyperExecute to greatly shorten your test cycles.
 
@@ -151,19 +151,20 @@ Below is a sample of Travis CI YAML created for your reference:
 <VerifiedTag value="Verified" />
 
 ```yaml
-language: node
-
-services:
-  hyperexecute:
-    api_key: YOUR_API_KEY  ## add your hyperexecute access key
+language: node_js
+node_js:
+  - "18"
 
 before_script:
-  - npm install -g cypress
+
   - npm install
+  - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+  - chmod +x hyperexecute
 
 script:
-  - ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_name>
+  - ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config <your_yaml_file_path>
 ```
+- In Travis CI, open the settings of the repository and add `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables.
 - Add the `.travis.yml` file to root directory, commit it and then click to **"Trigger a Travis CI build"**.
 
 - Check the build status page to see if your build passes or fails according to the return status of the build command by visiting Travis CI and selecting your repository.

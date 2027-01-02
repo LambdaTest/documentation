@@ -87,21 +87,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Create a New Workflow",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n:::tip\nYou can also store your *LT_USERNAME*, *LT_ACCESS_KEY* and *PROJECT_TOKEN* as secrets in your Bitbucket project repository.\n:::\n\n### Step 3: Check the output\n\n- After triggering the workflow, check your results in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects)\n\n<img loading=\"lazy\" src={require('../assets/images/smart-visual-testing/ci-cd-integration/gitlab/3.png').default} alt=\"Create New Project\" width=\"\" height=\"\"/>\n\n## Best Practices\n\n<Tabs className='docs__val' groupId='best-practices'>\n<TabItem value='secret-management' label='Secret Management' default>\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use Bitbucket Pipelines Variables for all sensitive data\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n<\/TabItem>\n<TabItem value='pipeline-optimization' label='Pipeline Optimization'>\n\n**Pipeline Optimization**\n\n- Use parallel steps for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nbranches:\n  main:\n    - step:\n        name: Run Visual Tests"
+        "text": "\n:::tip\nStore your LT_USERNAME, LT_ACCESS_KEY and PROJECT_TOKEN as secured repository variables in Bitbucket.\n:::\n\n### Step 3: Check the output\n\n- After triggering the workflow, check your results in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects)\n\n<img loading=\"lazy\" src={require('../assets/images/smart-visual-testing/ci-cd-integration/gitlab/3.png').default} alt=\"Create New Project\" width=\"\" height=\"\"/>\n\n## Best Practices\n\n<Tabs className='docs__val' groupId='best-practices'>\n<TabItem value='secret-management' label='Secret Management' default>\n\n**Secret Management**\n\n- Never commit credentials to repository\n- Use Bitbucket Pipelines Variables for all sensitive data\n- Rotate secrets regularly\n- Use different secrets for different environments\n\n</TabItem>\n<TabItem value='pipeline-optimization' label='Pipeline Optimization'>\n\n**Pipeline Optimization**\n\n- Use parallel steps for faster execution\n- Cache dependencies to speed up pipelines\n- Only run visual tests on relevant branches\n- Set up pipeline conditions to avoid unnecessary runs\n\n**Example:**\n```yaml\nbranches:\n  main:\n    - step:\n        name: Run Visual Tests"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 2",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "variables:\n  BUILD_NAME: \"$BITBUCKET_BRANCH-$BITBUCKET_COMMIT\""
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "name": "Pass variable to step",
-        "codeSampleType": "code snippet",
-        "programmingLanguage": "YAML",
-        "text": "   variables:\n     PROJECT_TOKEN: $PROJECT_TOKEN"
+        "text": "script:\n  - export BUILD_NAME=\"$BITBUCKET_BRANCH-$BITBUCKET_COMMIT\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -122,7 +115,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use specific Node version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   image: node:18"
+        "text": "   image: node:20"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -136,7 +129,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ensure Node.js is available",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   image: node:18"
+        "text": "   image: node:20"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -176,7 +169,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Create a New Workflow",
-          "text": "Navigate to the Deployment section. Select your required template for CI/CD workflow file. For the demo we are using the Test template. Now, write your workflow YAML file. Here is the sample file for your reference. Commit this yaml file in your repository and make the required changes in your code to automatically trigger the pipeline. You can also store your LTUSERNAME, LTACCESSKEY and PROJECTTOKEN as secrets in your Bitbucket project repository.",
+          "text": "Open Pipelines in the left menu of the repository. Select your required template for CI/CD workflow file. For the demo we are using the Test template. Now, write your workflow YAML file. Here is the sample file for your reference. Commit this yaml file in your repository and make the required changes in your code to automatically trigger the pipeline. You can also store your LTUSERNAME, LTACCESSKEY and PROJECTTOKEN as secrets in your Bitbucket project repository.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-bitbucket/#step-2-create-a-new-workflow"
         },
         {
@@ -190,7 +183,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-Bitbucket is a web-based version control repository hosting service owned by Atlassian. It is primarily designed for development teams to manage their code, collaborate on projects, and streamline their workflows.
+You can run SmartUI visual tests in Bitbucket Pipelines. Store your project token as a secret in the repository and call the SmartUI CLI in the pipeline file.
 
 This document will show you how to integrate Bitbucket Pipeline with SmartUI to shorten your test cycles.
 
@@ -213,7 +206,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
 <img loading="lazy" src={require('../assets/images/smart-visual-testing/ci-cd-integration/bitbucket/2.png').default} alt="Create New Project" />
 
 ### Step 2: Create a New Workflow
-- Navigate to the **Deployment** section. Select your required template for CI/CD workflow file. For the demo we are using the Test template.
+- Open **Pipelines** in the left menu of the repository. Select your required template for CI/CD workflow file. For the demo we are using the Test template.
 - Now, write your workflow YAML file. Here is the sample file for your reference.
 - Commit this yaml file in your repository and make the required changes in your code to automatically trigger the pipeline.
 
@@ -224,7 +217,9 @@ https://github.com/amanchopra1905/smartui-ci-cd-integrations/blob/bitbucket/bitb
 ```
 
 :::tip
-You can also store your *LT_USERNAME*, *LT_ACCESS_KEY* and *PROJECT_TOKEN* as secrets in your Bitbucket project repository.
+Store your *LT_USERNAME*, *LT_ACCESS_KEY* and *PROJECT_TOKEN* as secured repository variables in Bitbucket.
+
+The Docker image must have Node.js v20.3 or above for the SmartUI CLI, and Java and Maven for the sample test command. The `maven` image in the sample file has no Node.js, so use an image that has both.
 :::
 
 ### Step 3: Check the output
@@ -276,9 +271,11 @@ branches:
 
 **Example:**
 ```yaml
-variables:
-  BUILD_NAME: "$BITBUCKET_BRANCH-$BITBUCKET_COMMIT"
+script:
+  - export BUILD_NAME="$BITBUCKET_BRANCH-$BITBUCKET_COMMIT"
 ```
+
+SmartUI does not read this variable by itself. Pass it with `--buildName` after `exec`: `npx smartui --config .smartui.json exec --buildName "$BUILD_NAME" -- <your test command>`.
 
 </TabItem>
 <TabItem value='error-handling' label='Error Handling'>
@@ -355,11 +352,7 @@ variables:
 **Solutions**:
 1. Add PROJECT_TOKEN as Bitbucket Repository Variable
 
-2. Pass variable to step:
-   ```yaml
-   variables:
-     PROJECT_TOKEN: $PROJECT_TOKEN
-   ```
+2. Do not pass it in the YAML file. Bitbucket gives repository variables to every step.
 
 3. Check variable is secured if needed
 
@@ -437,7 +430,7 @@ variables:
 **Solutions**:
 1. Use specific Node version:
    ```yaml
-   image: node:18
+   image: node:20
    ```
 
 2. Clear npm cache:
@@ -456,7 +449,7 @@ variables:
 
 **Issue: SmartUI CLI Not Found**
 
-**Symptoms**: `npx smartui` command fails with command not found"
+**Symptoms**: `npx smartui` command fails with "command not found"
 
 **Possible Causes**:
 - Node.js not available in image
@@ -466,7 +459,7 @@ variables:
 **Solutions**:
 1. Ensure Node.js is available:
    ```yaml
-   image: node:18
+   image: node:20
    ```
 
 2. Verify npm is available:

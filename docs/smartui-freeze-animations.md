@@ -92,7 +92,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-Animations, while visually appealing, can pose challenges during visual testing by causing false positives in visual diffs. These false positives often arise because animations can create minor variations between screenshots, even when there are no actual changes to the content. To address this, <BrandName /> SmartUI provides the capability to automatically freeze animations during visual testing, ensuring consistent and reliable test results.
+An animation can look different in each screenshot, so SmartUI may report a change when nothing changed. Freeze the animation before you take the screenshot. For other moving content, see [handling dynamic data](/support/docs/smartui-handle-dynamic-data/).
 
 ## Freezing SVG Animations
 Consider an SVG element on your page with a loading animation that spins using the transform attribute. To freeze this animation, you can add the following custom JavaScript to your page before taking a screenshot:

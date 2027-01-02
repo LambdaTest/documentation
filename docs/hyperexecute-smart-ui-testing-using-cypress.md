@@ -115,7 +115,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Configure your Cypress Project",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "cypressOps:\n    Build: \"test_01\"\n    Tags: [\"smart-ui\", \"hyperexecute\", \"cypress\"]\n    BuildTags: [\"t1\"]\n    smartUICaps:\n    # highlight-next-line\n        smartUIProjectName: <Enter your Project Name>\n        smartUIOptions:\n            output:\n                errorColor:\n                    red: 0\n                    green: 200\n                    blue: 0\n                errorType: flat,\n                transparency: 1,\n                largeImageThreshold: 100,\n                useCrossOrigin: false,\n                outputDiff: true\n            scaleToSameSize: true,\n            ignore: antialiasing\n        SmartUIBaseline: true"
+        "text": "cypressOps:\n    Build: \"test_01\"\n    Tags: [\"smart-ui\", \"hyperexecute\", \"cypress\"]\n    BuildTags: [\"t1\"]\n    smartUICaps:\n    # highlight-next-line\n        smartUIProjectName: <Enter your Project Name>\n        smartUIOptions:\n            output:\n                errorColor:\n                    red: 0\n                    green: 200\n                    blue: 0\n                errorType: flat\n                transparency: 1\n                largeImageThreshold: 100\n                useCrossOrigin: false\n                outputDiff: true\n            scaleToSameSize: true\n            ignore: antialiasing\n        SmartUIBaseline: true"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -165,7 +165,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 # SmartUI Tests in HyperExecute using Cypress
 
-This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using Cypress
+This page runs Cypress SmartUI tests on HyperExecute: download the CLI, set the SmartUI options in your Cypress configuration, run the project, and compare the results.
 
 ## Prerequisites
 
@@ -186,6 +186,12 @@ The *HyperExecute CLI* is used for triggering tests on HyperExecute. It is recom
 | Windows | https://downloads.lambdatest.com/hyperexecute/windows/hyperexecute.exe |
 | macOS | https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute |
 | Linux | https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute |
+
+On macOS and Linux, make the file executable before the first run:
+
+```bash
+chmod u+x ./hyperexecute
+```
 
 ### Setup Environment Variable
 
@@ -243,12 +249,12 @@ cypressOps:
                     red: 0
                     green: 200
                     blue: 0
-                errorType: flat,
-                transparency: 1,
-                largeImageThreshold: 100,
-                useCrossOrigin: false,
+                errorType: flat
+                transparency: 1
+                largeImageThreshold: 100
+                useCrossOrigin: false
                 outputDiff: true
-            scaleToSameSize: true,
+            scaleToSameSize: true
             ignore: antialiasing
         SmartUIBaseline: true
 ```

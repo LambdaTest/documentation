@@ -83,7 +83,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 The `Job Trends` Widget empowers you to analyze the trends of executed Jobs on the <BrandName /> platform, categorized as **Failed**, **Aborted**, **Lambda Error**, **Timeout**, and **Completed**.
 
-You can leverage the widget to understand the distribution of Job statuses, enabling a comprehensive assessment of your team's application performance. By utilizing legends for seamless filtering, you can quickly identify specific failing Job numbers and troubleshoo
+You can leverage the widget to understand the distribution of Job statuses, enabling a comprehensive assessment of your team's application performance. By utilizing legends for seamless filtering, you can quickly identify specific failing Job numbers and troubleshoot them.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/knowledge-base/widgets/job-trends.png').default} alt="job-trends" className="doc_img"/>
 
@@ -93,7 +93,7 @@ You can leverage the widget to understand the distribution of Job statuses, enab
 
 The `Job Summary` widget enables you to track the total Jobs being run on the platform grouped by their status including **Completed**, **Partially Completed**, **Failed**, **Aborted**, etc.
 
-If you wants to get a total number of the Jobs being executed on the platform for a specific environment or status. With the Job Summary widget you can see the total count of the desired use cases.
+Use it to get the total number of Jobs for one environment or status.
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/knowledge-base/widgets/job-summary.png').default} alt="job-trends" className="doc_img"/>
 

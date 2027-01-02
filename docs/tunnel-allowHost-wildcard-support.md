@@ -94,7 +94,7 @@ Follow these guidelines when using wildcards in domain names:
 
 #### Comma-separated list without spaces 
 - Ensure that the list of domains is comma-separated with no spaces.
-- ✅ Example: `example.com`, `testsite.com`, `anotherdomain.com`
+- ✅ Example: `example.com,testsite.com,anotherdomain.com`
 
 #### Using Wildcards to Match Subdomains
 - Prefix the domain with a dot `(.)` to match all its subdomains.

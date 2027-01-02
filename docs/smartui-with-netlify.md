@@ -108,7 +108,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Step 4: Compare the Changes Smart-UI Dashboard",
+          "name": "Step 3: Compare the Changes in the SmartUI Dashboard",
           "text": "Go to your Smart-UI Dashbard. You will notice there is already a project with the same name you entered while configuring in Step 1 Go on that project. Click on the latest build. You can now compare the changes done to your project with-respect-to the provious build.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-netlify/#step-4-compare-the-changes-smart-ui-dashboard"
         }
@@ -163,7 +163,7 @@ Your changes will be triggered and deployed.
 
 <img loading="lazy" src={require('../assets/images/netlify-integration/n4.png').default} alt="Image" className='doc_img'/>
 
-### Step 4: Compare the Changes Smart-UI Dashboard
+### Step 3: Compare the Changes in the SmartUI Dashboard
 
 - Go to your Smart-UI Dashbard. You will notice there is already a project with the same name you entered while configuring in **Step 1**
 
@@ -309,7 +309,7 @@ Your changes will be triggered and deployed.
 **Solutions**:
 1. Verify integration is enabled:
    - Go to Netlify Dashboard → Integrations → <BrandName />
-   - Ensure integration shows as Enabled"
+   - Ensure integration shows as "Enabled"
 
 2. Check integration configuration:
    - Verify all required fields are filled

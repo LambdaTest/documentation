@@ -82,7 +82,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 import NewTag from '../src/component/newTag';
 
 
-<BrandName /> Private Real Devices Insights provide comprehensive insights into your private real devices testing efforts. These insights help you optimize your testing efforts by providing detailed insights into your real devices device usage insights, and more.
+<BrandName /> Private Real Devices Insights provide comprehensive insights into your private real devices testing efforts. These insights help you optimize your testing efforts with details such as device usage.
 
 :::note
 The Private Real Devices Insights is currently in  <NewTag value="BETA" bgColor="#ffec02" color="#000" />. If you have any feedback or suggestions, please feel free to reach out to us at [support@testmuai.com](mailto:support@testmuai.com).
@@ -95,7 +95,7 @@ The Device Usage Insights is a powerful widget that provides a comprehensive ove
 ### How it works?
 
 * The Device Usage Insights widget provides a comprehensive overview of your private real devices testing efforts.
-* The widget helps you optimize your testing efforts by providing detailed insights into your real devices device usage insights.
+* The widget helps you optimize your testing efforts with details of how your devices are used.
 
 ### Value Proposition
 

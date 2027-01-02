@@ -122,7 +122,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Example Usage",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "driver.execute_script(\"lt:intercept:error\", {\n    \"url\": \"https://www.testmuai.com\",\n    \"error\": \"TimedOut\"\n})\ndriver.get(\"https://www.lambdatest.com\")"
+        "text": "driver.execute_script(\"lt:intercept:error\", {\n    \"url\": \"https://www.testmuai.com\",\n    \"error\": \"TimedOut\"\n})\ndriver.get(\"https://www.testmuai.com\")"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -400,7 +400,7 @@ driver.execute_script("lt:intercept:error", {
     "url": "https://www.testmuai.com",
     "error": "TimedOut"
 })
-driver.get("https://www.lambdatest.com")
+driver.get("https://www.testmuai.com")
 ```
 
 **Node.js:**

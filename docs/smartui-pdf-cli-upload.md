@@ -100,21 +100,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Setup your credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "export LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\nexport LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\"\nexport PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\nexport LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\"\nexport PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 2: Setup your credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\nset LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\"\nset PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\nset LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY\nset PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 2: Setup your credentials",
         "codeSampleType": "code snippet",
         "programmingLanguage": "PowerShell",
-        "text": "$env:LT_USERNAME=\"${YOUR_LAMBDATEST_USERNAME}\"\n$env:LT_ACCESS_KEY=\"${YOUR_LAMBDATEST_ACCESS_KEY}\"\n$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "$env:LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n$env:LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\"\n$env:PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -149,7 +149,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Upload with custom project token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "smartui upload-pdf ./pdfs/ --projectToken \"123456#1234abcd-****-****-****-************\" --buildName \"Custom-Build\""
+        "text": "export PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\"\nsmartui upload-pdf ./pdfs/ --buildName \"Custom-Build\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -306,8 +306,8 @@ npm install -g @lambdatest/smartui-cli
 <TabItem value='MacOS/Linux' label='MacOS/Linux' default>
 
 ```bash
-export LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-export LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
+export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
 export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 ```
 
@@ -315,9 +315,9 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set LT_USERNAME="${YOUR_LAMBDATEST_USERNAME}"
-set LT_ACCESS_KEY="${YOUR_LAMBDATEST_ACCESS_KEY}"
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -383,12 +383,13 @@ Fetch results and save to a file:
 smartui upload-pdf ./spec.pdf --fetch-results results.json
 ```
 
-Upload with custom project token:
+Upload to another project by setting its token first:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-smartui upload-pdf ./pdfs/ --projectToken "123456#1234abcd-****-****-****-************" --buildName "Custom-Build"
+export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+smartui upload-pdf ./pdfs/ --buildName "Custom-Build"
 ```
 
 ## Per-PDF Approval and Rejection Thresholds <NewTag value='New' color='#000' bgColor='#ffec02' /> {#per-pdf-approval-and-rejection-thresholds}
@@ -559,7 +560,7 @@ smartui upload-pdf ./pdfs/ --buildName "Release-v1.0-$(date +%Y%m%d)"
 
 **Error Handling**
 
-- Always check CLI exit codes
+- Check the CLI exit code, and fail the step if the output contains `PDF upload failed`
 - Handle network failures gracefully
 - Implement retry logic for transient failures
 - Log errors for debugging

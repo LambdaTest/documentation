@@ -79,14 +79,14 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "2. Add Accessibility capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"accessibility\", true);"
+        "text": "HashMap<String, Object> ltOptions = new HashMap<>();\nltOptions.put(\"accessibility\", true);\nbrowserOptions.setCapability(\"LT:Options\", ltOptions);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "2. Add Accessibility capabilities",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"accessibility\", true);\ncapabilities.setCapability(\"accessibility.wcagVersion\", \"wcag21aa\");\ncapabilities.setCapability(\"accessibility.bestPractice\", false);\ncapabilities.setCapability(\"accessibility.needsReview\", true);"
+        "text": "ltOptions.put(\"accessibility\", true);\nltOptions.put(\"accessibility.wcagVersion\", \"wcag21aa\");\nltOptions.put(\"accessibility.bestPractice\", false);\nltOptions.put(\"accessibility.needsReview\", true);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -100,7 +100,7 @@ import { BRAND_URL } from '@site/src/component/BrandName';
         "name": "Scan on every navigation without hooks",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Java",
-        "text": "capabilities.setCapability(\"accessibility\", true);\ncapabilities.setCapability(\"accessibility.autoscan\", true);"
+        "text": "ltOptions.put(\"accessibility\", true);\nltOptions.put(\"accessibility.autoscan\", true);"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -131,18 +131,20 @@ Use this guide when your **Selenium** web tests run with **TestNG** and you want
 
 ### 1. Confirm your TestNG entry point
 
-Most teams initialize the driver in a **Base test class** (`@BeforeMethod` / `@BeforeClass`) or a small factory. You only need **one** place where `DesiredCapabilities` or `MutableCapabilities` is built so every test method gets Accessibility enabled.
+Most teams initialize the driver in a **Base test class** (`@BeforeMethod` / `@BeforeClass`) or a small factory. You only need **one** place where the browser options are built so every test method gets Accessibility enabled.
 
 ### 2. Add Accessibility capabilities
 
-Enable Accessibility and optional WCAG / best-practice flags (full reference: [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)).
+Enable Accessibility and optional WCAG / best-practice flags in the `LT:Options` map of your browser options (full reference: [Configure Accessibility Automation](/support/docs/accessibility-automation-settings/)).
 
 **Minimal enable:**
 
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("accessibility", true);
+HashMap<String, Object> ltOptions = new HashMap<>();
+ltOptions.put("accessibility", true);
+browserOptions.setCapability("LT:Options", ltOptions);
 ```
 
 **Optional tuning (example):**
@@ -150,10 +152,10 @@ capabilities.setCapability("accessibility", true);
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("accessibility", true);
-capabilities.setCapability("accessibility.wcagVersion", "wcag21aa");
-capabilities.setCapability("accessibility.bestPractice", false);
-capabilities.setCapability("accessibility.needsReview", true);
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.wcagVersion", "wcag21aa");
+ltOptions.put("accessibility.bestPractice", false);
+ltOptions.put("accessibility.needsReview", true);
 ```
 
 ### 3. Choose scan mode
@@ -175,8 +177,8 @@ Scan on every navigation without hooks:
 <VerifiedTag value="Verified" />
 
 ```java
-capabilities.setCapability("accessibility", true);
-capabilities.setCapability("accessibility.autoscan", true);
+ltOptions.put("accessibility", true);
+ltOptions.put("accessibility.autoscan", true);
 ```
 
 ### 4. Wire TestNG suite XML (optional but typical)
