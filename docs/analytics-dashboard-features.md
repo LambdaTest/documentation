@@ -144,12 +144,12 @@ This feature allows users to change the visibility of a dashboard from being acc
 3. Toggle the visibility of the dashboard between "Public (All User)" and "Private (Creator Only)."
 
 :::note
-An admin user is the user who has created the dashboard. Only the creator is allowed to access the dashboard settings and change the visibility of the dashboard.
+Only the creator of the dashboard can open its settings and change its visibility.
 :::
 
 ### Usecases with examples
 1. **Sensitive data protection:** Restrict access to dashboards containing sensitive or confidential information by setting visibility to "Private (Creator Only)."
-2. **Role-based access control:** Limit dashboard access
+2. **Role-based access control:** Limit dashboard access to its creator and admins while you are still working on it.
 
 
 ## Admin Access for Dashboards

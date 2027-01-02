@@ -76,7 +76,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
     "dateModified": "2026-02-12T19:51:34+05:30"
   }) }}
 />
-The Test Overview module in <BrandName /> Analytics is a powerful tool that provides you with a comprehensive view of your test performance across various dimensions. By leveraging this module, you can gain valuable insights into test flakiness, total tests run, and test categorization by status and platform.
+These widgets show your manual browser and app testing on <BrandName />: how many sessions ran, how many bugs were marked, how long they took, and which operating systems, browsers and devices you used. To see the other modules, start with the [Analytics overview](/support/docs/analytics-overview/).
 
 ## Browser Testing Summary
 

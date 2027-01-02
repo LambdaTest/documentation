@@ -128,7 +128,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   ]) }}
 />
 
-This document will guide you to integrate your SmartUI jobs and Slack, allowing you to receive real-time notifications and crucial job details directly within your Slack workspace.
+Connect SmartUI to Slack to get a message when a build finishes. You pick the channel and which builds send a message.
 
 ## Prerequisite
 

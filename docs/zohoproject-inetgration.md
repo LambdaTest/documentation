@@ -78,7 +78,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-Zoho Project is a powerful cloud-based project management solution that streamlines project tracking, bug management, and team collaboration through its robust customization and automation capabilities.
+Connect Zoho Projects to <BrandName /> to log a bug in a Zoho project from a live test session. You choose your Zoho region, sign in, and select the portal and projects.
 
 The <BrandName /> integration enables you to capture and log bugs directly from your test sessions to Zoho Project, complete with screenshots and test environment details, making your testing workflow more efficient.
 

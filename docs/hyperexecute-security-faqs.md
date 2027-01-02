@@ -93,7 +93,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## 3. **What’s the retention period of logs on HyperExecute?**
 
-  By default, HyperExecute has a retention period of 60 days where it keeps records and test execution logs. After the retention period, the logs and records are deleted permanently. Enterprise version allows a custom retention period to be defined.
+  By default, HyperExecute has a retention period of 30 days where it keeps records and test execution logs. After the retention period, the logs and records are deleted permanently. Enterprise version allows a custom retention period to be defined.
 
 ***
 
@@ -114,7 +114,7 @@ All the VMs get deleted, and every time you run the test, a new machine is alloc
 ***
 
 ## 6. Can we do SSH to machines?
-No Machines are private in nature and cannot be accessed by the Internet directly.
+No. Machines are private in nature and cannot be accessed by the Internet directly.
 
 ***
 
@@ -134,7 +134,7 @@ We follow strict security levels at each step. We are SOC 2 compliant.
 ***
  
 ## 10. What is the data retention time period? Can we ask to delete it anytime?
-We store the data for a max of 60 days. Yes, you can ask the <BrandName /> team fore the deletion of your data via email.
+We store the data for 30 days by default, or for a custom period on Enterprise plans. Yes, you can email the <BrandName /> team to ask for your data to be deleted.
  
 ***
 

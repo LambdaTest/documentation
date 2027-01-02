@@ -87,9 +87,9 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 ***
 Ranorex is a GUI test automation framework which helps to execute E2E(End-to-End) testing of web, desktop, and mobile applications. Ranorex Core API is powered with Selenium WebDriver helping you to maximize your cross browser testing in an efficient manner.
 
-Selenium, as we know, has 4 variants, RC, IDE, WebDriver, & Grid. [Selenium IDE](https://www.testmuai.com/blog/selenium-ide-what-is-it-why-is-it-must-for-every-qa/) is built with the purpose of facilitating automated record-and-replay testing over Mozilla Firefox browsers. However, ever since Mozilla Firefox released its version 55, the IDE’s compatibility got disrupted and isn’t replaced till now. Ranorex helps you to overcome this scenario by optimizing their Core API in such manner that users of Selenium WebDriver could get to unleash the full potential of all Selenium variants irrespective of browser updates.
+Selenium has four parts: RC, which is no longer developed, IDE, WebDriver and Grid. [Selenium IDE](https://www.testmuai.com/blog/selenium-ide-what-is-it-why-is-it-must-for-every-qa/) records and replays tests in the browser. Its first version stopped working in Firefox 55, and a rewritten version is available for Firefox and Chrome. Ranorex records tests too, and it can run them through a Selenium WebDriver endpoint, so you can use it with a Selenium Grid.
 
-<BrandName /> offers integration with Ranorex to help you perform automated cross browser testing of your web app on over 3000+ real browsers & browser versions through an on-cloud Selenium Grid. You could perform tests on your locally hosted files and can execute parallel testing to trim down your test cycles drastically.
+<BrandName /> offers integration with Ranorex to help you perform automated cross browser testing of your web app on over 3000 real browsers & browser versions through an on-cloud Selenium Grid. You could perform tests on your locally hosted files and can execute parallel testing to trim down your test cycles drastically.
 
 In this documentation, we will demonstrate how to set up your Selenium Server using Ranorex, and how to connect it to <BrandName /> cloud-based [Selenium Grid](https://www.testmuai.com/blog/why-selenium-grid-is-ideal-for-automated-browser-testing/). You will be going through the below sections:
 
@@ -188,5 +188,5 @@ In this documentation, we will demonstrate how to set up your Selenium Server us
 
 <img loading="lazy" src={require('../assets/images/ranorex-integration-with-lambdatest/23.webp').default} alt="running test case" width="1365" height="728" className="doc_img"/>
 
-**Step 10:**  Kudos! You have successfully performed automated cross browser testing on <BrandName /> Selenium Grid from your Ranorex instance. You can confirm the text execution on your <BrandName /> account. You could also find all the test details such as metadata, network logs, command logs, Selenium logs, command-by-command screenshot, and more on the <BrandName /> dashboard. You can also extract these details using our <BrandName /> [Selenium Automation API](/api-doc/). Happy testing!
+**Step 10:**  Kudos! You have successfully performed automated cross browser testing on <BrandName /> Selenium Grid from your Ranorex instance. You can confirm the test execution on your <BrandName /> account. The <BrandName /> dashboard also shows metadata, command logs and Selenium logs, plus network logs and step screenshots if you turned on `network` and `visual`. You can also extract these details using our <BrandName /> [Selenium Automation API](/api-doc/). Happy testing!
 

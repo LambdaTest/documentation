@@ -86,7 +86,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 
 # FogBugz Integration
 ***
-FogBugz is a web-based project management tool with features like bug and issue tracking, discussion boards, wikis, customer relationship management, and more. It can help you manage your projects and communicate with your team. FogBugz is designed to streamline the software development process by enabling teams to easily track and manage issues, prioritize tasks, and communicate with team members.
+Connect FogBugz to <BrandName /> to create a FogBugz case from a bug you find in a test session.
 
 <div className="ytframe"> 
 <div className="youtube" data-embed="uOSRI6ZfeuA">
@@ -133,7 +133,7 @@ FogBugz is a web-based project management tool with features like bug and issue 
 After installing, **FogBugz will be integrated** with your <BrandName /> account.
 
 
-## One-Click Bug Logging With Google Chat
+## One-Click Bug Logging With FogBugz
 ***
 To demonstrate, we take an example of Real-time testing.
 
@@ -153,7 +153,7 @@ Upon clicking, a cloud-based virtual machine will fire up, running real browsers
 
 <img loading="lazy" src={require('../assets/images/fogbugz-integration/fogbugz-seven.webp').default} alt="mark as bug" width="1320" height="618" className="doc_img"/>
 
-**Step 5:** In the FogBugz ticket, fill the bug details like **Project, Priority, Description, Project, Assignee, and Sprint**, and click **Mark As Bug** to log the bugs in FogBugz.
+**Step 5:** In the FogBugz ticket, fill the bug details like **Project, Priority, Description, Assignee, and Sprint**, and click **Mark As Bug** to log the bugs in FogBugz.
 
 <img loading="lazy" src={require('../assets/images/fogbugz-integration/fogbugz-eight.webp').default} alt="details" width="1365" height="616" className="doc_img"/>
 

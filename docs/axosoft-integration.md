@@ -87,7 +87,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 # Axosoft Integration
 ***
 
-Axosoft is a versatile project management tool designed for Agile teams and organizations seeking to streamline their project planning, tracking, and collaboration. With features for Agile methodologies, collaborative workspaces, roadblock identification, risk management, sprint planning, and goal setting, it empowers teams to work efficiently, eliminate obstacles, and achieve project success across various industries and project management styles.
+Connect Axosoft to <BrandName /> to log a bug as an Axosoft item during a test session, with the screenshot you marked up.
 
 <div className="ytframe"> 
 <div className="youtube" data-embed="0mkUc57rXtc">
@@ -129,11 +129,11 @@ Axosoft Integration with <BrandName />, like all of the integrations to 3rd part
 
 <img loading="lazy" src={require('../assets/images/axosoft-integration/axosoft-six.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
-**Step 8:** Click on the Manage Tokens section, and create a non-expiring token for the app you've just created. Select "<BrandName />" under app, "read and write" under scope, and enter create.
+**Step 8:** Click on the Manage Tokens section, and create a non-expiring token for the app you've just created. Select "<BrandName />" under app, "read and write" under scope, and click Create.
 
 <img loading="lazy" src={require('../assets/images/axosoft-integration/axosoft-seven.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
-**Step 9:** Copy the generated token, click Create, and paste it into your <BrandName /> integration settings for Axosoft.
+**Step 9:** Copy the generated token and paste it into your <BrandName /> integration settings for Axosoft.
 
 <img loading="lazy" src={require('../assets/images/axosoft-integration/axosoft-eight.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
@@ -174,7 +174,7 @@ Axosoft Integration with <BrandName />, like all of the integrations to 3rd part
 <img loading="lazy" src={require('../assets/images/axosoft-integration/axosoft-fifteen.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 
 
-**Step 7:** Log in to your workspace on Axosoft and you will be able to notice the marked bug in the set channel assigned to the selected person. All the data you provided through the <BrandName /> form would already be presented in it. <BrandName /> automatically includes test environment details and related screenshots in the screenshot as attachments. 
+**Step 7:** Log in to your workspace on Axosoft and you will be able to find the bug as an item in the project you chose, assigned to the person you selected. All the data you provided through the <BrandName /> form would already be presented in it. <BrandName /> automatically includes test environment details and related screenshots in the item as attachments. 
 
 <img loading="lazy" src={require('../assets/images/axosoft-integration/axosoft-sixteen.webp').default} alt="add" width="1346" height="647" className="doc_img"/>
 

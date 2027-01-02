@@ -93,14 +93,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "The feature is exposed via driver.execute_script using the lambda_executor interface",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "driver.execute_script('lambda_executor: {\n  \"action\": \"buttonTextClick\",\n  \"arguments\": {\n    \"label\": \"Continue\"\n  }\n}')"
+        "text": "driver.execute_script('''lambda_executor: {\n  \"action\": \"buttonTextClick\",\n  \"arguments\": {\n    \"label\": \"Continue\"\n  }\n}''')"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Full Executor Example",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Python",
-        "text": "driver.execute_script('lambda_executor: {\n  \"action\": \"buttonTextClick\",\n  \"arguments\": {\n    \"label\": \"Pay Now\",\n    \"timeout\": 0,\n    \"matchMode\": \"contain\",\n    \"ignoreCase\": true,\n    \"ignoreSpaces\": true,\n    \"index\": 0\n  }\n}')"
+        "text": "driver.execute_script('''lambda_executor: {\n  \"action\": \"buttonTextClick\",\n  \"arguments\": {\n    \"label\": \"Pay Now\",\n    \"timeout\": 0,\n    \"matchMode\": \"contain\",\n    \"ignoreCase\": true,\n    \"ignoreSpaces\": true,\n    \"index\": 0\n  }\n}''')"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -126,12 +126,12 @@ The feature is exposed via `driver.execute_script` using the `lambda_executor` i
 <VerifiedTag value="Verified" />
 
 ```python
-driver.execute_script('lambda_executor: {
+driver.execute_script('''lambda_executor: {
   "action": "buttonTextClick",
   "arguments": {
     "label": "Continue"
   }
-}')
+}''')
 ```
 
 ## Arguments Specification
@@ -163,7 +163,7 @@ driver.execute_script('lambda_executor: {
 <VerifiedTag value="Verified" />
 
 ```python
-driver.execute_script('lambda_executor: {
+driver.execute_script('''lambda_executor: {
   "action": "buttonTextClick",
   "arguments": {
     "label": "Pay Now",
@@ -173,7 +173,7 @@ driver.execute_script('lambda_executor: {
     "ignoreSpaces": true,
     "index": 0
   }
-}')
+}''')
 ```
 
 ## Failure States & Errors

@@ -128,7 +128,7 @@ By integrating <BrandName /> with algoQA, you can perform automated browser test
 6. Open ApplicationSettings.xml file to modify <BrandName /> environment changes as highlighted below.
 
 * BrowserType
-* <BrandName />Build
+* LambdaTestBuild
 * <BrandName />URL
 
 <img loading="lazy" src={require('../assets/images/algoshack-integration/env_params.png').default} alt="Image" width="2549" height="1300"  className="doc_img"/>

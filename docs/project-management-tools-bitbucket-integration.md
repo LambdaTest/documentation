@@ -77,7 +77,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 # Bitbucket Integration
 ***
-Bitbucket – A web-based repository hosting service owned by Atlassian for facilitating version control in development projects. It supports the project with a revision control system based on either Git or Mercurial. It is free to use, though they also offer a commercial plan. With Bitbucket, you can perform **access control** to your source-code, **workflow control** to impose a project workflow. Easy code revaluation through pull requests offering in-line annotation & Integration with Jira for end-to-end development tracing.
+Bitbucket – A web-based repository hosting service owned by Atlassian for facilitating version control in development projects. It supports the project with a revision control system based on Git. It is free to use, though they also offer a commercial plan. With Bitbucket, you can perform **access control** to your source-code, **workflow control** to impose a project workflow. Easy code review through pull requests offering in-line annotation & Integration with Jira for end-to-end development tracing.
 
 The <BrandName /> Bitbucket Integration allows you to create an issue directly in your repository from <BrandName /> platform. Push an issue to your respective repository anytime, even in the middle of your test session. The fields populated by you when marking as a bug through <BrandName /> are displayed as information on the issue in the repository for a testing instance.
 
@@ -113,7 +113,7 @@ Bitbucket APIs uses OAuth 2.0’s [authorization code grant flow](https://tools.
 
 Access tokens are strings with authorization key required to access an API. They are issued to the client-server and are usually opaque. They are used for requesting access to protected, user-specific resources. Access tokens are vital from a security point of view & can be generated in different formats, depending upon security requirements specified on the resource server.
 
-That is it, you will be notified with a prompt message on top mentioning that Bitbucket is successfully installed. If you look at your Integrations again and you will be able to notice a **green tick** indicating the same. You can now experience bug logging in a fly from any of your running test session in TestMu AI to your respective repository directly by a single click.
+That is it, you will be notified with a prompt message on top mentioning that Bitbucket is successfully installed. If you look at your Integrations again and you will be able to notice a **green tick** indicating the same. You can now experience bug logging on the fly from any of your running test session in TestMu AI to your respective repository directly by a single click.
 
 <img loading="lazy" src={require('../assets/images/project-management-tools-bitbucket-integration/bitbucket-integration.webp').default} alt="Integration"  className="doc_img" width="1357" height="650"/>
 

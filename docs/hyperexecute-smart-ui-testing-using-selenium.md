@@ -174,7 +174,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Configure YAML in your Test Suite",
-          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands Reports and Artefacts that will be generated after the completion of tests and other necessary YAML Parameters",
+          "text": "Configure your YAML file as per your use cases using key value pairs. In this sample YAML file, we have mentioned: version of the YAML file Timeouts for executing your project Mode of execution is Autosplit. You can also opt for Matrix or Hybrid mode. Pre and Post commands and other necessary YAML Parameters",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-smart-ui-testing-using-selenium/#step-3-configure-yaml-in-your-test-suite"
         },
         {
@@ -195,7 +195,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This documentation will guide you step-by-step to execute the SmartUI tests on the HyperExecute platform using Selenium
+This page runs Selenium tests with SmartUI screenshots on HyperExecute. You name the SmartUI project in the test's capabilities and take screenshots with the `smartui.takeScreenshot` hook, so you do not need the SmartUI SDK.
 
 ## Prerequisites
 
@@ -243,6 +243,9 @@ capability.setCapability("console", true);
 capability.setCapability("visual", true);
 capability.setCapability("smartUI.project", "HyperExecute-smartUI-project");
 ```
+
+This sample is written for Selenium 3.11.0, the version in the sample repository. With a Selenium 4 client, use `browserVersion` and `platformName`, and put the other settings in an `LT:Options` object. See [Selenium 4 capabilities](/support/docs/selenium-automation-capabilities/#selenium-4-capabilities-and-above).
+
 > You can also use **dev** and **beta** browser versions. To generate capabilities for your test requirements, you can use our inbuilt 🔗 <a href={`${BRAND_URL}/capabilities-generator/`}>Capabilities Generator</a>.
 
 ## Step 2: Setup the CLI in your Test Suite
@@ -283,14 +286,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -307,7 +310,6 @@ In this sample YAML file, we have mentioned:
 - **Timeouts** for executing your project
 - **Mode of execution** is [Autosplit](/support/docs/hyperexecute-auto-split-strategy/). You can also opt for [Matrix](/support/docs/hyperexecute-matrix-multiplexing-strategy/) or [Hybrid](/support/docs/hyperexecute-hybrid-strategy/) mode.
 - **Pre and Post** commands
-- **Reports and Artefacts** that will be generated after the completion of tests
 - and other necessary YAML Parameters
 
 <VerifiedTag value="Verified" />

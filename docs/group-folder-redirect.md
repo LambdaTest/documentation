@@ -116,7 +116,7 @@ Include the `groupFolderRedirectEnabled` capability in your Appium desired capab
 
     <VerifiedTag value="Verified" />
 
-    <CodeBlock className="language-java">
+    <CodeBlock className="language-python">
 {`desired_caps = {
     "deviceName":"iPhone 16",
     "platformName":"iOS",

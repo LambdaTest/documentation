@@ -9,7 +9,7 @@ keywords:
   - download cypress artefacts testmu ai
   - cypress test artefacts
   - download cypress screenshots and videos
-  - lambdatest-artifacts folder
+  - lambdatest-artefacts folder
   - cypress downloads capability
 image: /assets/images/og-images/automation-testing-og.png
 url: https://www.testmuai.com/support/docs/download-artefacts-cypress/
@@ -47,7 +47,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       "download cypress artefacts testmu ai",
       "cypress test artefacts",
       "download cypress screenshots and videos",
-      "lambdatest-artifacts folder",
+      "lambdatest-artefacts folder",
       "cypress downloads capability"
     ],
     "proficiencyLevel": "Beginner",
@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # How to Download Artefacts for Cypress Tests on TestMu AI
 ***
 
-When your Cypress tests run on the TestMu AI cloud machine, the screenshots, videos, logs, and downloaded files they produce stay on that remote machine. You can pull those artefacts back into your local project to debug failures, attach evidence to a report, or archive a run. You do it by adding a `downloads` capability to `lambdatest-config.json`, running the test with `--sync`, then generating a report that fetches everything into a local `lambdatest-artifacts` folder.
+When your Cypress tests run on the TestMu AI cloud machine, the screenshots, videos, logs, and downloaded files they produce stay on that remote machine. You can pull those artefacts back into your local project to debug failures, attach evidence to a report, or archive a run. You do it by adding a `downloads` capability to `lambdatest-config.json`, running the test with `--sync`, then generating a report that fetches everything into a local `lambdatest-artefacts` folder.
 
 :::tip Sample repo
 This guide uses the TestMu AI [sample Cypress Cloud repository](https://github.com/LambdaTest/Cypress-Cloud). Clone it to follow along with the same files shown here.
@@ -185,9 +185,9 @@ lambdatest-cypress generate-report --session_id 6c899177-047e-4432-a9a7-17776e23
 ### View the Downloaded Folder
 ***
 
-The CLI creates a `lambdatest-artifacts` folder in your project root and downloads every requested file into it.
+The CLI creates a `lambdatest-artefacts` folder in your project root and downloads every requested file into it.
 
-<img loading="lazy" src={require('../assets/images/cypress/cypress6.png').default} alt="lambdatest-artifacts folder created in the project root directory" width="1282" height="722" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/cypress/cypress6.png').default} alt="lambdatest-artefacts folder created in the project root directory" width="1282" height="722" className="doc_img"/>
 
 Each file is named with the `session_id` combined with the browser name, browser version, and test id it came from, so you can trace every artefact back to its session.
 

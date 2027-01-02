@@ -78,7 +78,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "        $ install maven"
+        "text": "        $ brew install maven\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -99,21 +99,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: In your test file you actually create an object of TestRailHandler like below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "TestRailHandler trh = new TestRailHandler(testrailusername,testrailpassword, testrailurl)"
+        "text": "TestRailHandler trh = new TestRailHandler(testrailusername,testrailpassword, testrailurl);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Step 3: Then call it\u2019s method as below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "trh.updateResultToTestRail(executionstatus, run_id, testcase_id);"
+        "text": "trh.updateResultToTestRail(executionstatus, testcase_id, run_id);"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Running Automation Scripts Using TestMu AI Selenium Grid & TestRail",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "//To run single test\n$ mvn test -P single"
+        "text": "# Run a single test\n$ mvn test -P single\n"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -137,13 +137,14 @@ TestRail also offers integration with <BrandName /> to help you perform automate
 ## Prerequisites
 
 1. Global Dependencies   
+    * Install JDK 8 or 11. The sample is built for Java 6, which JDK 12 and later no longer compile.
     * Make sure you have [Maven installed](https://maven.apache.org/install.html).
     * You could also install Maven with Homebrew with the below command:
 
         <VerifiedTag value="Verified" />
 
         ```
-        $ install maven
+        $ brew install maven
         ```
 
 2. Project Dependencies
@@ -175,7 +176,7 @@ TestRail also offers integration with <BrandName /> to help you perform automate
 
 **Step 3:**  Add Java Library into the project.
 
-**Step 4:**  Follow the Readme.md file for how to run the test.
+**Step 4:**  Set `LT_USERNAME` and `LT_ACCESS_KEY` as environment variables, because the sample logs in to the grid with them. Then follow the Readme.md file to run the test.
 
 **Step 5:**  Once test would get run then find your result logged in Testrail for given test case and run id.
 
@@ -188,7 +189,7 @@ TestRail also offers integration with <BrandName /> to help you perform automate
 <VerifiedTag value="Verified" />
 
 ```
-TestRailHandler trh = new TestRailHandler(testrailusername,testrailpassword, testrailurl)
+TestRailHandler trh = new TestRailHandler(testrailusername,testrailpassword, testrailurl);
 ```
 
 **Step 3:**  Then call it’s method as below:
@@ -196,17 +197,17 @@ TestRailHandler trh = new TestRailHandler(testrailusername,testrailpassword, tes
 <VerifiedTag value="Verified" />
 
 ```
-trh.updateResultToTestRail(executionstatus, run_id, testcase_id);
+trh.updateResultToTestRail(executionstatus, testcase_id, run_id);
 ```
 
 **Step 4:**  In above arguments execution status is numeric number that denotes pass, fail statuses defined in TestRail. Example: Pass -> 1, Fail -> 5 etc. To post results with these status IDs yourself, see our [TestRail API guide](https://www.testmuai.com/blog/testrail-api/).
 
-**Step 5:**Use the below command to execute a single test.
+**Step 5:** Use the below command to execute a single test.
 
 <VerifiedTag value="Verified" />
 
 ```
-//To run single test
+# Run a single test
 $ mvn test -P single
 ```
 

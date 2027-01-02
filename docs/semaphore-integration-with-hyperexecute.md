@@ -89,7 +89,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Workflow File",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "version: 1\n\nimage: ubuntu:latest  # Adjust for macOS if needed\n\nstages:\n  - download  # Descriptive stage name\n  - run-tests  # Descriptive stage name\n\njobs:\n  download:  # Descriptive job name\n    stage: download\n    tasks:\n      - name: Download Hyperexecute CLI  # Descriptive task name\n        command: wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\n      - name: Make Hyperexecute executable  # Descriptive task name\n        command: chmod u+x hyperexecute\n\n  run-tests:  # Descriptive job name\n    stage: run-tests\n    depends_on: download  # Specify dependency on download job\n    tasks:\n      - name: Run Hyperexecute Tests  # Descriptive task name\n        command: ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_path>"
+        "text": "version: v1.0\nname: HyperExecute tests\nagent:\n  machine:\n    type: e1-standard-2\n    os_image: ubuntu2404\nblocks:\n  - name: Run HyperExecute tests\n    task:\n      secrets:\n        - name: <your-secret-name>  # Holds LT_USERNAME and LT_ACCESS_KEY\n      jobs:\n        - name: HyperExecute\n          commands:\n            - checkout\n            - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute\n            - chmod +x hyperexecute\n            - ./hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config <your_yaml_file_path>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -157,28 +157,23 @@ Click on **Run the workflow** button.
 
 <VerifiedTag value="Verified" />
 
-```bash
-version: 1
-
-image: ubuntu:latest  # Adjust for macOS if needed
-
-stages:
-  - download  # Descriptive stage name
-  - run-tests  # Descriptive stage name
-
-jobs:
-  download:  # Descriptive job name
-    stage: download
-    tasks:
-      - name: Download Hyperexecute CLI  # Descriptive task name
-        command: wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
-      - name: Make Hyperexecute executable  # Descriptive task name
-        command: chmod u+x hyperexecute
-
-  run-tests:  # Descriptive job name
-    stage: run-tests
-    depends_on: download  # Specify dependency on download job
-    tasks:
-      - name: Run Hyperexecute Tests  # Descriptive task name
-        command: ./hyperexecute --user <your_username> --key <your_access_key> --config <RELATIVE_PATH_OF_YOUR_YAML_FILE_path>
+```yaml
+version: v1.0
+name: HyperExecute tests
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2404
+blocks:
+  - name: Run HyperExecute tests
+    task:
+      secrets:
+        - name: <your-secret-name>  # Holds LT_USERNAME and LT_ACCESS_KEY
+      jobs:
+        - name: HyperExecute
+          commands:
+            - checkout
+            - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+            - chmod +x hyperexecute
+            - ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config <your_yaml_file_path>
 ```

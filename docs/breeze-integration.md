@@ -116,7 +116,7 @@ When two different applications interact with each other, a server-to-server com
 
 <img loading="lazy" src={require('../assets/images/breeze-integration/5.webp').default} alt="breeze integration access" width="1362" height="516" className="doc_img"/>
 
-**Step 8:** Kudos! You have successfully integrated your <BrandName /> account with Breeze your project.
+**Step 8:** Kudos! You have successfully integrated your <BrandName /> account with your Breeze project.
 
 ## Log Your First Bug Through <BrandName /> Integration With Breeze
 ***

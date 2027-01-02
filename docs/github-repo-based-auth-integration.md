@@ -108,23 +108,23 @@ After selecting the installation location, click **Request** to get the approval
  
 <img loading="lazy" src={require('../assets/images/github-oauth-integration/request.webp').default} alt="github-integration" width="1338" height="610" className="doc_img"/>
 
-8. Once your installation request is approved, navigate back to the GitHub setup dashboard and click **Authorize**.
+7. Once your installation request is approved, navigate back to the GitHub setup dashboard and click **Authorize**.
 
 <img loading="lazy" src={require('../assets/images/github-oauth-integration/authorize.webp').default} alt="github-integration" width="1338" height="610" className="doc_img"/>
 
-9. Click **Continue** to authorize the GitHub repository.
+8. Click **Continue** to authorize the GitHub repository.
 
 <img loading="lazy" src={require('../assets/images/github-oauth-integration/authorize-user.webp').default} alt="github-integration" width="1338" height="610" className="doc_img"/>
 
-10. After you complete the authorization, GitHub will install the <BrandName /> App.
+9. After you complete the authorization, GitHub will install the <BrandName /> App.
 
 <img loading="lazy" src={require('../assets/images/github-oauth-integration/app-installed.webp').default} alt="github-integration" width="1338" height="610" className="doc_img"/>
 
-11. Navigate back to the Integrations console and you'll notice your <BrandName /> account will be integrated with GitHub using repository-based OAuth authentication. 
+10. Navigate back to the Integrations console and you'll notice your <BrandName /> account will be integrated with GitHub using repository-based OAuth authentication. 
 
 <img loading="lazy" src={require('../assets/images/github-oauth-integration/integration-success.webp').default} alt="github-integration" width="1338" height="610" className="doc_img"/>
 
-You can now start testing your website or mobile app testing and log bugs directly from the <BrandName /> platform to your GitHub repository.
+You can now start testing your website or mobile app and log bugs directly from the <BrandName /> platform to your GitHub repository.
 
 Looking to get started? Check out this documentation on [real-time testing on desktop browsers](/support/docs/getting-started-with-desktop-browser-real-time-testing/).
 

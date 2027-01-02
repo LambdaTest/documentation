@@ -85,7 +85,7 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
   }) }}
 />
 
-This page explains what each KPI and metric in <BrandName /> Insights counts: on the Insights pages, in the reports, in the Insights emails and in the alerts. Use it when two numbers look different, or when you want to know whether a number counts tests or runs.
+Look up what a number in <BrandName /> Insights counts. Each KPI is defined for the Insights pages, reports, emails and alerts, so you can see why two numbers differ or whether a number counts tests or runs.
 
 ## Terms used on this page {#terms}
 

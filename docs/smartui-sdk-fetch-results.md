@@ -114,7 +114,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 2: Configure your Project Token",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "set PROJECT_TOKEN=\"123456#1234abcd-****-****-****-************\""
+        "text": "set PROJECT_TOKEN=123456#1234abcd-****-****-****-************"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -142,7 +142,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Here's what you'll find in the results file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "{\n  \"screenshots\": {\n    \"Screenshot-1\": [\n      {\n        \"screenshot_name\": \"Screenshot-1\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"edge\",\n        \"viewport\": \"1920\",\n        \"mismatch_percentage\": 3.3,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-1\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"firefox\",\n        \"viewport\": \"1366\",\n        \"mismatch_percentage\": 4.74,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-1\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"chrome\",\n        \"viewport\": \"1366\",\n        \"mismatch_percentage\": 4.64,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-1\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"chrome\",\n        \"viewport\": \"1920\",\n        \"mismatch_percentage\": 3.3,\n        \"status\": \"Changes found\"\n      },\n    ],\n    \"Screenshot-2\": [\n      {\n        \"screenshot_name\": \"Screenshot-2\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"edge\",\n        \"viewport\": \"1920\",\n        \"mismatch_percentage\": 0.0,\n        \"status\": \"Approved\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-2\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"firefox\",\n        \"viewport\": \"1366\",\n        \"mismatch_percentage\": 4.74,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-2\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"chrome\",\n        \"viewport\": \"1366\",\n        \"mismatch_percentage\": 4.64,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-2\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"chrome\",\n        \"viewport\": \"1920\",\n        \"mismatch_percentage\": 3.3,\n        \"status\": \"Changes found\"\n      },\n    ]\n  },\n  \"build\": {\n    \"build_id\": \"b420b7a9-77c6-****-****\",\n    \"baseline\": false,\n    \"build_type\": \"smartui-cli\",\n    \"build_status_ind\": \"completed\",\n    \"build_status\": \"pending-approval\",\n    \"commitId\": \"2b93***\",\n    \"branch\": \"main\",\n    \"commitAuthor\": \"John Doe\",\n    \"commitMessage\": \"Merge pull request from xyz/main\"\n  },\n  \"project\": {\n    \"project_id\": \"1dfb7712-7f20-446f-***-***\",\n    \"name\": \"Project-Name\",\n    \"username\": \"johndoe\",\n    \"project_type\": \"smartui-cli\",\n    \"projectCategory\": \"web\",\n    \"platform\": \"cli\"\n  }\n}"
+        "text": "{\n  \"screenshots\": {\n    \"Screenshot-1\": [\n      {\n        \"screenshot_name\": \"Screenshot-1\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"edge\",\n        \"viewport\": \"1920\",\n        \"mismatch_percentage\": 3.3,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-1\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"firefox\",\n        \"viewport\": \"1366\",\n        \"mismatch_percentage\": 4.74,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-1\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"chrome\",\n        \"viewport\": \"1366\",\n        \"mismatch_percentage\": 4.64,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-1\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"chrome\",\n        \"viewport\": \"1920\",\n        \"mismatch_percentage\": 3.3,\n        \"status\": \"Changes found\"\n      }\n    ],\n    \"Screenshot-2\": [\n      {\n        \"screenshot_name\": \"Screenshot-2\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"edge\",\n        \"viewport\": \"1920\",\n        \"mismatch_percentage\": 0.0,\n        \"status\": \"Approved\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-2\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"firefox\",\n        \"viewport\": \"1366\",\n        \"mismatch_percentage\": 4.74,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-2\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"chrome\",\n        \"viewport\": \"1366\",\n        \"mismatch_percentage\": 4.64,\n        \"status\": \"Changes found\"\n      },\n      {\n        \"screenshot_name\": \"Screenshot-2\",\n        \"captured_image\": \"image_url\",\n        \"baseline_image\": \"image_url\",\n        \"compared_image\": \"image_url\",\n        \"browser_name\": \"chrome\",\n        \"viewport\": \"1920\",\n        \"mismatch_percentage\": 3.3,\n        \"status\": \"Changes found\"\n      }\n    ]\n  },\n  \"build\": {\n    \"build_id\": \"b420b7a9-77c6-****-****\",\n    \"baseline\": false,\n    \"build_type\": \"smartui-cli\",\n    \"build_status_ind\": \"completed\",\n    \"build_status\": \"pending-approval\",\n    \"commitId\": \"2b93***\",\n    \"branch\": \"main\",\n    \"commitAuthor\": \"John Doe\",\n    \"commitMessage\": \"Merge pull request from xyz/main\"\n  },\n  \"project\": {\n    \"project_id\": \"1dfb7712-7f20-446f-***-***\",\n    \"name\": \"Project-Name\",\n    \"username\": \"johndoe\",\n    \"project_type\": \"smartui-cli\",\n    \"projectCategory\": \"web\",\n    \"platform\": \"cli\"\n  }\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -174,7 +174,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "If no filename is specified, results will be saved as results.json by default",
+        "name": "If no filename is specified, results will be saved to a JSON file named after the build ID by default",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "npx smartui capture urls.json --config config.json --fetch-results"
@@ -191,7 +191,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Method 2: Fetch from SmartUI API",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "curl -X GET \"https://api.lambdatest.com/smartui/build/screenshots?project_id=YOUR_PROJECT_ID&build_id=YOUR_BUILD_ID\" \\\n  -H \"Authorization: Bearer YOUR_ACCESS_TOKEN\""
+        "text": "curl -X GET \"https://api.lambdatest.com/smartui/2.0/build/screenshots?project_id=YOUR_PROJECT_ID&build_id=YOUR_BUILD_ID\" \\\n  -u \"YOUR_LT_USERNAME:YOUR_LT_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -253,7 +253,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Obtain Results JSON File",
-          "text": "You can get the results.json file using one of the following methods: Use the --fetch-results flag when executing your SmartUI tests: For Capture Command: For Exec Command: Example with Capture: Example with Exec: If no filename is specified, results will be saved as results.json by default: You can also fetch the results JSON file directly from the SmartUI API using the Fetch Build Screenshots endpoint. API Endpoint: Parameters: project_id (required): Your SmartUI project ID build_id (optional): Specific build ID buildname (optional): Build name (if both buildid and buildname are provided, buildid takes priority) Example API Request: For detailed API documentation, visit the SmartUI API Swagger Documentation.",
+          "text": "You can get the results.json file using one of the following methods: Use the --fetch-results flag when executing your SmartUI tests: For Capture Command: For Exec Command: Example with Capture: Example with Exec: If no filename is specified, results will be saved to a JSON file named after the build ID by default: You can also fetch the results JSON file directly from the SmartUI API using the Fetch Build Screenshots endpoint. API Endpoint: Parameters: project_id (required): Your SmartUI project ID build_id (optional): Specific build ID buildname (optional): Build name (if both buildid and buildname are provided, buildid takes priority) Example API Request: For detailed API documentation, visit the SmartUI API Swagger Documentation.",
           "url": "https://www.testmuai.com/support/docs/smartui-sdk-fetch-results/#step-1-obtain-results-json-file"
         },
         {
@@ -334,7 +334,7 @@ export PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
 <TabItem value='Windows' label='Windows - CMD'>
 
 ```bash
-set PROJECT_TOKEN="123456#1234abcd-****-****-****-************"
+set PROJECT_TOKEN=123456#1234abcd-****-****-****-************
 ```
 
 </TabItem>
@@ -423,7 +423,7 @@ The fetched results JSON file contains detailed information about your build and
         "viewport": "1920",
         "mismatch_percentage": 3.3,
         "status": "Changes found"
-      },
+      }
     ],
     "Screenshot-2": [
       {
@@ -465,7 +465,7 @@ The fetched results JSON file contains detailed information about your build and
         "viewport": "1920",
         "mismatch_percentage": 3.3,
         "status": "Changes found"
-      },
+      }
     ]
   },
   "build": {
@@ -534,7 +534,7 @@ npx smartui capture urlTest.json --config config.json --fetch-results results.js
 npx smartui --config .smartui.json exec --fetch-results results.json -- npm test
 ```
 
-If no filename is specified, results will be saved as `results.json` by default:
+If no filename is specified, results are written to `<build-id>.json`:
 
 <VerifiedTag value="Verified" />
 
@@ -564,8 +564,8 @@ GET /build/screenshots
 <VerifiedTag value="Verified" />
 
 ```bash
-curl -X GET "https://api.lambdatest.com/smartui/build/screenshots?project_id=YOUR_PROJECT_ID&build_id=YOUR_BUILD_ID" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+curl -X GET "https://api.lambdatest.com/smartui/2.0/build/screenshots?project_id=YOUR_PROJECT_ID&build_id=YOUR_BUILD_ID" \
+  -u "YOUR_LT_USERNAME:YOUR_LT_ACCESS_KEY"
 ```
 
 For detailed API documentation, visit the [SmartUI API Swagger Documentation](https://swagger-api-support.lambdatest.com/smartui/index.html#/Fetch%20Build%20Screenshots).
@@ -661,7 +661,7 @@ npx smartui capture urlTest.json --config config.json --fetch-results results.js
       </a>
     </li>
     <li className='breadcrumbs__item breadcrumbs__item--active'>
-      <span className='breadcrumbs__link'> SmartUI with Cypress  </span>
+      <span className='breadcrumbs__link'> SmartUI Fetch Results </span>
     </li>
   </ul>
 </nav>
