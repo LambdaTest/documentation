@@ -85,28 +85,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "      $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n      $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "      export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n      export LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Prerequisites",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "     $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n     $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "     set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\n     set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Integrating TestMu AI With Bamboo Server",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "echo \"start testing\"\n//Add access credentials in plan variable\nexport LT_USERNAME=${bamboo.LT_USERNAME}\nexport LT_ACCESS_KEY=${bamboo.LT_ACCESS_KEY}\n\nwget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\nunzip -o LT_Linux.zip\n\n//To start Tunnel\n./LT -user ${bamboo.LT_USERNAME} -key ${bamboo.LT_ACCESS_KEY} &\n\nnode ./node_modules/protractor/bin/protractor conf/single.conf.js"
+        "text": "echo \"start testing\"\n# Add access credentials in plan variable\nexport LT_USERNAME=${bamboo.LT_USERNAME}\nexport LT_ACCESS_KEY=${bamboo.LT_ACCESS_KEY}\n\nwget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip\nunzip -o LT_Linux.zip\n\n# To start Tunnel\n./LT --user ${bamboo.LT_USERNAME} --key ${bamboo.LT_ACCESS_KEY} &\n\nnode ./node_modules/protractor/bin/protractor conf/single.conf.js"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Running Multiple Tests In Parallel",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "echo \"start testing\"\nexport LT_USERNAME=<Your_LambdaTest_Username>\nexport LT_ACCESS_KEY=<Your_LambdaTest_Access_Key>\nnode ./node_modules/protractor/bin/protractor conf/parallel.conf.js"
+        "text": "echo \"start testing\"\nexport LT_USERNAME=\"<Your_LambdaTest_Username>\"\nexport LT_ACCESS_KEY=\"<Your_LambdaTest_Access_Key>\"\nnode ./node_modules/protractor/bin/protractor conf/parallel.conf.js"
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -139,16 +139,16 @@ Launched on 20 February 2007, Bamboo by Atlassian has become a worldwide adopted
       <VerifiedTag value="Verified" />
 
       ```
-      $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-      $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+      export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+      export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
       ```   
     - For Windows:
 
      <VerifiedTag value="Verified" />
 
      ```
-     $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-     $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+     set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+     set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
     ```
 
 ## Integrating <BrandName /> With Bamboo Server
@@ -174,15 +174,15 @@ Launched on 20 February 2007, Bamboo by Atlassian has become a worldwide adopted
 
 ```
 echo "start testing"
-//Add access credentials in plan variable
+# Add access credentials in plan variable
 export LT_USERNAME=${bamboo.LT_USERNAME}
 export LT_ACCESS_KEY=${bamboo.LT_ACCESS_KEY}
 
 wget https://downloads.lambdatest.com/tunnel/v3/linux/64bit/LT_Linux.zip
 unzip -o LT_Linux.zip
 
-//To start Tunnel
-./LT -user ${bamboo.LT_USERNAME} -key ${bamboo.LT_ACCESS_KEY} &
+# To start Tunnel
+./LT --user ${bamboo.LT_USERNAME} --key ${bamboo.LT_ACCESS_KEY} &
 
 node ./node_modules/protractor/bin/protractor conf/single.conf.js
 ```
@@ -204,8 +204,8 @@ To run parallel tests using Bamboo integration with <BrandName />, you need to c
 
 ```
 echo "start testing"
-export LT_USERNAME=<Your_LambdaTest_Username>
-export LT_ACCESS_KEY=<Your_LambdaTest_Access_Key>
+export LT_USERNAME="<Your_LambdaTest_Username>"
+export LT_ACCESS_KEY="<Your_LambdaTest_Access_Key>"
 node ./node_modules/protractor/bin/protractor conf/parallel.conf.js
 ```
 Monitor and analyze your test result on the <BrandName /> Automation Dashboard.

@@ -100,7 +100,7 @@ When a changed file cannot be traced this way, the CLI captures every story inst
 
 ## Prerequisites
 
-- `@lambdatest/smartui-storybook` version `1.4.0` or later. Run `smartui --version` to check.
+- `@lambdatest/smartui-storybook` version `1.4.0` or later. Run `smartui --version` to check, and `npm install -g @lambdatest/smartui-storybook@latest` to install or upgrade it.
 - A **static Storybook build**. A Storybook URL is not supported, see [Limitations](#limitations).
 - Storybook built with stats:
   - Storybook 7 and later: `storybook build --stats-json`

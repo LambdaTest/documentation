@@ -82,7 +82,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Bitbucket Workflow File",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "image: ubuntu:latest  # Adjust for macOS if needed\n\npipelines:\n  default:\n    branches:\n      - master  # Adjust as needed\n    steps:\n      ## Download Hyperexecute CLI (descriptive name)\n      - name: Download Hyperexecute CLI\n        script: |\n          wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute\n          chmod u+x hyperexecute\n\n      ## Run Hyperexecute tests (descriptive name)\n      - name: Run Hyperexecute Tests\n        script: |\n          ./hyperexecute --user <your_username> --key <your_access_key> --config <your_yaml_file_path>"
+        "text": "image: ubuntu:latest\n\npipelines:\n  branches:\n    main:  # The branch that should start the tests\n      - step:\n          name: Run HyperExecute tests\n          deployment: test  # The environment that holds your variables\n          script:\n            - apt-get update && apt-get install -y curl ca-certificates\n            - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute\n            - chmod +x hyperexecute\n            - ./hyperexecute --user \"$LT_USERNAME\" --key \"$LT_ACCESS_KEY\" --config <your_yaml_file_path>"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -150,7 +150,7 @@ Download or Clone the code sample from the <BrandName /> GitHub repository to ru
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/bitbucket/bitbucket-yml.png').default} alt="Create New Project" width="" height=""/>
 
-- You can define custom variables that you can use in the YAML file. To add a variable, fill in the name, the value, check whether you want to encrypt it by clicking the secured box, and click **Add**.
+- You can define custom variables that you can use in the YAML file. To add a variable, fill in the name, the value, check whether you want to encrypt it by clicking the secured box, and click **Add**. Add `LT_USERNAME` and `LT_ACCESS_KEY`, and secure the access key. The sample file below reads them from the **Test** environment.
 
 
 <img loading="lazy" src={require('../assets/images/hyperexecute/integration/ci-cd/bitbucket/bit-add-var.png').default} alt="Create New Project" width="" height=""/>
@@ -174,23 +174,19 @@ After configuring your environment variables, select **Commit file** at the bott
 <VerifiedTag value="Verified" />
 
 ```bash
-image: ubuntu:latest  # Adjust for macOS if needed
+image: ubuntu:latest
 
 pipelines:
-  default:
-    branches:
-      - master  # Adjust as needed
-    steps:
-      ## Download Hyperexecute CLI (descriptive name)
-      - name: Download Hyperexecute CLI
-        script: |
-          wget https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute
-          chmod u+x hyperexecute
-
-      ## Run Hyperexecute tests (descriptive name)
-      - name: Run Hyperexecute Tests
-        script: |
-          ./hyperexecute --user <your_username> --key <your_access_key> --config <your_yaml_file_path>
+  branches:
+    main:  # The branch that should start the tests
+      - step:
+          name: Run HyperExecute tests
+          deployment: test  # The environment that holds your variables
+          script:
+            - apt-get update && apt-get install -y curl ca-certificates
+            - curl -fsSL https://downloads.lambdatest.com/hyperexecute/linux/hyperexecute -o hyperexecute
+            - chmod +x hyperexecute
+            - ./hyperexecute --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config <your_yaml_file_path>
 ```
 
 >

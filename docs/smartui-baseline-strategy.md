@@ -118,7 +118,7 @@ There are two options:
 
 ## Which one to choose
 
-**Choose Git Strategy if your runs come from CI on feature branches.** Each branch keeps its own baseline, so a feature branch compares against its own approved history rather than against whatever was last approved anywhere in the project. This is the behaviour every Omni project had before this option existed, which is why it carries the `Default` tag.
+**Choose Git Strategy if your runs come from CI on feature branches.** A build is compared with the latest approved build on the project's baseline branch. With `SMART_GIT` on, a feature branch is compared with its own approved history instead. This is the behaviour every Omni project had before this option existed, which is why it carries the `Default` tag.
 
 **Choose Single Baseline if you do not run from branch-based CI.** Manual runs, scheduled runs, PDF and design uploads, and any workflow where the branch string is either absent or meaningless all fall into this group. The project keeps one baseline, every build is compared against it, and the branch-shaped surfaces disappear from the dashboard instead of sitting there with nothing useful in them.
 

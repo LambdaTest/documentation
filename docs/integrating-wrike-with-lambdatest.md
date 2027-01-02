@@ -102,7 +102,7 @@ import CookieTrackingLogin from '@site/src/component/CookieTracking';
 
 **Step 3:** Hover to the 'Wrike' block under "Project Management" category, and click on "**Add**" button that appears. <img loading="lazy" src={require('../assets/images/uploads/Click-to-add-wrike.webp').default} alt="add wrike"  className="doc_img" width="1918" height="866"/>
 
-**Step 4:** You need to [create an account on Wrike](https://login.wrike.com/login/) to integrate your workspace with <BrandName />. If you don't have an account, you can create one even in the middle of this integration in the this step. If you are already logged in, this step won't appear in the integration process. <img loading="lazy" src={require('../assets/images/uploads/login-into-wrike.webp').default} alt="login"  className="doc_img" width="781" height="762"/>
+**Step 4:** You need to [create an account on Wrike](https://login.wrike.com/login/) to integrate your workspace with <BrandName />. If you don't have an account, you can create one even during this step. If you are already logged in, this step won't appear in the integration process. <img loading="lazy" src={require('../assets/images/uploads/login-into-wrike.webp').default} alt="login"  className="doc_img" width="781" height="762"/>
 
 **Step 5:** Review the privacy policy and click on "Accept". <img loading="lazy" src={require('../assets/images/uploads/accept-privacy-policy.webp').default} alt="privacy policy"  className="doc_img" width="775" height="804"/>  
 
@@ -143,17 +143,17 @@ Also, you can see a **green tick** in front of Wrike under Project Management ca
 > *   Give a title to your bug in the "Title" field.
 > *   Also, post an optional **description** to help the assignee with the bug tracking.
 
-Now click on **"Create Bug"** button create the bug and send the bug directly to selected project.  
+Now click the **"Create Bug"** button to create the bug and send it to the selected project.  
 
 **Step 6:** After you click on **"Create Bug"**, you will be able to observe it being successfully marked through a single click effort. You will get **prompt messages** on top of your Virtual Machine indicating the progress of bug logging. After few seconds you will be notified with a prompt message "**Bug successfully marked**" indicating that the screenshot has been pushed to your Wrike workspace.
 
 <img loading="lazy" src={require('../assets/images/uploads/Bug-marked-message-for-wrike.webp').default} alt="bug marked"  className="doc_img" width="497" height="139"/>
 
-**Step 7:** Login to your workspace on Wrike and you will be able to notice the marked bug in the set channel assigned to the selected person. All the data you provided through <BrandName /> form would already be presented in it. <BrandName /> automatically includes test environment details and related screenshots in the screenshot as attachments.
+**Step 7:** Login to your workspace on Wrike and you will be able to find the bug as a task in the folder you chose, assigned to the person you selected. All the data you provided through <BrandName /> form would already be presented in it. <BrandName /> automatically includes test environment details and related screenshots in the task as attachments.
 
 <img loading="lazy" src={require('../assets/images/uploads/bug-on-wrike.webp').default} alt="wrike bug"  className="doc_img" width="1670" height="790"/>
 
-A clickable link will be provided in the Wrike channel along with the screenshot to instantly route users on their browser for a full screen view of the bug.
+The Wrike task has a link along with the screenshot to instantly route users on their browser for a full screen view of the bug.
 
 ## How To Remove Wrike Integration?
 
@@ -163,7 +163,7 @@ A clickable link will be provided in the Wrike channel along with the screenshot
 
 **Step 1:** Login to your <BrandName /> account.
 
-**Step 2:** Select ‘Integrations’ from the left navigation menu bar & go to 'Product Management' category. This will guide you to a screen where you will find 3rd party applications, available to integrate with your <BrandName /> account. You can also remove it using the 'My Integrations' tab on the Integrations tab.
+**Step 2:** Select ‘Integrations’ from the left navigation menu bar & go to 'Project Management' category. This will guide you to a screen where you will find 3rd party applications, available to integrate with your <BrandName /> account. You can also remove it using the 'My Integrations' tab on the Integrations tab.
 
 **Step 3:** On the Wrike block. A **"REMOVE"** button will appear. Click on **‘REMOVE’**.
 

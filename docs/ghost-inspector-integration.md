@@ -89,14 +89,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Executing Selenium IDE Tests on TestMu AI Selenium Cloud Grid",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "capabilities = {\n                \"platform\" : \"Windows 10\",\n                \"browserName\" : \"Chrome\",\n                \"version\" : \"72.0\"\n        }"
+        "text": "capabilities = {\n                \"platformName\" : \"Windows 10\",\n                \"browserName\" : \"Chrome\",\n                \"browserVersion\" : \"latest\"\n        }"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "In the string format, it will be represented as",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": " **\"browserName='chrome' version='72.0' platform='Windows 10'\"**"
+        "text": "\"browserName='chrome' browserVersion='latest' platformName='Windows 10'\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -110,28 +110,28 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Executing Selenium IDE Tests on TestMu AI Selenium Cloud Grid",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "selenium-side-runner --server <lambdatest grid=\"\" url=\"\"> --capabilities <\/lambdatest>"
+        "text": "selenium-side-runner --server \"<GRID_URL>\" --capabilities \"<CAPABILITIES>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 6",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "selenium-side-runner --w <num of=\"\" parallel=\"\" processes=\"\">--server \nhttps://user-name:access-key@hub.lambdatest.com/wd/hub<\/num>"
+        "text": "selenium-side-runner -w <NUMBER_OF_PROCESSES> --server \"<GRID_URL>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 7",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "selenium-side-runner --max-workers <num of=\"\" parallel=\"\" processes=\"\">--server \nhttps://user-name:access-key@hub.lambdatest.com/wd/hub<\/num>"
+        "text": "selenium-side-runner --max-workers <NUMBER_OF_PROCESSES> --server \"<GRID_URL>\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 8",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "selenium-side-runner -w 4 \"LambdaTest-IDE.side\" --server \nhttps://user-name:acces-key@hub.lambdatest.com/wd/hub -c \"browserName='chrome' \nversion='72.0' platform='Windows 10'\""
+        "text": "selenium-side-runner -w 4 \"LambdaTest-IDE.side\" --server \\\nhttps://user-name:access-key@hub.lambdatest.com/wd/hub \\\n  -c \"browserName='chrome' browserVersion='latest' platformName='Windows 10'\""
       }
     ],
     "dateModified": "2026-05-14T14:47:09+05:30"
@@ -148,7 +148,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 * * *
 Ghost Inspector is a codeless automation tool that lets a software tester automate the process of writing test scripts.
 
-This integration between <BrandName /> and Ghost Inspector enables you to automate the cross-browser testing process through the Selenium Grid of more than 2,000 browsers.
+This integration between <BrandName /> and Ghost Inspector enables you to automate the cross-browser testing process through the Selenium Grid of 3,000+ browsers.
 
 As a result, you’ll be able to expand your test coverage, analyze and extract insightful test reports, and enhance your team collaboration.
 
@@ -179,7 +179,7 @@ As a result, you’ll be able to expand your test coverage, analyze and extract 
 
 ### Setup Selenium IDE Side Runner:
 
-* Node.js programming language (version 8 or 10).
+* Node.js. The current Selenium IDE runner needs version 22.23.4 or later on the 22.x line, 24.22.1 or later on the 24.x line, or 26.12.1 or later.
 * NPM or Node.js Package Manager.
 * Selenium IDE Plugin, for either Google Chrome and Mozilla Firefox.
 * Selenium IDE (SIDE) Runner. You can download SIDE runner using below code:
@@ -214,21 +214,21 @@ npm install -g selenium-side-runner
 </p>
 
 * Save the SIDE project.
-* We have successfully activated Parallel Testing in Selenium IDE. Now we can execute tests Selenium IDE tests in parallel on <BrandName /> Selenium Cloud Grid.
+* We have successfully activated Parallel Testing in Selenium IDE. Now we can execute Selenium IDE tests in parallel on <BrandName /> Selenium Cloud Grid.
 
 ## Executing Selenium IDE Tests on <BrandName /> Selenium Cloud Grid
 ***
 
-* Set the Desired Capabilities in Selenium. For this article, we have set the Chrome browser (version 72.0) for Windows 10, to run our Selenium IDE tests.
+* Set the Desired Capabilities in Selenium. For this article, we have set the Chrome browser (latest version) on Windows 10, to run our Selenium IDE tests.
 * The <BrandName /> Selenium Desired Capabilities Generator is used to generate the capabilities. Below are the desired capabilities used in this article for the required test combination, provided in Python Language.
 
 <VerifiedTag value="Verified" />
 
 ```bash
 capabilities = {
-                "platform" : "Windows 10",
+                "platformName" : "Windows 10",
                 "browserName" : "Chrome",
-                "version" : "72.0"
+                "browserVersion" : "latest"
         }
 ```
 
@@ -237,7 +237,7 @@ In the string format, it will be represented as:
 <VerifiedTag value="Verified" />
 
 ```bash
- **"browserName='chrome' version='72.0' platform='Windows 10'"**
+"browserName='chrome' browserVersion='latest' platformName='Windows 10'"
  ```
 
 * Get the Grid URL for executing tests on <BrandName />. Get your username and access key from your <BrandName />'s Profile section (as shown in the prerequisites), and replace it in the below URL.
@@ -253,15 +253,14 @@ https://user-name:access-key@hub.lambdatest.com/wd/hub
 <VerifiedTag value="Verified" />
 
 ```bash
-selenium-side-runner --server <lambdatest grid="" url=""> --capabilities </lambdatest>
+selenium-side-runner --server "<GRID_URL>" --capabilities "<CAPABILITIES>"
 ```
 * Mention the number of parallel processes to be executed at a time. You can use any of the below syntax to specify the count of parallel processes to be executed at the above mentioned Grid URL:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-selenium-side-runner --w <num of="" parallel="" processes="">--server 
-https://user-name:access-key@hub.lambdatest.com/wd/hub</num>
+selenium-side-runner -w <NUMBER_OF_PROCESSES> --server "<GRID_URL>"
 ```
 
 OR
@@ -269,20 +268,19 @@ OR
 <VerifiedTag value="Verified" />
 
 ```bash
-selenium-side-runner --max-workers <num of="" parallel="" processes="">--server 
-https://user-name:access-key@hub.lambdatest.com/wd/hub</num>
+selenium-side-runner --max-workers <NUMBER_OF_PROCESSES> --server "<GRID_URL>"
 ```
 
 For this article, we have set the number of parallel processes as '4'.
 
-* Now we have all the components of the SIDE Runner command to execute the tests. So we will run the Selenium IDE tests on <BrandName /> Selenium Cloud Grid. Navigate to the directory where the .SIDE file is located (here it is located at "<BrandName />-IDE.side") and execute the below command in the terminal, after replacing the GRID URL:
+* Now we have all the components of the SIDE Runner command to execute the tests. So we will run the Selenium IDE tests on <BrandName /> Selenium Cloud Grid. Navigate to the directory where the .SIDE file is located (here it is located at "LambdaTest-IDE.side") and execute the below command in the terminal, after replacing the GRID URL:
 
 <VerifiedTag value="Verified" />
 
 ```bash
-selenium-side-runner -w 4 "LambdaTest-IDE.side" --server 
-https://user-name:acces-key@hub.lambdatest.com/wd/hub -c "browserName='chrome' 
-version='72.0' platform='Windows 10'"
+selenium-side-runner -w 4 "LambdaTest-IDE.side" --server \
+https://user-name:access-key@hub.lambdatest.com/wd/hub \
+  -c "browserName='chrome' browserVersion='latest' platformName='Windows 10'"
 ```
 
 * We have successfully executed all the steps to run Selenium IDE tests on <BrandName /> Selenium Cloud Grid. Now you can see our tests being executed along with their status in the Automation Timeline of your <BrandName /> profile.

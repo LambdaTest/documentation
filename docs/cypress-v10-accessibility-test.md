@@ -89,7 +89,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
         "codeRepository": "https://github.com/LambdaTest/lambdatest-accessibility-cypress-v10",
-        "text": "\n### Step 2: Establish User Authentication\n\nNow, you need to export your environment variables *LT_USERNAME* and *LT_ACCESS_KEY* that are available in the [<BrandName /> Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile).\n\nRun the below mentioned commands in your terminal to setup the CLI and the environment variables.\n\n<Tabs className=\"docs__val\">\n\n<TabItem value=\"bash\" label=\"Linux / MacOS\" default>\n\n  <div className=\"lambdatest__codeblock\">\n    <CodeBlock className=\"language-bash\">\n  {`export LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\"\nexport LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n\n<TabItem value=\"powershell\" label=\"Windows\" default>\n\n  <div className=\"lambdatest__codeblock\">\n    <CodeBlock className=\"language-powershell\">\n  {`set LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\"\nset LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n<\/Tabs>\n\n### Step 3: Update the Necessary Capabilities and Configurations in your project\n\n#### 1. Install the Cypress CLI\n\n- If you are passing npm dependencies through **package.json**, then add the below mentioned line there:\n\n```javascript reference title=\"package.json\"\nhttps://github.com/LambdaTest/lambdatest-accessibility-cypress-v10/blob/main/package.json"
+        "text": "\n### Step 2: Establish User Authentication\n\nNow, you need to export your environment variables *LT_USERNAME* and *LT_ACCESS_KEY* that are available in the [<BrandName /> Profile page](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile).\n\nRun the below mentioned commands in your terminal to setup the CLI and the environment variables.\n\n<Tabs className=\"docs__val\">\n\n<TabItem value=\"bash\" label=\"Linux / MacOS\" default>\n\n  <div className=\"lambdatest__codeblock\">\n    <CodeBlock className=\"language-bash\">\n  {`export LT_USERNAME=\"${ YOUR_LAMBDATEST_USERNAME()}\"\nexport LT_ACCESS_KEY=\"${ YOUR_LAMBDATEST_ACCESS_KEY()}\"`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n\n<TabItem value=\"powershell\" label=\"Windows (CMD)\" default>\n\n  <div className=\"lambdatest__codeblock\">\n    <CodeBlock className=\"language-batch\">\n  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}\nset LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}\n  <\/CodeBlock>\n<\/div>\n\n<\/TabItem>\n<\/Tabs>\n\n### Step 3: Update the Necessary Capabilities and Configurations in your project\n\n#### 1. Install the Cypress CLI\n\n- If you are passing npm dependencies through **package.json**, then add the below mentioned line there:\n\n```javascript reference title=\"package.json\"\nhttps://github.com/LambdaTest/lambdatest-accessibility-cypress-v10/blob/main/package.json"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -117,7 +117,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Step 4: Execute and Monitor your Test",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "lambdatest-cypress-cli run"
+        "text": "npx lambdatest-cypress-cli run"
       }
     ],
     "dateModified": "2026-09-09T19:10:37+05:30"
@@ -215,14 +215,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -304,7 +304,7 @@ Now execute your tests and visit the [Automation Dashboard](https://www.testmuai
 <VerifiedTag value="Verified" />
 
 ```bash
-lambdatest-cypress-cli run
+npx lambdatest-cypress-cli run
 ```
 
 <img loading="lazy" src={require('../assets/images/accessibility-testing/cypress/cypressv10.png').default} alt="automation-dashboard" className="doc_img"/>

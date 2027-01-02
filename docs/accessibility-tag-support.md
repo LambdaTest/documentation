@@ -95,7 +95,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Basic Syntax",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "await driver.execute(\"lambda-accessibility-scan\", [{\n  tags: [\"Login Screen\", \"Smoke\"]\n}]);"
+        "text": "await driver.execute(\"lambda-accessibility-scan\", {\n  tags: [\"Login Screen\", \"Smoke\"]\n});"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -280,9 +280,9 @@ driver.execute_script(
 <VerifiedTag value="Verified" />
 
 ```javascript
-await driver.execute("lambda-accessibility-scan", [{
+await driver.execute("lambda-accessibility-scan", {
   tags: ["Login Screen", "Smoke"]
-}]);
+});
 ```
 
 ### Example: Tag scans for multiple screens

@@ -86,7 +86,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Sample Node.js & Selenium Automation Script",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JavaScript",
-        "text": "/*\n    LambdaTest selenium automation sample example\n    Configuration\n    ----------\n    username: Username can be found at automation dashboard\n    accessKey:  AccessKey can be generated from automation dashboard or profile section\n \n    Result\n    -------\n    Execute NodeJS Automation Tests on LambdaTest Distributed Selenium Grid\n*/\nconst webdriver = require('selenium-webdriver');\n \n/*\n    Setup remote driver\n    Params\n    ----------\n    platform : Supported platform - (Windows 10, Windows 8.1, Windows 8, Windows 7,  macOS High Sierra, macOS Sierra, OS X El Capitan, OS X Yosemite, OS X Mavericks)\n    browserName : Supported platform - (chrome, firefox, Internet Explorer, MicrosoftEdge, Safari)\n    version :  Supported list of version can be found at https://www.testmuai.com/capabilities-generator/\n*/\n \n// username: Username can be found at automation dashboard\nconst USERNAME = '{YOUR_LAMBDATEST_USERNAME}';\n \n// AccessKey:  AccessKey can be generated from automation dashboard or profile section\nconst KEY = '{YOUR_LAMBDATEST_ACCESS_KEY}';\n \n// gridUrl: gridUrl can be found at automation dashboard\nconst GRID_HOST = 'hub.lambdatest.com/wd/hub';\n \nfunction searchTextOnGoogle() {\n    // Setup Input capabilities\n    const capabilities = {\n        platform: 'windows 10',\n        browserName: 'chrome',\n        version: '67.0',\n        resolution: '1280x800',\n        network: true,\n        visual: true,\n        console: true,\n        video: true,\n        name: 'Test 1', // name of the test\n        build: 'NodeJS build' // name of the build\n    }\n \n    // URL: https://{username}:{accessKey}@hub.lambdatest.com/wd/hub\n    const gridUrl = 'https://' + USERNAME + ':' + KEY + '@' + GRID_HOST;\n \n    // setup and build selenium driver object\n    const driver = new webdriver.Builder()\n        .usingServer(gridUrl)\n        .withCapabilities(capabilities)\n        .build();\n \n    // navigate to a url, search for a text and get title of page\n    driver.get('https://www.google.com/ncr').then(function() {\n        driver.findElement(webdriver.By.name('q')).sendKeys('LambdaTest\\n').then(function() {\n            driver.getTitle().then(function(title) {\n                setTimeout(function() {\n                    console.log(title);\n                    driver.quit();\n                }, 5000);\n            });\n        });\n    });\n}\nsearchTextOnGoogle();"
+        "text": "/*\n    LambdaTest selenium automation sample example\n    Configuration\n    ----------\n    username: Username can be found at automation dashboard\n    accessKey:  AccessKey can be generated from automation dashboard or profile section\n \n    Result\n    -------\n    Execute NodeJS Automation Tests on LambdaTest Cloud Grid \n*/\nconst webdriver = require('selenium-webdriver');\n\n// username: Username can be found at automation dashboard\nconst username = process.env.LT_USERNAME;\n \n// AccessKey:  AccessKey can be generated from automation dashboard or profile section\nconst accessKey = process.env.LT_ACCESS_KEY;\n\nasync function todoTest() {\n    // Setup Input capabilities, Know more about LamdbdaTest Capabilities: https://www.lambdatest.com/capabilities-generator/\n    const capabilities = {\n        \"browserName\": \"Chrome\",\n        // \"browserVersion\": \"latest\", #Uncomment to Specify Browser Version \n        \"LT:Options\": {\n            name: 'NodeJS Get Set Go', // name of the test\n            build: 'NodeJS Loves LambdaTest', // name of the build\n            \"project\": \"Build-With-LambdaTtest\",\n            \"w3c\": true,\n            \"plugin\": \"NodeJS\",\n            \"customData\": {\n                \"buildNumber\": \"1234\",\n                \"environment\": \"Staging\",\n                \"apiVersion\": \"v1.2.3\",\n                \"releaseTag\": \"v1.2.3-rc1\"\n            },\n\n        }\n    }\n\n    const gridUrl = 'https://' + username + ':' + accessKey + '@hub.lambdatest.com/wd/hub';\n\n    // Setup and build selenium driver object\n    const driver = new webdriver.Builder()\n        .usingServer(gridUrl)\n        .withCapabilities(capabilities)\n        .build();\n\n    try {\n        // Navigate to a URL, click on the first and second list items and add a new one in the list.\n        await driver.get('https://www.testmuai.com/selenium-playground/todo-app/');\n        await driver.findElement(webdriver.By.name('li1')).click();\n        console.log(\"Successfully clicked first list item.\");\n        await driver.findElement(webdriver.By.name('li2')).click();\n        console.log(\"Successfully clicked second list item.\");\n\n        await driver.findElement(webdriver.By.id('sampletodotext')).sendKeys('Complete Lambdatest Tutorial\\n');\n        await driver.findElement(webdriver.By.id('addbutton')).click();\n        console.log(\"Successfully added a new task.\");\n        await driver.executeScript('lambda-status=passed');\n    } catch (err) {\n        console.log(\"test failed with reason \" + err);\n        await driver.executeScript('lambda-status=failed');\n    } finally {\n        await driver.quit();\n    }\n}\n\ntodoTest();"
       }
     ],
     "dateModified": "2026-06-09T15:09:24+05:30"
@@ -119,13 +119,13 @@ The next step is to install Selenium dependencies for Node.js using npm. Here’
 ## Sample Node.js & Selenium Test To Get You Started
 ***
 
-Once you have installed the necessary dependencies, you are all set to run your Node.js automation scripts on the <BrandName /> Selenium grid. To get started, you can try out the code below. It’s a simple Node.js script that opens up Google.com, searches <BrandName /> in Google search, and then outputs the search result page's title. You can also fork it from our [Node.js GitHub repository](https://github.com/LambdaTest/nodejs-selenium-sample). Make sure to create the JS file in the same folder where you have downloaded Selenium.
+Once you have installed the necessary dependencies, you are all set to run your Node.js automation scripts on the <BrandName /> Selenium grid. To get started, you can try out the code below. It’s a simple Node.js script that opens a sample to-do app, ticks the first two items, and adds a new one. You can also fork it from our [Node.js GitHub repository](https://github.com/LambdaTest/nodejs-selenium-sample). Make sure to create the JS file in the same folder where you have downloaded Selenium.
 
 
 ## Sample Node.js & Selenium Automation Script
 ***
 
-Do make sure to add the **Username** and **Key** in the code below. You can find your username and access key using the key icon on the [Automation dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/) or in your [Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile) section.
+The code reads your username and access key from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables, so set both before you run it. You can find your username and access key using the key icon on the [Automation dashboard](https://www.testmuai.com/login/?redirectTo=https://automation.lambdatest.com/) or in your [Profile](https://www.testmuai.com/login/?redirectTo=https://accounts.lambdatest.com/details/profile) section.
 
 <VerifiedTag value="Verified" />
 
@@ -139,65 +139,66 @@ Do make sure to add the **Username** and **Key** in the code below. You can find
  
     Result
     -------
-    Execute NodeJS Automation Tests on LambdaTest Distributed Selenium Grid
+    Execute NodeJS Automation Tests on LambdaTest Cloud Grid 
 */
 const webdriver = require('selenium-webdriver');
- 
-/*
-    Setup remote driver
-    Params
-    ----------
-    platform : Supported platform - (Windows 10, Windows 8.1, Windows 8, Windows 7,  macOS High Sierra, macOS Sierra, OS X El Capitan, OS X Yosemite, OS X Mavericks)
-    browserName : Supported platform - (chrome, firefox, Internet Explorer, MicrosoftEdge, Safari)
-    version :  Supported list of version can be found at https://www.testmuai.com/capabilities-generator/
-*/
- 
+
 // username: Username can be found at automation dashboard
-const USERNAME = '{YOUR_LAMBDATEST_USERNAME}';
+const username = process.env.LT_USERNAME;
  
 // AccessKey:  AccessKey can be generated from automation dashboard or profile section
-const KEY = '{YOUR_LAMBDATEST_ACCESS_KEY}';
- 
-// gridUrl: gridUrl can be found at automation dashboard
-const GRID_HOST = 'hub.lambdatest.com/wd/hub';
- 
-function searchTextOnGoogle() {
-    // Setup Input capabilities
+const accessKey = process.env.LT_ACCESS_KEY;
+
+async function todoTest() {
+    // Setup Input capabilities, Know more about LamdbdaTest Capabilities: https://www.lambdatest.com/capabilities-generator/
     const capabilities = {
-        platform: 'windows 10',
-        browserName: 'chrome',
-        version: '67.0',
-        resolution: '1280x800',
-        network: true,
-        visual: true,
-        console: true,
-        video: true,
-        name: 'Test 1', // name of the test
-        build: 'NodeJS build' // name of the build
+        "browserName": "Chrome",
+        // "browserVersion": "latest", #Uncomment to Specify Browser Version 
+        "LT:Options": {
+            name: 'NodeJS Get Set Go', // name of the test
+            build: 'NodeJS Loves LambdaTest', // name of the build
+            "project": "Build-With-LambdaTtest",
+            "w3c": true,
+            "plugin": "NodeJS",
+            "customData": {
+                "buildNumber": "1234",
+                "environment": "Staging",
+                "apiVersion": "v1.2.3",
+                "releaseTag": "v1.2.3-rc1"
+            },
+
+        }
     }
- 
-    // URL: https://{username}:{accessKey}@hub.lambdatest.com/wd/hub
-    const gridUrl = 'https://' + USERNAME + ':' + KEY + '@' + GRID_HOST;
- 
-    // setup and build selenium driver object
+
+    const gridUrl = 'https://' + username + ':' + accessKey + '@hub.lambdatest.com/wd/hub';
+
+    // Setup and build selenium driver object
     const driver = new webdriver.Builder()
         .usingServer(gridUrl)
         .withCapabilities(capabilities)
         .build();
- 
-    // navigate to a url, search for a text and get title of page
-    driver.get('https://www.google.com/ncr').then(function() {
-        driver.findElement(webdriver.By.name('q')).sendKeys('LambdaTest\n').then(function() {
-            driver.getTitle().then(function(title) {
-                setTimeout(function() {
-                    console.log(title);
-                    driver.quit();
-                }, 5000);
-            });
-        });
-    });
+
+    try {
+        // Navigate to a URL, click on the first and second list items and add a new one in the list.
+        await driver.get('https://www.testmuai.com/selenium-playground/todo-app/');
+        await driver.findElement(webdriver.By.name('li1')).click();
+        console.log("Successfully clicked first list item.");
+        await driver.findElement(webdriver.By.name('li2')).click();
+        console.log("Successfully clicked second list item.");
+
+        await driver.findElement(webdriver.By.id('sampletodotext')).sendKeys('Complete Lambdatest Tutorial\n');
+        await driver.findElement(webdriver.By.id('addbutton')).click();
+        console.log("Successfully added a new task.");
+        await driver.executeScript('lambda-status=passed');
+    } catch (err) {
+        console.log("test failed with reason " + err);
+        await driver.executeScript('lambda-status=failed');
+    } finally {
+        await driver.quit();
+    }
 }
-searchTextOnGoogle();
+
+todoTest();
 ```
 You can execute the test from your terminal through this command.
 

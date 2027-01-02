@@ -82,21 +82,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Prerequisite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "    $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n    $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "    export LT_USERNAME=\"YOUR_LAMBDATEST_USERNAME\"\n    export LT_ACCESS_KEY=\"YOUR_LAMBDATEST_ACCESS_KEY\""
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Prerequisite",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "     $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}\n     $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}"
+        "text": "     set LT_USERNAME=YOUR_LAMBDATEST_USERNAME\n     set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "version: 0.2\nenv:\n  variables:\n    LT_USERNAME: \"{your_lambda_username}\"\n    LT_ACCESS_KEY: \"{your_lambda_access_key}\"\nphases:\n  install:\n    runtime-versions:\n      nodejs: 10\n  pre_build:\n    commands:\n      - echo Installing source NPM dependencies...\n      - npm install\n      - npm install -g protractor\n  build:\n    commands:\n      - echo Build started on `date`\n      - cd conf\n      - protractor single.conf.js\nartifacts:\n  files:\n      - '**/*'\n  base-directory: 'dist*'\ndiscard-paths: yes"
+        "text": "version: 0.2\nenv:\n  variables:\n    LT_USERNAME: \"{your_lambda_username}\"\n    LT_ACCESS_KEY: \"{your_lambda_access_key}\"\nphases:\n  install:\n    runtime-versions:\n      nodejs: 10\n  pre_build:\n    commands:\n      - echo Installing source NPM dependencies...\n      - npm install\n      - npm install -g protractor\n  build:\n    commands:\n      - echo Build started on `date`\n      - cd conf\n      - protractor single.conf.js\nartifacts:\n  files:\n      - '**/*'\n  base-directory: 'dist*'\n  discard-paths: yes"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -128,16 +128,16 @@ AWS CodePipeline is a cloud-based continuous delivery platform for fully automat
     <VerifiedTag value="Verified" />
 
     ```
-    $ export LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-    $ export LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+    export LT_USERNAME="YOUR_LAMBDATEST_USERNAME"
+    export LT_ACCESS_KEY="YOUR_LAMBDATEST_ACCESS_KEY"
     ```
    - For Windows:
 
      <VerifiedTag value="Verified" />
 
      ```
-     $ set LT_USERNAME= {YOUR_LAMBDATEST_USERNAME}
-     $ set LT_ACCESS_KEY= {YOUR_LAMBDATEST_ACCESS_KEY}
+     set LT_USERNAME=YOUR_LAMBDATEST_USERNAME
+     set LT_ACCESS_KEY=YOUR_LAMBDATEST_ACCESS_KEY
      ```
 
 ## Integrating Your <BrandName /> Account With AWS CodePipeline
@@ -197,8 +197,10 @@ artifacts:
   files:
       - '**/*'
   base-directory: 'dist*'
-discard-paths: yes
+  discard-paths: yes
 ```
+
+This file comes from an older sample. Current CodeBuild images offer Node.js 22, 24, and 26, so set `nodejs` to one of those, or use a custom image if your project needs Node.js 10. The sample also creates no `dist` folder, so remove the `base-directory: 'dist*'` line, or CodeBuild finds no artifacts to upload and the build fails.
 
 **Step 8:** Monitor your test being triggered on the <BrandName /> platform. You will observe the below output generated.
 

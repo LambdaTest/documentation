@@ -125,7 +125,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use the --parallel flag (Mocha 8+) to run test files in parallel",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "mocha --parallel --jobs 3"
+        "text": "npx mocha --parallel --jobs 3"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -139,7 +139,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "NUnit runs tests in parallel using the [Parallelizable] attribute",
         "codeSampleType": "code snippet",
         "programmingLanguage": "C#",
-        "text": "[TestFixture]\n[Parallelizable(ParallelScope.All)]\npublic class ParallelTests\n{\n    // Each test method runs in its own thread\n}"
+        "text": "using NUnit.Framework;\n\n[TestFixture]\n[Parallelizable(ParallelScope.All)]\npublic class ParallelTests\n{\n    // Each test method runs in its own thread\n}"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -220,9 +220,9 @@ Each framework handles parallelism differently. Below are the commands and confi
 
 <TabItem value="testng" label="TestNG" default>
 
-TestNG uses `parallel="tests"` and `thread-count` in the `testng.xml` file to run tests in parallel.
+TestNG uses `parallel="tests"` and `thread-count` in a suite file, here `parallel.xml`, to run tests in parallel.
 
-```xml title="parallel.testng.xml"
+```xml title="parallel.xml"
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite thread-count="3" name="ParallelSuite" parallel="tests">
@@ -311,7 +311,7 @@ Each worker opens its own browser session on the TestMu AI grid.
 Use the `--parallel` flag (Mocha 8+) to run test files in parallel:
 
 ```bash
-mocha --parallel --jobs 3
+npx mocha --parallel --jobs 3
 ```
 
 Or use a test runner like `mocha-parallel-tests`:
@@ -328,6 +328,8 @@ mocha-parallel-tests --max-parallel 3
 NUnit runs tests in parallel using the `[Parallelizable]` attribute:
 
 ```csharp
+using NUnit.Framework;
+
 [TestFixture]
 [Parallelizable(ParallelScope.All)]
 public class ParallelTests

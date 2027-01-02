@@ -93,7 +93,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Code sample 3",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "./hyperexecute --user USERNAME --key ACCESS_KEY --config hyperexecute.yaml"
+        "text": "./hyperexecute --user USERNAME --key ACCESS_KEY --config GenRocketHYE.yaml"
       }
     ],
     "dateModified": "2026-08-14T19:24:28+05:30"
@@ -103,7 +103,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 # GenRocket Integrates With <BrandName />
 ***
 
-With <BrandName />'s and GenRocket's integration, users utilizing <BrandName /> HyperExecute will gain effortless access to GenRocket's capabilities for generating the required synthetic test data in both quantity and diversity. This integration empowers users to define authentic test data using GenRocket and then seamlessly automate the testing process with the aid of HyperExecute. 
+With this integration, a HyperExecute job can ask GenRocket for fresh synthetic test data before the tests start.
 
 This collaboration delivers substantial advantages to customers using both platforms, resulting in quicker and more comprehensive testing procedures. As a direct consequence, testing cycles will be notably shortened, contributing to an expedited pace of software delivery.
 
@@ -186,7 +186,7 @@ Till now you have learnt how to set up your generators on GenRocket. Now, in ord
 
 * **For Darwin:** Download for Darwin [here](https://downloads.lambdatest.com/hyperexecute/darwin/hyperexecute).
 
-**Step 4:** Once downloaded, make sure the HyperExecute binary is at the root directory of your project.
+**Step 4:** Once downloaded, make sure the HyperExecute binary is at the root directory of your project. On macOS and Linux, run `chmod u+x ./hyperexecute` there once.
 
 <img loading="lazy" src={require('../assets/images/genrocket-integration/gen-seven.webp').default} alt="Integrating <BrandName /> With genrocket" width="1366" height="625" className="doc_img"/>
 
@@ -198,7 +198,7 @@ Till now you have learnt how to set up your generators on GenRocket. Now, in ord
 
 >**Note:** The HyperExecute YAML configuration file is already present in the sample project that you have downloaded.
 
-Following two commands have been already added in the "[pre](/support/docs/deep-dive-into-hyperexecute-yaml/#predirectives)" section of this HyperExecute Yaml.
+Following two commands have been already added in the "[pre](/support/docs/deep-dive-into-hyperexecute-yaml/#pre)" section of this HyperExecute Yaml.
 
 * In HyperExecute, every time the tests are run, a new environment is created, and gets destroyed as soon as the tests are completed. 
 
@@ -218,7 +218,7 @@ mkdir /home/ltuser/.genrocket
 cp ******Profile.grp /home/ltuser/.genrocket
 ```
 
-* Once done, the [pre section](/support/docs/deep-dive-into-hyperexecute-yaml/#predirectives) inside the HyperExecute YAML will look like as shown below (already present inside the sample project).
+* Once done, the [pre section](/support/docs/deep-dive-into-hyperexecute-yaml/#pre) inside the HyperExecute YAML will look like as shown below (already present inside the sample project).
 
 <img loading="lazy" src={require('../assets/images/genrocket-integration/gen-eight.webp').default} alt="Integrating <BrandName /> With genrocket" width="1366" height="625" className="doc_img"/>
 
@@ -227,12 +227,12 @@ cp ******Profile.grp /home/ltuser/.genrocket
 **Step 2:** Once you have the HyperExecute YAML ready, you just need to execute the HyperExecute CLI command. This command would trigger the CLI which will initiate a Job on HyperExecute Platform to run your test cases.
 
 * Open the terminal and navigate to the project root directory.
-* Run the following command with your **<BrandName /> Username** and **AccessKey**. (as noted in step 4.1 above)
+* Run the following command with your **<BrandName /> Username** and **Access Key**.
 
 <VerifiedTag value="Verified" />
 
 ```bash
-./hyperexecute --user USERNAME --key ACCESS_KEY --config hyperexecute.yaml
+./hyperexecute --user USERNAME --key ACCESS_KEY --config GenRocketHYE.yaml
 ```
 
 **Step 3:** You have successfully setup genrocket and executed your first job on HyperExecute. Once a Job is executed, you should be able to see the test results & logs on the HyperExecute Portal as shown below:

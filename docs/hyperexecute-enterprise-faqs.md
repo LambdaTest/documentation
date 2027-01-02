@@ -82,13 +82,13 @@ import BrandName, { BRAND_URL } from '@site/src/component/BrandName';
 
 ## 1. **Does HyperExecute provide enterprise level features?**
 
-  HyperExecute provides you with the best in class enterprise features including SSO, dedicated chat support, on-prem and dedicated cloud setups, custom retention period, usage analytics, advance access control, workflow management, and much more.
+  Yes. HyperExecute Enterprise includes SSO, dedicated chat support, [on-premise](/support/docs/hyperexecute-on-premise-user-guide/) and [dedicated cloud setups](/support/docs/hyperexecute-private-cloud-setup/), a [custom retention period](/support/docs/data-retention-policy/), usage analytics, advanced access control and workflow management.
 
 ***
 
 ## 2. **Can I use my own vault for testing with HyperExecute?**
 
-  HyperExecute enterprise version allows organizations to integrate their custom vaults with the HyperExecute testing infrastructure for greater flexibility.
+  Yes. HyperExecute Enterprise lets your organization connect its own vault to HyperExecute.
 
 ***
 

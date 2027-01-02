@@ -101,14 +101,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Pass variable to job",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   variables:\n     PROJECT_TOKEN: $(PROJECT_TOKEN)"
+        "text": "   env:\n     PROJECT_TOKEN: $(PROJECT_TOKEN)"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Check pipeline logs for errors",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   - task: PowerShell@2\n     displayName: 'Check Logs'\n     condition: failed()\n     inputs:\n       script: |\n         Get-Content $(Agent.TempDirectory)/*.log"
+        "text": "   - task: PowerShell@2\n     displayName: 'Check Logs'\n     condition: failed()\n     inputs:\n       targetType: inline\n       script: |\n         Get-Content $(Agent.TempDirectory)/*.log"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -129,7 +129,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Use specific Node version",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   - task: UseNode@2\n     inputs:\n       version: '18.x'"
+        "text": "   - task: UseNode@1\n     inputs:\n       version: '20.x'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,7 +143,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "Ensure Node.js setup task is included",
         "codeSampleType": "code snippet",
         "programmingLanguage": "YAML",
-        "text": "   - task: UseNode@2\n     inputs:\n       version: '18.x'"
+        "text": "   - task: UseNode@1\n     inputs:\n       version: '20.x'"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -190,7 +190,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Add Environment Variables",
-          "text": "Go to Pipeline Settings > Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LTACCESSKEY: Your TestMu AI access key.",
+          "text": "Go to Pipeline Settings > Variables. Add the following variables: LT_USERNAME: Your TestMu AI username. LT_ACCESS_KEY: Your TestMu AI access key.",
           "url": "https://www.testmuai.com/support/docs/smartui-with-azure/#step-3-add-environment-variables"
         },
         {
@@ -234,9 +234,10 @@ Ensure your project is hosted in Azure Repos, GitHub, or any supported repositor
 
 ### Step 3: Add Environment Variables
 
-Go to Pipeline Settings > Variables. Add the following variables:
+In Azure DevOps, go to **Pipelines**, open your pipeline, and click **Edit** > **Variables**. Add the following variables:
 - `LT_USERNAME`: Your <BrandName /> username.
 - `LT_ACCESS_KEY`: Your <BrandName /> access key.
+- `PROJECT_TOKEN`: Your SmartUI project token, from the project settings in the [SmartUI Dashboard](https://www.testmuai.com/login/?redirectTo=https://smartui.lambdatest.com/projects).
 
 ### Step 4: Setup your Workflow
 
@@ -246,9 +247,6 @@ Go to Pipeline Settings > Variables. Add the following variables:
 trigger:
   - '*'
 
-variables:
-  LT_USERNAME: $(LT_USERNAME)
-  LT_ACCESS_KEY: $(LT_ACCESS_KEY)
 
 jobs:
 - job: SmartUI_Tests
@@ -256,9 +254,9 @@ jobs:
     vmImage: 'ubuntu-latest'
 
   steps:
-  - task: UseNode@2
+  - task: UseNode@1
     inputs:
-      version: '16.x'
+      version: '20.x'
 
   - script: |
       echo "Installing dependencies"
@@ -271,6 +269,10 @@ jobs:
       npx smartui config:create smartui-web.json
       npx smartui --config smartui-web.json exec -- mvn --quiet test -D suite=sdk-cloud.xml
     displayName: 'Execute SmartUI Tests'
+    env:
+      LT_USERNAME: $(LT_USERNAME)
+      LT_ACCESS_KEY: $(LT_ACCESS_KEY)
+      PROJECT_TOKEN: $(PROJECT_TOKEN)
 ```
 
 ### Step 5: Check the output
@@ -327,6 +329,8 @@ trigger:
 variables:
   BUILD_NAME: "$(Build.SourceBranchName)-$(Build.SourceVersion)"
 ```
+
+SmartUI does not read this variable by itself. Pass it with `--buildName` after `exec`: `npx smartui --config smartui-web.json exec --buildName "$(BUILD_NAME)" -- <your test command>`.
 
 </TabItem>
 <TabItem value='error-handling' label='Error Handling'>
@@ -404,9 +408,9 @@ variables:
 **Solutions**:
 1. Add PROJECT_TOKEN as Azure Pipeline Variable
 
-2. Pass variable to job:
+2. Pass the variable to the step that runs SmartUI:
    ```yaml
-   variables:
+   env:
      PROJECT_TOKEN: $(PROJECT_TOKEN)
    ```
 
@@ -438,6 +442,7 @@ variables:
      displayName: 'Check Logs'
      condition: failed()
      inputs:
+       targetType: inline
        script: |
          Get-Content $(Agent.TempDirectory)/*.log
    ```
@@ -494,9 +499,9 @@ variables:
 **Solutions**:
 1. Use specific Node version:
    ```yaml
-   - task: UseNode@2
+   - task: UseNode@1
      inputs:
-       version: '18.x'
+       version: '20.x'
    ```
 
 2. Clear npm cache:
@@ -515,7 +520,7 @@ variables:
 
 **Issue: SmartUI CLI Not Found**
 
-**Symptoms**: `npx smartui` command fails with command not found"
+**Symptoms**: `npx smartui` command fails with "command not found"
 
 **Possible Causes**:
 - Node.js not installed
@@ -525,9 +530,9 @@ variables:
 **Solutions**:
 1. Ensure Node.js setup task is included:
    ```yaml
-   - task: UseNode@2
+   - task: UseNode@1
      inputs:
-       version: '18.x'
+       version: '20.x'
    ```
 
 2. Verify npm is available:

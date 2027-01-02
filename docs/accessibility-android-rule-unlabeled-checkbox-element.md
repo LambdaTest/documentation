@@ -72,7 +72,7 @@ Android checkbox elements must have an accessible label that describes what the 
 
 ## What this rule checks
 
-The scanner identifies `CheckBox` and checkbox-like views that have no `contentDescription`, no associated `<label>`, and no text content, leaving TalkBack with nothing to announce beyond "Checkbox, not checked."
+The scanner identifies `CheckBox` and checkbox-like views that have no `contentDescription`, no label linked with `labelFor`, and no text content, leaving TalkBack with nothing to announce beyond "Checkbox, not checked."
 
 ## Why it matters
 

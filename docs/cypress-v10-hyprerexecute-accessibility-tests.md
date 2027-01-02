@@ -95,7 +95,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "3. In the e2e.js file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
-        "text": "\n#### 4. In the `cypress.config.js` file\n\nAdd this code snippet in your `cypress.config.js` file.\n\n```javascript title=\"cypress.config.js\"\nconst { defineConfig } = require(\"cypress\");\nconst lambdatestAccessibility = require('lambdatest-cypress-cli/accessibility/plugin');\n\nmodule.exports = defineConfig({\n    ...//\n    e2e: {\n      setupNodeEvents(on, config) {\n        // implement node event listeners here\n        lambdatestAccessibility(on, config);\n        return config;\n      },\n    },\n    ...//\n});"
+        "text": "\n#### 4. In the `cypress.config.js` file\n\nAdd this code snippet in your `cypress.config.js` file.\n\n```javascript title=\"cypress.config.js\"\nconst { defineConfig } = require(\"cypress\");\nconst lambdatestAccessibility = require('lambdatest-cypress-cli/accessibility/plugin');\n\nmodule.exports = defineConfig({\n    // other settings\n    e2e: {\n      setupNodeEvents(on, config) {\n        // implement node event listeners here\n        lambdatestAccessibility(on, config);\n        return config;\n      },\n    },\n    // other settings\n});"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -143,7 +143,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-This document provides a detailed, step-by-step walkthrough for executing automated accessibility tests using <BrandName />'s Accessibility Tool on HyperExecute.
+This page runs accessibility scans in Cypress version 10 and later on HyperExecute, with the YAML file and CLI command to use.
 :::note
 This documentation is applicable for **Cypress v10** and **later versions**.
 
@@ -198,14 +198,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -262,7 +262,7 @@ const { defineConfig } = require("cypress");
 const lambdatestAccessibility = require('lambdatest-cypress-cli/accessibility/plugin');
 
 module.exports = defineConfig({
-    ...//
+    // other settings
     e2e: {
       setupNodeEvents(on, config) {
         // implement node event listeners here
@@ -270,7 +270,7 @@ module.exports = defineConfig({
         return config;
       },
     },
-    ...//
+    // other settings
 });
 ```
 

@@ -114,14 +114,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Setup your Shell Agent",
-          "text": "This repository is used to pull tests from GitHub, run an Apache Maven build of JUnit tests, parse the results, and automatically upload the test results to qTest Manager. Download or Clone the code for the Shell Script Automation Host Feature from the TestMu AI GitHub repository to run the tests on the HyperExecute. You can use your own project to configure and test it. For demo purposes, we are using the sample repository. Download or Clone the code sample for the JUnit framework from the TestMu AI GitHub repository to run the tests on the HyperExecute. The CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute. You can download the CLI for your desired platform from the below mentioned links: NOTE : In case of macOS, if you get a permission denied warning while executing CLI, simply run chmod u+x ./hyperexecute to allow permission. In case you get a security popup, allow it from your System Preferences \u2192 Security & Privacy \u2192 General tab.",
+          "text": "This repository is used to pull tests from GitHub, run an Apache Maven build of JUnit tests, parse the results, and automatically upload the test results to qTest Manager. Download or Clone the code for the Shell Script Automation Host Feature from the TestMu AI GitHub repository to run the tests on the HyperExecute. You can use your own project to configure and test it. For demo purposes, we are using the sample repository. Download or Clone the code sample for the JUnit framework from the TestMu AI GitHub repository to run the tests on the HyperExecute. The CLI is used for triggering the tests on HyperExecute. It is recommended to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute. You can download the CLI for your desired platform from the below mentioned links: NOTE : In case of macOS, if you get a permission denied warning while executing CLI, simply run chmod u+x ./hyperexecute to allow permission. In case you get a security popup, allow it from your System Preferences → Security & Privacy → General tab.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-qtest-integration/#step-1-setup-your-shell-agent"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Update the Configuration Files",
-          "text": "Go to the conf.json file and make the following changes: giturl :** The shell script uses the url to clone a repository and send pull requests every time it runs if -g input is used. localrepository :** The folder containing the test cases. The shell script will use this to know where to run the maven build. Make sure to place this folder in the same directory as the the python and shell scripts. qtestapitoken : The token used to authorize the connection to qTest Manager. qtesturl :** The personal url that is used to access QASymphony API. If you are macOS user, go to the run.sh file or if you are a windows user go to the run.bat file and instead of mvn command, you need to pass the below mentioned command: {./hyperexecute --user ${ YOURLAMBDATESTUSERNAME()} --key ${ YOURLAMBDATESTACCESSKEY()} --config RELATIVEPATHOFYOURYAMLFILE } Refer the documentation to understand how to get your Username and Access key.",
+          "text": "Go to the conf.json file and make the following changes: giturl :** The shell script uses the url to clone a repository and send pull requests every time it runs if -g input is used. localrepository :** The folder containing the test cases. The shell script will use this to know where to run the maven build. Make sure to place this folder in the same directory as the python and shell scripts. qtestapitoken : The token used to authorize the connection to qTest Manager. qtesturl :** The personal url that is used to access QASymphony API. If you are macOS user, go to the run.sh file or if you are a windows user go to the run.bat file and instead of mvn command, you need to pass the below mentioned command: {./hyperexecute --user ${ YOURLAMBDATESTUSERNAME()} --key ${ YOURLAMBDATESTACCESSKEY()} --config RELATIVEPATHOFYOURYAMLFILE } Refer the documentation to understand how to get your Username and Access key.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-qtest-integration/#step-2-update-the-configuration-files"
         },
         {
@@ -150,7 +150,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
   ]) }}
 />
 
-qTest is a comprehensive test management tool designed for Project Management, Bug Tracking, and Test Management. It embraces a centralized test management approach, facilitating seamless communication and accelerating task development across QA teams and stakeholders.
+Start HyperExecute jobs from qTest with a shell agent, and follow the runs from there. You need a qTest account, a machine to host the agent, and your <BrandName /> credentials.
 
 This document details the seamless integration between HyperExecute and qTest, enabling you to run your automated tests on a variety of devices and real devices provided by <BrandName />.
 
@@ -161,7 +161,7 @@ This document details the seamless integration between HyperExecute and qTest, e
 - Login to qTest Manager as an administrator and access the Resources page.
 - Expand the **APIs and SDK** sections.
    
-<img loading="lazy" src={require('../assets/images/qtest-integration/qtest1.png').default} alt="provide access to <BrandName /> account" width="1280" height="684" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/qtest-integration/qtest1.png').default} alt="" width="1280" height="684" className="doc_img"/>
 
 - Navigate to the **agentctl** directory and start the host by running the following command:
 
@@ -174,11 +174,11 @@ This document details the seamless integration between HyperExecute and qTest, e
 - Visit ``http://localhost:6789``, add your details and click on the **Register** button.
 
     - **Host Name :** You have to enter any name that will be assigned as the host name.
-    - **qTest URL :** Enter the URL of your qTest Manager page. For e.g. `https://aman.qtestnet.com`
+    - **qTest URL :** Enter the URL of your qTest Manager page. For e.g. `https://yourcompany.qtestnet.com`
     - **qTest Token :** Enter the Token you have copied in the above step.
     - **Full Name :** Mention your name here.
 
-<img loading="lazy" src={require('../assets/images/qtest-integration/qtest_img_2.png').default} alt="provide access to <BrandName /> account" width="1280" height="684" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/qtest-integration/qtest_img_2.png').default} alt="" width="1280" height="684" className="doc_img"/>
 
 ## Step 1: Setup your Shell Agent
 
@@ -187,8 +187,14 @@ This document details the seamless integration between HyperExecute and qTest, e
 :::tip Automate JUnit
 Download or Clone the code for the Shell Script Automation Host Feature from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
 
-<a href="https://github.com/LambdaTest/hyperexecute-xcui-sample" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
+<a href="https://github.com/LambdaTest/automate-junit-qtest" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="" className="doc_img"/> View on GitHub</a>
 :::
+
+- Install the Python packages that the scripts import:
+
+```bash
+pip install requests beautifulsoup4 lxml pybase64
+```
 
 - You can use your own project to configure and test it. For demo purposes, we are using the sample repository.
 
@@ -196,13 +202,13 @@ Download or Clone the code for the Shell Script Automation Host Feature from the
 
 Download or Clone the code sample for the JUnit framework from the <BrandName /> GitHub repository to run the tests on the HyperExecute.
 
-<a href="https://github.com/LambdaTest/junit-selenium-hyperexecute-sample" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="Image" className="doc_img"/> View on GitHub</a>
+<a href="https://github.com/LambdaTest/junit-selenium-hyperexecute-sample" className="github__anchor"><img loading="lazy" src={require('../assets/images/icons/github.png').default} alt="" className="doc_img"/> View on GitHub</a>
 
 :::
 
 ### Download the HyperExecute CLI
 
-The CLI is used for triggering the tests on HyperExecute. It is recommend to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute.
+The CLI is used for triggering the tests on HyperExecute. It is recommended to download the CLI binary on the host system and keep it in the root directory of the suite to perform the tests on HyperExecute.
 
 You can download the CLI for your desired platform from the below mentioned links:
 
@@ -219,13 +225,13 @@ You can download the CLI for your desired platform from the below mentioned link
 - Go to the `conf.json` file and make the following changes:
 
     - **git_url :** The shell script uses the url to clone a repository and send pull requests every time it runs if -g input is used.
-    - **local_repository :** The folder containing the test cases. The shell script will use this to know where to run the maven build. Make sure to place this folder in the same directory as the the python and shell scripts.
+    - **local_repository :** The folder containing the test cases. The shell script will use this to know where to run the maven build. Make sure to place this folder in the same directory as the python and shell scripts.
     - **qtest_api_token :** The token used to authorize the connection to qTest Manager.
     - **qtest_url :** The personal url that is used to access QASymphony API.
 
 <VerifiedTag value="Verified" />
 
-```bash
+```json
 {
   "git_url": "<YOUR_PROJECT_GItHUB_URL>",
   "local_repository": "<RELATIVE_PATH_OF_THE_PROJECT>",
@@ -250,7 +256,7 @@ You can download the CLI for your desired platform from the below mentioned link
 
 - Navigate to your Automation Host ``http://localhost:6789/home`` and click on the **Add** button to add a new agent.
 
-<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/1.png').default} alt="provide access to <BrandName /> account" width="1280" height="684" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/1.png').default} alt="" width="1280" height="684" className="doc_img"/>
 
 - A popup will appear to create an agent, fillup the following details:
 
@@ -261,21 +267,21 @@ You can download the CLI for your desired platform from the below mentioned link
     - **Allocated Execution Time :** Amount of time you expect the script to take to execute in minutes
     - **Kick-off scripts :** The file path to your shell script. This shell scripts takes in two inputs, one for using git and the second for updating your current test cycle.
 
-<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/2.png').default} alt="provide access to <BrandName /> account" width="1280" height="684" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/2.png').default} alt="" width="1280" height="684" className="doc_img"/>
 
 ## Step 4: Execute the Shell Script
 
 - Click on the **Actions** button > **Kick-off shell scripts now** button to start the shell script. This will upload all of the tests cases to qTest.
 
-<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/3.png').default} alt="provide access to <BrandName /> account" width="1280" height="684" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/3.png').default} alt="" width="1280" height="684" className="doc_img"/>
 
 ## Step 5: Monitor Your Tests
 
 - Login into qTest Manager, go to the Test Execution tab, and there should be a test cycle under your project called **Junit Automated Tests**
 - Click on the test cycle and it should show all of the tests that were run through the maven build and their statuses.
 
-<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/4.png').default} alt="provide access to <BrandName /> account" width="1280" height="684" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/4.png').default} alt="" width="1280" height="684" className="doc_img"/>
 
 - Visit the [HyperExecute Dashboard](https://www.testmuai.com/login/?redirectTo=https://hyperexecute.lambdatest.com/hyperexecute) and check your Job status. 
 
-<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/5.png').default} alt="provide access to <BrandName /> account" width="1280" height="684" className="doc_img"/>
+<img loading="lazy" src={require('../assets/images/hyperexecute/integration/products/qtest/5.png').default} alt="" width="1280" height="684" className="doc_img"/>

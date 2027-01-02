@@ -162,6 +162,7 @@ workflows:
       - test-java
 ```
 
+- In CircleCI, open **Project Settings** > **Environment Variables** and add `LT_USERNAME` and `LT_ACCESS_KEY`. The HyperExecute CLI logs in with them.
 - Click the blue **Set Up Project** button.
 
 CircleCI then uses the specified config.yml file to run your pipeline. You can see the output in the CircleCI dashboard.

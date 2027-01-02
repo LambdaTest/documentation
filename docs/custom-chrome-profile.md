@@ -88,14 +88,14 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "After you upload the compressed file, a similar URL will be generated",
         "codeSampleType": "code snippet",
         "programmingLanguage": "JSON",
-        "text": "https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-2939/zip.zip"
+        "text": "https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-<ORG_ID>/zip.zip"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "Add the above generated URL in your test script using the \"browserProfile\" capability as shown below",
         "codeSampleType": "code snippet",
         "programmingLanguage": "SQL",
-        "text": "\"browserProfile\":\"https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-242939/zip.zip\""
+        "text": "\"browserProfile\":\"https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-<ORG_ID>/zip.zip\""
       },
       {
         "@type": "SoftwareSourceCode",
@@ -106,7 +106,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "To Delete the List of Uploaded Profiles",
+        "name": "To Delete an Uploaded Profile",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
         "text": "curl --location --request DELETE 'https://api.lambdatest.com/automation/api/v1/files/profile/chrome' \\\n--header 'Authorization: Basic your_auth_key' \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\"key\": \"zip.zip\"}'"
@@ -148,7 +148,7 @@ After you upload the compressed file, a similar URL will be generated:
 <VerifiedTag value="Verified" />
 
 ```json
-https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-2939/zip.zip
+https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-<ORG_ID>/zip.zip
 ```
 
 2. Add the above generated URL in your test script using the `"browserProfile"` capability as shown below:
@@ -156,7 +156,7 @@ https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-2939/zi
 <VerifiedTag value="Verified" />
 
 ```sql
-"browserProfile":"https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-242939/zip.zip"
+"browserProfile":"https://automation-prod-user-files.s3.amazonaws.com/profile/chrome/orgId-<ORG_ID>/zip.zip"
 ```
 
 ## Managing Your Custom Chrome Profiles
@@ -172,7 +172,7 @@ curl --location --request GET 'https://api.lambdatest.com/automation/api/v1/file
 --header 'Authorization: Basic your_auth_key'
 ```
 
-* **To Delete the List of Uploaded Profiles**: Use the below cURL command:
+* **To Delete an Uploaded Profile**: Pass its file name as the `key` in the below cURL command:
 
 <VerifiedTag value="Verified" />
 

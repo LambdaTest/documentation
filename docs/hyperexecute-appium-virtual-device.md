@@ -88,7 +88,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "codeSampleType": "code snippet",
         "programmingLanguage": "text",
         "codeRepository": "https://github.com/LambdaTest/hyperexecute-appium-testng",
-        "text": "\n### Step 3: Update your XML file\nCreate `.XML` file in order to run your test and define device capabilities. Please find sample code below for the same.\n\n```xml reference title=\"android-emulator.xml\"\nhttps://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/src/test/java/android-emulator.xml"
+        "text": "\n### Step 3: Update your XML file\nCreate an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`. Before you run it, rename `device` to `deviceName` and `version` to `platformVersion`; `platform` is not read.\n\n```xml reference title=\"android-emulator.xml\"\nhttps://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/src/test/java/android-emulator.xml"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -114,21 +114,21 @@ import VerifiedTag from '@site/src/component/verifiedTag';
           "@type": "HowToStep",
           "position": 1,
           "name": "Step 1: Upload your Application",
-          "text": "Upload your android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"\"' `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/virtualDevice\" -F \"appFile=@\"\"\" `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' \\\\ --form 'name=\"Android_App\"' \\\\ --form 'url=\"https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/upload/virtualDevice\" --header \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" --data-urlencode \"name=Proverbial_App\"} Response of above cURL will be a JSON object containing the App URL of the format - `lt://APP123456789123456789` and will be used in...",
+          "text": "Upload your android application (.apk file) to the TestMu AI servers using our REST API. You need to provide your Username and AccessKey in the format Username:AccessKey in the cURL command for authentication. Make sure to add the path of the appFile in the cURL request. Here is an example cURL request to upload your app using our REST API: {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' --form 'name=\"AndroidApp\"' --form 'appFile=@\"\"' `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" -X POST \"https://manual-api.lambdatest.com/app/upload/virtualDevice\" -F \"appFile=@\" `} {`curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESS_KEY()}\" \\\\ --location --request POST 'https://manual-api.lambdatest.com/app/upload/virtualDevice' \\\\ --form 'name=\"Android_App\"' \\\\ --form 'url=\"https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk\"'`} {curl -u \"${ YOURLAMBDATESTUSERNAME()}:${ YOURLAMBDATESTACCESSKEY()}\" --location --request POST \"https://manual-api.lambdatest.com/app/upload/virtualDevice\" --header \"Content-Type: application/x-www-form-urlencoded\" --data-urlencode \"url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbialandroid.apk\" --data-urlencode \"name=Proverbial_App\"} Response of above cURL will be a JSON object containing the App URL of the format - `lt://APP123456789123456789` and will be used in...",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-appium-virtual-device/#step-1-upload-your-application"
         },
         {
           "@type": "HowToStep",
           "position": 2,
           "name": "Step 2: Configure your Test Script",
-          "text": "Write Your Automation Script in the client language of your choice from the ones supported by Appium. An automation script for the sample applications have been provided below. Here is a sample automation script in Java for the sample app downloaded above. Ensure to update the app_url, username and accesskey in the below code.",
+          "text": "Write Your Automation Script in the client language of your choice from the ones supported by Appium. An automation script for the sample applications have been provided below. Here is a sample automation script in Java for the sample app downloaded above. Set the app capability to the app URL from Step 1. The code reads your username and access key from the LT_USERNAME and LT_ACCESS_KEY environment variables.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-appium-virtual-device/#step-2-configure-your-test-script"
         },
         {
           "@type": "HowToStep",
           "position": 3,
           "name": "Step 3: Update your XML file",
-          "text": "Create .XML file in order to run your test and define device capabilities. Please find sample code below for the same.",
+          "text": "Create an .xml file that lists the devices to run on. The test class above reads two parameters, deviceName and platformVersion, so name the parameters that way in your file. The sample file below still uses device, version and platform. Before you run it, rename device to deviceName and version to platformVersion; platform is not read.",
           "url": "https://www.testmuai.com/support/docs/hyperexecute-appium-virtual-device/#step-3-update-your-xml-file"
         },
         {
@@ -149,7 +149,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
     }
   ]) }}
 />
-This page outlines how to execute your Appium tests on HyperExecute using TestNG with YAML 0.2
+This guide runs Appium tests on Android emulators through HyperExecute, with TestNG and a YAML 0.2 file. For physical phones, see [Appium on HyperExecute](/support/docs/hyperexecute-appium-testing/).
 > HyperExecute uses [YAML 0.2](/support/docs/hyperexecute-yaml-version0.2/) to perform the tests using Appium.
 
 ## Prerequisites
@@ -197,14 +197,14 @@ export LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
 
 </TabItem>
 
-<TabItem value="powershell" label="Windows" default>
+<TabItem value="powershell" label="Windows (CMD)" default>
 
   <VerifiedTag value="Verified" />
 
   <div className="lambdatest__codeblock">
-    <CodeBlock className="language-powershell">
-  {`set LT_USERNAME="${ YOUR_LAMBDATEST_USERNAME()}"
-set LT_ACCESS_KEY="${ YOUR_LAMBDATEST_ACCESS_KEY()}"`}
+    <CodeBlock className="language-batch">
+  {`set LT_USERNAME=${ YOUR_LAMBDATEST_USERNAME()}
+set LT_ACCESS_KEY=${ YOUR_LAMBDATEST_ACCESS_KEY()}`}
   </CodeBlock>
 </div>
 
@@ -239,7 +239,7 @@ Upload your <b>_android_</b> application (.apk file) to the <BrandName /> server
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" -F "appFile=@"<RELATIVE_PATH_OF_YOUR_APP>""
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" -X POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" -F "appFile=@<RELATIVE_PATH_OF_YOUR_APP>"
 `}
 </CodeBlock>
 </div>
@@ -271,7 +271,7 @@ Upload your <b>_android_</b> application (.apk file) to the <BrandName /> server
 
 <div className="lambdatest__codeblock">
 <CodeBlock className="language-powershell">
-{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --header "Content-Type: application/x-www-form-urlencoded" --data-urlencode "url=:https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" --data-urlencode "name=Proverbial_App"`}
+{`curl -u "${ YOUR_LAMBDATEST_USERNAME()}:${ YOUR_LAMBDATEST_ACCESS_KEY()}" --location --request POST "https://manual-api.lambdatest.com/app/upload/virtualDevice" --header "Content-Type: application/x-www-form-urlencoded" --data-urlencode "url=https://prod-mobile-artefacts.lambdatest.com/assets/docs/proverbial_android.apk" --data-urlencode "name=Proverbial_App"`}
 </CodeBlock>
 </div>
 </TabItem>
@@ -285,7 +285,7 @@ Upload your <b>_android_</b> application (.apk file) to the <BrandName /> server
 ### Step 2: Configure your Test Script
 Write Your Automation Script in the client language of your choice from the ones supported by Appium. An automation script for the sample applications have been provided below.
 
-Here is a sample automation script in Java for the sample app downloaded above. Ensure to update the `app_url`, `username` and `accesskey` in the below code.
+Here is a sample automation script in Java for the sample app downloaded above. Set the `app` capability to the app URL from Step 1. The code reads your username and access key from the `LT_USERNAME` and `LT_ACCESS_KEY` environment variables.
 
 <VerifiedTag value="Verified" />
 
@@ -294,7 +294,7 @@ https://github.com/LambdaTest/hyperexecute-appium-testng/blob/android-emulator/s
 ```
 
 ### Step 3: Update your XML file
-Create `.XML` file in order to run your test and define device capabilities. Please find sample code below for the same.
+Create an `.xml` file that lists the devices to run on. The test class above reads two parameters, `deviceName` and `platformVersion`, so name the parameters that way in your file. The sample file below still uses `device`, `version` and `platform`. Before you run it, rename `device` to `deviceName` and `version` to `platformVersion`; `platform` is not read.
 
 <VerifiedTag value="Verified" />
 

@@ -80,7 +80,7 @@ import { CookieTrackingSignup } from '@site/src/component/CookieTracking';
 # <BrandName /> Docker Tunnel Extension
 ---
 
-<BrandName /> Docker Tunnel Extension allows you to perform cross browser testing of locally hosted websites and web applications across 10,000+ browser/device combinations, thereby eliminating the need to manually launch the tunnel through the CLI. This allows for a seamless and hassle-free experience when establishing a secure connection for testing locally hosted websites on the <BrandName /> platform.
+The <BrandName /> extension for Docker Desktop starts a tunnel from the Docker window, so you can test locally hosted sites without the command line.
 
 <div className="ytframe"> 
 <div className="youtube" data-embed="6_bIrOkb4aY">

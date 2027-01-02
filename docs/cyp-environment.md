@@ -96,7 +96,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
         "name": "A sample cypress.config.js file",
         "codeSampleType": "code snippet",
         "programmingLanguage": "Shell",
-        "text": "module.exports = defineConfig({\n  env: {\n    'CYPRESS_BASE_URL':'https://example.cypress.io/',\n    'ACTIONS_URL' : 'commands/actions',\n    'WINDOW_URL': 'commands/window'\n  },"
+        "text": "const { defineConfig } = require('cypress');\n\nmodule.exports = defineConfig({\n  env: {\n    'CYPRESS_BASE_URL':'https://example.cypress.io/',\n    'ACTIONS_URL' : 'commands/actions',\n    'WINDOW_URL': 'commands/window'\n  },\n})"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -126,7 +126,7 @@ import VerifiedTag from '@site/src/component/verifiedTag';
 
 ---
 
-You can specify the environment variables that you want to use for your Cypress tests via the configuration file, via the `cypress.env.json` file, or via the <BrandName /> Cypress CLI. However, if we set environment variables via both <BrandName /> CLI and `cypress.env.json`, the `cypress.env.json` file will be ignored and only the variables set via CLI will be set into environment variables. If you want to understand these methods, go through the document below. 
+You can set environment variables for your Cypress tests in the configuration file, in the `cypress.env.json` file, or with the <BrandName /> [Cypress CLI](/support/docs/cypress-cli-commands/). If you use both the CLI and `cypress.env.json`, only the variables from the CLI are used and `cypress.env.json` is ignored. 
 
 ## 1. Via the Configuration File
 
@@ -154,20 +154,23 @@ A sample `cypress.config.js` file:
 
 <VerifiedTag value="Verified" />
 
-```bash
+```javascript
+const { defineConfig } = require('cypress');
+
 module.exports = defineConfig({
   env: {
     'CYPRESS_BASE_URL':'https://example.cypress.io/',
     'ACTIONS_URL' : 'commands/actions',
     'WINDOW_URL': 'commands/window'
   },
+})
 ```
 
 You can use both of these in your test specifications file. An example of a test specifications file is: 
 
 <VerifiedTag value="Verified" />
 
-```bash
+```javascript
 describe('Sample test', () => {
     it('test case - actions', () => {
       cy.visit(Cypress.env('CYPRESS_BASE_URL') + Cypress.env('ACTIONS_URL'))

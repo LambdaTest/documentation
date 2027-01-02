@@ -142,7 +142,7 @@ A cloud-based virtual machine will fire up running real browsers and operating s
 
 6. Visit <BrandName /> Dashboard. From the left sidebar menu, select **Manage > Issue Tracker**. 
 
-8. In Issue Tracker, you'll notice the logged bugs along with their test environment details. To view your logged bugs in Bugasura, click **upper right arrow in square** button.
+7. In Issue Tracker, you'll notice the logged bugs along with their test environment details. To view your logged bugs in Bugasura, click **upper right arrow in square** button.
 
 <img loading="lazy" src={require('../assets/images/bugasura-integration/issue_tracker.webp').default} alt="Image" width="1127" height="425"  className="doc_img"/>
 

@@ -191,18 +191,18 @@ lambdatest-cypress init
     "parallels": 2,
     "specs": "./cypress/integration/examples/*.spec.js",
     "ignore_files": "",
-    "feature_file_suppport": false,
+
     "network": false,
     "headless": false,
     "reporter_config_file": "",
     "npm_dependencies": {
-      "cypress": "9.0.0"
+      "cypress": "9.7.0"
     },
     "smart_ui": {
       // highlight-start
       "project": "<Your Project Name>", // Add your SmartUI Project Name here
       "build": "<Your_Build_Name>", // Please add your build name of choice here
-      "baseline": false,// Enable if you want to update to a new baseline build
+      "baseline": false // Enable if you want to update to a new baseline build
       // highlight-end
     }
   },
@@ -212,6 +212,8 @@ lambdatest-cypress init
   }
 }
 ```
+
+The notes after `//` explain each value. Delete them before you use the file, because the CLI reads plain JSON.
 
 **Step 4:** Add **cy.screenshot()** method in your test script to capture the screenshots with the desired screenshot name.
 
